@@ -1,0 +1,8 @@
+digraph{
+	Collide -> {NonStatic_can_be_pushed_by_the_player Static Character};
+	Character -> {Player Enemy};
+	Enemy -> {Random_enemy_classes Monsters Sorcerer};
+	Level -> Map;
+	Weapon -> RangedWeapon;
+	Book_for_the_story_telling_for_example;
+}
