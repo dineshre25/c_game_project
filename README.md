@@ -29,12 +29,12 @@ cd ../awesome_game_project/
 ```
 You can now make your own branch from dev and work on it until merging with:
 ```bash
-git checkout -b <branche-name>
+git checkout -b <branch-name>
 ```
 See Building & compiling section to learn more on how to launch this project.
 To push back to repo:
 ```bash
-git push -u origin <branch>
+git push -u origin <branch-name>
 ```
 Before doing so don't forget to clean the project and empty the doc folder.
 
