@@ -9,15 +9,19 @@ LIB=
 
 all: main
 
+#Linking
 main: main.o
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CC) -o $@ $^ $(LDFLAGS)
 
+#Compiling
 %.o:%.c
-	$(CC) $(CFLAGS) $^ -o $@
+	$(CC) -o $@ -c $^ $(CFLAGS) 
 
+
+clean_ex:
+	rm main
 
 clean:
-	rm main
 	rm *.o
 	rm *.d
 	rm *.~

@@ -1,13 +1,13 @@
 /*
- * main.cpp
+ * main.c
  *
  *  Created on: 30 jan. 2025
  *      Author: eliott n
  */
 
-#ifndef MAIN_CPP_
+#ifndef MAIN_C_
 
-#define MAIN_CPP_
+#define MAIN_C_
 
 #include <stdio.h>
 
@@ -22,4 +22,4 @@ int main() {
 
 
 
-#endif /* MAIN_CPP_ */
+#endif /* MAIN_C_ */
