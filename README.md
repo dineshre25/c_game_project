@@ -4,19 +4,43 @@
 This project is a game.
 
 
-## Building & compiling
-To build and run this project:
-	run "make" in the terminal
-	followed with ""
+## Installation
+Instructions on cloning this repo.
+### For casual users
+Get the latest stable version with:
+```bash
+git clone https://gitlab.insa-rennes.fr/enaigre/awesome_game_project.git
+```
 
-To clean the folder from executables *only* you can run
+
+### For developpers
+We recommend you to work on a seperate branch you'll create after cloning the dev branch.
+To clone the dev branch you might want to use:
+```bash
+git clone -b dev https://gitlab.insa-rennes.fr/enaigre/awesome_game_project.git
+```
+You can then make your own branch from dev and work on it until merging with:
+```bash
+git checkout -b <branche-name>
+```
+To push back to repo:
+```bash
+git push -u origin <branch>
+```
+
+## Building & compiling
+To build and run this project run:
+```bash
+make
+```
+
+To clean the folder from executables only you can run
 
 ```bash
 make clean_ex
 ```
 
 To clean the folder from *.o, *.d and *.~ run :
-
 ```bash
 make clean
 ```
