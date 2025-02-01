@@ -4,7 +4,7 @@
 This project is a game.
 
 
-## BUILDING & COMPILING:
+## Building & compiling
 To build and run this project:
 	run "make" in the terminal
 	followed with ""
@@ -21,7 +21,7 @@ To clean the folder from *.o, *.d and *.~ run :
 make clean
 ```
 
-## RUN:
+## Run
 Type in the project folder:
 
 ```bash
@@ -29,7 +29,7 @@ Type in the project folder:
 ```
 
 
-## DOCUMENTATION:
+## Documentation
 To rebuild documentation, run in the terminal the command line:
 ```bash
 doxygen
@@ -38,5 +38,5 @@ You'll find the documentation built under the doc folder.
 
 
 
-## AUTHORS
+## Authors
  by Dinesh, Eliott P., Julien, Eliott N.
