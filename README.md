@@ -11,7 +11,11 @@ Get the latest stable version with:
 ```bash
 git clone https://gitlab.insa-rennes.fr/enaigre/awesome_game_project.git
 ```
-
+Move to the subfolder.
+```bash
+cd ../awesome_game_project/
+```
+Check Building & compiling section.
 
 ### For developpers
 We recommend you to work on a seperate branch you'll create after cloning the dev branch.
@@ -19,46 +23,51 @@ To clone the dev branch you might want to use:
 ```bash
 git clone -b dev https://gitlab.insa-rennes.fr/enaigre/awesome_game_project.git
 ```
-You can then make your own branch from dev and work on it until merging with:
+Move to the subfolder.
+```bash
+cd ../awesome_game_project/
+```
+You can now make your own branch from dev and work on it until merging with:
 ```bash
 git checkout -b <branche-name>
 ```
+See Building & compiling section to learn more on how to launch this project.
 To push back to repo:
 ```bash
 git push -u origin <branch>
 ```
+Before doing so don't forget to clean the project and empty the doc folder.
 
 ## Building & compiling
-To build and run this project run:
+To build and run this project type:
 ```bash
 make
 ```
-
-To clean the folder from executables only you can run
-
-```bash
-make clean_ex
-```
-
-To clean the folder from *.o, *.d and *.~ run :
-```bash
-make clean
-```
-
-## Run
-Type in the project folder:
-
+Followed with:
 ```bash
 ./main
 ```
 
 
-## Documentation
+## Additionally
+###Cleaning the folder
+For developpers, to clean the folder (from executables only) you can run
+```bash
+make clean_ex
+```
+
+To clean the folder from .o, .d and .~ files, run :
+```bash
+make clean
+```
+Check the Makefile for more info on how it works.
+
+### Documentation
 To rebuild documentation, run in the terminal the command line:
 ```bash
 doxygen
 ```
-You'll find the documentation built under the doc folder.
+You'll find the documentation under the "doc" folder.
 
 
 
