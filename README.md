@@ -12,29 +12,29 @@ To build and run this project:
 To clean the folder from executables *only* you can run
 
 ```bash
-	make clean_ex
+make clean_ex
 ```
 
 To clean the folder from *.o, *.d and *.~ run :
 
 ```bash
-	make clean
+make clean
 ```
 
 ## RUN:
-Type :
+Type in the project folder:
 
 ```bash
-	./main
+./main
 ```
 
 
 ## DOCUMENTATION:
 To rebuild documentation, run in the terminal the command line:
 ```bash
-	doxygen
+doxygen
 ```
-You'll find the documentation build under the doc folder.
+You'll find the documentation built under the doc folder.
 
 
 
