@@ -1,27 +1,37 @@
 
 #Makefile
 
-CC=gcc
+CC = gcc
 CFLAGS= -Wall -Wextra -MMD
-LDFLAGS= -L/local/lib
-LIB= 
+LDFLAGS= -L/usr/local/lib
+LIB= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio
+SAFEFILE= 
+SAFEDOS=
 
+DEBUG=no
+ifeq ($(DEBUG),yes)
+CFLAGS+=-g
+endif
 
 all: main
 
-#Linking
+#Compilation
 main: main.o
-	$(CC) -o $@ $^ $(LDFLAGS)
-
-#Compiling
-%.o:%.c
-	$(CC) -o $@ -c $^ $(CFLAGS) 
+	$(CC) $(LDFLAGS) $^ $(LIB) -o $@
 
 
-clean_ex:
-	rm main
-
+#Linking
+%.O: %.c
+	$(CC) $(CFLAGS) -c $< -o $@ 
+	
 clean:
-	rm *.o
-	rm *.d
-	rm *.~
+	$(RM) -f *.o *.d *.~ main
+	
+clean_s:
+	mkdir -p $(SAFEDOS)
+	mv $(SAFEFILE) ./$(SAFEDOS)
+	$(RM) -f *.o *.d *.~ main
+	mv $(SAFEDOS)/* ./
+	$(RM) -r $(SAFEDOS)
+
+include $(wildcard .d) 
