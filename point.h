@@ -1,0 +1,39 @@
+//
+// Created by parallels on 2/4/25.
+//
+
+#ifndef POINT_H
+#define POINT_H
+
+// Définition de la structure Point
+typedef struct {
+    int x;  // Coordonnée x du point
+    int y;  // Coordonnée y du point
+} Point;
+
+Point *init_point_at_origin();
+
+Point *init_point(int x, int y);
+
+int get_point(const Point *p);
+
+int set_point(Point *p, int x, int y);
+
+int free_point(Point *p);
+
+int translate_x(Point *p, int x);
+
+int translate_y(Point *p, int y);
+
+int scale_point(Point *p, int a);
+
+int div_point(Point *p, int a);
+
+int copy_point(const Point *src, Point *dst);
+
+Point *create_point_add(const Point *p, const Point *q);
+
+Point *create_point_dif(const Point *p, const Point *q);
+
+
+#endif //POINT_H
