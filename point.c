@@ -201,7 +201,7 @@ int copy_point(const Point *src, Point *dst) {
  * @param q The second point.
  * @return A pointer to the new point resulting from the addition, or NULL if any of the pointers is null.
  */
-Point *create_point_sum(const Point *p, const Point *q) {
+Point *create_point_add(const Point *p, const Point *q) {
     if (p == NULL || q == NULL) {
         printf("create_point_sum - at least one of the pointers is null\n");
         return NULL;
