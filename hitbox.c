@@ -6,6 +6,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 /**
  * @brief Initialise a hitbox from two points.
@@ -23,9 +24,15 @@ Hitbox * init_hitbox(char *n, Point *p, Point *q) {
  }
  if(p == NULL || q == NULL) {
   printf("init_hitbox - at least one point is null\n");
+  free(h);
   return NULL;
  }
- h->name = n;
+ h->name = strdup(n); //Alloue la mémoire nécessaire et copie la valeur de n
+ if(h->name == NULL) {
+  fprintf(stderr, "init_hitbox - malloc failure\n");
+  free(h);
+  return NULL;
+ }
  h->p = p;
  h->q = q;
  return h;
