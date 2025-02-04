@@ -39,7 +39,7 @@ int main() {
   //Init pour image
   sfTexture *tex=create_Texture("persotest.png");
   sfSprite *spt=create_Sprite(tex,fenetre);
-  sfIntRect *rect=create_IntRectangle((sfVector2f){0,0},60,60);
+  sfIntRect *rect=create_IntRectangle((sfVector2f){159,45},53,45);
   set_IntRectangle_To_Sprite(rect,spt);
   set_Position_Sprite(spt,(sfVector2f){600,350});
 
@@ -54,27 +54,25 @@ int main() {
       if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
         sfRenderWindow_close(fenetre);
       }
-      /*
-      //Affichage de l'im
-      if(event.key.code==sfKeyEnter){
-        sfRenderWindow_clear(fenetre, sfBlack);
-        sfRenderWindow_drawSprite(fenetre,spt,NULL);
-        sfRenderWindow_display(fenetre);
-      }
-      */
       if(event.key.code==sfKeyUp){
+        set_IntRectangle_And_Sprite(rect,(sfVector2f){325,0},53,60,spt);
         move_Position_Sprite(spt,(sfVector2f){0,-20});
         display_Sprite(spt,fenetre,sfWhite);
       }
       if(event.key.code==sfKeyDown){
+        set_IntRectangle_And_Sprite(rect,(sfVector2f){53,115},48,68,spt);
         move_Position_Sprite(spt,(sfVector2f){0,20});
         display_Sprite(spt,fenetre,sfWhite);
       }
       if(event.key.code==sfKeyLeft){
+        set_IntRectangle_And_Sprite(rect,(sfVector2f){159,45},53,45,spt);
+        reverse_Sprite(spt);
         move_Position_Sprite(spt,(sfVector2f){-20,0});
         display_Sprite(spt,fenetre,sfWhite);
+        normal_Sprite(spt);
       }
       if(event.key.code==sfKeyRight){
+        set_IntRectangle_And_Sprite(rect,(sfVector2f){159,45},53,45,spt);
         move_Position_Sprite(spt,(sfVector2f){20,0});
         display_Sprite(spt,fenetre,sfWhite);
       }
@@ -84,30 +82,6 @@ int main() {
       }
 
       /*
-      if(event.key.code==sfKeyUp){
-        sfRectangleShape_move(rect,(sfVector2f){0,-5});
-        sfRenderWindow_clear(fenetre, sfBlack);
-        sfRenderWindow_drawRectangleShape(fenetre,rect,NULL);
-        sfRenderWindow_display(fenetre);
-      }
-      if(event.key.code==sfKeyDown){
-        sfRectangleShape_move(rect,(sfVector2f){0,5});
-        sfRenderWindow_clear(fenetre, sfBlack);
-        sfRenderWindow_drawRectangleShape(fenetre,rect,NULL);
-        sfRenderWindow_display(fenetre);
-      }
-      if(event.key.code==sfKeyLeft){
-        sfRectangleShape_move(rect,(sfVector2f){-5,0});
-        sfRenderWindow_clear(fenetre, sfBlack);
-        sfRenderWindow_drawRectangleShape(fenetre,rect,NULL);
-        sfRenderWindow_display(fenetre);
-      }
-      if(event.key.code==sfKeyRight){
-        sfRectangleShape_move(rect,(sfVector2f){5,0});
-        sfRenderWindow_clear(fenetre, sfBlack);
-        sfRenderWindow_drawRectangleShape(fenetre,rect,NULL);
-        sfRenderWindow_display(fenetre);
-      }
       if(event.mouseButton.button==sfMouseLeft){
         sfRectangleShape_setPosition(rect, (sfVector2f){event.mouseButton.x, event.mouseButton.y});
         sfRenderWindow_clear(fenetre, sfBlack);
@@ -120,7 +94,6 @@ int main() {
     
     
   //Free des pointeurs
-  //sfRectangleShape_destroy(rect);
   destroy_IntRectangle(rect);
   destroy_Texture(tex);
   destroy_Sprite(spt);

@@ -7,7 +7,7 @@
 
 #include <SFML/Graphics.h>
 
-sfRenderWindow * create_Window(char *titre, int width, int height);
+sfRenderWindow * create_Window(char *title, int width, int height);
 void display_Window(sfRenderWindow * window, sfColor color);
 void destroy_Window(sfRenderWindow *window);
 
@@ -21,11 +21,16 @@ void destroy_Sprite(sfSprite *sprite);
 
 void set_Position_Sprite(sfSprite *sprite, sfVector2f vector); // remove vector by point of Eliott
 void move_Position_Sprite(sfSprite *sprite, sfVector2f vector);// remove vector by point of Eliott
-sfVector2f get_Position_Sprite(sfSprite *sprite); //no completed line81 // remove vector by point of Eliott
+sfVector2f get_Position_Sprite(const sfSprite *sprite); //no completed line81 // remove vector by point of Eliott
 
 sfIntRect *create_IntRectangle(sfVector2f posInImage, int width, int height); // remove vector by point of Eliott
-void set_IntRectangle_To_Sprite(sfIntRect *rectangle, sfSprite *sprite);
+void set_IntRectangle(sfIntRect *rectangle, sfVector2f posInImage, int width, int height);
+void set_IntRectangle_To_Sprite(const sfIntRect *rectangle, sfSprite *sprite);
+void set_IntRectangle_And_Sprite(sfIntRect *rectangle, sfVector2f posInImage, int width, int height, sfSprite *sprite);
 void destroy_IntRectangle(sfIntRect *rect);
+
+void reverse_Sprite(sfSprite *sprite);
+void normal_Sprite(sfSprite *sprite);
 
 
 

@@ -33,6 +33,8 @@ clean_s:
 	mkdir -p $(SAFEDOS)
 	mv $(SAFEFILE) ./$(SAFEDOS)
 	$(RM) -f *.o *.d *.~ main
+	$(RM) -r .idea
+	$(RM) -r doc
 	mv $(SAFEDOS)/* ./
 	$(RM) -r $(SAFEDOS)
 
