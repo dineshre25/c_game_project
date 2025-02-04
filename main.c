@@ -12,6 +12,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <SFML/Graphics.h>
+#include "display.h"
 
 /**
  * Main (launch our game).
@@ -19,13 +20,7 @@
 int main() {
 
 	//Init pour fenêtre
-  sfRenderWindow *fenetre = NULL;
-  sfVideoMode mode = {1200, 700, 32};
-  fenetre= sfRenderWindow_create(mode,"Première fenêtre",sfResize | sfClose,NULL);
-  if(fenetre==NULL){
-    fprintf(stderr,"Error : dimension window couldn't do\n");
-    return -1;
-  }
+  sfRenderWindow *fenetre = create_Window("V-1",1200,700);
 
   /*
   //Init une forme
@@ -42,30 +37,15 @@ int main() {
   */
 
   //Init pour image
-  sfTexture *tex=sfTexture_createFromFile("persotest.png",NULL);
-  if(tex==NULL) {
-    fprintf(stderr,"Error : dimension texture couldn't do\n");
-    return -1;
-  }
-  sfSprite *spt=sfSprite_create();
-  sfSprite_setTexture(spt,tex,sfTrue);
-  if(spt==NULL){
-    fprintf(stderr,"Error : setting texture couldn't do\n");
-    //sfRectangleShape_destroy(rect);
-    sfRenderWindow_destroy(fenetre);
-    return -1;
-  }
-
-  //Init partie de l'image
-  sfIntRect perso={0,0,60,60};
-  sfSprite_setTextureRect(spt,perso);
-  sfSprite_setPosition(spt,(sfVector2f){500,500});
+  sfTexture *tex=create_Texture("persotest.png");
+  sfSprite *spt=create_Sprite(tex,fenetre);
+  sfIntRect *rect=create_IntRectangle((sfVector2f){0,0},60,60);
+  set_IntRectangle_To_Sprite(rect,spt);
+  set_Position_Sprite(spt,(sfVector2f){600,350});
 
     
   //Affichage fenetre
-  sfRenderWindow_clear(fenetre, sfBlack);
-  //sfRenderWindow_drawRectangleShape(fenetre,rect,NULL);
-  sfRenderWindow_display(fenetre);
+  display_Sprite(spt,fenetre,sfWhite);
     
   //Boucle pour décider quand fermer fenêtre
   while(sfRenderWindow_isOpen(fenetre)){
@@ -74,41 +54,33 @@ int main() {
       if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
         sfRenderWindow_close(fenetre);
       }
+      /*
       //Affichage de l'im
       if(event.key.code==sfKeyEnter){
         sfRenderWindow_clear(fenetre, sfBlack);
         sfRenderWindow_drawSprite(fenetre,spt,NULL);
         sfRenderWindow_display(fenetre);
       }
+      */
       if(event.key.code==sfKeyUp){
-        sfSprite_move(spt,(sfVector2f){0,-20});
-        sfRenderWindow_clear(fenetre, sfBlack);
-        sfRenderWindow_drawSprite(fenetre,spt,NULL);
-        sfRenderWindow_display(fenetre);
+        move_Position_Sprite(spt,(sfVector2f){0,-20});
+        display_Sprite(spt,fenetre,sfWhite);
       }
       if(event.key.code==sfKeyDown){
-        sfSprite_move(spt,(sfVector2f){0,20});
-        sfRenderWindow_clear(fenetre, sfBlack);
-        sfRenderWindow_drawSprite(fenetre,spt,NULL);
-        sfRenderWindow_display(fenetre);
+        move_Position_Sprite(spt,(sfVector2f){0,20});
+        display_Sprite(spt,fenetre,sfWhite);
       }
       if(event.key.code==sfKeyLeft){
-        sfSprite_move(spt,(sfVector2f){-20,0});
-        sfRenderWindow_clear(fenetre, sfBlack);
-        sfRenderWindow_drawSprite(fenetre,spt,NULL);
-        sfRenderWindow_display(fenetre);
+        move_Position_Sprite(spt,(sfVector2f){-20,0});
+        display_Sprite(spt,fenetre,sfWhite);
       }
       if(event.key.code==sfKeyRight){
-        sfSprite_move(spt,(sfVector2f){20,0});
-        sfRenderWindow_clear(fenetre, sfBlack);
-        sfRenderWindow_drawSprite(fenetre,spt,NULL);
-        sfRenderWindow_display(fenetre);
+        move_Position_Sprite(spt,(sfVector2f){20,0});
+        display_Sprite(spt,fenetre,sfWhite);
       }
       if(event.mouseButton.button==sfMouseLeft){
-        sfSprite_setPosition(spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y});
-        sfRenderWindow_clear(fenetre, sfBlack);
-        sfRenderWindow_drawSprite(fenetre,spt,NULL);
-        sfRenderWindow_display(fenetre);
+        set_Position_Sprite(spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y});
+        display_Sprite(spt,fenetre,sfWhite);
       }
 
       /*
@@ -149,9 +121,10 @@ int main() {
     
   //Free des pointeurs
   //sfRectangleShape_destroy(rect);
-  sfTexture_destroy(tex);
-  sfSprite_destroy(spt);
-  sfRenderWindow_destroy(fenetre);
+  destroy_IntRectangle(rect);
+  destroy_Texture(tex);
+  destroy_Sprite(spt);
+  destroy_Window(fenetre);
     
   return 0;
 }

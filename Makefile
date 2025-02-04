@@ -16,7 +16,7 @@ endif
 all: main
 
 #Compilation
-main: main.o
+main: main.o display.o
 	$(CC) $(LDFLAGS) $^ $(LIB) -o $@
 
 
