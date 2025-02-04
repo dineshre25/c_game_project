@@ -102,6 +102,17 @@ int free_hitbox(Hitbox *h) {
   printf("free_hitbox - null hitbox\n");
   return -1;
  }
+ //Libérer les points avec vérification
+ int test = 0;
+ if(h->p != NULL) test += free_point(h->p);
+ if(h->q != NULL) test += free_point(h->q);
+
+ if(test != 0) {
+  printf("free_hitbox - at least one of free point fail\n");
+  return -1;
+ }
+
+ free(h->name);
  free(h);
  return 0;
 }
