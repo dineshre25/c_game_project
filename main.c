@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <SFML/Graphics.h>
 #include "point.h"
+#include "hitbox.h"
 
 /**
  * Main (launch our game).
