@@ -4,7 +4,8 @@
 
 /**
 * Constructor to a new Character
-* @param : no arguments
+* @param[in] : no arguments
+* @return :
 */
 Character* newCharacter() {
     Character* newChar = malloc(sizeof(Character));
@@ -59,3 +60,13 @@ void freeCharacter(Character* pcharacter) {
     free(pcharacter->panimation);
     free(pcharacter);
 }
+
+
+/**
+* @brief Renders the character to a position in the window.
+* @param[in] : Point \p position to be rendered
+*/
+void renderCharacter(Window* pwindow, Renderer* prenderer, Point position) {
+    Character* character = (Character*)pcharacter->pcoords;
+}
+

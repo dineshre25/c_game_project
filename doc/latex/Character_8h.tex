@@ -1,0 +1,231 @@
+\doxysection{Character.\+h File Reference}
+\hypertarget{Character_8h}{}\label{Character_8h}\index{Character.h@{Character.h}}
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include "{}Point.\+h"{}}\newline
+{\ttfamily \#include "{}Hitbox.\+h"{}}\newline
+{\ttfamily \#include "{}Animation.\+h"{}}\newline
+Include dependency graph for Character.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Character_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=152pt]{Character_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structCharacter}{Character}}
+\begin{DoxyCompactList}\small\item\em \+: Represents a character in our game \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structCharacter}{Character}} \mbox{\hyperlink{Character_8h_ab13524f7306badb41f94e797e7b8143f}{new\+Character}} ()
+\item 
+\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{Character_8h_a5673c01bb2fff6eebc37e14ac30cfef1}{new\+Character}} (Point coords, float speed\+\_\+max)
+\item 
+\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{Character_8h_a0da15b67d1463701530e205d57716269}{copy\+Character}} (\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}pcharacter)
+\item 
+void \mbox{\hyperlink{Character_8h_a627f85fdfcea0bd27055134e044de033}{free\+Character}} (\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}pcharacter)
+\item 
+void \mbox{\hyperlink{Character_8h_abf9b9346032ccfefbe027b7218ffbcf1}{render\+Character}} (Window \texorpdfstring{$\ast$}{*}pwindow, Renderer \texorpdfstring{$\ast$}{*}prenderer, Point position)
+\begin{DoxyCompactList}\small\item\em Renders the character to a position in the window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{Character_8h_a579b65863c60207cfb9e723fa2b8ce7d}{hit}} (float val)
+\item 
+float \mbox{\hyperlink{Character_8h_a736a4b6946bfe0498786c606e63a5876}{get\+Life}} (\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}pcharacter)
+\item 
+void \mbox{\hyperlink{Character_8h_a5942cedb4c96681203a9657823ee8547}{set\+Life}} (\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}pcharacter, float \mbox{\hyperlink{Character_8h_a6283673946355f360ce6a174f919a942}{life}})
+\item 
+float \mbox{\hyperlink{Character_8h_a893bf0a118744aead180128578e6f9c0}{get\+Max\+Life}} (\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}pcharacter)
+\item 
+void \mbox{\hyperlink{Character_8h_abc0861f4c0061f1e15813a6ddbfa71ad}{set\+Max\+Life}} (\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}pcharacter, float \mbox{\hyperlink{Character_8h_a6283673946355f360ce6a174f919a942}{life}})
+\item 
+float \mbox{\hyperlink{Character_8h_a3dc10b1b7045e1f409d1355da947c40c}{get\+Speed}} (\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}pcharacter)
+\item 
+void \mbox{\hyperlink{Character_8h_a1699cbafc072c80ab8248fc4d9221a8b}{set\+Speed}} (\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}pcharacter, float \mbox{\hyperlink{Character_8h_a7f7e4724cf57d59513b39c5ecc81adc8}{speed}})
+\item 
+float \mbox{\hyperlink{Character_8h_aed9057f13e2cc9f7fd0bcee455eaf2f6}{get\+Max\+Speed}} (\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}pcharacter)
+\item 
+void \mbox{\hyperlink{Character_8h_a46c3b734434b1ad5d726ddad7874345e}{set\+Max\+Speed}} (\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}pcharacter, float \mbox{\hyperlink{Character_8h_a7f7e4724cf57d59513b39c5ecc81adc8}{speed}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{Character_8h_ae80f820219e45772366a2a68de6a54c4}{filename}}
+\item 
+Point \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{Character_8h_a7681a935142ecad182f95a13dff495ba}{pcoords}}
+\item 
+float \mbox{\hyperlink{Character_8h_a7f7e4724cf57d59513b39c5ecc81adc8}{speed}}
+\item 
+float \mbox{\hyperlink{Character_8h_a6283673946355f360ce6a174f919a942}{life}}
+\item 
+Hitbox \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{Character_8h_a78b9198dd01041b94b7c79c85ef6cf42}{phit\+\_\+box}}
+\item 
+Animation \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{Character_8h_a01370c9816c3e04cd86d1be2dbbb5ac9}{panimation}}
+\item 
+sf\+Sprite \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{Character_8h_a3ec7bc6857243ae81470ca8448e1a205}{psprite}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{Character_8h_a0da15b67d1463701530e205d57716269}\label{Character_8h_a0da15b67d1463701530e205d57716269} 
+\index{Character.h@{Character.h}!copyCharacter@{copyCharacter}}
+\index{copyCharacter@{copyCharacter}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{copyCharacter()}{copyCharacter()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*} copy\+Character (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}}]{pcharacter }\end{DoxyParamCaption})}
+
+Constructor to a new \doxylink{structCharacter}{Character} 
+\begin{DoxyParams}{Parameters}
+{\em } & Point coords, float speed\+\_\+max, Hitbox\texorpdfstring{$\ast$}{*} phit\+\_\+box Constructor to a new \doxylink{structCharacter}{Character} \\
+\hline
+{\em } & no arguments \\
+\hline
+\end{DoxyParams}
+\Hypertarget{Character_8h_a627f85fdfcea0bd27055134e044de033}\label{Character_8h_a627f85fdfcea0bd27055134e044de033} 
+\index{Character.h@{Character.h}!freeCharacter@{freeCharacter}}
+\index{freeCharacter@{freeCharacter}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{freeCharacter()}{freeCharacter()}}
+{\footnotesize\ttfamily void free\+Character (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}}]{pcharacter }\end{DoxyParamCaption})}
+
+\Hypertarget{Character_8h_a736a4b6946bfe0498786c606e63a5876}\label{Character_8h_a736a4b6946bfe0498786c606e63a5876} 
+\index{Character.h@{Character.h}!getLife@{getLife}}
+\index{getLife@{getLife}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{getLife()}{getLife()}}
+{\footnotesize\ttfamily float get\+Life (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}}]{pcharacter }\end{DoxyParamCaption})}
+
+\Hypertarget{Character_8h_a893bf0a118744aead180128578e6f9c0}\label{Character_8h_a893bf0a118744aead180128578e6f9c0} 
+\index{Character.h@{Character.h}!getMaxLife@{getMaxLife}}
+\index{getMaxLife@{getMaxLife}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{getMaxLife()}{getMaxLife()}}
+{\footnotesize\ttfamily float get\+Max\+Life (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}}]{pcharacter }\end{DoxyParamCaption})}
+
+\Hypertarget{Character_8h_aed9057f13e2cc9f7fd0bcee455eaf2f6}\label{Character_8h_aed9057f13e2cc9f7fd0bcee455eaf2f6} 
+\index{Character.h@{Character.h}!getMaxSpeed@{getMaxSpeed}}
+\index{getMaxSpeed@{getMaxSpeed}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{getMaxSpeed()}{getMaxSpeed()}}
+{\footnotesize\ttfamily float get\+Max\+Speed (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}}]{pcharacter }\end{DoxyParamCaption})}
+
+\Hypertarget{Character_8h_a3dc10b1b7045e1f409d1355da947c40c}\label{Character_8h_a3dc10b1b7045e1f409d1355da947c40c} 
+\index{Character.h@{Character.h}!getSpeed@{getSpeed}}
+\index{getSpeed@{getSpeed}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{getSpeed()}{getSpeed()}}
+{\footnotesize\ttfamily float get\+Speed (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}}]{pcharacter }\end{DoxyParamCaption})}
+
+\Hypertarget{Character_8h_a579b65863c60207cfb9e723fa2b8ce7d}\label{Character_8h_a579b65863c60207cfb9e723fa2b8ce7d} 
+\index{Character.h@{Character.h}!hit@{hit}}
+\index{hit@{hit}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{hit()}{hit()}}
+{\footnotesize\ttfamily void hit (\begin{DoxyParamCaption}\item[{float}]{val }\end{DoxyParamCaption})}
+
+\Hypertarget{Character_8h_ab13524f7306badb41f94e797e7b8143f}\label{Character_8h_ab13524f7306badb41f94e797e7b8143f} 
+\index{Character.h@{Character.h}!newCharacter@{newCharacter}}
+\index{newCharacter@{newCharacter}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{newCharacter()}{newCharacter()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structCharacter}{Character}} new\+Character (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+Constructor to a new \doxylink{structCharacter}{Character} 
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em } & no arguments \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\+: 
+\end{DoxyReturn}
+\Hypertarget{Character_8h_a5673c01bb2fff6eebc37e14ac30cfef1}\label{Character_8h_a5673c01bb2fff6eebc37e14ac30cfef1} 
+\index{Character.h@{Character.h}!newCharacter@{newCharacter}}
+\index{newCharacter@{newCharacter}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{newCharacter()}{newCharacter()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*} new\+Character (\begin{DoxyParamCaption}\item[{Point}]{coords,  }\item[{float}]{speed\+\_\+max }\end{DoxyParamCaption})}
+
+\Hypertarget{Character_8h_abf9b9346032ccfefbe027b7218ffbcf1}\label{Character_8h_abf9b9346032ccfefbe027b7218ffbcf1} 
+\index{Character.h@{Character.h}!renderCharacter@{renderCharacter}}
+\index{renderCharacter@{renderCharacter}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{renderCharacter()}{renderCharacter()}}
+{\footnotesize\ttfamily void render\+Character (\begin{DoxyParamCaption}\item[{Window \texorpdfstring{$\ast$}{*}}]{pwindow,  }\item[{Renderer \texorpdfstring{$\ast$}{*}}]{prenderer,  }\item[{Point}]{position }\end{DoxyParamCaption})}
+
+
+
+Renders the character to a position in the window. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em } & Point {\ttfamily position} to be rendered \\
+\hline
+\end{DoxyParams}
+\Hypertarget{Character_8h_a5942cedb4c96681203a9657823ee8547}\label{Character_8h_a5942cedb4c96681203a9657823ee8547} 
+\index{Character.h@{Character.h}!setLife@{setLife}}
+\index{setLife@{setLife}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{setLife()}{setLife()}}
+{\footnotesize\ttfamily void set\+Life (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}}]{pcharacter,  }\item[{float}]{life }\end{DoxyParamCaption})}
+
+\Hypertarget{Character_8h_abc0861f4c0061f1e15813a6ddbfa71ad}\label{Character_8h_abc0861f4c0061f1e15813a6ddbfa71ad} 
+\index{Character.h@{Character.h}!setMaxLife@{setMaxLife}}
+\index{setMaxLife@{setMaxLife}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{setMaxLife()}{setMaxLife()}}
+{\footnotesize\ttfamily void set\+Max\+Life (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}}]{pcharacter,  }\item[{float}]{life }\end{DoxyParamCaption})}
+
+\Hypertarget{Character_8h_a46c3b734434b1ad5d726ddad7874345e}\label{Character_8h_a46c3b734434b1ad5d726ddad7874345e} 
+\index{Character.h@{Character.h}!setMaxSpeed@{setMaxSpeed}}
+\index{setMaxSpeed@{setMaxSpeed}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{setMaxSpeed()}{setMaxSpeed()}}
+{\footnotesize\ttfamily void set\+Max\+Speed (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}}]{pcharacter,  }\item[{float}]{speed }\end{DoxyParamCaption})}
+
+\Hypertarget{Character_8h_a1699cbafc072c80ab8248fc4d9221a8b}\label{Character_8h_a1699cbafc072c80ab8248fc4d9221a8b} 
+\index{Character.h@{Character.h}!setSpeed@{setSpeed}}
+\index{setSpeed@{setSpeed}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{setSpeed()}{setSpeed()}}
+{\footnotesize\ttfamily void set\+Speed (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCharacter}{Character}} \texorpdfstring{$\ast$}{*}}]{pcharacter,  }\item[{float}]{speed }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{Character_8h_ae80f820219e45772366a2a68de6a54c4}\label{Character_8h_ae80f820219e45772366a2a68de6a54c4} 
+\index{Character.h@{Character.h}!filename@{filename}}
+\index{filename@{filename}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{filename}{filename}}
+{\footnotesize\ttfamily std\+::string filename}
+
+\Hypertarget{Character_8h_a6283673946355f360ce6a174f919a942}\label{Character_8h_a6283673946355f360ce6a174f919a942} 
+\index{Character.h@{Character.h}!life@{life}}
+\index{life@{life}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{life}{life}}
+{\footnotesize\ttfamily float life}
+
+\Hypertarget{Character_8h_a01370c9816c3e04cd86d1be2dbbb5ac9}\label{Character_8h_a01370c9816c3e04cd86d1be2dbbb5ac9} 
+\index{Character.h@{Character.h}!panimation@{panimation}}
+\index{panimation@{panimation}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{panimation}{panimation}}
+{\footnotesize\ttfamily Animation\texorpdfstring{$\ast$}{*} panimation}
+
+\Hypertarget{Character_8h_a7681a935142ecad182f95a13dff495ba}\label{Character_8h_a7681a935142ecad182f95a13dff495ba} 
+\index{Character.h@{Character.h}!pcoords@{pcoords}}
+\index{pcoords@{pcoords}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{pcoords}{pcoords}}
+{\footnotesize\ttfamily Point\texorpdfstring{$\ast$}{*} pcoords}
+
+\Hypertarget{Character_8h_a78b9198dd01041b94b7c79c85ef6cf42}\label{Character_8h_a78b9198dd01041b94b7c79c85ef6cf42} 
+\index{Character.h@{Character.h}!phit\_box@{phit\_box}}
+\index{phit\_box@{phit\_box}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{phit\_box}{phit\_box}}
+{\footnotesize\ttfamily Hitbox\texorpdfstring{$\ast$}{*} phit\+\_\+box}
+
+\Hypertarget{Character_8h_a3ec7bc6857243ae81470ca8448e1a205}\label{Character_8h_a3ec7bc6857243ae81470ca8448e1a205} 
+\index{Character.h@{Character.h}!psprite@{psprite}}
+\index{psprite@{psprite}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{psprite}{psprite}}
+{\footnotesize\ttfamily sf\+Sprite\texorpdfstring{$\ast$}{*} psprite}
+
+\Hypertarget{Character_8h_a7f7e4724cf57d59513b39c5ecc81adc8}\label{Character_8h_a7f7e4724cf57d59513b39c5ecc81adc8} 
+\index{Character.h@{Character.h}!speed@{speed}}
+\index{speed@{speed}!Character.h@{Character.h}}
+\doxysubsubsection{\texorpdfstring{speed}{speed}}
+{\footnotesize\ttfamily float speed}
+
