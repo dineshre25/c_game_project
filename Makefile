@@ -26,6 +26,8 @@ main: main.o display.o
 	
 clean:
 	$(RM) -f *.o *.d *.~ main
+	$(RM) -r .idea
+	$(RM) -r doc
 	
 clean_s:
 	mkdir -p $(SAFEDOS)
