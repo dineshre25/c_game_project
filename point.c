@@ -170,19 +170,67 @@ int div_point(Point *p, int a) {
     return 0;
 }
 
+/**
+ * @brief Copy the coordinates of a source point to a destination point.
+ *
+ * @param src source point
+ * @param dst destination point
+ * @return 0 if the copy is successful, -1 if either pointer is NULL.
+ */
+int copy_point(const Point *src, Point *dst) {
+    if (src == NULL) {
+        printf("copy_point - null pointer source\n");
+        return -1;
+    }
+    if (dst == NULL) {
+        printf("copy_point - null pointer destination\n");
+        return -1;
+    }
+    dst->x = src->x;
+    dst->y = src->y;
+    return 0;
+}
+
+/**
+ * @brief Add the coordinates of two points and returns the resulting point.
+ *
+ * This function creates a new point where the x and y coordinates are the sum of the respective coordinates
+ * of the source points `p` and `q`.
+ *
+ * @param p The first point.
+ * @param q The second point.
+ * @return A pointer to the new point resulting from the addition, or NULL if any of the pointers is null.
+ */
+Point *create_point_sum(const Point *p, const Point *q) {
+    if (p == NULL || q == NULL) {
+        printf("create_point_sum - at least one of the pointers is null\n");
+        return NULL;
+    }
+    int sum_X = p->x + q->x;
+    int sum_Y = p->y + q->y;
+    Point *newPoint = init_point(sum_X, sum_Y);
+    return newPoint;
+}
+
+/**
+ * @brief Subtract the coordinates of two points and returns the resulting point.
+ *
+ * This function creates a new point where the x and y coordinates are the difference of the respective coordinates
+ * of the source points `p` and `q`.
+ *
+ * @param p The first point.
+ * @param q The second point.
+ * @return A pointer to the new point resulting from the subtraction, or NULL if any of the pointers is null.
+ */
+Point *create_point_dif(const Point *p, const Point *q) {
+    if (p == NULL || q == NULL) {
+        printf("create_point_dif - at least one of the pointers is null\n");
+        return NULL;
+    }
+    int sub_X = p->x - q->x;
+    int sub_Y = p->y - q->y;
+    Point *newPoint = init_point(sub_X, sub_Y);
+    return newPoint;
+}
 
 
-/*
-
-// Copie les coordonnées d'un point source vers un point destination
-int copy_point(const Point *src, Point *dst);  // src est en lecture seule, donc const
-
-// Additionne deux points et retourne un nouveau point (n'oublie pas l'allocation mémoire)
-Point *create_point_sum(const Point *p, const Point *q);
-
-// Soustrait deux points et retourne un nouveau point (n'oublie pas l'allocation mémoire)
-Point *create_point_difference(const Point *p, const Point *q);
-
-
-
-*/

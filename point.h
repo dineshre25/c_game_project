@@ -29,16 +29,11 @@ int scale_point(Point *p, int a);
 
 int div_point(Point *p, int a);
 
-/*
-
 int copy_point(const Point *src, Point *dst);
 
-Point *create_point_sum(const Point *p, const Point *q);
+Point *create_point_add(const Point *p, const Point *q);
 
-Point *create_point_difference(const Point *p, const Point *q);
+Point *create_point_dif(const Point *p, const Point *q);
 
-
-
-*/
 
 #endif //POINT_H
