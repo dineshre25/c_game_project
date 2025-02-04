@@ -91,6 +91,86 @@ int free_point(Point *p) {
     return 0;
 }
 
+/**
+ * @brief Translate a point along the x-axis.
+ *
+ * This function adds the value `x` to the current x-coordinate of the point.
+ *
+ * @param p Pointer to the point to be translated.
+ * @param x The translation value for the x-coordinate.
+ * @return 0 if the translation is successful, -1 otherwise.
+ */
+int translate_x(Point *p, int x) {
+    if(p == NULL) {
+        printf("translate_x - null pointer\n");
+        return -1;
+    }
+    p->x += x;
+    return 0;
+}
+
+/**
+ * @brief Translate a point along the y-axis.
+ *
+ * This function adds the value `y` to the current y-coordinate of the point.
+ *
+ * @param p Pointer to the point to be translated.
+ * @param y The translation value for the y-coordinate.
+ * @return 0 if the translation is successful, -1 otherwise.
+ */
+int translate_y(Point *p, int y) {
+    if(p == NULL) {
+        printf("translate_y - null pointer\n");
+        return -1;
+    }
+    p->y += y;
+    return 0;
+}
+
+/**
+ * @brief Multiply the coordinates of a point by a scalar.
+ *
+ * This function multiplies both the x and y coordinates of the point by the scalar `a`.
+ *
+ * @param p Pointer to the point to be scaled.
+ * @param a The scalar value to multiply the coordinates by.
+ * @return 0 if the scaling is successful, -1 otherwise.
+ */
+int scale_point(Point *p, int a) {
+    if(p == NULL) {
+        printf("scale_point - null pointer\n");
+        return -1;
+    }
+    p->x = p->x * a;
+    p->y = p->y * a;
+    return 0;
+}
+
+/**
+ * @brief Divide the coordinates of a point by a scalar.
+ *
+ * This function divides both the x and y coordinates of the point by the scalar `a`.
+ * It ensures that `a` is not zero to avoid division by zero errors.
+ *
+ * @param p Pointer to the point whose coordinates are to be divided.
+ * @param a The scalar value to divide the coordinates by.
+ * @return 0 if the division is successful, -1 otherwise.
+ */
+int div_point(Point *p, int a) {
+    if(p == NULL) {
+        printf("div_point - null pointer\n");
+        return -1;
+    }
+    if(a == 0) {
+        printf("div_point - division by 0 impossible\n");
+        return -1;
+    }
+    p->x = p->x / a;
+    p->y = p->y / a;
+    return 0;
+}
+
+
 
 /*
 
@@ -103,16 +183,6 @@ Point *create_point_sum(const Point *p, const Point *q);
 // Soustrait deux points et retourne un nouveau point (n'oublie pas l'allocation mémoire)
 Point *create_point_difference(const Point *p, const Point *q);
 
-// Effectue une translation sur l'axe x du point
-int translate_x(Point *p, int x);
 
-// Effectue une translation sur l'axe y du point
-int translate_y(Point *p, int y);
-
-// Multiplie les coordonnées du point par un scalaire
-int scale_point(Point *p, int a);
-
-// Divise les coordonnées du point par un scalaire (attention à la division par 0)
-int div_point(Point *p, int a);
 
 */

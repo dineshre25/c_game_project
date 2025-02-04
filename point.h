@@ -21,6 +21,14 @@ int set_point(Point *p, int x, int y);
 
 int free_point(Point *p);
 
+int translate_x(Point *p, int x);
+
+int translate_y(Point *p, int y);
+
+int scale_point(Point *p, int a);
+
+int div_point(Point *p, int a);
+
 /*
 
 int copy_point(const Point *src, Point *dst);
@@ -29,13 +37,7 @@ Point *create_point_sum(const Point *p, const Point *q);
 
 Point *create_point_difference(const Point *p, const Point *q);
 
-int translate_x(Point *p, int x);
 
-int translate_y(Point *p, int y);
-
-int scale_point(Point *p, int a);
-
-int div_point(Point *p, int a);
 
 */
 
