@@ -21,7 +21,7 @@ int get_X_point(Point *p);
 
 int get_Y_point(Point *p);
 
-int set_point(Point *p, int x, int y);
+void set_point(Point *p, int x, int y);
 
 int free_point(Point *p);
 

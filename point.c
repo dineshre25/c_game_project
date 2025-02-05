@@ -100,16 +100,14 @@ int get_Y_point(Point *p) {
  * @param p Pointer to the point to be modified.
  * @param x The new x-coordinate.
  * @param y The new y-coordinate.
- * @return 0 if the setting is successful, -1 otherwise.
  */
-int set_point(Point *p, int x, int y) {
+void set_point(Point *p, int x, int y) {
     if (p == NULL) {
         printf("set_point - null pointer\n");
-        return -1;
+        return;
     }
     p->x = x;
     p->y = y;
-    return 0;
 }
 
 /**
