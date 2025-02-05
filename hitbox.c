@@ -11,7 +11,6 @@
 /**
  * @brief Initialise a hitbox from two points.
  *
- * @param n name of the initialised hitbox
  * @param p the first point
  * @param q the second point
  * @return the new hitbox that has just been initialised from two points.
@@ -34,30 +33,48 @@ Hitbox * init_hitbox(Point *p, int l, int w) {
 }
 
 /**
- * @brief initialise a hitbox from an existing hitbox.
+ * @brief Initializes a new hitbox by copying an existing hitbox.
  *
- * @param n name of the initialised hitbox
- * @param h_src existing hitbox before initialisation
- * @return the new hitbox that has just been initialized or NULL if h_src is null or if malloc fails.
+ * This function creates a new hitbox by duplicating the data from an existing hitbox.
+ * It dynamically allocates memory for both the hitbox structure and its associated point.
+ *
+ * @param h_src Pointer to the existing hitbox to copy.
+ * @return A pointer to the newly created hitbox, or NULL if h_src is NULL
+ *         or if memory allocation fails.
  */
 
-/*
-Hitbox * init_hitbox_from(char *n, Hitbox * h_src) {
- if(h_src == NULL) {
+
+
+Hitbox * init_hitbox_from(Hitbox * h_src) {
+ if (h_src == NULL) {
   printf("init_hitbox_from - null hitbox\n");
   return NULL;
  }
+
  Hitbox * newHitbox = (Hitbox *)malloc(sizeof(Hitbox));
- if(newHitbox == NULL) {
-  fprintf(stderr,"init_hitbox - malloc failure\n");
+ if (newHitbox == NULL) {
+  fprintf(stderr, "init_hitbox_from - malloc failure\n");
   return NULL;
  }
- newHitbox->name = n;
- newHitbox->p = h_src->p;
- newHitbox->q = h_src->q;
+
+ // Allouer la mémoire pour le point
+ newHitbox->p = (Point *)malloc(sizeof(Point));
+ if (newHitbox->p == NULL) {
+  fprintf(stderr, "init_hitbox_from - malloc failure for point\n");
+  free(newHitbox); // Libérer la mémoire de la hitbox pour éviter une fuite
+  return NULL;
+ }
+
+ // Copier les données du point
+ copy_point(h_src->p, newHitbox->p);
+
+ // Copier les dimensions
+ newHitbox->length = h_src->length;
+ newHitbox->width = h_src->width;
+
  return newHitbox;
 }
-*/
+
 
 /**
  * @brief Display of the coordinates of the four points forming the hitbox.
