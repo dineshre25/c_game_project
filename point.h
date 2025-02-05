@@ -17,6 +17,10 @@ Point *init_point(int x, int y);
 
 void display_point(const Point *p);
 
+int get_X_point(Point *p);
+
+int get_Y_point(Point *p);
+
 int set_point(Point *p, int x, int y);
 
 int free_point(Point *p);

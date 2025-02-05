@@ -51,7 +51,6 @@ Point *init_point(int x, int y) {
  *
  * @param p Pointer to the point to display.
  */
-
 void display_point(const Point *p) {
     if (p == NULL) {
         printf("get_point - null pointer\n");
@@ -59,6 +58,41 @@ void display_point(const Point *p) {
     }
     printf("Point coordinates: (%d, %d)\n", p->x, p->y);
 }
+
+/**
+ * @brief Gets the X coordinate of a point.
+ *
+ * This function returns the x-coordinate of the given point. If the point is NULL,
+ * a warning is printed and a predefined error value (999) is returned.
+ *
+ * @param p Pointer to the point from which the X coordinate is retrieved.
+ * @return The X coordinate of the point, or 999 if the point is NULL.
+ */
+int get_X_point(Point *p) {
+    if (p == NULL) {
+        printf("get_X_point - null point\n");
+        return 999;  // Error value
+    }
+    return p->x;
+}
+
+/**
+ * @brief Gets the Y coordinate of a point.
+ *
+ * This function returns the y-coordinate of the given point. If the point is NULL,
+ * a warning is printed and a predefined error value (999) is returned.
+ *
+ * @param p Pointer to the point from which the Y coordinate is retrieved.
+ * @return The Y coordinate of the point, or 999 if the point is NULL.
+ */
+int get_Y_point(Point *p) {
+    if (p == NULL) {
+        printf("get_Y_point - null point\n");
+        return 999;  // Error value
+    }
+    return p->y;
+}
+
 
 /**
  * @brief Modify the coordinates of a point.
