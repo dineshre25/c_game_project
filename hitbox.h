@@ -15,6 +15,8 @@ typedef struct {
 
 Hitbox * init_hitbox(Point *p, int l, int w);
 
+Hitbox * init_square_hitbox(Point *p, int l);
+
 Hitbox * init_hitbox_from(Hitbox * h);
 
 void display_hitbox(Hitbox * h);

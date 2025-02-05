@@ -48,6 +48,46 @@ Hitbox * init_hitbox(Point *p, int l, int w) {
  return h;
 }
 
+/**
+ * @brief Initializes a square hitbox from a starting point.
+ *
+ * Creates a square hitbox with the given side length, anchored at a specified point.
+ * Allocates memory for the hitbox and its reference point.
+ *
+ * @param p The top-left corner of the square hitbox.
+ * @param l The side length of the square.
+ * @return A pointer to the new hitbox, or NULL if allocation fails or if p is NULL.
+ */
+
+Hitbox * init_square_hitbox(Point *p, int l) {
+ if (p == NULL) {
+  printf("init_hitbox - null point\n");
+  return NULL;
+ }
+
+ Hitbox * h = (Hitbox *)malloc(sizeof(Hitbox));
+ if (h == NULL) {
+  fprintf(stderr, "init_hitbox - malloc failure\n");
+  return NULL;
+ }
+
+ h->p = (Point *)malloc(sizeof(Point));
+ if (h->p == NULL) {
+  fprintf(stderr, "init_hitbox - malloc failure for point\n");
+  free(h);
+  return NULL;
+ }
+
+ // Copier les coordonnées du point
+ h->p->x = p->x;
+ h->p->y = p->y;
+
+ h->length = l;
+ h->width = l;
+
+ return h;
+}
+
 
 /**
  * @brief Initializes a new hitbox by copying an existing hitbox.
