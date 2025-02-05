@@ -9,28 +9,45 @@
 #include <string.h>
 
 /**
- * @brief Initialise a hitbox from two points.
+ * @brief Initializes a hitbox from two points.
  *
- * @param p the first point
- * @param q the second point
- * @return the new hitbox that has just been initialised from two points.
+ * Creates a rectangular hitbox defined by two opposite points.
+ * Allocates memory for the hitbox and its reference point.
+ *
+ * @param p One corner of the hitbox.
+ * @param q Opposite corner of the hitbox.
+ * @return A pointer to the new hitbox, or NULL if allocation fails or if p/q is NULL.
  */
+
 Hitbox * init_hitbox(Point *p, int l, int w) {
- Hitbox * h = (Hitbox *)malloc(sizeof(Hitbox));
- if(h == NULL) {
-  fprintf(stderr,"init_hitbox - malloc failure\n");
+ if (p == NULL) {
+  printf("init_hitbox - null point\n");
   return NULL;
  }
- if(p == NULL) {
-  printf("init_hitbox - null point\n");
+
+ Hitbox * h = (Hitbox *)malloc(sizeof(Hitbox));
+ if (h == NULL) {
+  fprintf(stderr, "init_hitbox - malloc failure\n");
+  return NULL;
+ }
+
+ h->p = (Point *)malloc(sizeof(Point));
+ if (h->p == NULL) {
+  fprintf(stderr, "init_hitbox - malloc failure for point\n");
   free(h);
   return NULL;
  }
- h->p = p;
+
+ // Copier les coordonnées du point
+ h->p->x = p->x;
+ h->p->y = p->y;
+
  h->length = l;
  h->width = w;
+
  return h;
 }
+
 
 /**
  * @brief Initializes a new hitbox by copying an existing hitbox.
