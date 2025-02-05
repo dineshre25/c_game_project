@@ -12,6 +12,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <SFML/Graphics.h>
+#include <SFML/System.h>
 #include "display.h"
 
 /**
@@ -39,9 +40,16 @@ int main() {
   //Init pour image
   sfTexture *tex=create_Texture("persotest.png");
   sfSprite *spt=create_Sprite(tex,fenetre);
-  sfIntRect *rect=create_IntRectangle((sfVector2f){159,45},53,45);
-  set_IntRectangle_To_Sprite(rect,spt);
+  sfIntRect *rectRight1=create_IntRectangle((sfVector2f){159,0},53,45);
+  set_IntRectangle_To_Sprite(rectRight1,spt);
   set_Position_Sprite(spt,(sfVector2f){600,350});
+
+  //Init other images
+  sfIntRect *rectRight2=create_IntRectangle((sfVector2f){159,45},53,45);
+  sfIntRect *rectUp1=create_IntRectangle((sfVector2f){325,60},53,55);
+  sfIntRect *rectUp2=create_IntRectangle((sfVector2f){325,0},53,60);
+  sfIntRect *rectDown=create_IntRectangle((sfVector2f){53,115},48,68);
+
 
     
   //Affichage fenetre
@@ -54,27 +62,44 @@ int main() {
       if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
         sfRenderWindow_close(fenetre);
       }
+
       if(event.key.code==sfKeyUp){
-        set_IntRectangle_And_Sprite(rect,(sfVector2f){325,0},53,60,spt);
-        move_Position_Sprite(spt,(sfVector2f){0,-20});
+        set_IntRectangle_To_Sprite(rectUp1,spt);
+        move_Position_Sprite(spt,(sfVector2f){0,-10});
         display_Sprite(spt,fenetre,sfWhite);
+        sfSleep(sfMilliseconds(50));
+        set_IntRectangle_To_Sprite(rectUp2,spt);
+        move_Position_Sprite(spt,(sfVector2f){0,-10});
+        display_Sprite(spt,fenetre,sfWhite);
+        sfSleep(sfMilliseconds(50));
       }
       if(event.key.code==sfKeyDown){
-        set_IntRectangle_And_Sprite(rect,(sfVector2f){53,115},48,68,spt);
+        set_IntRectangle_To_Sprite(rectDown,spt);
         move_Position_Sprite(spt,(sfVector2f){0,20});
         display_Sprite(spt,fenetre,sfWhite);
       }
+
       if(event.key.code==sfKeyLeft){
-        set_IntRectangle_And_Sprite(rect,(sfVector2f){159,45},53,45,spt);
+        set_IntRectangle_And_Sprite(rectRight2,(sfVector2f){159,45},53,45,spt);
         reverse_Sprite(spt);
-        move_Position_Sprite(spt,(sfVector2f){-20,0});
+        move_Position_Sprite(spt,(sfVector2f){-10,0});
         display_Sprite(spt,fenetre,sfWhite);
+        sfSleep(sfMilliseconds(50));
+        set_IntRectangle_To_Sprite(rectRight1,spt);
+        move_Position_Sprite(spt,(sfVector2f){-10,0});
+        display_Sprite(spt,fenetre,sfWhite);
+        sfSleep(sfMilliseconds(50));
         normal_Sprite(spt);
       }
       if(event.key.code==sfKeyRight){
-        set_IntRectangle_And_Sprite(rect,(sfVector2f){159,45},53,45,spt);
-        move_Position_Sprite(spt,(sfVector2f){20,0});
+        set_IntRectangle_And_Sprite(rectRight2,(sfVector2f){159,45},53,45,spt);
+        move_Position_Sprite(spt,(sfVector2f){10,0});
         display_Sprite(spt,fenetre,sfWhite);
+        sfSleep(sfMilliseconds(50));
+        set_IntRectangle_To_Sprite(rectRight1,spt);
+        move_Position_Sprite(spt,(sfVector2f){10,0});
+        display_Sprite(spt,fenetre,sfWhite);
+        sfSleep(sfMilliseconds(50));
       }
       if(event.mouseButton.button==sfMouseLeft){
         set_Position_Sprite(spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y});
@@ -94,7 +119,11 @@ int main() {
     
     
   //Free des pointeurs
-  destroy_IntRectangle(rect);
+  destroy_IntRectangle(rectRight1);
+  destroy_IntRectangle(rectRight2);
+  destroy_IntRectangle(rectUp1);
+  destroy_IntRectangle(rectUp2);
+  destroy_IntRectangle(rectDown);
   destroy_Texture(tex);
   destroy_Sprite(spt);
   destroy_Window(fenetre);

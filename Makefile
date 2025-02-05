@@ -4,7 +4,7 @@
 CC = gcc
 CFLAGS= -Wall -Wextra -MMD
 LDFLAGS= -L/usr/local/lib
-LIB= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio
+LIB= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system
 SAFEFILE= 
 SAFEDOS=
 

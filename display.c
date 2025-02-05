@@ -10,7 +10,7 @@
 /**
 * @brief Create and dimension a window before to return it
 *
-* @param Title name of the window created
+* @param title Name of the window created
 * @param width Number pixels of the window's width created 
 * @param height Number pixels of the window's height created
 *
