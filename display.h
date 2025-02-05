@@ -16,6 +16,7 @@ void destroy_Texture(sfTexture *texture);
 
 sfSprite *create_Sprite(sfTexture *texture, sfRenderWindow *window);
 void display_Sprite(const sfSprite *sprite, sfRenderWindow *window, sfColor color);
+void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWindow *window, sfColor color);
 void destroy_Sprite(sfSprite *sprite);
 
 
