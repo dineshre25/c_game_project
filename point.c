@@ -195,10 +195,13 @@ void div_point(Point *p, int a) {
 }
 
 /**
- * @brief Copy the coordinates of a source point to a destination point.
+ * @brief Copies the coordinates of a source point to a destination point.
  *
- * @param src source point
- * @param dst destination point
+ * This function copies the x and y coordinates from the source point (`src`) to the destination point (`dst`).
+ * If either `src` or `dst` is NULL, an error message is printed and -1 is returned to indicate failure.
+ *
+ * @param src Pointer to the source point from which coordinates are copied.
+ * @param dst Pointer to the destination point where the coordinates will be copied.
  * @return 0 if the copy is successful, -1 if either pointer is NULL.
  */
 int copy_point(const Point *src, Point *dst) {
