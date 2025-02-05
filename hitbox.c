@@ -40,6 +40,8 @@ Hitbox * init_hitbox(Point *p, int l, int w) {
  * @param h_src existing hitbox before initialisation
  * @return the new hitbox that has just been initialized or NULL if h_src is null or if malloc fails.
  */
+
+/*
 Hitbox * init_hitbox_from(char *n, Hitbox * h_src) {
  if(h_src == NULL) {
   printf("init_hitbox_from - null hitbox\n");
@@ -55,6 +57,7 @@ Hitbox * init_hitbox_from(char *n, Hitbox * h_src) {
  newHitbox->q = h_src->q;
  return newHitbox;
 }
+*/
 
 /**
  * @brief Display of the coordinates of the four points forming the hitbox.
@@ -65,25 +68,32 @@ Hitbox * init_hitbox_from(char *n, Hitbox * h_src) {
  * @param h
  * @return 0 if the display is successful, -1 otherwise.
  */
-int get_all_points_hitbox(Hitbox * h) {
+void display_hitbox(Hitbox * h) {
  if(h == NULL) {
   printf("get_all_points_hitbox - null hitbox\n");
-  return -1;
+  return;
  }
 
- //Calcul des coordonnées des 2 autres points de la hitbox
- int p3_X = h->p->x;
- int p3_Y = h->q->y;
- int p4_X = h->q->x;
- int p4_Y = h->p->y;
+ //Calcul des coordonnées des 4 points de la hitbox
+ //Haut gauche
+ int p1_X = h->p->x - h->length/2;
+ int p1_Y = h->p->y + h->width/2;
+ //Haut droit
+ int p2_X = h->p->x + h->length/2;
+ int p2_Y = h->p->y + h->width/2;
+ //Bas droit
+ int p3_X = h->p->x + h->length/2;
+ int p3_Y = h->p->y - h->width/2;
+ //Bas gauche
+ int p4_X = h->p->x - h->length/2;
+ int p4_Y = h->p->y - h->width/2;
 
  //Affichage de la hitbox
- printf("Hitbox %s :\n", h->name);
- printf("\tPoint 1 : (%d, %d)\n", h->p->x, h->p->y);
- printf("\tPoint 2 : (%d, %d)\n", h->q->x, h->q->y);
+ printf("Hitbox :\n");
+ printf("\tPoint 1 : (%d, %d)\n", p1_X, p1_Y);
+ printf("\tPoint 2 : (%d, %d)\n", p2_X, p2_Y);
  printf("\tPoint 3 : (%d, %d)\n", p3_X, p3_Y);
  printf("\tPoint 4 : (%d, %d)\n", p4_X, p4_Y);
- return 0;
 }
 
 /**
@@ -92,24 +102,14 @@ int get_all_points_hitbox(Hitbox * h) {
  * @param h
  * @return 0 if free is successful, -1 otherwise.
  */
-int free_hitbox(Hitbox *h) {
+void free_hitbox(Hitbox *h) {
  if(h == NULL) {
   printf("free_hitbox - null hitbox\n");
-  return -1;
+  return;
  }
- //Libérer les points avec vérification
- int test = 0;
- if(h->p != NULL) test += free_point(h->p);
- if(h->q != NULL) test += free_point(h->q);
-
- if(test != 0) {
-  printf("free_hitbox - at least one of free point fail\n");
-  return -1;
- }
-
- free(h->name);
+ //Libérer le point
+ free_point(h->p);
  free(h);
- return 0;
 }
 
 /*

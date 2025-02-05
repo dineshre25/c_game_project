@@ -17,9 +17,9 @@ Hitbox * init_hitbox(Point *p, int l, int w);
 
 Hitbox * init_hitbox_from(Hitbox * h);
 
-int get_all_points_hitbox(Hitbox * h);
+void display_hitbox(Hitbox * h);
 
-int free_hitbox(Hitbox *h);
+void free_hitbox(Hitbox *h);
 
 /*
 int copy_hitbox(Hitbox * h1, Hitbox * h2);
