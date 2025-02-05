@@ -23,15 +23,15 @@ int get_Y_point(Point *p);
 
 void set_point(Point *p, int x, int y);
 
-int free_point(Point *p);
+void free_point(Point *p);
 
-int translate_x(Point *p, int x);
+void translate_x(Point *p, int x);
 
-int translate_y(Point *p, int y);
+void translate_y(Point *p, int y);
 
-int scale_point(Point *p, int a);
+void scale_point(Point *p, int a);
 
-int div_point(Point *p, int a);
+void div_point(Point *p, int a);
 
 int copy_point(const Point *src, Point *dst);
 

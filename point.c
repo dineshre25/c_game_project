@@ -114,15 +114,13 @@ void set_point(Point *p, int x, int y) {
  * @brief Free a point.
  *
  * @param p Pointer to the point to be freed.
- * @return 0 if the free is successful, -1 otherwise.
  */
-int free_point(Point *p) {
+void free_point(Point *p) {
     if (p == NULL) {
         printf("free_point - null pointer\n");
-        return -1;
+        return;
     }
     free(p);
-    return 0;
 }
 
 /**
@@ -132,15 +130,13 @@ int free_point(Point *p) {
  *
  * @param p Pointer to the point to be translated.
  * @param x The translation value for the x-coordinate.
- * @return 0 if the translation is successful, -1 otherwise.
  */
-int translate_x(Point *p, int x) {
+void translate_x(Point *p, int x) {
     if(p == NULL) {
         printf("translate_x - null pointer\n");
-        return -1;
+        return;
     }
     p->x += x;
-    return 0;
 }
 
 /**
@@ -150,15 +146,13 @@ int translate_x(Point *p, int x) {
  *
  * @param p Pointer to the point to be translated.
  * @param y The translation value for the y-coordinate.
- * @return 0 if the translation is successful, -1 otherwise.
  */
-int translate_y(Point *p, int y) {
+void translate_y(Point *p, int y) {
     if(p == NULL) {
         printf("translate_y - null pointer\n");
-        return -1;
+        return;
     }
     p->y += y;
-    return 0;
 }
 
 /**
@@ -168,16 +162,14 @@ int translate_y(Point *p, int y) {
  *
  * @param p Pointer to the point to be scaled.
  * @param a The scalar value to multiply the coordinates by.
- * @return 0 if the scaling is successful, -1 otherwise.
  */
-int scale_point(Point *p, int a) {
+void scale_point(Point *p, int a) {
     if(p == NULL) {
         printf("scale_point - null pointer\n");
-        return -1;
+        return;
     }
     p->x = p->x * a;
     p->y = p->y * a;
-    return 0;
 }
 
 /**
@@ -188,20 +180,18 @@ int scale_point(Point *p, int a) {
  *
  * @param p Pointer to the point whose coordinates are to be divided.
  * @param a The scalar value to divide the coordinates by.
- * @return 0 if the division is successful, -1 otherwise.
  */
-int div_point(Point *p, int a) {
+void div_point(Point *p, int a) {
     if(p == NULL) {
         printf("div_point - null pointer\n");
-        return -1;
+        return;
     }
     if(a == 0) {
         printf("div_point - division by 0 impossible\n");
-        return -1;
+        return;
     }
     p->x = p->x / a;
     p->y = p->y / a;
-    return 0;
 }
 
 /**
