@@ -22,7 +22,7 @@ main: main.o
 
 
 #Linking
-%.O: %.c
+%.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@ 
 	
 clean:
