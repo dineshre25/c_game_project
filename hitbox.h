@@ -8,14 +8,14 @@
 #include "point.h"
 
 typedef struct {
-    char * name;
     Point * p;
-    Point * q;
+    int length;
+    int width;
 }Hitbox;
 
-Hitbox * init_hitbox(char *n, Point *p, Point *q);
+Hitbox * init_hitbox(Point *p, int l, int w);
 
-Hitbox * init_hitbox_from(char *n, Hitbox * h);
+Hitbox * init_hitbox_from(Hitbox * h);
 
 int get_all_points_hitbox(Hitbox * h);
 

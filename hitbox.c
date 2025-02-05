@@ -16,25 +16,20 @@
  * @param q the second point
  * @return the new hitbox that has just been initialised from two points.
  */
-Hitbox * init_hitbox(char *n, Point *p, Point *q) {
+Hitbox * init_hitbox(Point *p, int l, int w) {
  Hitbox * h = (Hitbox *)malloc(sizeof(Hitbox));
  if(h == NULL) {
   fprintf(stderr,"init_hitbox - malloc failure\n");
   return NULL;
  }
- if(p == NULL || q == NULL) {
-  printf("init_hitbox - at least one point is null\n");
-  free(h);
-  return NULL;
- }
- h->name = strdup(n); //Alloue la mémoire nécessaire et copie la valeur de n
- if(h->name == NULL) {
-  fprintf(stderr, "init_hitbox - malloc failure\n");
+ if(p == NULL) {
+  printf("init_hitbox - null point\n");
   free(h);
   return NULL;
  }
  h->p = p;
- h->q = q;
+ h->length = l;
+ h->width = w;
  return h;
 }
 
