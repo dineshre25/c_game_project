@@ -44,18 +44,20 @@ Point *init_point(int x, int y) {
 }
 
 /**
- * @brief Displays the coordinates (x, y) of a point.
+ * @brief Displays the coordinates of a point.
  *
- * @param p Pointer to the point whose coordinates are to be displayed.
- * @return 0 if the display is successful, -1 otherwise.
+ * Prints the x and y coordinates of the given point. If the point is NULL,
+ * a warning is printed and the function returns without displaying anything.
+ *
+ * @param p Pointer to the point to display.
  */
-int get_point(const Point *p) {
+
+void display_point(const Point *p) {
     if (p == NULL) {
         printf("get_point - null pointer\n");
-        return -1;
+        return;
     }
     printf("Point coordinates: (%d, %d)\n", p->x, p->y);
-    return 0;
 }
 
 /**

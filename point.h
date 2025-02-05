@@ -15,7 +15,7 @@ Point *init_point_at_origin();
 
 Point *init_point(int x, int y);
 
-int get_point(const Point *p);
+void display_point(const Point *p);
 
 int set_point(Point *p, int x, int y);
 
