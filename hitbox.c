@@ -9,14 +9,15 @@
 #include <string.h>
 
 /**
- * @brief Initializes a hitbox from two points.
+ * @brief Initializes a rectangular hitbox from a starting point.
  *
- * Creates a rectangular hitbox defined by two opposite points.
+ * Creates a hitbox with specified length and width, anchored at a given point.
  * Allocates memory for the hitbox and its reference point.
  *
- * @param p One corner of the hitbox.
- * @param q Opposite corner of the hitbox.
- * @return A pointer to the new hitbox, or NULL if allocation fails or if p/q is NULL.
+ * @param p The top-left corner of the hitbox.
+ * @param l The length of the hitbox.
+ * @param w The width of the hitbox.
+ * @return A pointer to the new hitbox, or NULL if allocation fails or if p is NULL.
  */
 
 Hitbox * init_hitbox(Point *p, int l, int w) {
@@ -100,8 +101,6 @@ Hitbox * init_square_hitbox(Point *p, int l) {
  *         or if memory allocation fails.
  */
 
-
-
 Hitbox * init_hitbox_from(Hitbox * h_src) {
  if (h_src == NULL) {
   printf("init_hitbox_from - null hitbox\n");
@@ -134,14 +133,14 @@ Hitbox * init_hitbox_from(Hitbox * h_src) {
 
 
 /**
- * @brief Display of the coordinates of the four points forming the hitbox.
+ * @brief Displays the coordinates of a hitbox.
  *
- * Calculate the coordinates of the two non-constructor points in the hitbox
- * from the constructor points, then display them.
+ * Prints the four corner points of the given hitbox, assuming it is centered
+ * on its reference point with specified length and width.
  *
- * @param h
- * @return 0 if the display is successful, -1 otherwise.
+ * @param h Pointer to the hitbox to display.
  */
+
 void display_hitbox(Hitbox * h) {
  if(h == NULL) {
   printf("get_all_points_hitbox - null hitbox\n");
@@ -171,11 +170,14 @@ void display_hitbox(Hitbox * h) {
 }
 
 /**
- * @brief Free up memory space of a hitbox.
+ * @brief Frees the memory allocated for a hitbox.
  *
- * @param h
- * @return 0 if free is successful, -1 otherwise.
+ * This function frees the memory of the hitbox structure and the associated point.
+ * If the hitbox pointer is NULL, a warning is printed and the function returns without doing anything.
+ *
+ * @param h Pointer to the hitbox to be freed.
  */
+
 void free_hitbox(Hitbox *h) {
  if(h == NULL) {
   printf("free_hitbox - null hitbox\n");
