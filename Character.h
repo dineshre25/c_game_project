@@ -7,8 +7,8 @@
 #ifndef CHARACTER_H_
 #define CHARACTER_H_
 
-#include <string.h>
-#include <stdio.h>
+#include <string>
+#include <iostream>
 
 #include "Point.h"
 #include "Hitbox.h"
