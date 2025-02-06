@@ -19,13 +19,19 @@ Hitbox * init_square_hitbox(Point *p, int l);
 
 Hitbox * init_hitbox_from(Hitbox * h);
 
+Point * get_point_Hitbox(Hitbox * h);
+
+int get_length_hitbox(Hitbox * h);
+
+int get_width_hitbox(Hitbox * h);
+
 void display_hitbox(Hitbox * h);
 
 void free_hitbox(Hitbox *h);
 
-/*
-int copy_hitbox(Hitbox * h1, Hitbox * h2);
+void copy_hitbox(Hitbox * src, Hitbox * dst);
 
+/*
 int collision_hitbox(Hitbox * h1, Hitbox * h2);
 */
 
