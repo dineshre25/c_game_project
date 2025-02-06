@@ -14,7 +14,7 @@
 * @param width Number pixels of the window's width created 
 * @param height Number pixels of the window's height created
 *
-* @return Window created
+* @return Window created or NULL if the malloc() fails
 */
 sfRenderWindow * create_Window(char *title, int width, int height){
     sfRenderWindow *window = NULL;
@@ -34,12 +34,8 @@ sfRenderWindow * create_Window(char *title, int width, int height){
 * @param color Color of background
 */
 void display_Window(sfRenderWindow * window, sfColor color){
-  if(window==NULL){
-    printf("Warning display_Window: Window NULL\n");
-  }else{
     sfRenderWindow_clear(window, color);
     sfRenderWindow_display(window);
-  }
 }
 
 /**
@@ -51,6 +47,13 @@ void destroy_Window(sfRenderWindow *window){
   sfRenderWindow_destroy(window);
 }
 
+/**
+* @brief Create a texture from a image
+*
+* @param name Name of the image (.png)
+*
+* @return Texture created or NULL if the creation fails
+*/
 sfTexture *create_Texture(char *name){
     sfTexture *texture=sfTexture_createFromFile(name,NULL);
     if(texture==NULL) {
@@ -70,62 +73,48 @@ void destroy_Texture(sfTexture *texture){
 }
 
 /**
-* @brief 
+* @brief Create and set a sprite from a texture
 *
-* @param 
+* @param texture Texture for the setting of the sprite
 *
-* @return 
+* @return Sprite created or NULL if the creation fails
 */
-sfSprite *create_Sprite(sfTexture *texture, sfRenderWindow *window){
-  if(texture==NULL || window==NULL){
-    printf("Warning create_Sprite: parameter(s) NULL\n");
+sfSprite *create_Sprite(sfTexture *texture){
+  sfSprite *sprite=sfSprite_create();
+  if(sprite==NULL){
+    fprintf(stderr,"Error : Could not create sprite\n");
     return NULL;
-  }else{
-    sfSprite *sprite=sfSprite_create();
-    sfSprite_setTexture(sprite,texture,sfTrue);
-    if(sprite==NULL){
-        fprintf(stderr,"Error : Could not create sprite\n");
-        //sfRectangleShape_destroy(rect);
-        sfRenderWindow_destroy(window);
-        return NULL;
-    }
-  return sprite;
   }
+  sfSprite_setTexture(sprite,texture,sfTrue);
+  return sprite;
 }
 
 /**
-* @brief
+* @brief Display the window with a sprite and a background's color
 *
-* @param
-*
-* @return
+* @param sprite Sprite drew on the window
+* @param window Window displayed
+* @param color Color of background
 */
 void display_Sprite(const sfSprite *sprite, sfRenderWindow *window, sfColor color){
-  if(sprite==NULL || window==NULL){
-    printf("Warning display_Sprite: parameter(s) NULL\n");
-  }else{
-    sfRenderWindow_clear(window, color);
-    sfRenderWindow_drawSprite(window,sprite,NULL);
-    sfRenderWindow_display(window);
-  }
+  sfRenderWindow_clear(window, color);
+  sfRenderWindow_drawSprite(window,sprite,NULL);
+  sfRenderWindow_display(window);
 }
 
 /**
-* @brief 
+* @brief Display the window with two sprites and a background's color
 *
-* @param 
-*
-* @return 
+* @param sprite First sprite drew on the window
+* @param sprite2 Second sprite drew on the window
+* @param window Window displayed
+* @param color Color of background
 */
 void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWindow *window, sfColor color){
-  if(sprite==NULL || window==NULL){
-    printf("Warning display_Sprite: parameter(s) NULL\n");
-  }else{
     sfRenderWindow_clear(window, color);
-    sfRenderWindow_drawSprite(window,sprite2,NULL);
     sfRenderWindow_drawSprite(window,sprite,NULL);
+    sfRenderWindow_drawSprite(window,sprite2,NULL);
     sfRenderWindow_display(window);
-  }
 }
 
 /**
@@ -138,124 +127,98 @@ void destroy_Sprite(sfSprite *sprite){
 }
 
 /**
-* @brief 
+* @brief Set the position of the sprite without display it
 *
-* @param 
-*
-* @return 
+* @param sprite Sprite whose the position will be set
+* @param vector Vector two dimension which replace the position of the sprite
 */
 void set_Position_Sprite(sfSprite *sprite, sfVector2f vector){
     sfSprite_setPosition(sprite,vector);
 }
 
 /**
-* @brief 
+* @@brief Move the sprite changing its position without display it
 *
-* @param 
-*
-* @return 
+* @param sprite Sprite whose the position will be changed
+* @param vector Offset two dimension which is added with the position of the sprite
 */
 void move_Position_Sprite(sfSprite *sprite, sfVector2f vector){
-  if(sprite==NULL){
-    printf("Warning move_Position_Sprite: sprite NULL\n");
-  }else{
-    int diffx=get_Position_Sprite(sprite).x-vector.x;
-    int diffy=get_Position_Sprite(sprite).y-vector.y;
-    int diffendx=1150-(get_Position_Sprite(sprite).x+vector.x);
-    int diffendy=635-(get_Position_Sprite(sprite).y+vector.y);
-    if (vector.x>=0 && vector.y>=0) {
-      if (diffendx<0 && diffendy<0) {
-        sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y+diffendy});
-      }
-      else if (diffendx>=0 && diffendy<0) {
-        sfSprite_move(sprite,(sfVector2f){vector.x,vector.y+diffendy});
-      }else if (diffendx<0 && diffendy>=0) {
-        sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y});
-      }else {
-        sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
-      }
-    }else if (vector.x<0 && vector.y<0) {
-      if (diffx<0 && diffy<0) {
-        sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y-diffy+40});
-      }
-      else if (diffx>=0 && diffy<0) {
-        sfSprite_move(sprite,(sfVector2f){vector.x,vector.y-diffy+40});
-      }else if (diffx<0 && diffy>=0) {
-        sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y});
-      }else {
-        sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
-      }
-    }else if (vector.x>=0 && vector.y<0) {
-      if (diffendx<0 && diffy<0) {
-        sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y-diffy+40});
-      }else if (diffendx<0 && diffy>=0) {
-        sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y});
-      }else if (diffendx>=0 && diffy<0) {
-        sfSprite_move(sprite,(sfVector2f){vector.x,vector.y-diffy+40});
-      }else {
-        sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
-      }
+  int diffx=get_Position_Sprite(sprite).x-vector.x;
+  int diffy=get_Position_Sprite(sprite).y-vector.y;
+  int diffendx=1150-(get_Position_Sprite(sprite).x+vector.x);
+  int diffendy=635-(get_Position_Sprite(sprite).y+vector.y);
+  if (vector.x>=0 && vector.y>=0) {
+    if (diffendx<0 && diffendy<0) {
+      sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y+diffendy});
+    }
+    else if (diffendx>=0 && diffendy<0) {
+      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y+diffendy});
+    }else if (diffendx<0 && diffendy>=0) {
+      sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y});
     }else {
-      if (diffx<0 && diffendy<0) {
-        sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y+diffendy});
-      }else if (diffx<0 && diffendy>=0) {
-        sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y});
-      }else if (diffx>=0 && diffendy<0) {
-        sfSprite_move(sprite,(sfVector2f){vector.x,vector.y+diffendy});
-      }else {
-        sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
-      }
+      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
     }
-
-
-    if (diffx<0 || diffy<0) {
-      if (diffx<0) {
-        sfSprite_move(sprite,(sfVector2f){});
-      }
+  }else if (vector.x<0 && vector.y<0) {
+    if (diffx<0 && diffy<0) {
+      sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y-diffy+40});
     }
-    sfSprite_move(sprite,vector);
+    else if (diffx>=0 && diffy<0) {
+      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y-diffy+40});
+    }else if (diffx<0 && diffy>=0) {
+      sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y});
+    }else {
+      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
+    }
+  }else if (vector.x>=0 && vector.y<0) {
+    if (diffendx<0 && diffy<0) {
+      sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y-diffy+40});
+    }else if (diffendx<0 && diffy>=0) {
+      sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y});
+    }else if (diffendx>=0 && diffy<0) {
+      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y-diffy+40});
+    }else {
+      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
+    }
+  }else {
+    if (diffx<0 && diffendy<0) {
+      sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y+diffendy});
+    }else if (diffx<0 && diffendy>=0) {
+      sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y});
+    }else if (diffx>=0 && diffendy<0) {
+      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y+diffendy});
+    }else {
+      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
+    }
   }
+
+  if (diffx<0 || diffy<0) {
+    if (diffx<0) {
+      sfSprite_move(sprite,(sfVector2f){});
+    }
+  }
+  sfSprite_move(sprite,vector);
 }
 
 /**
-* @brief 
+* @brief Get the position of the sprite
 *
-* @param 
+* @param sprite Sprite whose the position is returned
 *
-* @return 
+* @return Position of the sprite
 */
 sfVector2f get_Position_Sprite(const sfSprite *sprite){
-  if(sprite==NULL){
-    printf("Warning get_Position_Sprite: sprite NULL\n");
-    return (sfVector2f){0,0};
-  }else{
-    return sfSprite_getPosition(sprite);
-  }
+  return sfSprite_getPosition(sprite);
 }
 
 /**
-* @brief 
+* @brief Set the position and the dimension of the IntRect
 *
-* @param 
+* @param rectangle IntRect which will be modified
+* @param posInImage Position of the IntRect on an image
+* @param width Width of the IntRect
+* @param height Height of the IntRect
 *
-* @return 
-*/
-sfIntRect *create_IntRectangle(sfVector2f posInImage, int width, int height){
- sfIntRect *rectangle = (sfIntRect*)malloc(sizeof(sfIntRect));
- if(rectangle==NULL){
-   fprintf(stderr,"Error : Could not allocatede memory to rectangle\n");
-   return NULL;
- }
- set_IntRectangle(rectangle, posInImage, width, height);
- return rectangle;
-}
-
-/**
-* @brief 
-*
-* @param 
-*
-* @return 
+* @return
 */
 void set_IntRectangle(sfIntRect *rectangle, sfVector2f posInImage, int width, int height){
   if(rectangle==NULL){
@@ -269,30 +232,50 @@ void set_IntRectangle(sfIntRect *rectangle, sfVector2f posInImage, int width, in
 }
 
 /**
-* @brief 
+* @brief Create and set an IntRect which represent a part of an image
 *
-* @param 
+* @param posInImage Position of the IntRect on an image
+* @param width Width of the IntRect
+* @param height Height of the IntRect
 *
-* @return 
+* @return IntRect created and set or NULL if the creation fails
+*/
+sfIntRect *create_IntRectangle(sfVector2f posInImage, int width, int height){
+ sfIntRect *rectangle = (sfIntRect*)malloc(sizeof(sfIntRect));
+ if(rectangle==NULL){
+   fprintf(stderr,"Error : Could not allocatede memory to rectangle\n");
+   return NULL;
+ }
+ set_IntRectangle(rectangle, posInImage, width, height);
+ return rectangle;
+}
+
+/**
+* @brief Set the texture of the sprite with an IntRect
+*
+* @param rectangle IntRect which modified the texture of the sprite
+* @param sprite Sprite which will be set
 */
 void set_IntRectangle_To_Sprite(const sfIntRect *rectangle, sfSprite *sprite){
-  if(rectangle==NULL || sprite==NULL){
-    printf("Warning set_IntRectangle_To_Sprite: parameter(s) NULL\n");
+  if(rectangle==NULL){
+    printf("Warning set_IntRectangle_To_Sprite: rectangle NULL\n");
   }else{
     sfSprite_setTextureRect(sprite,*rectangle);
   }
 }
 
 /**
-* @brief 
+* @brief Set an IntRect, then set the texture of the sprite
 *
-* @param 
-*
-* @return 
+* @param rectangle IntRect which will be modified
+* @param posInImage Position of the IntRect on an image
+* @param width Width of the IntRect
+* @param height Height of the IntRect
+* @param sprite Sprite which will be set
 */
 void set_IntRectangle_And_Sprite(sfIntRect *rectangle, sfVector2f posInImage, int width, int height, sfSprite *sprite){
-  if(rectangle==NULL || sprite==NULL){
-    printf("Warning set_IntRectangle_And_Sprite: parameter(s) NULL\n");
+  if(rectangle==NULL){
+    printf("Warning set_IntRectangle_And_Sprite: rectangle NULL\n");
   }else{
     set_IntRectangle(rectangle, posInImage, width, height);
     set_IntRectangle_To_Sprite(rectangle, sprite);
@@ -309,31 +292,19 @@ void destroy_IntRectangle(sfIntRect *rect){
 }
 
 /**
-* @brief 
+* @brief Mirror horizontally the sprite
 *
-* @param 
-*
-* @return 
+* @param sprite Sprite which will be reversed
 */
 void reverse_Sprite(sfSprite *sprite){
-  if(sprite==NULL){
-    printf("Warning reverse_Sprite: sprite NULL\n");
-  }else{
-    sfSprite_setScale(sprite,(sfVector2f){-1,1});
-  }
+  sfSprite_setScale(sprite,(sfVector2f){-1,1});
 }
 
 /**
-* @brief 
+* @brief Reverse the sprite at its initial sens
 *
-* @param 
-*
-* @return 
+* @param sprite Sprite which will be reversed
 */
 void normal_Sprite(sfSprite *sprite){
-  if(sprite==NULL){
-    printf("Warning normal_Sprite: sprite NULL\n");
-  }else{
     sfSprite_setScale(sprite,(sfVector2f){1,1});
-  }
 }

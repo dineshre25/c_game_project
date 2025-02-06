@@ -14,7 +14,7 @@ void destroy_Window(sfRenderWindow *window);
 sfTexture *create_Texture(char *name);
 void destroy_Texture(sfTexture *texture);
 
-sfSprite *create_Sprite(sfTexture *texture, sfRenderWindow *window);
+sfSprite *create_Sprite(sfTexture *texture);
 void display_Sprite(const sfSprite *sprite, sfRenderWindow *window, sfColor color);
 void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWindow *window, sfColor color);
 void destroy_Sprite(sfSprite *sprite);
@@ -22,7 +22,7 @@ void destroy_Sprite(sfSprite *sprite);
 
 void set_Position_Sprite(sfSprite *sprite, sfVector2f vector); // remove vector by point of Eliott
 void move_Position_Sprite(sfSprite *sprite, sfVector2f vector);// remove vector by point of Eliott
-sfVector2f get_Position_Sprite(const sfSprite *sprite); //no completed line81 // remove vector by point of Eliott
+sfVector2f get_Position_Sprite(const sfSprite *sprite); // remove vector by point of Eliott
 
 sfIntRect *create_IntRectangle(sfVector2f posInImage, int width, int height); // remove vector by point of Eliott
 void set_IntRectangle(sfIntRect *rectangle, sfVector2f posInImage, int width, int height);
