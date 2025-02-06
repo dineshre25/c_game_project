@@ -2,8 +2,8 @@
 // Created by parallels on 2/4/25.
 //
 
-#ifndef POINT_H
-#define POINT_H
+#ifndef POINT_H_
+#define POINT_H_
 
 // Définition de la structure Point
 typedef struct {
@@ -40,4 +40,4 @@ Point *create_point_add(const Point *p, const Point *q);
 Point *create_point_dif(const Point *p, const Point *q);
 
 
-#endif //POINT_H
+#endif //POINT_H_

@@ -1,0 +1,7 @@
+<map id="Character" name="Character">
+<area shape="rect" id="Node000001" title=": Represents a character in our game" alt="" coords="38,93,123,119"/>
+<area shape="rect" id="Node000002" href="$structPoint.html" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="38,44,46,68,67,91,63,95,41,71,32,45"/>
+<area shape="rect" id="Node000003" href="$structAnimation.html" title=": Link to a file. Cycles through the corresponding sprites in the image" alt="" coords="84,5,173,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="118,44,90,94,85,91,113,41"/>
+</map>

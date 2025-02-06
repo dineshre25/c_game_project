@@ -247,6 +247,7 @@ void move(Character* pcharacter, int direction, float dt){
 
 /**
  * @return 0 if alive, 1 if dead (life is 0).
+ */
 int isDead(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		return pcharacter->LIFE<=0;
