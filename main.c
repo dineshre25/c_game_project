@@ -12,7 +12,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <SFML/Graphics.h>
-#include "point.h"
+#include "Point.h"
 #include <SFML/System.h>
 #include "display.h"
 
