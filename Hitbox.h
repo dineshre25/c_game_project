@@ -7,6 +7,13 @@
 
 #include "Point.h"
 
+/**
+ * @struct Hitbox
+ * @brief Represents a rectangular hitbox for collision detection.
+ *
+ * This structure defines a hitbox using a center point (`p`), half the length (`length`),
+ * and half the width (`width`).
+ */
 typedef struct {
     Point * p;      //Point central de la hitbox
     int length;     //Demi-longueur de la hitbox
@@ -31,9 +38,8 @@ void free_hitbox(Hitbox *h);
 
 void copy_hitbox(Hitbox * src, Hitbox * dst);
 
-/*
 int collision_hitbox(Hitbox * h1, Hitbox * h2);
-*/
+
 
 
 

@@ -8,6 +8,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define ERROR_INT_MALLOC -2
+#define ERROR_INT_OBJECT -3
+
 /**
  * @brief Initializes a rectangular hitbox from a starting point.
  *
@@ -151,7 +154,7 @@ Point * get_point_Hitbox(Hitbox * h) {
 int get_length_hitbox(Hitbox * h) {
  if(h == NULL) {
   printf("get_length_hitbox - null hitbox\n");
-  return 999;
+  return ERROR_INT_OBJECT;
  }
  return h->length;
 }
@@ -165,7 +168,7 @@ int get_length_hitbox(Hitbox * h) {
 int get_width_hitbox(Hitbox * h) {
  if(h == NULL) {
   printf("get_width_hitbox - null hitbox\n");
-  return 999;
+  return ERROR_INT_OBJECT;
  }
  return h->width;
 }
@@ -187,17 +190,17 @@ void display_hitbox(Hitbox * h) {
 
  //Calcul des coordonnées des 4 points de la hitbox
  //Haut gauche
- int p1_X = h->p->x - h->length/2;
- int p1_Y = h->p->y + h->width/2;
+ int p1_X = h->p->x - h->length;
+ int p1_Y = h->p->y + h->width;
  //Haut droit
- int p2_X = h->p->x + h->length/2;
- int p2_Y = h->p->y + h->width/2;
+ int p2_X = h->p->x + h->length;
+ int p2_Y = h->p->y + h->width;
  //Bas droit
- int p3_X = h->p->x + h->length/2;
- int p3_Y = h->p->y - h->width/2;
+ int p3_X = h->p->x + h->length;
+ int p3_Y = h->p->y - h->width;
  //Bas gauche
- int p4_X = h->p->x - h->length/2;
- int p4_Y = h->p->y - h->width/2;
+ int p4_X = h->p->x - h->length;
+ int p4_Y = h->p->y - h->width;
 
  //Affichage de la hitbox
  printf("Hitbox :\n");
@@ -241,7 +244,38 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
  dst->width = src->width; // Fixed the mistake
 }
 
+/**
+ * @brief Checks for a collision between two hitboxes.
+ *
+ * This function checks if two hitboxes overlap by comparing their positions
+ * and dimensions on both the X and Y axes.
+ *
+ * @param h1 Pointer to the first hitbox.
+ * @param h2 Pointer to the second hitbox.
+ * @return 0 if the hitboxes collide, -1 if they do not collide.
+ *         If either pointer is NULL, returns an error (ERROR_INT_MALLOC).
+ */
+int collision_hitbox(Hitbox * h1, Hitbox * h2) {
+ if(h1 == NULL || h2 == NULL) {
+  printf("collision_hitbox - at least one of hitbox is null\n");
+  return ERROR_INT_MALLOC;
+ }
 
-/*
-int collision_hitbox(Hitbox * h1, Hitbox * h2);
-*/
+ //Collision x
+ int collision_x = 0;
+ if(distance_X_two_points(h1->p, h2->p) <= abs(h1->length) + abs(h2->length)) {
+  collision_x = 1;
+ }
+
+ //Collision y
+ int collision_y = 0;
+ if(distance_Y_two_points(h1->p, h2->p) <= abs(h1->width) + abs(h2->width)) {
+  collision_y = 1;
+ }
+
+ if(collision_x && collision_y) {
+  return 0;
+ }
+ return -1;
+}
+
