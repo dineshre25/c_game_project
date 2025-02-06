@@ -21,6 +21,10 @@ int get_X_point(Point *p);
 
 int get_Y_point(Point *p);
 
+int distance_X_two_points(Point * p1, Point * p2);
+
+int distance_Y_two_points(Point * p1, Point * p2);
+
 void set_point(Point *p, int x, int y);
 
 void free_point(Point *p);

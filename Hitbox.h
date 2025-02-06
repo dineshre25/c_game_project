@@ -8,9 +8,9 @@
 #include "Point.h"
 
 typedef struct {
-    Point * p;
-    int length;
-    int width;
+    Point * p;      //Point central de la hitbox
+    int length;     //Demi-longueur de la hitbox
+    int width;      //Demi-largeur de la hitbox
 }Hitbox;
 
 Hitbox * init_hitbox(Point *p, int l, int w);
