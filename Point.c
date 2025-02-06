@@ -2,7 +2,7 @@
 // Created by parallels on 2/4/25.
 //
 
-#include "point.h"
+#include "Point.h"
 
 #include <stddef.h>
 #include <stdio.h>
