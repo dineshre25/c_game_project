@@ -7,6 +7,7 @@ LDFLAGS= -L/usr/local/lib
 LIB= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio
 SAFEFILE= 
 SAFEDOS=
+DOCDOS= ./doc/
 
 DEBUG=no
 ifeq ($(DEBUG),yes)
@@ -21,7 +22,7 @@ main: main.o
 
 
 #Linking
-%.O: %.c
+%.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@ 
 	
 clean:
@@ -33,5 +34,7 @@ clean_s:
 	$(RM) -f *.o *.d *.~ main
 	mv $(SAFEDOS)/* ./
 	$(RM) -r $(SAFEDOS)
+clean_doc:
+	$(RM) -r $(DOCDOS)
 
 include $(wildcard .d) 
