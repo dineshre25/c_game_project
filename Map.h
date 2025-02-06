@@ -5,20 +5,29 @@
 #ifndef MAP_H
 #define MAP_H
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdin.h>
+#include "Point.h"
 
 #define BLOCK_SIZE 5
 
-typedef enum {Void,Stone,Quarts,Sand,Water,Lava,tree} Block; //each block - 5dm=0.5m
-
-
+/**
+* struct Map
+* @brief:
+* Used to descibe a block
+* intergrated in a map
+*it can be animated of not, depends on if the Animation pointer in NULL or not
+*/
 typedef struct {
-  Block **blocks;
+  char **map_matrix;
   char *background_image;
-  int width; //en dm
-  int length; //en dm
+  int width; //in block unity  ??
+  int length; //in block unity ??
 }Map;
 
 
+void init_map(Map * m, int l, int w)
 
 
 
