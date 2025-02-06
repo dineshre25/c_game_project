@@ -5,7 +5,7 @@
 #ifndef HITBOX_H
 #define HITBOX_H
 
-#include "point.h"
+#include "Point.h"
 
 typedef struct {
     Point * p;

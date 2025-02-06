@@ -2,7 +2,7 @@
 // Created by parallels on 2/4/25.
 //
 
-#include "hitbox.h"
+#include "Hitbox.h"
 
 #include <stdio.h>
 #include <stdlib.h>
