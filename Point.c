@@ -44,19 +44,55 @@ Point *init_point(int x, int y) {
 }
 
 /**
- * @brief Displays the coordinates (x, y) of a point.
+ * @brief Displays the coordinates of a point.
  *
- * @param p Pointer to the point whose coordinates are to be displayed.
- * @return 0 if the display is successful, -1 otherwise.
+ * Prints the x and y coordinates of the given point. If the point is NULL,
+ * a warning is printed and the function returns without displaying anything.
+ *
+ * @param p Pointer to the point to display.
  */
-int get_point(const Point *p) {
+void display_point(const Point *p) {
     if (p == NULL) {
         printf("get_point - null pointer\n");
-        return -1;
+        return;
     }
     printf("Point coordinates: (%d, %d)\n", p->x, p->y);
-    return 0;
 }
+
+/**
+ * @brief Gets the X coordinate of a point.
+ *
+ * This function returns the x-coordinate of the given point. If the point is NULL,
+ * a warning is printed and a predefined error value (999) is returned.
+ *
+ * @param p Pointer to the point from which the X coordinate is retrieved.
+ * @return The X coordinate of the point, or 999 if the point is NULL.
+ */
+int get_X_point(Point *p) {
+    if (p == NULL) {
+        printf("get_X_point - null point\n");
+        return 999;  // Error value
+    }
+    return p->x;
+}
+
+/**
+ * @brief Gets the Y coordinate of a point.
+ *
+ * This function returns the y-coordinate of the given point. If the point is NULL,
+ * a warning is printed and a predefined error value (999) is returned.
+ *
+ * @param p Pointer to the point from which the Y coordinate is retrieved.
+ * @return The Y coordinate of the point, or 999 if the point is NULL.
+ */
+int get_Y_point(Point *p) {
+    if (p == NULL) {
+        printf("get_Y_point - null point\n");
+        return 999;  // Error value
+    }
+    return p->y;
+}
+
 
 /**
  * @brief Modify the coordinates of a point.
@@ -64,31 +100,27 @@ int get_point(const Point *p) {
  * @param p Pointer to the point to be modified.
  * @param x The new x-coordinate.
  * @param y The new y-coordinate.
- * @return 0 if the setting is successful, -1 otherwise.
  */
-int set_point(Point *p, int x, int y) {
+void set_point(Point *p, int x, int y) {
     if (p == NULL) {
         printf("set_point - null pointer\n");
-        return -1;
+        return;
     }
     p->x = x;
     p->y = y;
-    return 0;
 }
 
 /**
  * @brief Free a point.
  *
  * @param p Pointer to the point to be freed.
- * @return 0 if the free is successful, -1 otherwise.
  */
-int free_point(Point *p) {
+void free_point(Point *p) {
     if (p == NULL) {
         printf("free_point - null pointer\n");
-        return -1;
+        return;
     }
     free(p);
-    return 0;
 }
 
 /**
@@ -98,15 +130,13 @@ int free_point(Point *p) {
  *
  * @param p Pointer to the point to be translated.
  * @param x The translation value for the x-coordinate.
- * @return 0 if the translation is successful, -1 otherwise.
  */
-int translate_x(Point *p, int x) {
+void translate_x(Point *p, int x) {
     if(p == NULL) {
         printf("translate_x - null pointer\n");
-        return -1;
+        return;
     }
     p->x += x;
-    return 0;
 }
 
 /**
@@ -116,15 +146,13 @@ int translate_x(Point *p, int x) {
  *
  * @param p Pointer to the point to be translated.
  * @param y The translation value for the y-coordinate.
- * @return 0 if the translation is successful, -1 otherwise.
  */
-int translate_y(Point *p, int y) {
+void translate_y(Point *p, int y) {
     if(p == NULL) {
         printf("translate_y - null pointer\n");
-        return -1;
+        return;
     }
     p->y += y;
-    return 0;
 }
 
 /**
@@ -134,16 +162,14 @@ int translate_y(Point *p, int y) {
  *
  * @param p Pointer to the point to be scaled.
  * @param a The scalar value to multiply the coordinates by.
- * @return 0 if the scaling is successful, -1 otherwise.
  */
-int scale_point(Point *p, int a) {
+void scale_point(Point *p, int a) {
     if(p == NULL) {
         printf("scale_point - null pointer\n");
-        return -1;
+        return;
     }
     p->x = p->x * a;
     p->y = p->y * a;
-    return 0;
 }
 
 /**
@@ -154,27 +180,28 @@ int scale_point(Point *p, int a) {
  *
  * @param p Pointer to the point whose coordinates are to be divided.
  * @param a The scalar value to divide the coordinates by.
- * @return 0 if the division is successful, -1 otherwise.
  */
-int div_point(Point *p, int a) {
+void div_point(Point *p, int a) {
     if(p == NULL) {
         printf("div_point - null pointer\n");
-        return -1;
+        return;
     }
     if(a == 0) {
         printf("div_point - division by 0 impossible\n");
-        return -1;
+        return;
     }
     p->x = p->x / a;
     p->y = p->y / a;
-    return 0;
 }
 
 /**
- * @brief Copy the coordinates of a source point to a destination point.
+ * @brief Copies the coordinates of a source point to a destination point.
  *
- * @param src source point
- * @param dst destination point
+ * This function copies the x and y coordinates from the source point (`src`) to the destination point (`dst`).
+ * If either `src` or `dst` is NULL, an error message is printed and -1 is returned to indicate failure.
+ *
+ * @param src Pointer to the source point from which coordinates are copied.
+ * @param dst Pointer to the destination point where the coordinates will be copied.
  * @return 0 if the copy is successful, -1 if either pointer is NULL.
  */
 int copy_point(const Point *src, Point *dst) {

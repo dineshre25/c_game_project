@@ -1,0 +1,11 @@
+# Files to be ignored by git 
+# when pushing the environnement 
+# back to repo
+
+# Ignores all .o files
+**.o
+# Ignores all .d files
+**.d
+# Ignores all .~ files
+**.~
+

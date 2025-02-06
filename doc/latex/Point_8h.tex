@@ -1,0 +1,315 @@
+\doxysection{Point.\+h File Reference}
+\hypertarget{Point_8h}{}\label{Point_8h}\index{Point.h@{Point.h}}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=152pt]{Point_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structPoint}{Point}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{Point_8h_a0b93213a0ca3a5d26ebd438f9a2f69d9}{init\+\_\+point\+\_\+at\+\_\+origin}} ()
+\begin{DoxyCompactList}\small\item\em Create a pointer to a point with coordinates (0, 0). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{Point_8h_afb022e94648244ab7737d4de4e62f617}{init\+\_\+point}} (int x, int y)
+\begin{DoxyCompactList}\small\item\em Create a pointer to a point with coordinates (x, y). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{Point_8h_ab9f562269e364702046ec98ab318898f}{display\+\_\+point}} (const \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Displays the coordinates of a point. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{Point_8h_a15c30f5b68804e4e43b5c241eb0da066}{get\+\_\+\+X\+\_\+point}} (\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Gets the X coordinate of a point. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{Point_8h_a1b24a61301f78fc49812529bdc8195cd}{get\+\_\+\+Y\+\_\+point}} (\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Gets the Y coordinate of a point. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{Point_8h_aa474f0d97913d38a67ee46ad394e1f03}{set\+\_\+point}} (\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}p, int x, int y)
+\begin{DoxyCompactList}\small\item\em Modify the coordinates of a point. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{Point_8h_aecbdd417e7c9659490632f2f12e2a01d}{free\+\_\+point}} (\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Free a point. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{Point_8h_a44088ff71077bf7101c14c451fcd107c}{translate\+\_\+x}} (\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}p, int x)
+\begin{DoxyCompactList}\small\item\em Translate a point along the x-\/axis. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{Point_8h_a35cf27080485b4f588a320d396ad2c39}{translate\+\_\+y}} (\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}p, int y)
+\begin{DoxyCompactList}\small\item\em Translate a point along the y-\/axis. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{Point_8h_a21e271583dfd5b16652447ad87ee75ab}{scale\+\_\+point}} (\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}p, int a)
+\begin{DoxyCompactList}\small\item\em Multiply the coordinates of a point by a scalar. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{Point_8h_a262e0692ac82ff45e57d36898e544d83}{div\+\_\+point}} (\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}p, int a)
+\begin{DoxyCompactList}\small\item\em Divide the coordinates of a point by a scalar. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{Point_8h_a9e17791977bbfcebe8295c5d21aaa450}{copy\+\_\+point}} (const \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}src, \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}dst)
+\begin{DoxyCompactList}\small\item\em Copies the coordinates of a source point to a destination point. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{Point_8h_ac3fec18386cf1a04e8f035e025333350}{create\+\_\+point\+\_\+add}} (const \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}p, const \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}q)
+\begin{DoxyCompactList}\small\item\em Add the coordinates of two points and returns the resulting point. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{Point_8h_a75f1ea40a7e8ca7768f1f9609511e5a8}{create\+\_\+point\+\_\+dif}} (const \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}p, const \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}q)
+\begin{DoxyCompactList}\small\item\em Subtract the coordinates of two points and returns the resulting point. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{Point_8h_a9e17791977bbfcebe8295c5d21aaa450}\label{Point_8h_a9e17791977bbfcebe8295c5d21aaa450} 
+\index{Point.h@{Point.h}!copy\_point@{copy\_point}}
+\index{copy\_point@{copy\_point}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{copy\_point()}{copy\_point()}}
+{\footnotesize\ttfamily int copy\+\_\+point (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{src,  }\item[{\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{dst }\end{DoxyParamCaption})}
+
+
+
+Copies the coordinates of a source point to a destination point. 
+
+This function copies the x and y coordinates from the source point ({\ttfamily src}) to the destination point ({\ttfamily dst}). If either {\ttfamily src} or {\ttfamily dst} is NULL, an error message is printed and -\/1 is returned to indicate failure.
+
+
+\begin{DoxyParams}{Parameters}
+{\em src} & Pointer to the source point from which coordinates are copied. \\
+\hline
+{\em dst} & Pointer to the destination point where the coordinates will be copied. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if the copy is successful, -\/1 if either pointer is NULL. 
+\end{DoxyReturn}
+\Hypertarget{Point_8h_ac3fec18386cf1a04e8f035e025333350}\label{Point_8h_ac3fec18386cf1a04e8f035e025333350} 
+\index{Point.h@{Point.h}!create\_point\_add@{create\_point\_add}}
+\index{create\_point\_add@{create\_point\_add}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{create\_point\_add()}{create\_point\_add()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*} create\+\_\+point\+\_\+add (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{const \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{q }\end{DoxyParamCaption})}
+
+
+
+Add the coordinates of two points and returns the resulting point. 
+
+This function creates a new point where the x and y coordinates are the sum of the respective coordinates of the source points {\ttfamily p} and {\ttfamily q}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & The first point. \\
+\hline
+{\em q} & The second point. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the new point resulting from the addition, or NULL if any of the pointers is null. 
+\end{DoxyReturn}
+\Hypertarget{Point_8h_a75f1ea40a7e8ca7768f1f9609511e5a8}\label{Point_8h_a75f1ea40a7e8ca7768f1f9609511e5a8} 
+\index{Point.h@{Point.h}!create\_point\_dif@{create\_point\_dif}}
+\index{create\_point\_dif@{create\_point\_dif}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{create\_point\_dif()}{create\_point\_dif()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*} create\+\_\+point\+\_\+dif (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{const \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{q }\end{DoxyParamCaption})}
+
+
+
+Subtract the coordinates of two points and returns the resulting point. 
+
+This function creates a new point where the x and y coordinates are the difference of the respective coordinates of the source points {\ttfamily p} and {\ttfamily q}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & The first point. \\
+\hline
+{\em q} & The second point. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the new point resulting from the subtraction, or NULL if any of the pointers is null. 
+\end{DoxyReturn}
+\Hypertarget{Point_8h_ab9f562269e364702046ec98ab318898f}\label{Point_8h_ab9f562269e364702046ec98ab318898f} 
+\index{Point.h@{Point.h}!display\_point@{display\_point}}
+\index{display\_point@{display\_point}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{display\_point()}{display\_point()}}
+{\footnotesize\ttfamily void display\+\_\+point (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})}
+
+
+
+Displays the coordinates of a point. 
+
+Prints the x and y coordinates of the given point. If the point is NULL, a warning is printed and the function returns without displaying anything.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to the point to display. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{Point_8h_a262e0692ac82ff45e57d36898e544d83}\label{Point_8h_a262e0692ac82ff45e57d36898e544d83} 
+\index{Point.h@{Point.h}!div\_point@{div\_point}}
+\index{div\_point@{div\_point}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{div\_point()}{div\_point()}}
+{\footnotesize\ttfamily void div\+\_\+point (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{int}]{a }\end{DoxyParamCaption})}
+
+
+
+Divide the coordinates of a point by a scalar. 
+
+This function divides both the x and y coordinates of the point by the scalar {\ttfamily a}. It ensures that {\ttfamily a} is not zero to avoid division by zero errors.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to the point whose coordinates are to be divided. \\
+\hline
+{\em a} & The scalar value to divide the coordinates by. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{Point_8h_aecbdd417e7c9659490632f2f12e2a01d}\label{Point_8h_aecbdd417e7c9659490632f2f12e2a01d} 
+\index{Point.h@{Point.h}!free\_point@{free\_point}}
+\index{free\_point@{free\_point}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{free\_point()}{free\_point()}}
+{\footnotesize\ttfamily void free\+\_\+point (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})}
+
+
+
+Free a point. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to the point to be freed. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{Point_8h_a15c30f5b68804e4e43b5c241eb0da066}\label{Point_8h_a15c30f5b68804e4e43b5c241eb0da066} 
+\index{Point.h@{Point.h}!get\_X\_point@{get\_X\_point}}
+\index{get\_X\_point@{get\_X\_point}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{get\_X\_point()}{get\_X\_point()}}
+{\footnotesize\ttfamily int get\+\_\+\+X\+\_\+point (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})}
+
+
+
+Gets the X coordinate of a point. 
+
+This function returns the x-\/coordinate of the given point. If the point is NULL, a warning is printed and a predefined error value (999) is returned.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to the point from which the X coordinate is retrieved. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The X coordinate of the point, or 999 if the point is NULL. 
+\end{DoxyReturn}
+\Hypertarget{Point_8h_a1b24a61301f78fc49812529bdc8195cd}\label{Point_8h_a1b24a61301f78fc49812529bdc8195cd} 
+\index{Point.h@{Point.h}!get\_Y\_point@{get\_Y\_point}}
+\index{get\_Y\_point@{get\_Y\_point}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{get\_Y\_point()}{get\_Y\_point()}}
+{\footnotesize\ttfamily int get\+\_\+\+Y\+\_\+point (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})}
+
+
+
+Gets the Y coordinate of a point. 
+
+This function returns the y-\/coordinate of the given point. If the point is NULL, a warning is printed and a predefined error value (999) is returned.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to the point from which the Y coordinate is retrieved. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The Y coordinate of the point, or 999 if the point is NULL. 
+\end{DoxyReturn}
+\Hypertarget{Point_8h_afb022e94648244ab7737d4de4e62f617}\label{Point_8h_afb022e94648244ab7737d4de4e62f617} 
+\index{Point.h@{Point.h}!init\_point@{init\_point}}
+\index{init\_point@{init\_point}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{init\_point()}{init\_point()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*} init\+\_\+point (\begin{DoxyParamCaption}\item[{int}]{x,  }\item[{int}]{y }\end{DoxyParamCaption})}
+
+
+
+Create a pointer to a point with coordinates (x, y). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x-\/coordinate of the point. \\
+\hline
+{\em y} & The y-\/coordinate of the point. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to a point with coordinates (x, y), or NULL if allocation fails. 
+\end{DoxyReturn}
+\Hypertarget{Point_8h_a0b93213a0ca3a5d26ebd438f9a2f69d9}\label{Point_8h_a0b93213a0ca3a5d26ebd438f9a2f69d9} 
+\index{Point.h@{Point.h}!init\_point\_at\_origin@{init\_point\_at\_origin}}
+\index{init\_point\_at\_origin@{init\_point\_at\_origin}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{init\_point\_at\_origin()}{init\_point\_at\_origin()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*} init\+\_\+point\+\_\+at\+\_\+origin (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Create a pointer to a point with coordinates (0, 0). 
+
+\begin{DoxyReturn}{Returns}
+Pointer to a point with coordinates (0, 0), or NULL if allocation fails. 
+\end{DoxyReturn}
+\Hypertarget{Point_8h_a21e271583dfd5b16652447ad87ee75ab}\label{Point_8h_a21e271583dfd5b16652447ad87ee75ab} 
+\index{Point.h@{Point.h}!scale\_point@{scale\_point}}
+\index{scale\_point@{scale\_point}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{scale\_point()}{scale\_point()}}
+{\footnotesize\ttfamily void scale\+\_\+point (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{int}]{a }\end{DoxyParamCaption})}
+
+
+
+Multiply the coordinates of a point by a scalar. 
+
+This function multiplies both the x and y coordinates of the point by the scalar {\ttfamily a}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to the point to be scaled. \\
+\hline
+{\em a} & The scalar value to multiply the coordinates by. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{Point_8h_aa474f0d97913d38a67ee46ad394e1f03}\label{Point_8h_aa474f0d97913d38a67ee46ad394e1f03} 
+\index{Point.h@{Point.h}!set\_point@{set\_point}}
+\index{set\_point@{set\_point}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{set\_point()}{set\_point()}}
+{\footnotesize\ttfamily void set\+\_\+point (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{int}]{x,  }\item[{int}]{y }\end{DoxyParamCaption})}
+
+
+
+Modify the coordinates of a point. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to the point to be modified. \\
+\hline
+{\em x} & The new x-\/coordinate. \\
+\hline
+{\em y} & The new y-\/coordinate. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{Point_8h_a44088ff71077bf7101c14c451fcd107c}\label{Point_8h_a44088ff71077bf7101c14c451fcd107c} 
+\index{Point.h@{Point.h}!translate\_x@{translate\_x}}
+\index{translate\_x@{translate\_x}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{translate\_x()}{translate\_x()}}
+{\footnotesize\ttfamily void translate\+\_\+x (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{int}]{x }\end{DoxyParamCaption})}
+
+
+
+Translate a point along the x-\/axis. 
+
+This function adds the value {\ttfamily x} to the current x-\/coordinate of the point.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to the point to be translated. \\
+\hline
+{\em x} & The translation value for the x-\/coordinate. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{Point_8h_a35cf27080485b4f588a320d396ad2c39}\label{Point_8h_a35cf27080485b4f588a320d396ad2c39} 
+\index{Point.h@{Point.h}!translate\_y@{translate\_y}}
+\index{translate\_y@{translate\_y}!Point.h@{Point.h}}
+\doxysubsubsection{\texorpdfstring{translate\_y()}{translate\_y()}}
+{\footnotesize\ttfamily void translate\+\_\+y (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPoint}{Point}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{int}]{y }\end{DoxyParamCaption})}
+
+
+
+Translate a point along the y-\/axis. 
+
+This function adds the value {\ttfamily y} to the current y-\/coordinate of the point.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to the point to be translated. \\
+\hline
+{\em y} & The translation value for the y-\/coordinate. \\
+\hline
+\end{DoxyParams}
