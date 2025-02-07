@@ -8,6 +8,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#define ERROR_INT 999
+
 
 /**
  * @brief Create a pointer to a point with coordinates (0, 0).
@@ -71,7 +73,7 @@ void display_point(const Point *p) {
 int get_X_point(Point *p) {
     if (p == NULL) {
         printf("get_X_point - null point\n");
-        return 999;  // Error value
+        return ERROR_INT;  // Error value
     }
     return p->x;
 }
@@ -88,9 +90,41 @@ int get_X_point(Point *p) {
 int get_Y_point(Point *p) {
     if (p == NULL) {
         printf("get_Y_point - null point\n");
-        return 999;  // Error value
+        return ERROR_INT;  // Error value
     }
     return p->y;
+}
+
+/**
+ * Calculate the horizontal distance (only along x-axis) between two points.
+ *
+ * @param p1 Pointer to the first point.
+ * @param p2 Pointer to the second point.
+ * @return The horizontal distance between the two points, or ERROR_INT if either point is NULL.
+ */
+int distance_X_two_points(Point *p1, Point *p2) {
+    if (p1 == NULL || p2 == NULL) {
+        printf("distance_X_two_points - at least one of points is null\n");
+        return ERROR_INT;
+    }
+
+    return abs(p2->x - p1->x);  // Only the x-axis distance
+}
+
+/**
+ * Calculate the vertical distance (only along y-axis) between two points.
+ *
+ * @param p1 Pointer to the first point.
+ * @param p2 Pointer to the second point.
+ * @return The vertical distance between the two points, or ERROR_INT if either point is NULL.
+ */
+int distance_Y_two_points(Point *p1, Point *p2) {
+    if (p1 == NULL || p2 == NULL) {
+        printf("distance_Y_two_points - at least one of points is null\n");
+        return ERROR_INT;
+    }
+
+    return abs(p2->y - p1->y);  // Only the x-axis distance
 }
 
 

@@ -13,8 +13,15 @@
 #include <stdlib.h>
 #include <SFML/Graphics.h>
 #include "Point.h"
+<<<<<<< HEAD
 #include <SFML/System.h>
 #include "display.h"
+=======
+#include "Hitbox.h"
+#include <SFML/System.h>
+#include "display.h"
+
+>>>>>>> refs/remotes/origin/dev
 
 /**
  * Main (launch our game).

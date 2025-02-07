@@ -7,14 +7,14 @@
 #ifndef CHARACTER_H_
 #define CHARACTER_H_
 
-#include <string>
-#include <iostream>
+#include <string.h>
+#include <iostream.h>
 
 #include "Point.h"
 #include "Hitbox.h"
 #include "Animation.h"
 
-// A few macross
+// A few macros
 #define MIN_SPEED speedx[0]
 #define SPEED speedx[1]
 #define MAX_SPEED speedx[2]
