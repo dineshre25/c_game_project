@@ -7,13 +7,11 @@ LDFLAGS= -L/usr/local/lib
 LIB= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system
 SAFEFILE= 
 SAFEDOS=
-<<<<<<< HEAD
 DOCDOS= doc .idea
-=======
-DOCDOS= doc
+
 # Are declared as PHONY
 .PHONY: all clean clean_s clean_doc
->>>>>>> refs/remotes/origin/dev
+#refs/remotes/origin/dev
 
 
 # Activates Debug
