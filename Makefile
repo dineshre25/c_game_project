@@ -7,9 +7,9 @@ LDFLAGS= -L/usr/local/lib
 LIB= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system
 SAFEFILE= 
 SAFEDOS=
-DOCDOS= doc .idea
+DOCDOS= doc
 
-# Are declared as PHONY
+# Are declared as PHONY the following:
 .PHONY: all clean clean_s clean_doc
 #refs/remotes/origin/dev
 
@@ -30,12 +30,12 @@ endif
 
 all: main
 
-#Linking
-main: main.o display.o Point.o
+# Linking
+main: core/main.o view/display.o core/Point.o
 	$(CC) $(LDFLAGS) $^ $(LIB) -o $@
 
 
-#Compilation
+# Compilation
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@ 
 

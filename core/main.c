@@ -12,10 +12,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <SFML/Graphics.h>
-#include "Point.h"
 #include <SFML/System.h>
-#include "display.h"
+
+#include "Point.h"
 #include "Hitbox.h"
+#include "../view/display.h"
 
 /**
  * Main (launch our game).
@@ -29,7 +30,7 @@ int main() {
   }
 
   //Init pour image
-  sfTexture *tex=create_Texture("persotest.png");
+  sfTexture *tex=create_Texture("./resources/others/persotest.png");
   if (tex==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
     destroy_Window(fenetre);
     return 1;
@@ -47,7 +48,7 @@ int main() {
   set_Position_Sprite(spt,(sfVector2f){600,350});
 
   //Init background
-  sfTexture *texbg=create_Texture("backg.png");
+  sfTexture *texbg=create_Texture("./resources/others/backg.png");
   if (texbg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
     destroy_Window(fenetre);
     return 1;
