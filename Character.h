@@ -24,7 +24,7 @@
 
 /**
 * struct Character
-* @brief:
+* @brief
 * Represents a character in our game
 */
 struct Character {

@@ -2,19 +2,16 @@
  * Character.c
  */
  
-
-
 #include "Character.h"
 
 
-Character* copyCharacter(const Character* pcharacter);
-void freeCharacter(Character* pcharacter);
 
 /**
+ * @brief
  * Constructor to a new Character
  * @param[in] : no arguments
  * @return :
-*/
+ */
 Character* newCharacter() {
 	Character* newCharacter = malloc(sizeof(Character));
 	
@@ -33,9 +30,10 @@ Character* newCharacter() {
 
 
 /**
-* Constructor to a new Character
-* @param[in] : \coords : Point
-*/
+ * @brief
+ * Constructor to a new Character
+ * @param[in] : \coords : Point
+ */
 Character* newCharacter(const Point& coords) {
 	Character* newCharacter = malloc(sizeof(Character));
 	
@@ -54,9 +52,9 @@ Character* newCharacter(const Point& coords) {
 
 
 /**
-* Constructor to a new Character
-* @param[in] : Point coords, float speed_max, Hitbox* phit_box
-*/
+ * Constructor to a new Character
+ * @param[in] : Point coords, float speed_max, Hitbox* phit_box
+ */
 /*Character* newCharacter(Point coords, float speed_max, Hitbox* phit_box) {
     Character* newChar = malloc(sizeof(Character));
     Character* newChar = malloc(sizeof(Hitbox));
@@ -64,9 +62,9 @@ Character* newCharacter(const Point& coords) {
 
 
 /**
-* Constructor to a new Character
-* @param[in] : no arguments
-*/
+ * Constructor to a new Character
+ * @param[in] : no arguments
+ */
 Character* copyCharacter(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		Character* newCharacter = malloc(sizeof(Character));
@@ -89,9 +87,9 @@ Character* copyCharacter(Character* pcharacter) {
 }
 
 /**
-* Free memory to a new Character
-* @param[in] : pcharacter: the character to be freed
-*/
+ * Free memory to a new Character
+ * @param[in] : pcharacter: the character to be freed
+ */
 void freeCharacter(Character* pcharacter) {
     free(pcharacter->pcoords);
     free(pcharacter->phit_box);
@@ -228,7 +226,7 @@ void setMaxSpeed(Character* pcharacter, unsigned int max_speed) {
 // Methods
 /**
  * Substract 1 life
-*/
+ */
 void loseLife(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 	pcharacter->LIFE--;
@@ -260,9 +258,9 @@ int isDead(Character* pcharacter) {
 
 
 /**
-* @brief Renders the character to a position in the window.
-* @param[in] : Point \p position to be rendered
-*/
+ * @brief Renders the character to a position in the window.
+ * @param[in] : Point \p position to be rendered
+ */
 void renderCharacter(Window* pwindow, Renderer* prenderer, Point position) {
     //Character* character = (Character*)pcharacter->pcoords;
 }
