@@ -1,9 +1,6 @@
 # Game Project
 
-This project is a game ()
-Some 
-additional 
-lines...
+This project is a game.
 
 
 
@@ -17,18 +14,18 @@ Get the latest stable version with:
 ```bash
 git clone https://gitlab.insa-rennes.fr/enaigre/game_project.git
 ```
-Move to the subfolder.
+Then move to the subfolder game_project.
 ```bash
 cd ./game_project/
 ```
 
 ### Building & compiling
 
-To build and run this project type:
+To build and run this project do:
 ```bash
 make
 ```
-Followed with:
+Followed by:
 ```bash
 ./main
 ```
@@ -39,11 +36,12 @@ Followed with:
 ## Contributing
 
 This section is written at destination of developpers.
-We recommend you to work on a seperate branch you'll create after cloning the dev branch.
+We recommend you to work on a feature on a seperate branch 
+you'll create after cloning the dev branch.
 
-### Cloning repo
+### Cloning the repository
 
-To clone the dev branch you might want to use:
+To clone the dev branch you might want to do:
 ```bash
 git clone -b dev https://gitlab.insa-rennes.fr/enaigre/game_project.git
 ```
@@ -67,7 +65,7 @@ Followed with:
 
 For developpers, to clean the folder (from executables only) you can run
 ```bash
-make clean_ex
+make clean
 ```
 
 To clean the folder from .o, .d and .~ files, run :
@@ -98,6 +96,8 @@ git push -u origin <branch-name>
 Before doing so don't forget to clean the project and empty the doc folder.
 
 
-## Authors
+### Authors
 
- by Dinesh, Eliott P., Julien, Eliott N.
+Dinesh, Eliott P., Julien, Eliott N.
+
+@free license (for now)
