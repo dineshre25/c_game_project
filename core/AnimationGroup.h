@@ -26,18 +26,18 @@ typedef struct{
 
 
 // Constructors/Destructors
-AnimationGroup* newAnimationGroup();
-//AnimationGroup* newAnimationGroup(char* filename, char data[][2]);
-AnimationGroup* newAnimationGroup(char* filename, char* data[]);			//data are grouped by pair 
-void freeAnimationGroup(AnimationGroup* panimation_group);
+AnimationGroup* new_animation_group();
+//AnimationGroup* new_animation_group(char* filename, char data[][2]);
+AnimationGroup* new_animation_group(char* filename, char* data[]);			//data are grouped by pair 
+void free_animation_group(AnimationGroup* panimation_group);
 
 //Getters/Setters
-char* getFilename(AnimationGroup* panimation_group);
-void setFilename(AnimationGroup* panimation_group, char* filename);
+char* get_filename(AnimationGroup* panimation_group);
+void set_filename(AnimationGroup* panimation_group, char* filename);
 
 // Methods
 void next(AnimationGroup* panimation_group);
 void previous(AnimationGroup* panimation_group);
 
 
-#endif /*AnimationGroup*/
+#endif /* AnimationGroup */

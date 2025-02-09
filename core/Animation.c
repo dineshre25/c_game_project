@@ -1,4 +1,6 @@
-
+/*
+ * Animation.c
+ */
 
 
 #include "Animation.h"
@@ -10,7 +12,7 @@
  * Creates a new instance of Animation with 
  * default arguments
  */
-Animation* newAnimation(){
+Animation* new_animation(){
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));
 	filename="";
 	id=0;
@@ -24,7 +26,7 @@ Animation* newAnimation(){
  * Creates a new instance of Animation by passing
  * the nb of sprites and duration of the animation
  */
-Animation* newAnimation(char* filename, float data[2]){		// Pass the nb of sprites and duration of the animation
+Animation* new_animation(char* filename, float data[2]){		// Pass the nb of sprites and duration of the animation
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));
 	panimation->filename=filename;
 	id=0;
@@ -36,50 +38,50 @@ Animation* newAnimation(char* filename, float data[2]){		// Pass the nb of sprit
 /**
  * l
  */
-void freeAnimation(Animation* panimation){
+void free_animation(Animation* panimation){
 	free(panimation);
 }
 
 /**
  * Creates a copy from another Animation
  */
-Animation* copyAnimation(Animation* panimation){
+Animation* copy_animation(Animation* panimation){
 	return newAnimation(panimation->filename, {panimation->nb_sprites, panimation->duration});
 }
 
 
 //Getters/Setters
-char* getFilename(Animation* panimation){
+char* get_filename(Animation* panimation){
 	return panimation->filename;
 }
 
-void setFilename(Animation* panimation, char* filename){
+void set_filename(Animation* panimation, char* filename){
 	panimation->filename=filename;
 }
 
-unsigned char getId(Animation* panimation){
+unsigned char get_id(Animation* panimation){
 	return panimation->id;
 }
 
-void setId(Animation* panimation, unsigned char id){
+void set_id(Animation* panimation, unsigned char id){
 	if (id<nb_sprites){
 		panimation->id=id;
 	}
 }
 
-unsigned char getNbSprites(Animation* panimation){
+unsigned char get_nb_sprites(Animation* panimation){
 	return panimation->nb_sprites;
 }
 
-void setNbSprites(Animation* panimation, unsigned char nb_sprites){
+void set_nb_sprites(Animation* panimation, unsigned char nb_sprites){
 	panimation->nb_sprites=nb_sprites;
 }
 
-float getDuration(Animation* panimation){
+float get_duration(Animation* panimation){
 	return panimation->duration;
 }
 
-void setDuration(Animation* panimation, float duration){
+void set_duration(Animation* panimation, float duration){
 	panimation->duration=duration;
 }
 

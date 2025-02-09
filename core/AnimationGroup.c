@@ -1,34 +1,36 @@
-
+/*
+ * AnimationGroup.c
+ */
 
 #include "AnimationGroup.h"
 
 
 // Constructors/Destructors
-AnimationGroup* newAnimationGroup(){
+AnimationGroup* new_animation_group(){
 	AnimationGroup* panimation_group=(AnimationGroup*)malloc(sizeof(AnimationGroup));
 	panimation_group->filename="";
 	panimation_group->sz_panimations=0;
 	return panimation_group;
 }
 
-AnimationGroup* newAnimationGroup(char* filename, char* data[]){			//data are grouped by pair 
+AnimationGroup* new_animation_group(char* filename, char* data[]){			//data are grouped by pair 
 	AnimationGroup* panimation_group=(AnimationGroup*)malloc(sizeof(AnimationGroup));
 	panimation_group->filename=filename;
 	panimation_group->sz_panimations=0;
 	return panimation_group;
 }
 
-void freeAnimationGroup(AnimationGroup* panimation_group){
+void free_animation_group(AnimationGroup* panimation_group){
 	free(panimation_group);
 }
 
 
 //Getters/Setters
-char* getFilename(AnimationGroup* panimation_group){
+char* get_filename(AnimationGroup* panimation_group){
 	return panimation_group->filename;
 }
 
-void setFilename(AnimationGroup* panimation_group, char* filename){
+void set_filename(AnimationGroup* panimation_group, char* filename){
 	panimation_group->filename=filename;
 }
 

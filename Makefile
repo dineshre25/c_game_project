@@ -1,9 +1,11 @@
 
-# Makefile
+############
+# Makefile #
+############
 
 CC= gcc
 CFLAGS= -Wall -Wextra -MMD
-LDFLAGS= -L/usr/local/lib
+LDFLAGS= #-L/usr/local/lib
 LIB= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system
 SAFEFILE= 
 SAFEDOS=
@@ -43,8 +45,8 @@ main: core/main.o view/display.o core/Point.o
 
 # Cleaning options
 clean:
-	$(RM) -f *.o *.d *.~ main
-	$(RM) -r $(DOCDOS)
+	$(RM) -f *.o *.d *.~ main -r $(DOCDOS)
+#	$(RM) -r $(DOCDOS)
 	
 clean_s:
 	mkdir -p $(SAFEDOS)

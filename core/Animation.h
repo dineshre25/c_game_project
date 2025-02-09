@@ -25,23 +25,23 @@ typedef struct{
 
 
 // Constructors/Destructors
-Animation* newAnimation();
-Animation* newAnimation(char* filename, float data[2]={0,1});		// Creates a new Animation given the nb of sprites and duration of the animation
-void freeAnimation(Animation* panimation);
-Animation* copyAnimation(Animation* panimation);
+Animation* new_animation();
+Animation* new_animation(char* filename, float data[2]={0,1});		// Creates a new Animation given the nb of sprites and duration of the animation
+void free_animation(Animation* panimation);
+Animation* copy_animation(Animation* panimation);
 
 //Getters/Setters
-char* getFilename(Animation* panimation);
-void setFilename(Animation* panimation, char* filename);
-unsigned char getId(Animation* panimation);
-void setId(Animation* panimation, unsigned char id);
-unsigned char getNbSprites(Animation* panimation);
-void setNbSprites(Animation* panimation, unsigned char nb_sprites);
-float getDuration(Animation* panimation);
-void setDuration(Animation* panimation, float duration);
+char* get_filename(Animation* panimation);
+void set_filename(Animation* panimation, char* filename);
+unsigned char get_id(Animation* panimation);
+void set_id(Animation* panimation, unsigned char id);
+unsigned char get_nb_sprites(Animation* panimation);
+void set_nb_sprites(Animation* panimation, unsigned char nb_sprites);
+float get_duration(Animation* panimation);
+void set_duration(Animation* panimation, float duration);
 
 // Methods
 void next(Animation* panimation);
 void previous(Animation* panimation);
 
-#endif		/*Animation.h*/
+#endif /* Animation.h */
