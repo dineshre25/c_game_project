@@ -37,6 +37,11 @@ char * get_image_path(Block *b){
   return NULL ;
 }
 
+Hitbox * generate_hitbox(Block *b){
+  Hitbox *h= init_square_hitbox(b->p,BLOCK_SIZE);
+  return h;
+}
+
 
 
 

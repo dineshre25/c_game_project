@@ -29,7 +29,7 @@ typedef struct {
 }Map;
 
 
-void init_map(Map * m, int l, int w)
+Map* init_map(int l, int w, char *image);
 
 
 

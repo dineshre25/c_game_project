@@ -8,6 +8,7 @@
 #include "Point.h"
 #include "Animation.h"
 #include "Game_info.h"
+#include "Hitbox.h"
 
 #define BLOCK_SIZE 4
 
@@ -22,6 +23,7 @@ typedef struct{
   Block_type blocktype;
   Point *p;
   Animation * anim;
+  Hitbox *h;
 }Block;
 
 
