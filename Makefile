@@ -3,17 +3,15 @@
 # Makefile #
 ############
 
-CC= gcc
-CFLAGS= -Wall -Wextra -MMD
-LDFLAGS= #-L/usr/local/lib
-LIB= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system
-SAFEFILE= 
-SAFEDOS=
-DOCDOS= doc
+CC			= gcc
+CFLAGS		= -Wall -Wextra -MMD
+LDFLAGS		= #-L/usr/local/lib
+LIB			= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system
+DOCREP		= doc
+BLDREP		= build
 
 # Are declared as PHONY the following:
-.PHONY: all clean clean_s clean_doc
-#refs/remotes/origin/dev
+.PHONY: all clean
 
 
 # Activates Debug
@@ -26,7 +24,7 @@ endif
 # Activates Testing
 TEST=no
 ifeq ($(TEST),yes)
-all: UTest_counter run_test
+all: main_test run_test
 endif
 
 
@@ -37,6 +35,15 @@ main: core/main.o view/display.o core/Point.o
 	$(CC) $(LDFLAGS) $^ $(LIB) -o $@
 
 
+
+# Linking test
+main_test: test/Point.test.o
+	$(CC) $(LDFLAGS) $^ $(LIB) -o $@
+
+run_test:
+	./tests
+
+
 # Compilation
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@ 
@@ -45,15 +52,7 @@ main: core/main.o view/display.o core/Point.o
 
 # Cleaning options
 clean:
-	$(RM) -f *.o *.d *.~ main -r $(DOCDOS)
+	$(RM) -f *.o *.d *.~ main -r ./$(DOCREP)
 #	$(RM) -r $(DOCDOS)
 	
-clean_s:
-	mkdir -p $(SAFEDOS)
-	mv $(SAFEFILE) ./$(SAFEDOS)
-	$(RM) -f *.o *.d *.~ main
-	$(RM) -r $(DOCDOS)
-	mv $(SAFEDOS)/* ./
-	$(RM) -r $(SAFEDOS)
-
 include $(wildcard .d) 
