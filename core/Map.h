@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <stdin.h>
 #include "Point.h"
+#include "Block.h"
 
 #define BLOCK_SIZE 5
 
@@ -24,6 +25,7 @@ typedef struct {
   char *background_image;
   int width; //in block unity  ??
   int length; //in block unity ??
+  Block ** blocks;
 }Map;
 
 

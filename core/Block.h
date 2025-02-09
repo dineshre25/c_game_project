@@ -9,6 +9,7 @@
 #include "Animation.h"
 #include "Game_info.h"
 
+#define BLOCK_SIZE 4
 
 /**
 * struct Block

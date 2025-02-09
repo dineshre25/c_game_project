@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include "Block.h"
 
+
+
 Block * init_block(Block_type bt){
   Block *b= (Block*) malloc(sizeof(Block));
   if (b==NULL){

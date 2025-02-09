@@ -7,23 +7,25 @@
 
 // Définition de la structure Point
 typedef struct {
-    int x;  // Coordonnée x du point
-    int y;  // Coordonnée y du point
+    float x;  // Coordonnée x du point
+    float y;  // Coordonnée y du point
 } Point;
 
 Point *init_point_at_origin();
 
-Point *init_point(int x, int y);
+Point *init_point(float x, float y);
 
 void display_point(const Point *p);
 
-int get_X_point(Point *p);
+float get_X_point(Point *p);
 
-int get_Y_point(Point *p);
+float get_Y_point(Point *p);
 
-int distance_X_two_points(Point * p1, Point * p2);
+float distance_X_two_points(Point * p1, Point * p2);
 
-int distance_Y_two_points(Point * p1, Point * p2);
+float distance_Y_two_points(Point * p1, Point * p2);
+
+float distance_btw_two_points(Point *p1, Point *p2);
 
 void set_point(Point *p, int x, int y);
 
