@@ -31,7 +31,7 @@ endif
 all: main
 
 # Linking
-main: core/main.o view/display.o core/Point.o
+main: core/main.o view/display.o core/Point.o core/Animation.o
 	$(CC) $(LDFLAGS) $^ $(LIB) -o $@
 
 

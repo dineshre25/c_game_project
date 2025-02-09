@@ -18,6 +18,8 @@ Animation* new_animation(){
 	id=0;
 	nb_sprites=0;
 	duration=1;
+	w=64;
+	h=64;
 	return panimation;
 }
 
@@ -26,12 +28,14 @@ Animation* new_animation(){
  * Creates a new instance of Animation by passing
  * the nb of sprites and duration of the animation
  */
-Animation* new_animation(char* filename, float data[2]){		// Pass the nb of sprites and duration of the animation
+Animation* new_animation(char* filename, float data[4]){		// Pass the w, h and nb of sprites and duration of the animation
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));
 	panimation->filename=filename;
 	id=0;
-	nb_sprites=(unsigned char)data[0];
-	duration=data[1];
+	nb_sprites=(unsigned char)data[2];
+	duration=data[3];
+	w=data[0];
+	h=datat[1];
 	return panimation;
 }
 
@@ -46,7 +50,7 @@ void free_animation(Animation* panimation){
  * Creates a copy from another Animation
  */
 Animation* copy_animation(Animation* panimation){
-	return newAnimation(panimation->filename, {panimation->nb_sprites, panimation->duration});
+	return newAnimation(panimation->filename, {ppanimation->w, ppanimation->h, animation->nb_sprites, panimation->duration});
 }
 
 
@@ -83,6 +87,22 @@ float get_duration(Animation* panimation){
 
 void set_duration(Animation* panimation, float duration){
 	panimation->duration=duration;
+}
+
+unsigned short get_width(Animation* panimation){
+	return panimation->w;
+}
+
+void set_width(Animation* panimation, unsigned short width){
+	panimation->w=width;
+}
+
+unsigned short get_height(Animation* panimation){
+	return panimation->h;
+}
+
+void set_height(Animation* panimation, unsigned short height){
+	panimation->h=height;
 }
 
 
