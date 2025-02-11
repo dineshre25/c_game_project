@@ -6,15 +6,15 @@
 
 
 // Constructors/Destructors
-AnimationGroup* new_animation_group(){
+/*AnimationGroup* new_animation_group(){
 	AnimationGroup* panimation_group=(AnimationGroup*)malloc(sizeof(AnimationGroup));
 	panimation_group->filename="";
 	panimation_group->sz_panimations=0;
 	return panimation_group;
-}
+}*/
 
 /**
- * {w, h, , , offset}
+ * {w, h, start_x, , offset}
  * Exemple: {16, 16, , , 0}
  */
 AnimationGroup* new_animation_group(char* filename, float data[][5], unsigned char nb_animations){

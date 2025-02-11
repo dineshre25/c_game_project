@@ -29,8 +29,9 @@
  * @brief
  * Creates a new instance of Animation given
  * the width and heigth of a single frame, the 
- * nb of sprites and duration of the animation.
- * Ex: ={16, 16, 0, 0, 0, 1}
+ * start_x, start_y, the nb of sprites and 
+ * duration of the animation.
+ * Ex: ={16, 16, 0, 0, 0, 1} creates a 
  */
 Animation* new_animation(char* filename, float data[6]){		// Pass the w, h, start_x, start_y, nb of sprites, duration of the animation
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));

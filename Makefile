@@ -6,7 +6,7 @@
 CC			= gcc
 CFLAGS		= -Wall -Wextra -MMD
 LDFLAGS		= #-L/usr/local/lib
-LIB			= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system
+LIB			= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system -lcmocka
 DOCREP		= doc
 BLDREP		= build
 
@@ -37,11 +37,12 @@ main: core/main.o view/display.o core/Point.o core/Animation.o
 
 
 # Linking test
-main_test: test/Point.test.o test/Animation.test.o
+main_test: test/main.test.o core/Point.o core/Animation.o
 	$(CC) $(LDFLAGS) $^ $(LIB) -o $@
+#test/main.test.o test/Animation.test.o
 
 run_test:
-	./tests
+	./main_test
 
 
 # Compilation
