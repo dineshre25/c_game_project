@@ -20,7 +20,7 @@
 typedef struct{
     char* filename;								// Name of the file where to find the image.
     //Animation** panimations[MAX_NB_ANIMATIONS];
-    Animation* panimations[MAX_NB_ANIMATIONS];
+    Animation** panimations;
     unsigned char nb_animations;
     unsigned char id_active;
 }AnimationGroup;

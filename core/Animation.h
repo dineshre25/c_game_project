@@ -6,6 +6,8 @@
 #ifndef ANIMATION_H_
 #define ANIMATION_H_
 
+#include <stdlib.h>
+
 
 /**
 * struct Animation
@@ -21,12 +23,13 @@ typedef struct{
     //std::duration dt;					// Duration
     float duration;						// Duration of the animation in seconds
     unsigned int w, h;					// Width and height of one frame in pixels
+    unsigned int start_x, start_y;		// Positon of the top left corner of the first frame
 }Animation;
 
 
 // Constructors/Destructors
-Animation* new_animation();
-Animation* new_animation(char* filename, float data[2]={0,1});		// Creates a new Animation given the nb of sprites and duration of the animation
+//Animation* new_animation();
+Animation* new_animation(char* filename, float data[6]);
 void free_animation(Animation* panimation);
 Animation* copy_animation(Animation* panimation);
 
@@ -43,9 +46,14 @@ unsigned short get_width(Animation* panimation);
 void set_width(Animation* panimation, unsigned short width);
 unsigned short get_height(Animation* panimation);
 void set_height(Animation* panimation, unsigned short height);
+unsigned short get_start_x(Animation* panimation);
+void set_start_x(Animation* panimation, unsigned short start_x);
+unsigned short get_start_y(Animation* panimation);
+void set_start_y(Animation* panimation, unsigned short start_y);
 
 // Methods
 void next(Animation* panimation);
 void previous(Animation* panimation);
+void first(Animation* panimation);
 
 #endif /* Animation.h */

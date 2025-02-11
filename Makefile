@@ -22,7 +22,7 @@ endif
 
 
 # Activates Testing
-TEST=no
+TEST=yes
 ifeq ($(TEST),yes)
 all: main_test run_test
 endif
@@ -37,7 +37,7 @@ main: core/main.o view/display.o core/Point.o core/Animation.o
 
 
 # Linking test
-main_test: test/Point.test.o
+main_test: test/Point.test.o test/Animation.test.o
 	$(CC) $(LDFLAGS) $^ $(LIB) -o $@
 
 run_test:

@@ -12,30 +12,36 @@
  * Creates a new instance of Animation with 
  * default arguments
  */
-Animation* new_animation(){
+/*Animation* new_animation(){
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));
-	filename="";
-	id=0;
-	nb_sprites=0;
-	duration=1;
-	w=64;
-	h=64;
+	panimation->filename="";
+	panimation->id=0;
+	panimation->nb_sprites=0;
+	panimation->duration=1;
+	panimation->w=64;
+	panimation->h=64;
+	panimation->start_x=0;
+	panimation->start_y=0;
 	return panimation;
-}
+}*/
 
 /**
  * @brief
- * Creates a new instance of Animation by passing
- * the nb of sprites and duration of the animation
+ * Creates a new instance of Animation given
+ * the width and heigth of a single frame, the 
+ * nb of sprites and duration of the animation.
+ * Ex: ={16, 16, 0, 0, 0, 1}
  */
-Animation* new_animation(char* filename, float data[4]){		// Pass the w, h and nb of sprites and duration of the animation
+Animation* new_animation(char* filename, float data[6]){		// Pass the w, h, start_x, start_y, nb of sprites, duration of the animation
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));
 	panimation->filename=filename;
-	id=0;
-	nb_sprites=(unsigned char)data[2];
-	duration=data[3];
-	w=data[0];
-	h=datat[1];
+	panimation->id=0;
+	panimation->nb_sprites=(unsigned char)data[4];
+	panimation->duration=data[5];
+	panimation->w=data[0];
+	panimation->h=data[1];
+	panimation->start_x=data[2];
+	panimation->start_y=data[3];
 	return panimation;
 }
 
@@ -50,7 +56,8 @@ void free_animation(Animation* panimation){
  * Creates a copy from another Animation
  */
 Animation* copy_animation(Animation* panimation){
-	return newAnimation(panimation->filename, {ppanimation->w, ppanimation->h, animation->nb_sprites, panimation->duration});
+	float info[6]={panimation->w, panimation->h, panimation->start_x, panimation->start_y, panimation->nb_sprites, panimation->duration};
+	return new_animation(panimation->filename, info);
 }
 
 
@@ -68,9 +75,7 @@ unsigned char get_id(Animation* panimation){
 }
 
 void set_id(Animation* panimation, unsigned char id){
-	if (id<nb_sprites){
-		panimation->id=id;
-	}
+	panimation->id=id%panimation->nb_sprites;
 }
 
 unsigned char get_nb_sprites(Animation* panimation){
@@ -113,7 +118,7 @@ void set_height(Animation* panimation, unsigned short height){
  */
 void next(Animation* panimation){
 	if (panimation!=NULL){
-		panimation->id=(panimation->id+1)%nb_sprites;
+		panimation->id=(panimation->id+1)%panimation->nb_sprites;
 	}
 }
 
@@ -123,7 +128,27 @@ void next(Animation* panimation){
  */
 void previous(Animation* panimation){
 	if (panimation!=NULL){
-		panimation->id=(panimation->id-1)%nb_sprites;
+		panimation->id=(panimation->id-1)%panimation->nb_sprites;
 	}
 }
 
+/**
+ * @brief
+ * Reset to the first frame.
+ */
+void first(Animation* panimation){
+	if (panimation!=NULL){
+		panimation->id=0;
+	}
+}
+
+/**
+ * @brief
+ * Point p: where to be rendered.
+ * WINDOW pwindow: window to be rendered.
+ */
+/*void render_to_window(Animation* panimation, Point p, WINDOW* pwindow){
+	if (panimation!=NULL){
+		panimation->id=0;
+	}
+}*/
