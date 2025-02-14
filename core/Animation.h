@@ -42,18 +42,20 @@ unsigned char get_nb_sprites(Animation* panimation);
 void set_nb_sprites(Animation* panimation, unsigned char nb_sprites);
 float get_duration(Animation* panimation);
 void set_duration(Animation* panimation, float duration);
-unsigned short get_width(Animation* panimation);
-void set_width(Animation* panimation, unsigned short width);
-unsigned short get_height(Animation* panimation);
-void set_height(Animation* panimation, unsigned short height);
-unsigned short get_start_x(Animation* panimation);
-void set_start_x(Animation* panimation, unsigned short start_x);
-unsigned short get_start_y(Animation* panimation);
-void set_start_y(Animation* panimation, unsigned short start_y);
+unsigned int get_width(Animation* panimation);
+void set_width(Animation* panimation, unsigned int width);
+unsigned int get_height(Animation* panimation);
+void set_height(Animation* panimation, unsigned int height);
+unsigned int get_start_x(Animation* panimation);
+void set_start_x(Animation* panimation, unsigned int start_x);
+unsigned int get_start_y(Animation* panimation);
+void set_start_y(Animation* panimation, unsigned int start_y);
 
 // Methods
 void next(Animation* panimation);
 void previous(Animation* panimation);
 void first(Animation* panimation);
+
+
 
 #endif /* Animation.h */

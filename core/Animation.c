@@ -31,7 +31,7 @@
  * the width and heigth of a single frame, the 
  * start_x, start_y, the nb of sprites and 
  * duration of the animation.
- * Ex: ={16, 16, 0, 0, 0, 1} creates a 
+ * Ex: ={16, 16, 0, 0, 4, 1} creates a 
  */
 Animation* new_animation(char* filename, float data[6]){		// Pass the w, h, start_x, start_y, nb of sprites, duration of the animation
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));
@@ -95,20 +95,36 @@ void set_duration(Animation* panimation, float duration){
 	panimation->duration=duration;
 }
 
-unsigned short get_width(Animation* panimation){
+unsigned int get_width(Animation* panimation){
 	return panimation->w;
 }
 
-void set_width(Animation* panimation, unsigned short width){
+void set_width(Animation* panimation, unsigned int width){
 	panimation->w=width;
 }
 
-unsigned short get_height(Animation* panimation){
+unsigned int get_height(Animation* panimation){
 	return panimation->h;
 }
 
-void set_height(Animation* panimation, unsigned short height){
+void set_height(Animation* panimation, unsigned int height){
 	panimation->h=height;
+}
+
+unsigned int get_start_x(Animation* panimation){
+	return panimation->start_x;
+}
+
+void set_start_x(Animation* panimation, unsigned int start_x){
+	panimation->start_x=start_x;
+}
+
+unsigned int get_start_y(Animation* panimation){
+	return panimation->start_y;
+}
+
+void set_start_y(Animation* panimation, unsigned int start_y){
+	panimation->start_y=start_y;
 }
 
 

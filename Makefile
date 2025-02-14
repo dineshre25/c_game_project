@@ -15,7 +15,7 @@ BLDREP		= build
 
 
 # Activates Debug
-DEBUG=no
+DEBUG=yes
 ifeq ($(DEBUG),yes)
 CFLAGS+=-g
 endif
@@ -30,20 +30,27 @@ endif
 
 all: main
 
+
+run_test:
+	./main_test
+
+create_build_dir:
+	$(shell mkdir ./build)
+
+
+
 # Linking
 main: core/main.o view/display.o core/Point.o core/Animation.o
-	$(CC) $(LDFLAGS) $^ $(LIB) -o $@
+	$(MAKE) create_build_dir
+	$(CC) $(CFLAGS) $(addprefix build/, $^) $(LDFLAGS) $(LDLIBS) -o build/$@
 
 
 
 # Linking test
 main_test: test/main.test.o core/Point.o core/Animation.o
-	$(CC) $(LDFLAGS) $^ $(LIB) -o $@
+	$(CC) $(CFLAGS) $(addprefix build/, $^) $(LDFLAGS) $(LDLIBS) -o build/$@
+#	$(CC) $(LDFLAGS) $^ $(LIB) -o $@
 #test/main.test.o test/Animation.test.o
-
-run_test:
-	./main_test
-
 
 # Compilation
 %.o: %.c
