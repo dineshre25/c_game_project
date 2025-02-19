@@ -38,11 +38,26 @@ void display_Window(sfRenderWindow * window, sfColor color){
     sfRenderWindow_display(window);
 }
 
+/**
+* @brief Get the size of the window
+*
+* @param window Window whose the size is returned
+*
+* @return Size of the window in a sfVector2u
+*/
+sfVector2u get_sizeWindow(sfRenderWindow * window){
+  return sfRenderWindow_getSize(window);
+}
+
+/**
+* @brief Display the size of the window
+*
+* @param window Window whose the size is displayed
+*/
 void display_sizeWindow(sfRenderWindow * window){
-  sfVector2u vect = sfRenderWindow_getSize(window);
   printf("\n");
-  printf("Width of the window : %d\n", vect.x);
-  printf("Heigth of the window : %d\n", vect.y);
+  printf("Width of the window : %d\n", get_sizeWindow(window).x);
+  printf("Heigth of the window : %d\n", get_sizeWindow(window).y);
   printf("\n");
 }
 

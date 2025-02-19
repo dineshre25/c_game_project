@@ -9,6 +9,7 @@
 
 sfRenderWindow * create_Window(char *title, int width, int height);
 void display_Window(sfRenderWindow * window, sfColor color);
+sfVector2u get_sizeWindow(sfRenderWindow * window);
 void display_sizeWindow(sfRenderWindow * window);
 void destroy_Window(sfRenderWindow *window);
 
