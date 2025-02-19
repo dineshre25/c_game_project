@@ -93,7 +93,7 @@ sfTexture *create_Texture(char *name){
 *
 * @return Size of the texture in a sfVector2u
 */
-sfVector2u get_sizeTexture(sfTexture * texture){
+sfVector2u get_sizeTexture(const sfTexture * texture){
   return sfTexture_getSize(texture);
 }
 
@@ -161,7 +161,6 @@ void display_Sprite(const sfSprite *sprite, sfRenderWindow *window, sfColor colo
 * @param color Color of background
 */
 void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWindow *window, sfColor color){
-    set_SpriteFullscreen(window,sprite);
     sfRenderWindow_clear(window, color);
     sfRenderWindow_drawSprite(window,sprite,NULL);
     sfRenderWindow_drawSprite(window,sprite2,NULL);
@@ -196,7 +195,7 @@ void destroy_Sprite(sfSprite *sprite){
 *
 * @return Size of the sprite in a sfVector2u
 */
-sfVector2u get_sizeSprite(sfSprite * sprite){
+sfVector2u get_sizeSprite(const sfSprite * sprite){
   return get_sizeTexture(sfSprite_getTexture(sprite));
 }
 

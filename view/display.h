@@ -14,7 +14,7 @@ void display_sizeWindow(sfRenderWindow * window);
 void destroy_Window(sfRenderWindow *window);
 
 sfTexture *create_Texture(char *name);
-sfVector2u get_sizeTexture(sfTexture * texture);
+sfVector2u get_sizeTexture(const sfTexture * texture);
 void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite);
 void destroy_Texture(sfTexture *texture);
 
@@ -24,7 +24,7 @@ void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWin
 void display_sizeSprite(sfSprite * sprite);
 void destroy_Sprite(sfSprite *sprite);
 
-sfVector2u get_sizeSprite(sfSprite * sprite);
+sfVector2u get_sizeSprite(const sfSprite * sprite);
 void set_Position_Sprite(sfSprite *sprite, sfVector2f vector); // remove vector by point of Eliott
 void move_Position_Sprite(sfSprite *sprite, sfVector2f vector);// remove vector by point of Eliott
 sfVector2f get_Position_Sprite(const sfSprite *sprite); // remove vector by point of Eliott
