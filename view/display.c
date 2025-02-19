@@ -87,6 +87,33 @@ sfTexture *create_Texture(char *name){
 }
 
 /**
+* @brief Get the size of the texture
+*
+* @param texture Texture whose the size is returned
+*
+* @return Size of the texture in a sfVector2u
+*/
+sfVector2u get_sizeTexture(sfTexture * texture){
+  return sfTexture_getSize(texture);
+}
+
+/**
+* @brief Set the size of the sprite in fullscreen
+*
+* @param window Window whose the size is token like references
+* @param sprite Sprite whose the size is set in fullscreen
+*/
+void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite){
+  float sizeWindowX = get_sizeWindow(window).x;
+  float sizeWindowY= get_sizeWindow(window).y;
+  
+  float coeffX = sizeWindowX/get_sizeSprite(sprite).x;
+  float coeffY = sizeWindowY/get_sizeSprite(sprite).y;
+  
+  sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+}
+
+/**
 * @brief Free the allocated memory of the texture
 *
 * @param texture Texture with an allocated memory
@@ -134,10 +161,23 @@ void display_Sprite(const sfSprite *sprite, sfRenderWindow *window, sfColor colo
 * @param color Color of background
 */
 void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWindow *window, sfColor color){
+    set_SpriteFullscreen(window,sprite);
     sfRenderWindow_clear(window, color);
     sfRenderWindow_drawSprite(window,sprite,NULL);
     sfRenderWindow_drawSprite(window,sprite2,NULL);
     sfRenderWindow_display(window);
+}
+
+/**
+* @brief Display the size of the sprite
+*
+* @param sprite Sprite whose the size is displayed
+*/
+void display_sizeSprite(sfSprite * sprite){
+  printf("\n");
+  printf("Width of the sprite : %d\n", get_sizeSprite(sprite).x);
+  printf("Heigth of the sprite : %d\n", get_sizeSprite(sprite).y);
+  printf("\n");
 }
 
 /**
@@ -147,6 +187,17 @@ void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWin
 */
 void destroy_Sprite(sfSprite *sprite){
   sfSprite_destroy(sprite);
+}
+
+/**
+* @brief Get the size of the sprite
+*
+* @param sprite Sprite whose the size is returned
+*
+* @return Size of the sprite in a sfVector2u
+*/
+sfVector2u get_sizeSprite(sfSprite * sprite){
+  return get_sizeTexture(sfSprite_getTexture(sprite));
 }
 
 /**

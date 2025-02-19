@@ -29,7 +29,6 @@ int main() {
   if (fenetre==NULL) {
     return 1;
   }
-  display_sizeWindow(fenetre);
 
   //Init pour image
   sfTexture *tex=create_Texture("./resources/others/persotest.png");
@@ -55,14 +54,17 @@ int main() {
     destroy_Window(fenetre);
     return 1;
   }
+  
   sfSprite *sptbg=create_Sprite(texbg);
   if (sptbg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
     destroy_Texture(tex);
     destroy_Window(fenetre);
     return 1;
   }
-  set_Position_Sprite(sptbg,(sfVector2f){100,80});
-  sfSprite_setScale(sptbg,(sfVector2f){1,1});
+  
+  //Set background in Fullscreen
+  set_SpriteFullscreen(fenetre,sptbg);
+  
 
 
   //Init other images
@@ -70,7 +72,6 @@ int main() {
   sfIntRect *rectUp1=create_IntRectangle((sfVector2f){325,60},53,55);
   sfIntRect *rectUp2=create_IntRectangle((sfVector2f){325,0},53,60);
   sfIntRect *rectDown=create_IntRectangle((sfVector2f){53,115},48,68);
-
 
     
   //Affichage fenetre
