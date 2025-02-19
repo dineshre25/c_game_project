@@ -108,7 +108,7 @@ void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite){
   float sizeWindowY= get_sizeWindow(window).y;
   
   float coeffX = sizeWindowX/get_sizeSprite(sprite).x;
-  float coeffY = sizeWindowY/get_sizeSprite(sprite).y;
+  float coeffY = sizeWindowY/get_sizeSprite(sprite).y;    //En attente de résolution problème de début d'affichage
   
   sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
 }

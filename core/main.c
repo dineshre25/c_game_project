@@ -24,58 +24,112 @@
  */
 int main() {
 
-	//Init pour fenêtre
+  //Init pour fenêtre
   sfRenderWindow *fenetre = create_Window("V-1",1200,700);
   if (fenetre==NULL) {
     return 1;
   }
 
-  //Init pour image
-  sfTexture *tex=create_Texture("./resources/others/persotest.png");
-  if (tex==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+  //Init texture perso
+  sfTexture *texPerso=create_Texture("./resources/others/persotest.png");
+  if (texPerso==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
     destroy_Window(fenetre);
     return 1;
   }
 
-  sfSprite *spt=create_Sprite(tex);
-  if (spt==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_Texture(tex);
+  //Init sprite perso
+  sfSprite *sptPerso=create_Sprite(texPerso);
+  if (sptPerso==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+    destroy_Texture(texPerso);
     destroy_Window(fenetre);
     return 1;
   }
 
+  //Init IntRect n°1
   sfIntRect *rectRight1=create_IntRectangle((sfVector2f){159,0},53,45);
-  set_IntRectangle_To_Sprite(rectRight1,spt);
-  set_Position_Sprite(spt,(sfVector2f){600,350});
+  set_IntRectangle_To_Sprite(rectRight1,sptPerso);
+  set_Position_Sprite(sptPerso,(sfVector2f){600,350});
 
-  //Init background
+  //Init texture background
   sfTexture *texbg=create_Texture("./resources/others/backg.png");
   if (texbg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
     destroy_Window(fenetre);
     return 1;
   }
-  
+  //Init sprite background
   sfSprite *sptbg=create_Sprite(texbg);
   if (sptbg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_Texture(tex);
+    destroy_Texture(texPerso);
     destroy_Window(fenetre);
     return 1;
   }
-  
   //Set background in Fullscreen
   set_SpriteFullscreen(fenetre,sptbg);
   
+  //Init texture Menubackg
+  sfTexture *texMenubg=create_Texture("./resources/others/menubackg.png");
+  if (texMenubg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+    destroy_Texture(texPerso);
+    destroy_Sprite(sptbg);
+    destroy_Window(fenetre);
+    return 1;
+  }
+  //Init sprite Menubackg
+  sfSprite *sptMenubg=create_Sprite(texMenubg);
+  if (sptMenubg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+    destroy_Texture(texPerso);
+    destroy_Sprite(sptbg);
+    destroy_Texture(texMenubg);
+    destroy_Window(fenetre);
+    return 1;
+  }
+  //Init IntRect Menubackg
+  sfIntRect *rectMenubg=create_IntRectangle((sfVector2f){0,0},406,256);
+  set_IntRectangle_To_Sprite(rectMenubg,sptMenubg);
+  //Set sptMenubg in Fullscreen
+  set_SpriteFullscreen(fenetre,sptMenubg);
+  
+  //Init texture btnStart
+  sfTexture *texBtnStart=create_Texture("./resources/others/btnStart.png");
+  if (texBtnStart==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+    destroy_Texture(texPerso);
+    destroy_Sprite(sptbg);
+    destroy_Texture(texMenubg);
+    destroy_Sprite(sptMenubg);
+    destroy_IntRectangle(rectMenubg);
+    destroy_Window(fenetre);
+    return 1;
+  }
+  //Init sprite btnStart
+  sfSprite *sptBtnStart=create_Sprite(texBtnStart);
+  if (sptBtnStart==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+    destroy_Texture(texPerso);
+    destroy_Sprite(sptbg);
+    destroy_Texture(texMenubg);
+    destroy_Sprite(sptMenubg);
+    destroy_IntRectangle(rectMenubg);
+    destroy_Texture(texBtnStart);
+    destroy_Window(fenetre);
+    return 1;
+  }
+  //Init IntRect btnStart
+  sfIntRect *rectBtnStart=create_IntRectangle((sfVector2f){25,25},750,250);
+  set_IntRectangle_To_Sprite(rectBtnStart,sptBtnStart);
+  //Set sptBtnStart
+  sfSprite_setScale(sptBtnStart,(sfVector2f){0.3,0.3});
+  //Set position sptBtnStart
+  set_Position_Sprite(sptBtnStart, (sfVector2f){487.5,362.5});
 
 
-  //Init other images
+  //Init others IntRect
   sfIntRect *rectRight2=create_IntRectangle((sfVector2f){159,45},53,45);
   sfIntRect *rectUp1=create_IntRectangle((sfVector2f){325,60},53,55);
   sfIntRect *rectUp2=create_IntRectangle((sfVector2f){325,0},53,60);
   sfIntRect *rectDown=create_IntRectangle((sfVector2f){53,115},48,68);
 
     
-  //Affichage fenetre
-  display_Sprite2(sptbg,spt,fenetre,sfBlack);
+  //Display fenetre
+  display_Sprite2(sptMenubg,sptBtnStart,fenetre,sfBlack);
 
   if (rectRight1==NULL||rectUp1==NULL||rectDown==NULL || rectRight2==NULL||rectUp2==NULL) {
     destroy_IntRectangle(rectRight1);
@@ -83,8 +137,8 @@ int main() {
     destroy_IntRectangle(rectUp1);
     destroy_IntRectangle(rectUp2);
     destroy_IntRectangle(rectDown);
-    destroy_Texture(tex);
-    destroy_Sprite(spt);
+    destroy_Texture(texPerso);
+    destroy_Sprite(sptPerso);
     destroy_Texture(texbg);
     destroy_Sprite(sptbg);
     destroy_Window(fenetre);
@@ -100,52 +154,52 @@ int main() {
       }
 
       if(event.type==sfEvtKeyPressed && event.key.code==sfKeyUp){
-        set_IntRectangle_To_Sprite(rectUp1,spt);
-        move_Position_Sprite(spt,(sfVector2f){0,-5});
-        display_Sprite2(sptbg,spt,fenetre,sfBlack);
+        set_IntRectangle_To_Sprite(rectUp1,sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){0,-5});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
         sfSleep(sfMilliseconds(10));
-        set_IntRectangle_To_Sprite(rectUp2,spt);
-        move_Position_Sprite(spt,(sfVector2f){0,-5});
-        display_Sprite2(sptbg,spt,fenetre,sfBlack);
+        set_IntRectangle_To_Sprite(rectUp2,sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){0,-5});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
         sfSleep(sfMilliseconds(10));
       }
       if(event.key.code==sfKeyDown){
-        set_IntRectangle_To_Sprite(rectDown,spt);
-        move_Position_Sprite(spt,(sfVector2f){0,10});
-        display_Sprite2(sptbg,spt,fenetre,sfBlack);
+        set_IntRectangle_To_Sprite(rectDown,sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){0,10});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
       }
 
       if(event.key.code==sfKeyLeft){
-        set_IntRectangle_And_Sprite(rectRight2,(sfVector2f){159,45},53,45,spt);
-        reverse_Sprite(spt);
-        move_Position_Sprite(spt,(sfVector2f){-5,0});
-        display_Sprite2(sptbg,spt,fenetre,sfBlack);
+        set_IntRectangle_And_Sprite(rectRight2,(sfVector2f){159,45},53,45,sptPerso);
+        reverse_Sprite(sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){-5,0});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
         sfSleep(sfMilliseconds(10));
-        set_IntRectangle_To_Sprite(rectRight1,spt);
-        move_Position_Sprite(spt,(sfVector2f){-5,0});
-        display_Sprite2(sptbg,spt,fenetre,sfBlack);
+        set_IntRectangle_To_Sprite(rectRight1,sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){-5,0});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
         sfSleep(sfMilliseconds(10));
-        normal_Sprite(spt);
+        normal_Sprite(sptPerso);
       }
       if(event.key.code==sfKeyRight){
-        set_IntRectangle_And_Sprite(rectRight2,(sfVector2f){159,45},53,45,spt);
-        move_Position_Sprite(spt,(sfVector2f){5,0});
-        display_Sprite2(sptbg,spt,fenetre,sfBlack);
+        set_IntRectangle_And_Sprite(rectRight2,(sfVector2f){159,45},53,45,sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){5,0});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
         sfSleep(sfMilliseconds(10));
-        set_IntRectangle_To_Sprite(rectRight1,spt);
-        move_Position_Sprite(spt,(sfVector2f){5,0});
-        display_Sprite2(sptbg,spt,fenetre,sfBlack);
+        set_IntRectangle_To_Sprite(rectRight1,sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){5,0});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
         sfSleep(sfMilliseconds(10));
       }
       if(event.mouseButton.button==sfMouseLeft){
-        set_Position_Sprite(spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y});
-        display_Sprite2(sptbg,spt,fenetre,sfBlack);
+        set_Position_Sprite(sptPerso,(sfVector2f){event.mouseButton.x, event.mouseButton.y});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
       }
 
       if (event.type==sfEvtKeyReleased) {
         sfSleep(sfMilliseconds(50));
-        set_IntRectangle_To_Sprite(rectRight1,spt);
-        display_Sprite2(sptbg,spt,fenetre,sfBlack);
+        set_IntRectangle_To_Sprite(rectRight1,sptPerso);
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
       }
     }
   }
@@ -156,8 +210,10 @@ int main() {
   destroy_IntRectangle(rectUp1);
   destroy_IntRectangle(rectUp2);
   destroy_IntRectangle(rectDown);
-  destroy_Texture(tex);
-  destroy_Sprite(spt);
+  destroy_Texture(texPerso);
+  destroy_Sprite(sptPerso);
+  destroy_Texture(texMenubg);
+  destroy_Sprite(sptMenubg);
   destroy_Texture(texbg);
   destroy_Sprite(sptbg);
   destroy_Window(fenetre);
