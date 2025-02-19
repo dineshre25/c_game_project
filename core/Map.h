@@ -25,7 +25,7 @@ typedef struct {
   char *background_image;
   int width; //in block unity  ??
   int length; //in block unity ??
-  Block ** blocks;
+  Block * blocks;
 }Map;
 
 

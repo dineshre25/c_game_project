@@ -27,13 +27,13 @@ float distance_Y_two_points(Point * p1, Point * p2);
 
 float distance_btw_two_points(Point *p1, Point *p2);
 
-void set_point(Point *p, int x, int y);
+void set_point(Point *p, float x, float  y);
 
 void free_point(Point *p);
 
-void translate_x(Point *p, int x);
+void translate_x(Point *p, float x);
 
-void translate_y(Point *p, int y);
+void translate_y(Point *p, float y);
 
 void scale_point(Point *p, int a);
 
