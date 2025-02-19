@@ -10,7 +10,7 @@
 #include "Game_info.h"
 #include "Hitbox.h"
 
-#define BLOCK_SIZE 4
+
 
 /**
 * struct Block
@@ -26,6 +26,14 @@ typedef struct{
   Hitbox *h;
 }Block;
 
+Block * init_block(Block_type bt);
+void set_point_block(Block *b,Point *p);
+void set_animation_block(Block *b, Animaiton *a);
+char * get_image_path(Block *b);
+void generate_hitbox(Block *b);
+void generate_point_from_matrix(Block *b, int i, int j);
+Block generate_block(Block_type bt, int i, int j);
+void free_block(Block *b);
 
 
 #endif //BLOCK_H

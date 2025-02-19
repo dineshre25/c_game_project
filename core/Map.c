@@ -32,3 +32,31 @@ void set_map_image(Map*m,char *image){
   m->background_image =image;
 }
 
+
+void init_block_list(Map *m){
+  int i,j,h;
+  h=0;
+  for(i=0; i<m->length; i++){
+    for(j=0; j<m->width; j++){
+      if(m->map_matrix[i][j]!=0){
+        h++;
+      }
+   	}
+  }
+  m->blocks=(Block*)malloc(sizeof(Block)*h);
+}
+
+void generate_blocks(Map *m){
+  int i,j,h;
+  h=0;
+  for(i=0; i<m->length; i++){
+    for(j=0; j<m->width; j++){
+      if(m->map_matrix[i][j]!=0){
+        m->blocks[h] = generate_block(m->map_matrix[i][j],i,j);
+        h++;
+      }
+   	}
+  }
+}
+
+
