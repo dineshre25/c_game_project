@@ -1,3 +1,4 @@
+
 /*
  * main.c
  *
@@ -28,6 +29,7 @@ int main() {
   if (fenetre==NULL) {
     return 1;
   }
+  display_sizeWindow(fenetre);
 
   //Init pour image
   sfTexture *tex=create_Texture("./resources/others/persotest.png");
@@ -60,6 +62,7 @@ int main() {
     return 1;
   }
   set_Position_Sprite(sptbg,(sfVector2f){100,80});
+  sfSprite_setScale(sptbg,(sfVector2f){1,1});
 
 
   //Init other images

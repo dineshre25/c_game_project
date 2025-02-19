@@ -19,7 +19,7 @@
 sfRenderWindow * create_Window(char *title, int width, int height){
     sfRenderWindow *window = NULL;
     sfVideoMode mode = {width, height, 32};
-    window= sfRenderWindow_create(mode,title,sfResize | sfClose,NULL);
+    window= sfRenderWindow_create(mode,title,sfFullscreen | sfClose,NULL);
     if(window==NULL){
         fprintf(stderr,"Error : Could not create window\n");
         return NULL;
@@ -36,6 +36,14 @@ sfRenderWindow * create_Window(char *title, int width, int height){
 void display_Window(sfRenderWindow * window, sfColor color){
     sfRenderWindow_clear(window, color);
     sfRenderWindow_display(window);
+}
+
+void display_sizeWindow(sfRenderWindow * window){
+  sfVector2u vect = sfRenderWindow_getSize(window);
+  printf("\n");
+  printf("Width of the window : %d\n", vect.x);
+  printf("Heigth of the window : %d\n", vect.y);
+  printf("\n");
 }
 
 /**

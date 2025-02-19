@@ -22,7 +22,7 @@ endif
 
 
 # Activates Testing
-TEST=yes
+TEST=no
 ifeq ($(TEST),yes)
 all: main_test run_test
 endif
@@ -53,7 +53,7 @@ run_test:
 
 # Cleaning options
 clean:
-	$(RM) -f *.o *.d *.~ main -r ./$(DOCREP)
+	$(RM) -f *.o *.d *.~ main main_test -r ./$(DOCREP)
 #	$(RM) -r $(DOCDOS)
 	
 include $(wildcard .d) 
