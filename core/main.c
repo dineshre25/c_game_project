@@ -112,8 +112,9 @@ int main() {
     destroy_Window(fenetre);
     return 1;
   }
+  
   //Init IntRect btnStart
-  sfIntRect *rectBtnStart=create_IntRectangle((sfVector2f){25,25},750,250);
+  sfIntRect *rectBtnStart=create_IntRectangle((sfVector2f){50,53},694,209);
   set_IntRectangle_To_Sprite(rectBtnStart,sptBtnStart);
   //Set sptBtnStart
   sfSprite_setScale(sptBtnStart,(sfVector2f){0.3,0.3});
@@ -144,10 +145,10 @@ int main() {
     destroy_Window(fenetre);
     return 1;
   }
-  printf("Attention test !!!\n");
-  if(sfSprite_getTextureRect(sptbg).width==get_sizeTexture(sfSprite_getTexture(sptbg)).x && sfSprite_getTextureRect(sptbg).height==get_sizeTexture(sfSprite_getTexture(sptbg)).y){
-    printf("Test Valide\n");
-  }
+  
+  //A utiliser seulement pour définir une hitbox précise d'une image
+  //test_hitbox(fenetre,sptBtnStart);
+  
   
   //Boucle d'action Menu
   while(sfRenderWindow_isOpen(fenetre)){

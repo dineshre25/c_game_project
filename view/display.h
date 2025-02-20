@@ -33,6 +33,7 @@ int has_IntRect(sfSprite *sprite);
 sfVector2f get_Position_Sprite(const sfSprite *sprite);
 
 sfIntRect *create_IntRectangle(sfVector2f posInImage, int width, int height);
+sfVector2u get_sizeIntRect(const sfSprite *sprite);
 void set_IntRectangle(sfIntRect *rectangle, sfVector2f posInImage, int width, int height);
 void set_IntRectangle_To_Sprite(const sfIntRect *rectangle, sfSprite *sprite);
 void set_IntRectangle_And_Sprite(sfIntRect *rectangle, sfVector2f posInImage, int width, int height, sfSprite *sprite);
@@ -41,7 +42,7 @@ void destroy_IntRectangle(sfIntRect *rect);
 void reverse_Sprite(sfSprite *sprite);
 void normal_Sprite(sfSprite *sprite);
 
-
+void test_hitbox(sfRenderWindow *window, sfSprite *sprite);
 
 
 
