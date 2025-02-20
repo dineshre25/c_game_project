@@ -25,7 +25,7 @@
 int main() {
 
   //Init pour fenêtre
-  sfRenderWindow *fenetre = create_Window("V-1",1200,700);
+  sfRenderWindow *fenetre = create_Window("V-1",1200,800);
   if (fenetre==NULL) {
     return 1;
   }
@@ -64,7 +64,7 @@ int main() {
     return 1;
   }
   //Set background in Fullscreen
-  set_SpriteFullscreen(fenetre,sptbg);
+  set_SpriteFullscreen(fenetre,sptbg,NULL);
   
   //Init texture Menubackg
   sfTexture *texMenubg=create_Texture("./resources/others/menubackg.png");
@@ -87,7 +87,7 @@ int main() {
   sfIntRect *rectMenubg=create_IntRectangle((sfVector2f){0,0},406,256);
   set_IntRectangle_To_Sprite(rectMenubg,sptMenubg);
   //Set sptMenubg in Fullscreen
-  set_SpriteFullscreen(fenetre,sptMenubg);
+  set_SpriteFullscreen(fenetre,sptMenubg, rectMenubg);
   
   //Init texture btnStart
   sfTexture *texBtnStart=create_Texture("./resources/others/btnStart.png");
@@ -118,7 +118,7 @@ int main() {
   //Set sptBtnStart
   sfSprite_setScale(sptBtnStart,(sfVector2f){0.3,0.3});
   //Set position sptBtnStart
-  set_Position_Sprite(sptBtnStart, (sfVector2f){527.5,362.5});
+  center_Sprite(fenetre, sptBtnStart);
 
 
   //Init others IntRect
@@ -156,9 +156,11 @@ int main() {
       if(event.mouseButton.button==sfMouseLeft){
         if(inHitbox_Sprite(sptBtnStart,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
           sfSprite_setScale(sptBtnStart,(sfVector2f){0.4,0.4});
+          center_Sprite(fenetre, sptBtnStart);
           display_Sprite2(sptMenubg,sptBtnStart,fenetre,sfBlack);
           sfSleep(sfMilliseconds(100));
           sfSprite_setScale(sptBtnStart,(sfVector2f){0.3,0.3});
+          center_Sprite(fenetre, sptBtnStart);
           display_Sprite2(sptMenubg,sptBtnStart,fenetre,sfBlack);
           sfSleep(sfMilliseconds(100));
           a++;

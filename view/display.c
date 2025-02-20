@@ -102,15 +102,22 @@ sfVector2u get_sizeTexture(const sfTexture * texture){
 *
 * @param window Window whose the size is token like references
 * @param sprite Sprite whose the size is set in fullscreen
+* @param rect IntRect of the sprite if there is one or NULL else
 */
-void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite){
+void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite, sfIntRect *rect){
   float sizeWindowX = get_sizeWindow(window).x;
   float sizeWindowY= get_sizeWindow(window).y;
+  if(rect==NULL){
+    float coeffX = sizeWindowX/get_sizeSprite(sprite).x;
+    float coeffY = sizeWindowY/get_sizeSprite(sprite).y; 
   
-  float coeffX = sizeWindowX/get_sizeSprite(sprite).x;
-  float coeffY = sizeWindowY/get_sizeSprite(sprite).y;    //En attente de résolution problème de début d'affichage
+    sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+  }else{
+    float coeffX = sizeWindowX/rect->width;
+    float coeffY = sizeWindowY/rect->height; 
   
-  sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+    sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+  }
 }
 
 /**
@@ -203,6 +210,13 @@ sfVector2f get_sizeSprite(const sfSprite * sprite){
   return vect;
 }
 
+void center_Sprite(sfRenderWindow *window, sfSprite *sprite){
+  float x = (get_sizeWindow(window).x/2)-get_sizeSprite(sprite).x/2;
+  float y = (get_sizeWindow(window).y/2)-get_sizeSprite(sprite).y/2;
+  set_Position_Sprite(sprite, (sfVector2f){x,y});
+}
+
+
 /**
 * @brief Set the position of the sprite without display it
 *
@@ -274,6 +288,26 @@ void move_Position_Sprite(sfSprite *sprite, sfVector2f vector){
     }
   }
   sfSprite_move(sprite,vector);
+}
+
+/**
+* @brief Verify if the mouse clic is in the hitbox of the sprite
+*
+* @param vect Position of the mouse at the left clic
+* @param sprite Sprite whose the hitbox is determined
+*
+* @return 1 if the left clic is in the sprite hitbox or O else
+*/
+int inHitbox_Sprite(sfSprite * sprite, sfVector2f vect){
+  int xMin = get_Position_Sprite(sprite).x;
+  int xMax = xMin+get_sizeSprite(sprite).x;
+  int yMin = get_Position_Sprite(sprite).y;
+  int yMax = yMin+get_sizeSprite(sprite).y;
+  if(vect.x>=xMin && vect.x<=xMax && vect.y>=yMin && vect.y<=yMax){
+    return 1;
+  }else{
+    return 0;
+  }
 }
 
 /**
@@ -356,26 +390,6 @@ void set_IntRectangle_And_Sprite(sfIntRect *rectangle, sfVector2f posInImage, in
   }else{
     set_IntRectangle(rectangle, posInImage, width, height);
     set_IntRectangle_To_Sprite(rectangle, sprite);
-  }
-}
-
-/**
-* @brief Verify if the mouse clic is in the hitbox of the sprite
-*
-* @param vect Position of the mouse at the left clic
-* @param sprite Sprite whose the hitbox is determined
-*
-* @return 1 if the left clic is in the sprite hitbox or O else
-*/
-int inHitbox_Sprite(sfSprite * sprite, sfVector2f vect){
-  int xMin = get_Position_Sprite(sprite).x;
-  int xMax = xMin+get_sizeSprite(sprite).x;
-  int yMin = get_Position_Sprite(sprite).y;
-  int yMax = yMin+get_sizeSprite(sprite).y;
-  if(vect.x>=xMin && vect.x<=xMax && vect.y>=yMin && vect.y<=yMax){
-    return 1;
-  }else{
-    return 0;
   }
 }
 
