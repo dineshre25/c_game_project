@@ -118,7 +118,7 @@ int main() {
   //Set sptBtnStart
   sfSprite_setScale(sptBtnStart,(sfVector2f){0.3,0.3});
   //Set position sptBtnStart
-  set_Position_Sprite(sptBtnStart, (sfVector2f){487.5,362.5});
+  set_Position_Sprite(sptBtnStart, (sfVector2f){527.5,362.5});
 
 
   //Init others IntRect
@@ -144,15 +144,41 @@ int main() {
     destroy_Window(fenetre);
     return 1;
   }
+  
+  //Boucle d'action Menu
+  while(sfRenderWindow_isOpen(fenetre)){
+    sfEvent event;
+    int a = 0;
+    while(sfRenderWindow_pollEvent(fenetre, &event)){
+      if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+        sfRenderWindow_close(fenetre);
+      }
+      if(event.mouseButton.button==sfMouseLeft){
+        if(inHitbox_Sprite(sptBtnStart,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          sfSprite_setScale(sptBtnStart,(sfVector2f){0.4,0.4});
+          display_Sprite2(sptMenubg,sptBtnStart,fenetre,sfBlack);
+          sfSleep(sfMilliseconds(100));
+          sfSprite_setScale(sptBtnStart,(sfVector2f){0.3,0.3});
+          display_Sprite2(sptMenubg,sptBtnStart,fenetre,sfBlack);
+          sfSleep(sfMilliseconds(100));
+          a++;
+          break;
+        }
+      }
+    }
+    if(a!=0){
+      break;
+    }
+  }
+
     
-  //Boucle pour décider quand fermer fenêtre
+  //Boucle d'action Jeu
   while(sfRenderWindow_isOpen(fenetre)){
     sfEvent event;
     while(sfRenderWindow_pollEvent(fenetre, &event)){
       if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
         sfRenderWindow_close(fenetre);
       }
-
       if(event.type==sfEvtKeyPressed && event.key.code==sfKeyUp){
         set_IntRectangle_To_Sprite(rectUp1,sptPerso);
         move_Position_Sprite(sptPerso,(sfVector2f){0,-5});
@@ -203,6 +229,7 @@ int main() {
       }
     }
   }
+
 
   //Free des pointeurs
   destroy_IntRectangle(rectRight1);

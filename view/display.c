@@ -174,8 +174,8 @@ void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWin
 */
 void display_sizeSprite(sfSprite * sprite){
   printf("\n");
-  printf("Width of the sprite : %d\n", get_sizeSprite(sprite).x);
-  printf("Heigth of the sprite : %d\n", get_sizeSprite(sprite).y);
+  printf("Width of the sprite : %f\n", get_sizeSprite(sprite).x);
+  printf("Heigth of the sprite : %f\n", get_sizeSprite(sprite).y);
   printf("\n");
 }
 
@@ -193,10 +193,14 @@ void destroy_Sprite(sfSprite *sprite){
 *
 * @param sprite Sprite whose the size is returned
 *
-* @return Size of the sprite in a sfVector2u
+* @return Size of the sprite in a sfVector2f
 */
-sfVector2u get_sizeSprite(const sfSprite * sprite){
-  return get_sizeTexture(sfSprite_getTexture(sprite));
+sfVector2f get_sizeSprite(const sfSprite * sprite){
+  sfVector2f vect;
+  sfVector2f vectScale = sfSprite_getScale(sprite);
+  vect.x=get_sizeTexture(sfSprite_getTexture(sprite)).x*vectScale.x;
+  vect.y=get_sizeTexture(sfSprite_getTexture(sprite)).y*vectScale.y;
+  return vect;
 }
 
 /**
@@ -352,6 +356,26 @@ void set_IntRectangle_And_Sprite(sfIntRect *rectangle, sfVector2f posInImage, in
   }else{
     set_IntRectangle(rectangle, posInImage, width, height);
     set_IntRectangle_To_Sprite(rectangle, sprite);
+  }
+}
+
+/**
+* @brief Verify if the mouse clic is in the hitbox of the sprite
+*
+* @param vect Position of the mouse at the left clic
+* @param sprite Sprite whose the hitbox is determined
+*
+* @return 1 if the left clic is in the sprite hitbox or O else
+*/
+int inHitbox_Sprite(sfSprite * sprite, sfVector2f vect){
+  int xMin = get_Position_Sprite(sprite).x;
+  int xMax = xMin+get_sizeSprite(sprite).x;
+  int yMin = get_Position_Sprite(sprite).y;
+  int yMax = yMin+get_sizeSprite(sprite).y;
+  if(vect.x>=xMin && vect.x<=xMax && vect.y>=yMin && vect.y<=yMax){
+    return 1;
+  }else{
+    return 0;
   }
 }
 
