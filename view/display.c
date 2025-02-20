@@ -104,17 +104,19 @@ sfVector2u get_sizeTexture(const sfTexture * texture){
 * @param sprite Sprite whose the size is set in fullscreen
 * @param rect IntRect of the sprite if there is one or NULL else
 */
-void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite, sfIntRect *rect){
+void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite){
   float sizeWindowX = get_sizeWindow(window).x;
   float sizeWindowY= get_sizeWindow(window).y;
-  if(rect==NULL){
-    float coeffX = sizeWindowX/get_sizeSprite(sprite).x;
-    float coeffY = sizeWindowY/get_sizeSprite(sprite).y; 
+  if(has_IntRect(sprite)){
+  sfVector2u vectRect=(sfVector2u){sfSprite_getTextureRect(sprite).width,sfSprite_getTextureRect(sprite).height};  
+  
+    float coeffX = sizeWindowX/vectRect.x;
+    float coeffY = sizeWindowY/vectRect.y; 
   
     sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
   }else{
-    float coeffX = sizeWindowX/rect->width;
-    float coeffY = sizeWindowY/rect->height; 
+    float coeffX = sizeWindowX/get_sizeSprite(sprite).x;
+    float coeffY = sizeWindowY/get_sizeSprite(sprite).y; 
   
     sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
   }
@@ -311,6 +313,23 @@ int inHitbox_Sprite(sfSprite * sprite, sfVector2f vect){
 }
 
 /**
+* @brief Verify if the sprite has an IntRect for his size
+*
+* @param sprite Sprite whose the IntRect is analysed
+*
+* @return 1 if the sprite has an IntRect or O else (if IntRect size equal Texture size)
+*/
+int has_IntRect(sfSprite *sprite){
+  sfVector2u vectRect=(sfVector2u){sfSprite_getTextureRect(sprite).width,sfSprite_getTextureRect(sprite).height};
+  sfVector2u vectTex=get_sizeTexture(sfSprite_getTexture(sprite));
+  if(vectRect.x==vectTex.x && vectRect.y==vectTex.y){
+    return 0;
+  }else {
+    return 1;
+  }
+}
+
+/**
 * @brief Get the position of the sprite
 *
 * @param sprite Sprite whose the position is returned
@@ -410,6 +429,7 @@ void destroy_IntRectangle(sfIntRect *rect){
 void reverse_Sprite(sfSprite *sprite){
   sfSprite_setScale(sprite,(sfVector2f){-1,1});
 }
+
 
 /**
 * @brief Reverse the sprite at its initial sens

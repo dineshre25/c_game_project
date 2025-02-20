@@ -15,7 +15,7 @@ void destroy_Window(sfRenderWindow *window);
 
 sfTexture *create_Texture(char *name);
 sfVector2u get_sizeTexture(const sfTexture * texture);
-void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite, sfIntRect *rect);
+void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite);
 void destroy_Texture(sfTexture *texture);
 
 sfSprite *create_Sprite(sfTexture *texture);
@@ -29,6 +29,7 @@ void center_Sprite(sfRenderWindow *window, sfSprite *sprite);
 void set_Position_Sprite(sfSprite *sprite, sfVector2f vector); 
 void move_Position_Sprite(sfSprite *sprite, sfVector2f vector);
 int inHitbox_Sprite(sfSprite * sprite, sfVector2f vect);
+int has_IntRect(sfSprite *sprite);
 sfVector2f get_Position_Sprite(const sfSprite *sprite);
 
 sfIntRect *create_IntRectangle(sfVector2f posInImage, int width, int height);

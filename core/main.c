@@ -64,7 +64,7 @@ int main() {
     return 1;
   }
   //Set background in Fullscreen
-  set_SpriteFullscreen(fenetre,sptbg,NULL);
+  set_SpriteFullscreen(fenetre,sptbg);
   
   //Init texture Menubackg
   sfTexture *texMenubg=create_Texture("./resources/others/menubackg.png");
@@ -87,7 +87,7 @@ int main() {
   sfIntRect *rectMenubg=create_IntRectangle((sfVector2f){0,0},406,256);
   set_IntRectangle_To_Sprite(rectMenubg,sptMenubg);
   //Set sptMenubg in Fullscreen
-  set_SpriteFullscreen(fenetre,sptMenubg, rectMenubg);
+  set_SpriteFullscreen(fenetre,sptMenubg);
   
   //Init texture btnStart
   sfTexture *texBtnStart=create_Texture("./resources/others/btnStart.png");
@@ -143,6 +143,10 @@ int main() {
     destroy_Sprite(sptbg);
     destroy_Window(fenetre);
     return 1;
+  }
+  printf("Attention test !!!\n");
+  if(sfSprite_getTextureRect(sptbg).width==get_sizeTexture(sfSprite_getTexture(sptbg)).x && sfSprite_getTextureRect(sptbg).height==get_sizeTexture(sfSprite_getTexture(sptbg)).y){
+    printf("Test Valide\n");
   }
   
   //Boucle d'action Menu
