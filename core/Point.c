@@ -1,9 +1,6 @@
 
 
 #include "Point.h"
-#include <stdlib.h>
-#include <stdio.h>
-#include <tgmath.h>
 
 
 // Constructors/Destructor

@@ -17,6 +17,7 @@
 
 #include "Point.h"
 #include "Hitbox.h"
+#include "Map.h"
 #include "../view/display.h"
 
 /**
@@ -251,6 +252,12 @@ int main() {
   destroy_Texture(texbg);
   destroy_Sprite(sptbg);
   destroy_Window(fenetre);
+
+
+  Map *m= load_map("resources/levels/map1.txt");
+  print_map(m);
+
+
     
   return 0;
 }

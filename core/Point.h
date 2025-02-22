@@ -6,7 +6,11 @@
 #ifndef POINT_H_
 #define POINT_H_
 
-#define FLT_MAX 0
+#include <stdlib.h>
+#include <stdio.h>
+#include <tgmath.h>
+#include <float.h>
+
 
 // Définition de la structure Point
 typedef struct {

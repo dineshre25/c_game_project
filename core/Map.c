@@ -113,7 +113,7 @@ void print_map(Map *m){
 
 
 void free_map(Map *m){
-  int i,j;
+  int i;
   for(i=0; i<m->height; i++){
     free(m->map_matrix[i]);
   }

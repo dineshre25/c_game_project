@@ -4,6 +4,8 @@
 
 #include "Block.h"
 
+#include "Point.h"
+
 
 /**
  * @brief
@@ -50,10 +52,7 @@ void set_animation_block(Block *b, Animation *a){
  * @return : the path
  */
 char * get_image_path(Block *b){
-  if(b->blocktype != NULL){
-    return image_path[(int)(b->blocktype)];
-  }
-  return NULL ;
+  return image_path[(int)(b->blocktype)];
 }
 
 /**
@@ -62,13 +61,13 @@ char * get_image_path(Block *b){
  * @param[in] : Block *b
  */
 void generate_hitbox(Block *b){
-  if(b->p!=NULL) b->h = init_square_hitbox(b->p,BLOCK_SIZE);
+  //if(b->p!=NULL) b->h = init_square_hitbox(b->p,BLOCK_SIZE);
 }
 
 void generate_point_from_matrix(Block *b, int i, int j){
   float x =(float)(i*BLOCK_SIZE);
   float y =(float)(j*BLOCK_SIZE);
-  b->p= init_point(x,y);
+  b->p=(Point*)init_point(x,y);
 }
 
 
@@ -86,7 +85,7 @@ void free_block(Block *b){
   if(b==NULL) return;
   if(b->p!=NULL) free_point(b->p);
   if(b->anim!=NULL) free_animation(b->anim);
-  if(b->h!=NULL) free_hitbox(b->h);
+  //if(b->h!=NULL) free_hitbox(b->h);
   free(b);
 }
 
