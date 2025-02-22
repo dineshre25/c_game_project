@@ -29,7 +29,7 @@ Point *init_at_origin(){
  * @param y The y-coordinate of the point.
  * @return Pointer to a point with coordinates (x, y), or NULL if allocation fails.
  */
-Point *init(float x, float y) {
+Point *init(const float x, const float y) {
     Point *p = (Point *)malloc(sizeof(Point));
     if (p == NULL) {
         fprintf(stderr, "init_point - malloc failure\n");
@@ -59,7 +59,11 @@ void free_point(Point *p) {
  * @return a pointer to the new Point if the copy is successful, NULL if the copy failed.
  */
 Point* create_copy(const Point *p){
-	return init(p->x, p->y);
+    if (p == NULL) {
+		return init(p->x, p->y);
+	}else{
+		return NULL;
+	}
 }
 
 /**
@@ -97,15 +101,15 @@ int copy_point(const Point *src, Point *dst) {
  * @brief Gets the X coordinate of a point.
  *
  * This function returns the x-coordinate of the given point. If the point is NULL,
- * a warning is printed and a predefined error value (999) is returned.
+ * a warning is printed and a predefined error value (FLT_MAX) is returned.
  *
  * @param p Pointer to the point from which the X coordinate is retrieved.
- * @return The X coordinate of the point, or 999 if the point is NULL.
+ * @return The X coordinate of the point, or FLT_MAX if the point is NULL.
  */
 float get_x(Point *p) {
     if (p == NULL) {
-        printf("get_X_point - null point\n");
-        return ERROR_INT;  // Error value
+        printf("get_x - null point\n");
+        return FLT_MAX;  // Error value
     }
     return p->x;
 }
@@ -114,15 +118,15 @@ float get_x(Point *p) {
  * @brief Gets the Y coordinate of a point.
  *
  * This function returns the y-coordinate of the given point. If the point is NULL,
- * a warning is printed and a predefined error value (999) is returned.
+ * a warning is printed and a predefined error value (FLT_MAX) is returned.
  *
  * @param p Pointer to the point from which the Y coordinate is retrieved.
- * @return The Y coordinate of the point, or 999 if the point is NULL.
+ * @return The Y coordinate of the point, or FLT_MAX if the point is NULL.
  */
 float get_y(Point *p) {
     if (p == NULL) {
-        printf("get_Y_point - null point\n");
-        return ERROR_INT;  // Error value
+        printf("get_y - null point\n");
+        return FLT_MAX;  // Error value
     }
     return p->y;
 }
@@ -134,9 +138,9 @@ float get_y(Point *p) {
  * @param x The new x-coordinate.
  * @param y The new y-coordinate.
  */
-void set_to(Point *p, float x, float y) {
+void set_to(Point *p, const float x, const float y) {
     if (p == NULL) {
-        printf("set_point - null pointer\n");
+        printf("set_to - null pointer\n");
         return;
     }
     p->x = x;
@@ -157,12 +161,12 @@ void set_to(Point *p, float x, float y) {
  *
  * @param p1 Pointer to the first point.
  * @param p2 Pointer to the second point.
- * @return The horizontal distance between the two points, or ERROR_INT if either point is NULL.
+ * @return The horizontal distance between the two points, or -1 if either point is NULL.
  */
 float distance_x(Point *p1, Point *p2) {
     if (p1 == NULL || p2 == NULL) {
-        printf("distance_X_two_points - at least one of points is null\n");
-        return ERROR_INT;
+        printf("distance_x - at least one of points is null\n");
+        return -1;
     }
 
     return fabs(p2->x - p1->x);  // Only the x-axis distance
@@ -173,12 +177,12 @@ float distance_x(Point *p1, Point *p2) {
  *
  * @param p1 Pointer to the first point.
  * @param p2 Pointer to the second point.
- * @return The vertical distance between the two points, or ERROR_INT if either point is NULL.
+ * @return The vertical distance between the two points, or -1 if either point is NULL.
  */
 float distance_y(Point *p1, Point *p2) {
     if (p1 == NULL || p2 == NULL) {
-        printf("distance_Y_two_points - at least one of points is null\n");
-        return ERROR_INT;
+        printf("distance_y - at least one of points is null\n");
+        return -1;
     }
 
     return fabs(p2->y - p1->y);  // Only the x-axis distance
@@ -191,12 +195,12 @@ float distance_y(Point *p1, Point *p2) {
  *
  * @param p1 Pointer to the first point.
  * @param p2 Pointer to the second point.
- * @return The distance the two points, or ERROR_INT if either point is NULL.
+ * @return The distance the two points, or -1 if either point is NULL.
  */
 float distance(Point *p1, Point *p2){
    if (p1 == NULL || p2 == NULL) {
-       printf("distance_btw_two_points - at least one of points is null\n");
-       return ERROR_INT;
+       printf("distance - at least one of points is null\n");
+       return -1;
    }
 
   float x= p1->x - p2->x;
@@ -216,7 +220,7 @@ float distance(Point *p1, Point *p2){
  * @param p Pointer to the point to be translated.
  * @param x The translation value for the x-coordinate.
  */
-void translate_x(Point *p, float x) {
+void translate_x(Point *p, const float x) {
     if(p == NULL) {
         printf("translate_x - null pointer\n");
         return;
@@ -232,7 +236,7 @@ void translate_x(Point *p, float x) {
  * @param p Pointer to the point to be translated.
  * @param y The translation value for the y-coordinate.
  */
-void translate_y(Point *p, float y) {
+void translate_y(Point *p, const float y) {
     if(p == NULL) {
         printf("translate_y - null pointer\n");
         return;
@@ -248,7 +252,7 @@ void translate_y(Point *p, float y) {
  * @param p Pointer to the point to be scaled.
  * @param a The scalar value to multiply the coordinates by.
  */
-void scale_point(Point *p, float a) {
+void scale_point(Point *p, const float a) {
     if(p == NULL) {
         printf("scale_point - null pointer\n");
         return;
@@ -266,7 +270,7 @@ void scale_point(Point *p, float a) {
  * @param p Pointer to the point whose coordinates are to be divided.
  * @param a The scalar value to divide the coordinates by.
  */
-void div_point(Point *p, float a) {
+void div_point(Point *p, const float a) {
     if(p == NULL) {
         printf("div_point - null pointer\n");
         return;
@@ -291,7 +295,7 @@ void div_point(Point *p, float a) {
  */
 Point *create_add(const Point *p, const Point *q) {
     if (p == NULL || q == NULL) {
-        printf("create_point_sum - at least one of the pointers is null\n");
+        printf("create_add - at least one of the pointers is null\n");
         return NULL;
     }
     float sum_X = p->x + q->x;
@@ -312,7 +316,7 @@ Point *create_add(const Point *p, const Point *q) {
  */
 Point *create_dif(const Point *p, const Point *q) {
     if (p == NULL || q == NULL) {
-        printf("create_point_dif - at least one of the pointers is null\n");
+        printf("create_dif - at least one of the pointers is null\n");
         return NULL;
     }
     float sub_X = p->x - q->x;
@@ -331,7 +335,7 @@ Point *create_dif(const Point *p, const Point *q) {
  */
 void display(const Point *p) {
     if (p == NULL) {
-        printf("get_point - null pointer\n");
+        printf("display - null pointer\n");
         return;
     }
     printf("Point coordinates: (%f, %f)\n", p->x, p->y);
