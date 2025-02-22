@@ -19,7 +19,7 @@
 sfRenderWindow * create_Window(char *title, int width, int height){
     sfRenderWindow *window = NULL;
     sfVideoMode mode = {width, height, 32};
-    window= sfRenderWindow_create(mode,title,sfResize | sfClose,NULL);
+    window= sfRenderWindow_create(mode,title,sfFullscreen | sfClose,NULL);
     if(window==NULL){
         fprintf(stderr,"Error : Could not create window\n");
         return NULL;
@@ -36,6 +36,29 @@ sfRenderWindow * create_Window(char *title, int width, int height){
 void display_Window(sfRenderWindow * window, sfColor color){
     sfRenderWindow_clear(window, color);
     sfRenderWindow_display(window);
+}
+
+/**
+* @brief Get the size of the window
+*
+* @param window Window whose the size is returned
+*
+* @return Size of the window in a sfVector2u
+*/
+sfVector2u get_sizeWindow(sfRenderWindow * window){
+  return sfRenderWindow_getSize(window);
+}
+
+/**
+* @brief Display the size of the window
+*
+* @param window Window whose the size is displayed
+*/
+void display_sizeWindow(sfRenderWindow * window){
+  printf("\n");
+  printf("Width of the window : %d\n", get_sizeWindow(window).x);
+  printf("Heigth of the window : %d\n", get_sizeWindow(window).y);
+  printf("\n");
 }
 
 /**
@@ -61,6 +84,42 @@ sfTexture *create_Texture(char *name){
         return NULL;
     }
     return texture;
+}
+
+/**
+* @brief Get the size of the texture
+*
+* @param texture Texture whose the size is returned
+*
+* @return Size of the texture in a sfVector2u
+*/
+sfVector2u get_sizeTexture(const sfTexture * texture){
+  return sfTexture_getSize(texture);
+}
+
+/**
+* @brief Set the size of the sprite in fullscreen
+*
+* @param window Window whose the size is token like references
+* @param sprite Sprite whose the size is set in fullscreen
+* @param rect IntRect of the sprite if there is one or NULL else
+*/
+void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite){
+  float sizeWindowX = get_sizeWindow(window).x;
+  float sizeWindowY= get_sizeWindow(window).y;
+  if(has_IntRect(sprite)){
+  sfVector2u vectRect=get_sizeIntRect(sprite);  
+  
+    float coeffX = sizeWindowX/vectRect.x;
+    float coeffY = sizeWindowY/vectRect.y; 
+  
+    sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+  }else{
+    float coeffX = sizeWindowX/get_sizeSprite(sprite).x;
+    float coeffY = sizeWindowY/get_sizeSprite(sprite).y; 
+  
+    sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+  }
 }
 
 /**
@@ -118,6 +177,18 @@ void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWin
 }
 
 /**
+* @brief Display the size of the sprite
+*
+* @param sprite Sprite whose the size is displayed
+*/
+void display_sizeSprite(sfSprite * sprite){
+  printf("\n");
+  printf("Width of the sprite : %f\n", get_sizeSprite(sprite).x);
+  printf("Heigth of the sprite : %f\n", get_sizeSprite(sprite).y);
+  printf("\n");
+}
+
+/**
 * @brief Free the allocated memory of the sprite
 *
 * @param sprite Sprite with an allocated memory
@@ -125,6 +196,34 @@ void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWin
 void destroy_Sprite(sfSprite *sprite){
   sfSprite_destroy(sprite);
 }
+
+/**
+* @brief Get the size of the sprite
+*
+* @param sprite Sprite whose the size is returned
+*
+* @return Size of the sprite in a sfVector2f
+*/
+sfVector2f get_sizeSprite(const sfSprite * sprite){
+  sfVector2f vect;
+  sfVector2f vectScale = sfSprite_getScale(sprite);
+  vect.x=get_sizeTexture(sfSprite_getTexture(sprite)).x*vectScale.x;
+  vect.y=get_sizeTexture(sfSprite_getTexture(sprite)).y*vectScale.y;
+  return vect;
+}
+
+/**
+* @brief Set the position of the sprite without display it
+*
+* @param window Window whose the size is token like references
+* @param sprite Sprite whose the position will be set on the center
+*/
+void center_Sprite(sfRenderWindow *window, sfSprite *sprite){
+  float x = (get_sizeWindow(window).x/2)-get_sizeSprite(sprite).x/2;
+  float y = (get_sizeWindow(window).y/2)-get_sizeSprite(sprite).y/2;
+  set_Position_Sprite(sprite, (sfVector2f){x,y});
+}
+
 
 /**
 * @brief Set the position of the sprite without display it
@@ -200,6 +299,43 @@ void move_Position_Sprite(sfSprite *sprite, sfVector2f vector){
 }
 
 /**
+* @brief Verify if the mouse clic is in the hitbox of the sprite
+*
+* @param vect Position of the mouse at the left clic
+* @param sprite Sprite whose the hitbox is determined
+*
+* @return 1 if the left clic is in the sprite hitbox or O else
+*/
+int inHitbox_Sprite(sfSprite * sprite, sfVector2f vect){
+  int xMin = get_Position_Sprite(sprite).x;
+  int xMax = xMin+get_sizeSprite(sprite).x;
+  int yMin = get_Position_Sprite(sprite).y;
+  int yMax = yMin+get_sizeSprite(sprite).y;
+  if(vect.x>=xMin && vect.x<=xMax && vect.y>=yMin && vect.y<=yMax){
+    return 1;
+  }else{
+    return 0;
+  }
+}
+
+/**
+* @brief Verify if the sprite has an IntRect for his size
+*
+* @param sprite Sprite whose the IntRect is analysed
+*
+* @return 1 if the sprite has an IntRect or O else (if IntRect size equal Texture size)
+*/
+int has_IntRect(sfSprite *sprite){
+  sfVector2u vectRect=get_sizeIntRect(sprite);
+  sfVector2u vectTex=get_sizeTexture(sfSprite_getTexture(sprite));
+  if(vectRect.x==vectTex.x && vectRect.y==vectTex.y){
+    return 0;
+  }else {
+    return 1;
+  }
+}
+
+/**
 * @brief Get the position of the sprite
 *
 * @param sprite Sprite whose the position is returned
@@ -248,6 +384,18 @@ sfIntRect *create_IntRectangle(sfVector2f posInImage, int width, int height){
  }
  set_IntRectangle(rectangle, posInImage, width, height);
  return rectangle;
+}
+
+/**
+* @brief Get the size of the IntRect
+*
+* @param rect IntRect whose the size is returned
+*
+* @return Size of the IntRect in a sfVector2u
+*/
+sfVector2u get_sizeIntRect(const sfSprite *sprite){
+  sfVector2u vectRect=(sfVector2u){sfSprite_getTextureRect(sprite).width,sfSprite_getTextureRect(sprite).height};
+  return vectRect;
 }
 
 /**
@@ -300,6 +448,7 @@ void reverse_Sprite(sfSprite *sprite){
   sfSprite_setScale(sprite,(sfVector2f){-1,1});
 }
 
+
 /**
 * @brief Reverse the sprite at its initial sens
 *
@@ -307,4 +456,29 @@ void reverse_Sprite(sfSprite *sprite){
 */
 void normal_Sprite(sfSprite *sprite){
     sfSprite_setScale(sprite,(sfVector2f){1,1});
+}
+
+/**
+* @brief Display the sprite and display hitbox values thanks to the left clic of the mousse
+*
+* @param window Window where the sprite is displayed
+* @param sprite Sprite which which is display
+*/
+void test_hitbox(sfRenderWindow *window, sfSprite *sprite){
+  set_Position_Sprite(sprite,(sfVector2f){0,0});
+  display_Sprite(sprite,window,sfBlack);
+  while(sfRenderWindow_isOpen(window)){
+    sfEvent event;
+    while(sfRenderWindow_pollEvent(window, &event)){
+      if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+        sfRenderWindow_close(window);
+      }
+      if(event.mouseButton.button==sfMouseLeft){
+        printf("\n");
+        printf("Position X Mousse : %d\n",event.mouseButton.x);
+        printf("Position Y Mousse : %d\n",event.mouseButton.y);
+        printf("\n");
+      }
+    }
+  }
 }
