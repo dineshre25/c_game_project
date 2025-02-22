@@ -14,8 +14,8 @@
 }*/
 
 /**
- * {w, h, start_x, , offset}
- * Exemple: {16, 16, , , 0}
+ * {{w, h, nb_sprites, duration, offsety}, ...}	// offsety in reference to the precedent line
+ * Exemple: {16, 16, 4, 1, 0}
  */
 AnimationGroup* new_animation_group(char* filename, float data[][5], unsigned char nb_animations){
 	AnimationGroup* panimation_group=(AnimationGroup*)malloc(sizeof(AnimationGroup));

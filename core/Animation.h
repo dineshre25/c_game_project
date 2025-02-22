@@ -17,13 +17,13 @@
 */
 typedef struct{
     char* filename;						// Name of the file were to find the image.
-    //FILE* pfile;						// Pointer to the open file.
-    unsigned char id;					// Id of the active sprite. Between [0, nb_sprites]
-    unsigned char nb_sprites;			// The number of different sprites contained by the AnimationGroup.
-    //std::duration dt;					// Duration
-    float duration;						// Duration of the animation in seconds
     unsigned int w, h;					// Width and height of one frame in pixels
     unsigned int start_x, start_y;		// Positon of the top left corner of the first frame
+    unsigned char nb_sprites;			// The number of different sprites contained by the AnimationGroup.
+    //FILE* pfile;						// Pointer to the open file.
+    unsigned char id;					// Id of the active sprite. Between [0, nb_sprites-1]
+    //std::duration dt;					// Duration
+    float duration;						// Duration of the animation in seconds
 }Animation;
 
 
