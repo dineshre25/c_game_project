@@ -29,7 +29,9 @@ typedef struct {
 
 
 Map* init_map(int l, int w, char *image);
-
+Map * load_map(char * filename);
+void print_map(Map *m);
+void free_map(Map *m);
 
 
 

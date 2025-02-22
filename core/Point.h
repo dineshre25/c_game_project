@@ -6,6 +6,8 @@
 #ifndef POINT_H_
 #define POINT_H_
 
+#define FLT_MAX 0
+
 // Définition de la structure Point
 typedef struct {
     float x;  // Coordonnée x du point
@@ -36,9 +38,9 @@ void translate_x(Point *p, float x);
 
 void translate_y(Point *p, float y);
 
-void scale_point(Point *p, int a);
+void scale_point(Point *p, float a);
 
-void div_point(Point *p, int a);
+void div_point(Point *p, float a);
 
 int copy_point(const Point *src, Point *dst);
 

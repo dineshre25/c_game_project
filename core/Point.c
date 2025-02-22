@@ -1,11 +1,10 @@
-//
-// Created by parallels on 2/4/25.
-//
+
 
 #include "Point.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <tgmath.h>
+
 
 // Constructors/Destructor
 /**
