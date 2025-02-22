@@ -14,6 +14,9 @@ BLDREP		= build
 .PHONY: all clean
 
 
+all: create_build_dir main
+
+
 # Activates Debug
 DEBUG=yes
 ifeq ($(DEBUG),yes)
@@ -24,11 +27,9 @@ endif
 # Activates Testing
 TEST=yes
 ifeq ($(TEST),yes)
-all: create_build_dir main_test run_test
+all: main_test run_test
 endif
 
-
-all: main
 
 
 run_test:
@@ -39,28 +40,50 @@ create_build_dir:
 
 
 
-# Linking
-main: core/main.o view/display.o core/Point.o core/Animation.o
-	$(MAKE) create_build_dir
+main: view/display.o core/Point.o core/Animation.o
 	$(CC) $(CFLAGS) $(addprefix build/, $^) $(LDFLAGS) $(LDLIBS) -o build/$@
+
+# Linking
+#main: main.o display.o Point.o Animation.o
+#	$(MAKE) create_build_dir
+#	$(CC) $(CFLAGS) $(addprefix build/, $^) $(LDFLAGS) $(LDLIBS) -o build/$@
 
 
 
 # Linking test
-main_test: test/main.test.o core/Point.o core/Animation.o
-	$(CC) $(CFLAGS) $(addprefix build/, $^) $(LDFLAGS) $(LDLIBS) -o build/$@
+#main_test: main.test.o Point.o Animation.o
+#	$(CC) $(CFLAGS) $(addprefix build/, $^) $(LDFLAGS) $(LDLIBS) -o build/$@
 #	$(CC) $(LDFLAGS) $^ $(LIB) -o $@
 #test/main.test.o test/Animation.test.o
 
 # Compilation
 %.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@ 
+	$(CC) $(CFLAGS) -c $^ -o $@ 
+
+# Compilation
+#%.test.o: %.test.c
+#	$(CC) $(CFLAGS) -c $^ -o ./build/$@ 
+
+# Compilation
+#test/%.test.o: test/%.test.c
+#	$(CC) $(CFLAGS) -c $^ -o build/$@ 
+
+# Compilation
+#core/%.o: core/%.c
+#	$(CC) $(CFLAGS) -c $^ -o build/$@ 
+
+# Compilation
+#view/%.o: view/%.c
+#	$(CC) $(CFLAGS) -c $^ -o build/$@ 
+
 
 
 
 # Cleaning options
+DFILES := $(shell find core test view -name '*.d')
+OFILES := $(shell find core test view -name '*.o')
 clean:
-	$(RM) -f *.o *.d *.~ main -r ./$(DOCREP)
+	$(RM) -f **.o **.d *.~ main main_test $(DFILES) $(OFILES) -r ./$(DOCREP) ./$(BLDREP)
 #	$(RM) -r $(DOCDOS)
 	
 include $(wildcard .d) 

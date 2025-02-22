@@ -29,7 +29,7 @@ typedef struct{
 
 
 // Constructors/Destructors
-AnimationGroup* new_animation_group();
+//AnimationGroup* new_animation_group();
 AnimationGroup* new_animation_group(char* filename, float data[][6], unsigned char nb_animations);
 void free_animation_group(AnimationGroup* panimation_group);
 

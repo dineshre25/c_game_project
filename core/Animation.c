@@ -12,7 +12,7 @@
  * Creates a new instance of Animation with 
  * default arguments
  */
-Animation* new_animation(){
+/*Animation* new_animation(){
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));
 	
 	panimation->filename="";
@@ -25,7 +25,7 @@ Animation* new_animation(){
 	panimation->duration=1;
 	
 	return panimation;
-}
+}*/
 
 /**
  * @brief

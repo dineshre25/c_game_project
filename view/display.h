@@ -35,7 +35,7 @@ void normal_Sprite(sfSprite *sprite);
 
 
 
-void render(Animation* panimation, Window);
+//void render(Animation* panimation, Window);
 
 
 
