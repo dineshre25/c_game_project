@@ -9,6 +9,8 @@
 #include "Animation.h"
 #include "Game_info.h"
 #include "Hitbox.h"
+#include <stdio.h>
+#include <stdlib.h>
 
 
 
