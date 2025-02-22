@@ -28,7 +28,7 @@ typedef struct{
 
 
 // Constructors/Destructors
-//Animation* new_animation();
+Animation* new_animation();
 Animation* new_animation(char* filename, float data[6]);
 void free_animation(Animation* panimation);
 Animation* copy_animation(Animation* panimation);
