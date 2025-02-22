@@ -30,6 +30,7 @@ Animation* new_animation(){
 /**
  * @brief
  * Creates a new instance of Animation given
+ * (in order) :
  * the width and heigth of a single frame, the 
  * start_x, start_y, the nb of sprites and 
  * duration of the animation.

@@ -16,6 +16,8 @@
 * corresponding sprites in the image.
 * Accept multiple animation with different 
 * durations.
+* Animations are supposed to be stacked on 
+* top of each other in the file provided.
 */
 typedef struct{
     char* filename;								// Name of the file where to find the image.
@@ -27,8 +29,8 @@ typedef struct{
 
 
 // Constructors/Destructors
-//AnimationGroup* new_animation_group();
-AnimationGroup* new_animation_group(char* filename, float data[][4], unsigned char nb_animations);
+AnimationGroup* new_animation_group();
+AnimationGroup* new_animation_group(char* filename, float data[][6], unsigned char nb_animations);
 void free_animation_group(AnimationGroup* panimation_group);
 
 //Getters/Setters
@@ -38,8 +40,8 @@ unsigned char get_nb_animations(AnimationGroup* panimation_group);
 unsigned char get_id_active(AnimationGroup* panimation_group);
 void set_id_active(AnimationGroup* panimation_group, unsigned char id_active);
 
-void set_data(AnimationGroup* panimation_group, float data[][4], unsigned char nb_animations);
-void addAnimation(AnimationGroup* panimation_group, char* filename);
+/*void set_data(AnimationGroup* panimation_group, float data[][4], unsigned char nb_animations);
+void addAnimation(AnimationGroup* panimation_group, char* filename);*/
 
 // Methods
 void next(AnimationGroup* panimation_group);
