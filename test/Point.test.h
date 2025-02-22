@@ -20,7 +20,7 @@
 
 
 
-static int setup_point(void **state){
+static int setup_group_point(void **state) {
     Point* ppoint=init_at_origin();
     *state=ppoint;
     return 0;
@@ -34,7 +34,7 @@ static void test_init_at_origin(void **state) {
 }
 
 
-static int teardown_point(void **state) {
+static int teardown_group_point(void **state) {
     if ((*state)!=NULL) {
         free(*state);
     }

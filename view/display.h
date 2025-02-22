@@ -44,6 +44,7 @@ void normal_Sprite(sfSprite *sprite);
 
 void test_hitbox(sfRenderWindow *window, sfSprite *sprite);
 
+//void render(Animation* panimation, Window);
 
 
 

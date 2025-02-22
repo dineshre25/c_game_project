@@ -14,21 +14,76 @@
 
 
 
-static int setup_animation(void **state){
-	float info[6]={16,16,0,0,0,1};
+static int setup_group_animation(void **state) {
+	float info[6]={16,16,0,0,4,1};
     Animation* panim=new_animation("../resources/animation/16x/", info);
     *state=panim;
+    return 0;
 }
 
+
+static void test_getters_setters(void **state) {
+	// Test if created correctly.
+    Animation* panim=(Animation*)(*state);
+    assert_string_equal("../resources/animation/16x/", get_filename(panim));
+    assert_int_equal(0, get_id(panim));
+    assert_int_equal(4, get_nb_sprites(panim));
+	assert_int_equal(1, get_duration(panim));
+	assert_int_equal(16, get_width(panim));
+	assert_int_equal(16, get_height(panim));
+	assert_int_equal(0, get_start_x(panim));
+	assert_int_equal(0, get_start_y(panim));
+	
+	// Test setters.
+	set_filename(panim, "Toto");
+    assert_string_equal("Toto", get_filename(panim));
+	set_filename(panim, "../resources/animation/16x/");//Reset
+	
+	set_id(panim, 1);
+    assert_int_equal(1, get_id(panim));
+	set_id(panim, 0);//Reset
+    
+    set_nb_sprites(panim, 6);
+    assert_int_equal(6, get_nb_sprites(panim));
+    set_nb_sprites(panim, -6);
+    assert_int_not_equal(-6, get_nb_sprites(panim));
+    set_nb_sprites(panim, 4);
+    
+    set_duration(panim, 2);
+	assert_int_equal(2, get_duration(panim));
+    set_duration(panim, 1);
+    
+    set_width(panim, 32);
+	assert_int_equal(32, get_width(panim));
+    set_width(panim, 16);
+    
+    set_height(panim, 32);
+	assert_int_equal(32, get_height(panim));
+    set_height(panim, 16);
+    
+    set_start_x(panim, 66);
+	assert_int_equal(66, get_start_x(panim));
+    set_start_x(panim, 0);
+    
+    set_start_y(panim, 66);
+	assert_int_equal(66, get_start_y(panim));
+    set_start_y(panim, 0);
+}
 
 static void test_navigation_frames(void **state) {
     Animation* panim=(Animation*)(*state);
-    //assert_int_equal(0, get_X_point(ppoint));
-    //assert_int_equal(0, get_Y_point(ppoint));
+    
+    next(panim);
+    assert_int_equal(1, get_id(panim));
+    previous(panim);
+    assert_int_equal(0, get_id(panim));
+    next(panim);
+    first(panim);
+    assert_int_equal(0, get_id(panim));
 }
 
 
-static int teardown(void **state) {
+static int teardown_group_animation(void **state) {
     if ((*state)!=NULL) {
         free(*state);
     }

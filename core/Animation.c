@@ -14,35 +14,40 @@
  */
 /*Animation* new_animation(){
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));
+	
 	panimation->filename="";
-	panimation->id=0;
-	panimation->nb_sprites=0;
-	panimation->duration=1;
 	panimation->w=64;
 	panimation->h=64;
 	panimation->start_x=0;
 	panimation->start_y=0;
+	panimation->nb_sprites=0;
+	panimation->id=0;
+	panimation->duration=1;
+	
 	return panimation;
 }*/
 
 /**
  * @brief
  * Creates a new instance of Animation given
+ * (in order) :
  * the width and heigth of a single frame, the 
  * start_x, start_y, the nb of sprites and 
  * duration of the animation.
- * Ex: ={16, 16, 0, 0, 0, 1} creates a 
+ * Ex: ={16, 16, 0, 0, 4, 1} creates a 
  */
-Animation* new_animation(char* filename, float data[6]){		// Pass the w, h, start_x, start_y, nb of sprites, duration of the animation
+Animation* new_animation(char* filename, float data[6]){
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));
+	
 	panimation->filename=filename;
-	panimation->id=0;
+	panimation->w=(unsigned int)data[0];
+	panimation->h=(unsigned int)data[1];
+	panimation->start_x=(unsigned int)data[2];
+	panimation->start_y=(unsigned int)data[3];
 	panimation->nb_sprites=(unsigned char)data[4];
+	panimation->id=0;
 	panimation->duration=data[5];
-	panimation->w=data[0];
-	panimation->h=data[1];
-	panimation->start_x=data[2];
-	panimation->start_y=data[3];
+	
 	return panimation;
 }
 
@@ -95,20 +100,36 @@ void set_duration(Animation* panimation, float duration){
 	panimation->duration=duration;
 }
 
-unsigned short get_width(Animation* panimation){
+unsigned int get_width(Animation* panimation){
 	return panimation->w;
 }
 
-void set_width(Animation* panimation, unsigned short width){
+void set_width(Animation* panimation, unsigned int width){
 	panimation->w=width;
 }
 
-unsigned short get_height(Animation* panimation){
+unsigned int get_height(Animation* panimation){
 	return panimation->h;
 }
 
-void set_height(Animation* panimation, unsigned short height){
+void set_height(Animation* panimation, unsigned int height){
 	panimation->h=height;
+}
+
+unsigned int get_start_x(Animation* panimation){
+	return panimation->start_x;
+}
+
+void set_start_x(Animation* panimation, unsigned int start_x){
+	panimation->start_x=start_x;
+}
+
+unsigned int get_start_y(Animation* panimation){
+	return panimation->start_y;
+}
+
+void set_start_y(Animation* panimation, unsigned int start_y){
+	panimation->start_y=start_y;
 }
 
 
@@ -140,6 +161,16 @@ void previous(Animation* panimation){
 void first(Animation* panimation){
 	if (panimation!=NULL){
 		panimation->id=0;
+	}
+}
+
+/**
+ * @brief
+ * Reset to the first frame.
+ */
+void last(Animation* panimation){
+	if (panimation!=NULL){
+		panimation->id=panimation->nb_sprites-1;
 	}
 }
 

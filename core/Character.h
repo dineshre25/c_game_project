@@ -12,12 +12,11 @@
 
 #include "Point.h"
 #include "Hitbox.h"
-#include "Animation.h"
+#include "AnimationGroup.h"
 
-// A few macros
-#define MIN_SPEED speedx[0]
-#define SPEED speedx[1]
-#define MAX_SPEED speedx[2]
+// Macros
+#define MIN_SPEED speed_lim[0]
+#define MAX_SPEED speed_lim[1]
 #define LIFE life[0]
 #define MAX_LIFE life[1]
 
@@ -29,20 +28,16 @@
 */
 struct Character {
     Point* pcoords;						// Where the character is currently at.
+    Point* pspeed;						// Vector to the speed the character currently has. Speed in game unit per second (keeps increasing while the button is pressedtill max speed is reached)
     
-    int speedx[3];						// In order min, actual, and max speed alongside x axis (game-unit/s)
-    int accx;
-    //int speedx;						// Speed in game unit per second (keeps increasing while the button is pressedtill max speed is reached)
-    //static int min_speed;				// Immediate speed after clicking the button.
-    //static int max_speed;				// Max speed along x axis
+    int speed_lim[2];					// In order min, and max speed (game-unit/s)
+    int acc;
     
     unsigned char life[2];				// In order: Actual nb of lives, Max nb of lives (typically 3)
-    //unsigned char lifes;				// Nb of lives
-    //unsigned char max_life;			// Max nb of lives (typically 3)
 
     Hitbox* phit_box;           		// Pointer to the hitbox
 
-    Animation* panimation;
+    AnimationGroup* panimation_group;
 }
 
 // Constructors/Destructors
