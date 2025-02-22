@@ -24,7 +24,7 @@ endif
 # Activates Testing
 TEST=yes
 ifeq ($(TEST),yes)
-all: main_test run_test
+all: create_build_dir main_test run_test
 endif
 
 
