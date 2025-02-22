@@ -66,8 +66,8 @@ void generate_hitbox(Block *b){
 }
 
 void generate_point_from_matrix(Block *b, int i, int j){
-  float x =(float)((0.5 + i)*BLOCK_SIZE);
-  float y =(float)((0.5 + j)*BLOCK_SIZE);
+  float x =(float)(i*BLOCK_SIZE);
+  float y =(float)(j*BLOCK_SIZE);
   b->p= init_point(x,y);
 }
 
@@ -85,7 +85,7 @@ Block generate_block(Block_type bt, int i, int j){
 void free_block(Block *b){
   if(b==NULL) return;
   if(b->p!=NULL) free_point(b->p);
-  //if(b->anim!=NULL) free_animation(b->anim);
+  if(b->anim!=NULL) free_animation(b->anim);
   if(b->h!=NULL) free_hitbox(b->h);
   free(b);
 }

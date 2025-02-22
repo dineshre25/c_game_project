@@ -7,6 +7,7 @@
 
 #define SIZEMAX 50
 
+#define BLOCK_SIZE 5
 
 typedef enum {Void,Stone,Quarts,Sand,Water,Lava,tree} Block_type;
 

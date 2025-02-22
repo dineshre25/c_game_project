@@ -7,11 +7,10 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdin.h>
 #include "Point.h"
 #include "Block.h"
+#include "Game_info.h"
 
-#define BLOCK_SIZE 5
 
 /**
 * struct Map
@@ -23,8 +22,8 @@
 typedef struct {
   char **map_matrix;
   char *background_image;
-  int width; //in block unity  ??
-  int length; //in block unity ??
+  int width; //x
+  int height; //y
   Block * blocks;
 }Map;
 

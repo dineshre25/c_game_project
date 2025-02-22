@@ -2,11 +2,10 @@
 // Created by parallels on 2/4/25.
 //
 
+
 #ifndef POINT_H_
 #define POINT_H_
 
-
-#include <stdlib.h>
 // Définition de la structure Point
 typedef struct {
     float x;  // Coordonnée x du point
