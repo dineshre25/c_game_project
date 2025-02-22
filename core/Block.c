@@ -1,10 +1,5 @@
-//
-// Created by Friday on 2/6/25.
-//
 
 #include "Block.h"
-
-#include "Point.h"
 
 
 /**
@@ -52,7 +47,7 @@ void set_animation_block(Block *b, Animation *a){
  * @return : the path
  */
 char * get_image_path(Block *b){
-  return image_path[(int)(b->blocktype)];
+  //return image_path[(int)(b->blocktype)];
 }
 
 /**

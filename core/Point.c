@@ -27,7 +27,7 @@ Point *init_at_origin(){
  * @param y The y-coordinate of the point.
  * @return Pointer to a point with coordinates (x, y), or NULL if allocation fails.
  */
-Point *init(const float x, const float y) {
+Point *init_point(const float x, const float y) {
     Point *p = (Point *)malloc(sizeof(Point));
     if (p == NULL) {
         fprintf(stderr, "init_point - malloc failure\n");
@@ -58,7 +58,7 @@ void free_point(Point *p) {
  */
 Point* create_copy(const Point *p){
     if (p == NULL) {
-		return init(p->x, p->y);
+		return init_point(p->x, p->y);
 	}else{
 		return NULL;
 	}
@@ -298,7 +298,7 @@ Point *create_add(const Point *p, const Point *q) {
     }
     float sum_X = p->x + q->x;
     float sum_Y = p->y + q->y;
-    Point *newPoint = init(sum_X, sum_Y);
+    Point *newPoint = init_point(sum_X, sum_Y);
     return newPoint;
 }
 
@@ -319,7 +319,7 @@ Point *create_dif(const Point *p, const Point *q) {
     }
     float sub_X = p->x - q->x;
     float sub_Y = p->y - q->y;
-    Point *newPoint = init(sub_X, sub_Y);
+    Point *newPoint = init_point(sub_X, sub_Y);
     return newPoint;
 }
 
