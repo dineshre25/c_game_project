@@ -37,8 +37,8 @@ void set_map_image(Map*m,char *image){
 void init_block_list(Map *m, int *map_size){
   int i,j,h;
   h=0;
-  for(i=0; i<m->height; i++){
-    for(j=0; j<m->width; j++){
+  for(i=0; i<m->height/BLOCK_SIZE; i++){
+    for(j=0; j<m->width/BLOCK_SIZE; j++){
       if(m->map_matrix[i][j]!=0){
         h++;
       }
@@ -50,8 +50,8 @@ void init_block_list(Map *m, int *map_size){
 
 void generate_blocks(Map *m){
   int i,j,h = 0;
-  for(j=0; j<m->height; j++){
-    for(i=0; i<m->width; i++){
+  for(j=0; j<m->height/BLOCK_SIZE; j++){
+    for(i=0; i<m->width/BLOCK_SIZE; i++){
       if(m->map_matrix[i][j]!=0){
         m->blocks[h] = generate_block((int)(m->map_matrix[i][j]-'0'),i,j);
         h++;
@@ -117,7 +117,7 @@ void print_map(Map *m){
 
 void free_map(Map *m){
   int i;
-  for(i=0; i<m->height; i++){
+  for(i=0; i<m->height/BLOCK_SIZE; i++){
     free(m->map_matrix[i]);
   }
   free(m->map_matrix);
