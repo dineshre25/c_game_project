@@ -1,4 +1,3 @@
-
 #include "Block.h"
 
 
@@ -70,7 +69,7 @@ void generate_point_from_matrix(Block *b, int i, int j){
 Block generate_block(Block_type bt, int i, int j){
   Block *b=init_block(bt);
   generate_point_from_matrix(b,i,j);
-  generate_hitbox(b);
+  //generate_hitbox(b);
   //generate_animation(b);
   return *b;
 }

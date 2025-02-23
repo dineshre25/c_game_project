@@ -5,7 +5,7 @@
 #ifndef GAME_INFO_H
 #define GAME_INFO_H
 
-#define SIZEMAX 50
+#define SIZEMAX 100
 
 #define BLOCK_SIZE 5
 

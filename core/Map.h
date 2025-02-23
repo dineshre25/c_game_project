@@ -7,6 +7,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "Point.h"
 #include "Block.h"
 #include "Game_info.h"
@@ -28,8 +29,8 @@ typedef struct {
 }Map;
 
 
-Map* init_map(int l, int w, char *image);
-Map * load_map(char * filename);
+//Map* init_map(int l, int w, char *image);
+Map * load_map(char * filename, int *map_size);
 void print_map(Map *m);
 void free_map(Map *m);
 
