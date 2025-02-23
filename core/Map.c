@@ -22,7 +22,7 @@ Map* init_map(int w, int h, char * image){
     m->map_matrix[i]=(char*)(malloc(sizeof(char)*math));
     int j;
     for(j=0;j<math;j++){
-      m->map_matrix[i][j]=0;
+      m->map_matrix[i][j]='0';
     }
   }
   return m;
@@ -39,7 +39,7 @@ void init_block_list(Map *m, int *map_size){
   h=0;
   for(i=0; i<m->height/BLOCK_SIZE; i++){
     for(j=0; j<m->width/BLOCK_SIZE; j++){
-      if(m->map_matrix[i][j]!=0){
+      if(m->map_matrix[i][j]!='0'){
         h++;
       }
    	}
@@ -52,7 +52,7 @@ void generate_blocks(Map *m){
   int i,j,h = 0;
   for(j=0; j<m->height/BLOCK_SIZE; j++){
     for(i=0; i<m->width/BLOCK_SIZE; i++){
-      if(m->map_matrix[i][j]!=0){
+      if(m->map_matrix[i][j]!='0'){
         m->blocks[h] = generate_block((int)(m->map_matrix[i][j]-'0'),i,j);
         h++;
       }
@@ -107,7 +107,12 @@ void print_map(Map *m){
   printf("%s\n",m->background_image);
   for(j=0; j<(m->height/BLOCK_SIZE); j++){
     for(i=0; i<(m->width/BLOCK_SIZE); i++){
-      printf("%d",(int)(m->map_matrix[i][j]-'0'));
+      if(m->map_matrix[i][j]=='0'){
+        printf(" ");
+      }
+      else{
+      	printf("%c",m->map_matrix[i][j]);
+      }
     }
     printf("\n");
   }
