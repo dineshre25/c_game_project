@@ -22,14 +22,14 @@ int main()
 	
 	/*const struct CMUnitTest tests_group_point[] = {
 		cmocka_unit_test(test_init_at_origin),
-	};
+	};*/
 	
 	const struct CMUnitTest tests_group_animation[] = {
 		cmocka_unit_test(test_getters_setters),
 		cmocka_unit_test(test_navigation_frames),
-	};*/
+	};
 
-	return cmocka_run_group_tests(tests_group_point, NULL, NULL); /*&& cmocka_run_group_tests(tests_group_animation, setup_group_animation, teardown_group_animation);*/
+	return cmocka_run_group_tests(tests_group_point, NULL, NULL) && cmocka_run_group_tests(tests_group_animation, setup_group_animation, teardown_group_animation);
 }
 
 

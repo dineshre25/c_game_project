@@ -2,14 +2,15 @@
 // Created by parallels on 2/4/25.
 //
 
-
 #ifndef POINT_H_
 #define POINT_H_
 
+
 #include <stdlib.h>
+#include <math.h>
 #include <stdio.h>
-#include <tgmath.h>
 #include <float.h>
+
 
 
 // Définition de la structure Point
@@ -18,39 +19,53 @@ typedef struct {
     float y;  // Coordonnée y du point
 } Point;
 
-Point *init_point_at_origin();
 
-Point *init_point(float x, float y);
 
-void display_point(const Point *p);
+// Constructors/Destructors
+Point *init_at_origin();
 
-float get_X_point(Point *p);
-
-float get_Y_point(Point *p);
-
-float distance_X_two_points(Point * p1, Point * p2);
-
-float distance_Y_two_points(Point * p1, Point * p2);
-
-float distance_btw_two_points(Point *p1, Point *p2);
-
-void set_point(Point *p, float x, float  y);
+Point *init(const float x, const float y);
 
 void free_point(Point *p);
 
-void translate_x(Point *p, float x);
-
-void translate_y(Point *p, float y);
-
-void scale_point(Point *p, float a);
-
-void div_point(Point *p, float a);
+Point* create_copy(const Point *p);
 
 int copy_point(const Point *src, Point *dst);
 
-Point *create_point_add(const Point *p, const Point *q);
 
-Point *create_point_dif(const Point *p, const Point *q);
+
+// Getters/Setters
+float get_x(Point *p);
+
+float get_y(Point *p);
+
+void set_to(Point *p, const float x, const float y);
+
+
+
+// Methods
+float distance_x(Point * p1, Point * p2);
+
+float distance_y(Point * p1, Point * p2);
+
+float distance(Point *p1, Point *p2);
+
+void translate_x(Point *p, const float x);
+
+void translate_y(Point *p, const float y);
+
+void scale_point(Point *p, const float a);
+
+void div_point(Point *p, const float a);
+
+Point *create_add(const Point *p, const Point *q);
+
+Point *create_dif(const Point *p, const Point *q);
+
+
+
+void display(const Point *p);
+
 
 
 #endif //POINT_H_

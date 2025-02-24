@@ -7,6 +7,8 @@
 #define ANIMATION_H_
 
 #include <stdlib.h>
+#include <SFML/Graphics.h>
+#include <SFML/System.h>
 
 
 /**
