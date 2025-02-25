@@ -24,7 +24,7 @@ typedef struct {
 // Constructors/Destructors
 Point *init_at_origin();
 
-Point *init(const float x, const float y);
+Point *init_point(const float x, const float y);
 
 void free_point(Point *p);
 
