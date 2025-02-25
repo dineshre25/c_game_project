@@ -53,11 +53,11 @@ void free_point(Point *p) {
 
 /**
  * @brief Creates a copy of the source point.
- * @param \p Pointer to the point from which coordinates are copied.
+ * @param p Pointer to the point from which coordinates are copied.
  * @return a pointer to the new Point if the copy is successful, NULL if the copy failed.
  */
 Point* create_copy(const Point *p){
-    if (p == NULL) {
+    if (p != NULL) {
 		return init_point(p->x, p->y);
 	}else{
 		return NULL;
