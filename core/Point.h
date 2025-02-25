@@ -50,22 +50,9 @@ float distance_y(Point * p1, Point * p2);
 
 float distance(Point *p1, Point *p2);
 
-void translate_x(Point *p, const float x);
-
-void translate_y(Point *p, const float y);
+void translate(Point *p, const float x, const float y);
 
 void scale_point(Point *p, const float a);
-
-void div_point(Point *p, const float a);
-
-Point *create_add(const Point *p, const Point *q);
-
-Point *create_dif(const Point *p, const Point *q);
-
-
-
-void display(const Point *p);
-
 
 
 #endif //POINT_H_

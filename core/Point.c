@@ -211,34 +211,21 @@ float distance(Point *p1, Point *p2){
 
 
 /**
- * @brief Translate a point along the x-axis.
+ * @brief Translate a point along the x-axis and the y-axis.
  *
- * This function adds the value `x` to the current x-coordinate of the point.
+ * This function adds the value 'x' to the current x-coordinate of the point and the value 'y'
+ * to the current y-coordinate of the point.
  *
  * @param p Pointer to the point to be translated.
  * @param x The translation value for the x-coordinate.
+ * @param y The translation value for the y-coordinate.
  */
-void translate_x(Point *p, const float x) {
+void translate(Point *p, const float x, const float y) {
     if(p == NULL) {
         printf("translate_x - null pointer\n");
         return;
     }
     p->x += x;
-}
-
-/**
- * @brief Translate a point along the y-axis.
- *
- * This function adds the value `y` to the current y-coordinate of the point.
- *
- * @param p Pointer to the point to be translated.
- * @param y The translation value for the y-coordinate.
- */
-void translate_y(Point *p, const float y) {
-    if(p == NULL) {
-        printf("translate_y - null pointer\n");
-        return;
-    }
     p->y += y;
 }
 
@@ -259,83 +246,4 @@ void scale_point(Point *p, const float a) {
     p->y = p->y * a;
 }
 
-/**
- * @brief Divide the coordinates of a point by a scalar.
- *
- * This function divides both the x and y coordinates of the point by the scalar `a`.
- * It ensures that `a` is not zero to avoid division by zero errors.
- *
- * @param p Pointer to the point whose coordinates are to be divided.
- * @param a The scalar value to divide the coordinates by.
- */
-void div_point(Point *p, const float a) {
-    if(p == NULL) {
-        printf("div_point - null pointer\n");
-        return;
-    }
-    if(a == 0) {
-        printf("div_point - division by 0 impossible\n");
-        return;
-    }
-    p->x = p->x / a;
-    p->y = p->y / a;
-}
-
-/**
- * @brief Add the coordinates of two points and returns the resulting point.
- *
- * This function creates a new point where the x and y coordinates are the sum of the respective coordinates
- * of the source points `p` and `q`.
- *
- * @param p The first point.
- * @param q The second point.
- * @return A pointer to the new point resulting from the addition, or NULL if any of the pointers is null.
- */
-Point *create_add(const Point *p, const Point *q) {
-    if (p == NULL || q == NULL) {
-        printf("create_add - at least one of the pointers is null\n");
-        return NULL;
-    }
-    float sum_X = p->x + q->x;
-    float sum_Y = p->y + q->y;
-    Point *newPoint = init_point(sum_X, sum_Y);
-    return newPoint;
-}
-
-/**
- * @brief Subtract the coordinates of two points and returns the resulting point.
- *
- * This function creates a new point where the x and y coordinates are the difference of the respective coordinates
- * of the source points `p` and `q`.
- *
- * @param p The first point.
- * @param q The second point.
- * @return A pointer to the new point resulting from the subtraction, or NULL if any of the pointers is null.
- */
-Point *create_dif(const Point *p, const Point *q) {
-    if (p == NULL || q == NULL) {
-        printf("create_dif - at least one of the pointers is null\n");
-        return NULL;
-    }
-    float sub_X = p->x - q->x;
-    float sub_Y = p->y - q->y;
-    Point *newPoint = init_point(sub_X, sub_Y);
-    return newPoint;
-}
-
-/**
- * @brief Displays the coordinates of a point.
- *
- * Prints the x and y coordinates of the given point. If the point is NULL,
- * a warning is printed and the function returns without displaying anything.
- *
- * @param p Pointer to the point to display.
- */
-void display(const Point *p) {
-    if (p == NULL) {
-        printf("display - null pointer\n");
-        return;
-    }
-    printf("Point coordinates: (%f, %f)\n", p->x, p->y);
-}
 
