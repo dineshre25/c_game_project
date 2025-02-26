@@ -71,43 +71,43 @@ void free_hitbox(Hitbox *hitbox) {
 /**
  * @brief Retrieves the point associated with a hitbox.
  *
- * @param h Pointer to the hitbox.
+ * @param hitbox Pointer to the hitbox.
  * @return Point* Pointer to the hitbox's point, or NULL if the hitbox is NULL.
  */
-Point * get_point_Hitbox(Hitbox * h) {
- if(h == NULL) {
+Point * get_point_Hitbox(Hitbox * hitbox) {
+ if(hitbox == NULL) {
   printf("get_point_Hitbox - null hitbox\n");
   return NULL;
  }
- return h->p;
-}
-
-/**
- * @brief Retrieves the length of a hitbox.
- *
- * @param h Pointer to the hitbox.
- * @return int The length of the hitbox, or 999 if the hitbox is NULL.
- */
-int get_length_hitbox(Hitbox * h) {
- if(h == NULL) {
-  printf("get_length_hitbox - null hitbox\n");
-  return ERROR_INT_OBJECT;
- }
- return h->length;
+ return hitbox->point;
 }
 
 /**
  * @brief Retrieves the width of a hitbox.
  *
- * @param h Pointer to the hitbox.
- * @return int The width of the hitbox, or 999 if the hitbox is NULL.
+ * @param hitbox Pointer to the hitbox.
+ * @return The width of the hitbox, or 999 if the hitbox is NULL.
  */
-int get_width_hitbox(Hitbox * h) {
+float get_width_hitbox(Hitbox * hitbox) {
+ if(hitbox == NULL) {
+  printf("get_length_hitbox - null hitbox\n");
+  return ERROR_INT_OBJECT;
+ }
+ return hitbox->width;
+}
+
+/**
+ * @brief Retrieves the heigth of a hitbox.
+ *
+ * @param h Pointer to the hitbox.
+ * @return The heigth of the hitbox, or 999 if the hitbox is NULL.
+ */
+float get_heigth_hitbox(Hitbox * h) {
  if(h == NULL) {
   printf("get_width_hitbox - null hitbox\n");
   return ERROR_INT_OBJECT;
  }
- return h->width;
+ return h->heigth;
 }
 
 
@@ -126,9 +126,9 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
   printf("copy_hitbox - at least one hitbox is null\n");
   return;
  }
- copy_point(src->p, dst->p);
- dst->length = src->length;
- dst->width = src->width; // Fixed the mistake
+ copy_point(src->point, dst->point);
+ dst->width = src->width;
+ dst->heigth = src->heigth;
 }
 
 /**
@@ -142,7 +142,7 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
  * @return 0 if the hitboxes collide, -1 if they do not collide.
  *         If either pointer is NULL, returns an error (ERROR_INT_MALLOC).
  */
-int collision_hitbox(Hitbox * h1, Hitbox * h2) {
+int collision(Hitbox * h1, Hitbox * h2) {
  if(h1 == NULL || h2 == NULL) {
   printf("collision_hitbox - at least one of hitbox is null\n");
   return ERROR_INT_MALLOC;
@@ -150,13 +150,13 @@ int collision_hitbox(Hitbox * h1, Hitbox * h2) {
 
  //Collision x
  int collision_x = 0;
- if(distance_x(h1->p, h2->p) <= abs(h1->length) + abs(h2->length)) {
+ if(distance_x(h1->point, h2->point) <= fabs(h1->width) + fabs(h2->width)) {
   collision_x = 1;
  }
 
  //Collision y
  int collision_y = 0;
- if(distance_y(h1->p, h2->p) <= abs(h1->width) + abs(h2->width)) {
+ if(distance_y(h1->point, h2->point) <= fabs(h1->heigth) + fabs(h2->heigth)) {
   collision_y = 1;
  }
 
@@ -176,33 +176,33 @@ int collision_hitbox(Hitbox * h1, Hitbox * h2) {
  * Prints the four corner points of the given hitbox, assuming it is centered
  * on its reference point with specified length and width.
  *
- * @param h Pointer to the hitbox to display.
+ * @param hit Pointer to the hitbox to display.
  */
-void print_hitbox(Hitbox * h) {
- if(h == NULL) {
+void print_hitbox(Hitbox * hit) {
+ if(hit == NULL) {
   printf("get_all_points_hitbox - null hitbox\n");
   return;
  }
 
  //Calcul des coordonnées des 4 points de la hitbox
  //Haut gauche
- int p1_X = h->p->x - h->length;
- int p1_Y = h->p->y + h->width;
+ float p1_X = hit->point->x - hit->width;
+ float p1_Y = hit->point->y + hit->heigth;
  //Haut droit
- int p2_X = h->p->x + h->length;
- int p2_Y = h->p->y + h->width;
+ float p2_X = hit->point->x + hit->width;
+ float p2_Y = hit->point->y + hit->heigth;
  //Bas droit
- int p3_X = h->p->x + h->length;
- int p3_Y = h->p->y - h->width;
+ float p3_X = hit->point->x + hit->width;
+ float p3_Y = hit->point->y - hit->heigth;
  //Bas gauche
- int p4_X = h->p->x - h->length;
- int p4_Y = h->p->y - h->width;
+ float p4_X = hit->point->x - hit->width;
+ float p4_Y = hit->point->y - hit->heigth;
 
  //Affichage de la hitbox
  printf("Hitbox :\n");
- printf("\tPoint 1 : (%d, %d)\n", p1_X, p1_Y);
- printf("\tPoint 2 : (%d, %d)\n", p2_X, p2_Y);
- printf("\tPoint 3 : (%d, %d)\n", p3_X, p3_Y);
- printf("\tPoint 4 : (%d, %d)\n", p4_X, p4_Y);
+ printf("\tPoint 1 : (%0.2f, %0.2f)\n", p1_X, p1_Y);
+ printf("\tPoint 2 : (%0.2f, %0.2f)\n", p2_X, p2_Y);
+ printf("\tPoint 3 : (%0.2f, %0.2f)\n", p3_X, p3_Y);
+ printf("\tPoint 4 : (%0.2f, %0.2f)\n", p4_X, p4_Y);
 }
 

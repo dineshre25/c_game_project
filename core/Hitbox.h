@@ -41,7 +41,7 @@ float get_width_hitbox(Hitbox * h);
 
 void copy_hitbox(Hitbox * src, Hitbox * dst);
 
-int collision_hitbox(Hitbox * h1, Hitbox * h2);
+int collision(Hitbox * h1, Hitbox * h2);
 
 
 // Developper
