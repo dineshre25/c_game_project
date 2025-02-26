@@ -11,37 +11,42 @@
  * @struct Hitbox
  * @brief Represents a rectangular hitbox for collision detection.
  *
- * This structure defines a hitbox using a center point (`p`), half the length (`length`),
- * and half the width (`width`).
+ * This structure defines a hitbox using a point in the top left corner ('p'), the width,
+ * and the heigth.
  */
 typedef struct {
-    Point * p;      //Point central de la hitbox
-    int length;     //Demi-longueur de la hitbox
-    int width;      //Demi-largeur de la hitbox
+    Point * point;      //Point en haut à gauche
+    float width;     //Largeur de la hitbox
+    float heigth;      //Hauteur de la hitbox
 }Hitbox;
+
+
+// Constructors / Destructors
 
 Hitbox * init_hitbox(Point *p, int l, int w);
 
-Hitbox * init_square_hitbox(Point *p, int l);
+void free_hitbox(Hitbox *h);
 
-Hitbox * init_hitbox_from(Hitbox * h);
+
+// getters / setters
 
 Point * get_point_Hitbox(Hitbox * h);
 
-int get_length_hitbox(Hitbox * h);
+float get_length_hitbox(Hitbox * h);
 
-int get_width_hitbox(Hitbox * h);
+float get_width_hitbox(Hitbox * h);
 
-void display_hitbox(Hitbox * h);
 
-void free_hitbox(Hitbox *h);
+// Methods
 
 void copy_hitbox(Hitbox * src, Hitbox * dst);
 
 int collision_hitbox(Hitbox * h1, Hitbox * h2);
 
 
+// Developper
 
+void print_hitbox(Hitbox * h);
 
 
 #endif //HITBOX_H
