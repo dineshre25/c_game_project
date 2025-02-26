@@ -23,7 +23,7 @@ typedef struct {
 
 // Constructors / Destructors
 
-Hitbox * init_hitbox(Point *point, int w, int h);
+Hitbox * init_hitbox(Point *point, float w, float h);
 
 void free_hitbox(Hitbox *hitbox);
 

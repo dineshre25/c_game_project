@@ -20,13 +20,13 @@
  * Creates a hitbox with specified length and width, anchored at a given point.
  * Allocates memory for the hitbox and its reference point.
  *
- * @param p The top-left corner of the hitbox.
+ * @param point The top-left corner of the hitbox.
  * @param w The width of the hitbox.
  * @param h The heigth of the hitbox.
- * @return A pointer to the new hitbox, or NULL if allocation fails or if p is NULL.
+ * @return A pointer to the new hitbox, or NULL if allocation fails or if point is NULL.
  */
-Hitbox * init_hitbox(Point *p, float w, float h) {
- if (p == NULL) {
+Hitbox * init_hitbox(Point *point, float w, float h) {
+ if (point == NULL) {
   printf("init_hitbox - null point\n");
   return NULL;
  }
@@ -38,8 +38,8 @@ Hitbox * init_hitbox(Point *p, float w, float h) {
  }
 
  // Copier les coordonnées du point
- hitbox->point->x = p->x;
- hitbox->point->y = p->y;
+ hitbox->point->x = point->x;
+ hitbox->point->y = point->y;
 
  hitbox->width = w;
  hitbox->heigth = h;
