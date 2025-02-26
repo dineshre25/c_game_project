@@ -90,7 +90,7 @@ Point * get_point_Hitbox(Hitbox * hitbox) {
  */
 float get_width_hitbox(Hitbox * hitbox) {
  if(hitbox == NULL) {
-  printf("get_length_hitbox - null hitbox\n");
+  printf("get_width_hitbox - null hitbox\n");
   return ERROR_INT_OBJECT;
  }
  return hitbox->width;
@@ -99,18 +99,60 @@ float get_width_hitbox(Hitbox * hitbox) {
 /**
  * @brief Retrieves the heigth of a hitbox.
  *
- * @param h Pointer to the hitbox.
+ * @param hitbox Pointer to the hitbox.
  * @return The heigth of the hitbox, or 999 if the hitbox is NULL.
  */
-float get_heigth_hitbox(Hitbox * h) {
- if(h == NULL) {
-  printf("get_width_hitbox - null hitbox\n");
+float get_heigth_hitbox(Hitbox * hitbox) {
+ if(hitbox == NULL) {
+  printf("get_heigth_hitbox - null hitbox\n");
   return ERROR_INT_OBJECT;
  }
- return h->heigth;
+ return hitbox->heigth;
 }
 
+/**
+ * @brief Set new point to a hitbox
+ *
+ *
+ * @param hitbox
+ * @param p
+ */
+void set_point_hitbox(Hitbox * hitbox, Point * p) {
+ if(hitbox == NULL) {
+  printf("set_point_hitbox - null hitbox\n");
+  return;
+ }
+ hitbox->point->x = p->x;
+ hitbox->point->y = p->y;
+}
 
+/**
+ * @brief Set new width to a hitbox
+ *
+ * @param hitbox
+ * @param width
+ */
+void set_width_hitbox(Hitbox * hitbox, float width) {
+ if(hitbox == NULL) {
+  printf("set_width_hitbox - null hitbox\n");
+  return;
+ }
+ hitbox->width = width;
+}
+
+/**
+ * @brief Set new heigth to a hitbox
+ *
+ * @param hitbox
+ * @param heigth
+ */
+void set_heigth_hitbox(Hitbox * hitbox, float heigth) {
+ if(hitbox == NULL) {
+  printf("set_width_hitbox - null hitbox\n");
+  return;
+ }
+ hitbox->heigth = heigth;
+}
 
 
 // Methods
@@ -144,7 +186,7 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
  */
 int collision(Hitbox * h1, Hitbox * h2) {
  if(h1 == NULL || h2 == NULL) {
-  printf("collision_hitbox - at least one of hitbox is null\n");
+  printf("collision - at least one of hitbox is null\n");
   return ERROR_INT_MALLOC;
  }
 
@@ -180,7 +222,7 @@ int collision(Hitbox * h1, Hitbox * h2) {
  */
 void print_hitbox(Hitbox * hit) {
  if(hit == NULL) {
-  printf("get_all_points_hitbox - null hitbox\n");
+  printf("print_hitbox - null hitbox\n");
   return;
  }
 

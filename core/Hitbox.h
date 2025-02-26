@@ -23,18 +23,24 @@ typedef struct {
 
 // Constructors / Destructors
 
-Hitbox * init_hitbox(Point *p, int l, int w);
+Hitbox * init_hitbox(Point *point, int w, int h);
 
-void free_hitbox(Hitbox *h);
+void free_hitbox(Hitbox *hitbox);
 
 
 // getters / setters
 
-Point * get_point_Hitbox(Hitbox * h);
+Point * get_point_Hitbox(Hitbox * hitbox);
 
-float get_length_hitbox(Hitbox * h);
+float get_width_hitbox(Hitbox * hitbox);
 
-float get_width_hitbox(Hitbox * h);
+float get_heigth_hitbox(Hitbox * hitbox);
+
+void set_point_hitbox(Hitbox * hitbox, Point * p);
+
+void set_width_hitbox(Hitbox * hitbox, float width);
+
+void set_heigth_hitbox(Hitbox * hitbox, float heigth);
 
 
 // Methods
@@ -46,7 +52,7 @@ int collision(Hitbox * h1, Hitbox * h2);
 
 // Developper
 
-void print_hitbox(Hitbox * h);
+void print_hitbox(Hitbox * hitbox);
 
 
 #endif //HITBOX_H
