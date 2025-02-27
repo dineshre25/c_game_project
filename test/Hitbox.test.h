@@ -57,14 +57,46 @@ static void test_free_hitbox(void **state) {
 
 // Getters / Setters
 
+static void test_getters_setters_hitbox(void **state) {
+    Hitbox * hit = (Hitbox *)(*state);
+    assert_non_null(hit);
+
+    Point * p1 = get_point_Hitbox(NULL);
+    assert_null(p1);
+    Point * p2 = get_point_Hitbox(hit);
+    assert_non_null(p2);
+    assert_double_equal(p2->x, 1.0, 0.001);
+    assert_double_equal(p2->y, 2.0, 0.001);
+
+    assert_double_equal(get_width_hitbox(NULL), FLT_MAX, 0.001);
+    assert_double_equal(get_width_hitbox(hit), 4.0, 0.001);
+
+    assert_double_equal(get_heigth_hitbox(NULL), FLT_MAX, 0.001);
+    assert_double_equal(get_heigth_hitbox(hit), 3.0, 0.001);
+
+    Point * p3 = init_at_origin();
+    set_point_hitbox(NULL, p3);
+    set_point_hitbox(hit, p3);
+    assert_double_equal(hit->point->x, 0.0, 0.001);
+    assert_double_equal(hit->point->y, 0.0, 0.001);
+
+    set_width_hitbox(NULL, 1.0);
+    set_width_hitbox(hit, 1.0);
+    assert_double_equal(hit->width, 1.0, 0.001);
+
+    set_heigth_hitbox(NULL, 1.0);
+    set_heigth_hitbox(hit, 1.0);
+    assert_double_equal(hit->heigth, 1.0, 0.001);
+
+    free_point(p2);
+    free_point(p3);
+}
 
 
-
-/*
 static int teardown_group_hitbox(void **state) {
     free_hitbox(*state);
     return 0;
 }
-*/
+
 
 #endif //HITBOX_TEST_H

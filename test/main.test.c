@@ -35,6 +35,7 @@ int main()
 	const struct CMUnitTest tests_group_hitbox[] = {
 		cmocka_unit_test(test_init_hitbox),
 		cmocka_unit_test_setup(test_free_hitbox, setup_group_hitbox),
+		cmocka_unit_test_setup_teardown(test_getters_setters_hitbox, setup_group_hitbox, teardown_group_hitbox),
 	};
 	
 	/*const struct CMUnitTest tests_group_point[] = {

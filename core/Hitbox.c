@@ -87,7 +87,7 @@ Point * get_point_Hitbox(Hitbox * hitbox) {
 float get_width_hitbox(Hitbox * hitbox) {
  if(hitbox == NULL) {
   printf("get_width_hitbox - null hitbox\n");
-  return ERROR_INT_OBJECT;
+  return FLT_MAX;
  }
  return hitbox->width;
 }
@@ -101,7 +101,7 @@ float get_width_hitbox(Hitbox * hitbox) {
 float get_heigth_hitbox(Hitbox * hitbox) {
  if(hitbox == NULL) {
   printf("get_heigth_hitbox - null hitbox\n");
-  return ERROR_INT_OBJECT;
+  return FLT_MAX;
  }
  return hitbox->heigth;
 }
