@@ -93,6 +93,74 @@ static void test_getters_setters_hitbox(void **state) {
 }
 
 
+
+
+//Methods
+
+static void test_copy_hitbox(void **state) {
+    Hitbox * hit1 = (Hitbox *)(*state);
+    assert_non_null(hit1);
+    Point * p = init_at_origin();
+    assert_non_null(p);
+    Hitbox * hit2 = init_hitbox(p, 1.0, 1.0);
+    assert_non_null(hit2);
+
+    copy_hitbox(NULL, hit2);
+    copy_hitbox(hit1, NULL);
+    assert_double_equal(get_point_Hitbox(hit1)->x, 1.0, 0.001);
+    assert_double_equal(get_point_Hitbox(hit1)->y, 2.0, 0.001);
+    assert_double_equal(get_point_Hitbox(hit2)->x, 0.0, 0.001);
+    assert_double_equal(get_point_Hitbox(hit2)->y, 0.0, 0.001);
+    assert_double_equal(get_width_hitbox(hit1), 4.0, 0.001);
+    assert_double_equal(get_heigth_hitbox(hit1), 3.0, 0.001);
+    assert_double_equal(get_width_hitbox(hit2), 1.0, 0.001);
+    assert_double_equal(get_heigth_hitbox(hit2), 1.0, 0.001);
+
+    copy_hitbox(hit1, hit2);
+    assert_double_equal(get_point_Hitbox(hit2)->x, 1.0, 0.001);
+    assert_double_equal(get_point_Hitbox(hit2)->y, 2.0, 0.001);
+    assert_double_equal(get_width_hitbox(hit2), 4.0, 0.001);
+    assert_double_equal(get_heigth_hitbox(hit2), 3.0, 0.001);
+
+    free_hitbox(hit2);
+    free_point(p);
+}
+
+static void test_collision(void **state) {
+    Hitbox * hit1 = (Hitbox *)(*state);
+    Point * p = init_at_origin();
+    Hitbox * hit2 = init_hitbox(p, 1.0, 1.0);
+
+    assert_int_equal(collision(NULL, hit2), INT_MAX);
+    assert_int_equal(collision(hit1, NULL), INT_MAX);
+
+    // Test when collision
+
+    assert_int_equal(collision(hit1, hit2), 0); // Left collision
+    set_to(hit2->point, 2.0, 3.0);
+    assert_int_equal(collision(hit1, hit2), 0); // Up collision
+    set_to(hit2->point, 5.0, 1.0);
+    assert_int_equal(collision(hit1, hit2), 0); // Right collision
+    set_to(hit2->point, 2.0, -1.0);
+    assert_int_equal(collision(hit1, hit2), 0); // Down collision
+    set_to(hit2->point, 2.0, 1.0);
+    assert_int_equal(collision(hit1, hit2), 0); // Inside collision
+
+
+    // Test when no collision
+    set_to(hit2->point, -1.0, 1.0);
+    assert_int_equal(collision(hit1, hit2), -1); // Left no collision
+    set_to(hit2->point, 2.0, 4.0);
+    assert_int_equal(collision(hit1, hit2), -1); // Up no collision
+    set_to(hit2->point, 6.0, 1.0);
+    assert_int_equal(collision(hit1, hit2), -1); // Right no collision
+    set_to(hit2->point, 2.0, -2.0);
+    assert_int_equal(collision(hit1, hit2), -1); // Down no collision
+}
+
+
+
+
 static int teardown_group_hitbox(void **state) {
     free_hitbox(*state);
     return 0;

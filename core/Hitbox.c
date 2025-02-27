@@ -4,6 +4,7 @@
 
 #include "Hitbox.h"
 
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -178,23 +179,29 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
  * @param h1 Pointer to the first hitbox.
  * @param h2 Pointer to the second hitbox.
  * @return 0 if the hitboxes collide, -1 if they do not collide.
- *         If either pointer is NULL, returns an error (ERROR_INT_MALLOC).
+ *         If either pointer is NULL, returns an error (INT_MAX).
  */
 int collision(Hitbox * h1, Hitbox * h2) {
  if(h1 == NULL || h2 == NULL) {
   printf("collision - at least one of hitbox is null\n");
-  return ERROR_INT_MALLOC;
+  return INT_MAX;
  }
 
  //Collision x
  int collision_x = 0;
- if(distance_x(h1->point, h2->point) <= fabs(h1->width) + fabs(h2->width)) {
+ if(h2->point->x - h1->point->x >= 0 && distance_x(h1->point, h2->point) <= h1->width) {
+  collision_x = 1;
+ }
+ if(h2->point->x - h1->point->x <= 0 && distance_x(h1->point, h2->point) <= h2->width) {
   collision_x = 1;
  }
 
  //Collision y
  int collision_y = 0;
- if(distance_y(h1->point, h2->point) <= fabs(h1->heigth) + fabs(h2->heigth)) {
+ if(h2->point->y - h1->point->y >= 0 && distance_y(h1->point, h2->point) <= h2->heigth) {
+  collision_y = 1;
+ }
+ if(h2->point->y - h1->point->y <= 0 && distance_y(h1->point, h2->point) <= h1->heigth) {
   collision_y = 1;
  }
 
