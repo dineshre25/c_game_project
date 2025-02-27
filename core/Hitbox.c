@@ -37,10 +37,7 @@ Hitbox * init_hitbox(Point *point, float w, float h) {
   return NULL;
  }
 
- // Copier les coordonnées du point
- hitbox->point->x = point->x;
- hitbox->point->y = point->y;
-
+ hitbox->point = point;
  hitbox->width = w;
  hitbox->heigth = h;
 
