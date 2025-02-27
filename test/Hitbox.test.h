@@ -15,14 +15,13 @@
 
 #include "../core/Hitbox.h"
 
-/*
+
 static int setup_group_hitbox(void **state) {
     Point * point = init_point(1.0, 2.0);
     Hitbox * hitbox = init_hitbox(point, 4.0, 3.0);
     *state = hitbox;
     return 0;
 }
-*/
 
 // Constructors / Destructors
 
@@ -47,10 +46,23 @@ static void test_init_hitbox(void **state) {
     free_point(point);
 }
 
+static void test_free_hitbox(void **state) {
+    Hitbox * hitbox = (Hitbox*)(*state);
+    assert_non_null(hitbox);
+    free_hitbox(NULL);
+    free_hitbox(hitbox);
+}
+
+
+
+// Getters / Setters
+
+
+
 
 /*
 static int teardown_group_hitbox(void **state) {
-    free_point((*state))
+    free_hitbox(*state);
     return 0;
 }
 */

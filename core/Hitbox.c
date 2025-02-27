@@ -57,7 +57,6 @@ void free_hitbox(Hitbox *hitbox) {
   printf("free_hitbox - null hitbox\n");
   return;
  }
- free_point(hitbox->point);
  free(hitbox);
 }
 
