@@ -216,12 +216,12 @@ int collision(Hitbox * h1, Hitbox * h2) {
 // Developper
 
 /**
- * @brief Displays the coordinates of a hitbox.
+ * @brief Print in the terminal the coordinates of a hitbox.
  *
  * Prints the four corner points of the given hitbox, assuming it is centered
  * on its reference point with specified length and width.
  *
- * @param hit Pointer to the hitbox to display.
+ * @param hit Pointer to the hitbox to print in terminal.
  */
 void print_hitbox(Hitbox * hit) {
  if(hit == NULL) {
@@ -231,16 +231,16 @@ void print_hitbox(Hitbox * hit) {
 
  //Calcul des coordonnées des 4 points de la hitbox
  //Haut gauche
- float p1_X = hit->point->x - hit->width;
- float p1_Y = hit->point->y + hit->heigth;
+ float p1_X = hit->point->x;
+ float p1_Y = hit->point->y;
  //Haut droit
  float p2_X = hit->point->x + hit->width;
- float p2_Y = hit->point->y + hit->heigth;
+ float p2_Y = hit->point->y;
  //Bas droit
  float p3_X = hit->point->x + hit->width;
  float p3_Y = hit->point->y - hit->heigth;
  //Bas gauche
- float p4_X = hit->point->x - hit->width;
+ float p4_X = hit->point->x;
  float p4_Y = hit->point->y - hit->heigth;
 
  //Affichage de la hitbox

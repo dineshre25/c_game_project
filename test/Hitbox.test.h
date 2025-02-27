@@ -156,8 +156,10 @@ static void test_collision(void **state) {
     assert_int_equal(collision(hit1, hit2), -1); // Right no collision
     set_to(hit2->point, 2.0, -2.0);
     assert_int_equal(collision(hit1, hit2), -1); // Down no collision
-}
 
+    free_hitbox(hit2);
+    free_point(p);
+}
 
 
 
