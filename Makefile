@@ -3,12 +3,12 @@
 # Makefile #
 ############
 
-CC			= gcc
-CFLAGS		= -Wall -Wextra -MMD
-LDFLAGS		= #-L/usr/local/lib
-LDLIBS		= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system -lcmocka
-DOCREP		= doc
-BLDREP		= build
+CC		:= gcc
+CFLAGS		:= -Wall -Wextra -MMD
+LDFLAGS		:= #-L/usr/local/lib
+LDLIBS		:= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system -lcmocka
+DOCREP		:= doc
+BLDREP		:= build
 
 # Are declared as PHONY the following:
 .PHONY: all clean
@@ -18,14 +18,14 @@ all: create_build_dir main
 
 
 # Activates Debug
-DEBUG=yes
+DEBUG:=yes
 ifeq ($(DEBUG),yes)
 CFLAGS+=-g
 endif
 
 
 # Activates Testing
-TEST=yes
+TEST:=yes
 ifeq ($(TEST),yes)
 all: main_test run_test
 endif
@@ -36,7 +36,7 @@ run_test:
 	./build/main_test
 
 create_build_dir:
-	$(shell mkdir ./build)
+	mkdir -p ./build
 
 
 # Linking
@@ -61,5 +61,8 @@ DFILES := $(shell find core test view -name '*.d')
 OFILES := $(shell find core test view -name '*.o')
 clean:
 	$(RM) -f $(DFILES) $(OFILES) -r $(DOCREP) $(BLDREP)
-	
-include $(wildcard .d) 
+
+
+
+
+include $(DFILES) 
