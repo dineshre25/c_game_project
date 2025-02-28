@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <SFML/Graphics.h>
 #include <SFML/System.h>
+#include "time.h"
 
 
 /**
@@ -52,6 +53,8 @@ unsigned int get_start_x(Animation* panimation);
 void set_start_x(Animation* panimation, unsigned int start_x);
 unsigned int get_start_y(Animation* panimation);
 void set_start_y(Animation* panimation, unsigned int start_y);
+
+void set_t(Animation* panimation, std::difftime dt);
 
 // Methods
 void next(Animation* panimation);

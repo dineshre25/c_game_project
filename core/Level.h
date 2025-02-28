@@ -1,0 +1,33 @@
+/*
+ * Level.h
+ */
+
+
+
+#ifndef LEVEL_H_
+#define LEVEL_H_
+
+
+
+#include "Map.h"
+#include "Character.h"
+
+
+
+/**
+* struct Level
+* @brief
+* Represents a character in our game
+*/
+typedef struct {
+    Map* pmap;						// Map of the level
+    Character** pcharacters;           		        // Pointer to the characters
+}Level;
+
+
+
+void loop(Level* plevel);
+
+
+
+#endif /* LEVEL_H_ */
