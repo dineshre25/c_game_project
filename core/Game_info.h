@@ -11,8 +11,8 @@
 
 typedef enum {Void,Stone,Quarts,Sand,Water,Lava,tree} Block_type;
 
-/*
-char image_path [7][SIZEMAX] ={"nothing",
+
+static char image_path [7][SIZEMAX] ={"nothing",
     "/game_project/image/stone.png",
     "/game_project/image/quarts.png",
     "/game_project/image/sand.png",
@@ -20,7 +20,7 @@ char image_path [7][SIZEMAX] ={"nothing",
     "/game_project/image/lava.png",
     "/game_project/image/tree.png"
 };
-*/
+
 
 
 #endif //GAME_INFO_H

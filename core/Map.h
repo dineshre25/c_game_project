@@ -21,15 +21,18 @@
 *it can be animated of not, depends on if the Animation pointer in NULL or not
 */
 typedef struct {
-  char **map_matrix;
+  int **map_matrix;
   char *background_image;
   int width; //x
   int height; //y
+  int nb_blocks;
   Block * blocks;
 }Map;
 
 
-//Map* init_map(int l, int w, char *image);
+Map* init_map(const int l, const int w, const char *image);
+void set_map_image(Map*m,const char *image);
+
 Map * load_map(char * filename, int *map_size);
 void print_map(Map *m);
 void free_map(Map *m);

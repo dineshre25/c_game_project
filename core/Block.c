@@ -9,10 +9,12 @@
  */
 Block * init_block(Block_type bt){
   Block *b= (Block*) malloc(sizeof(Block));
+
   if (b==NULL){
     printf("%s","Memory allocation failled");
     return NULL;
   }
+
   b->blocktype = bt;
   b->anim=NULL;
   b->p=NULL;
@@ -32,33 +34,36 @@ void set_point_block(Block *b,Point *p){
 
 /**
  * @brief
- * Modifies or sets the animation for the block
- * @param[in] : /block to be animated : Block *b, Point *p
- */
-void set_animation_block(Block *b, Animation *a){
-  b->anim=a;
-}
-
-/**
- * @brief
  * Gives the path of the image corresponding to the block
  * @param[in] : Block *b
  * @return : the path
  */
 char * get_image_path(Block *b){
-  //return image_path[(int)(b->blocktype)];
+  return image_path[(int)(b->blocktype)];
 }
+
+
+/**
+ * @brief
+ * Modifies or sets the animation for the block
+ * @param[in] : /block to be animated : Block *b, Point *p
+ */
+static void generate_animation(Block *b){
+  b->anim=NULL;
+}
+
+
 
 /**
  * @brief
  * Generates a hitbox for the block if its coordinates exist
  * @param[in] : Block *b
  */
-void generate_hitbox(Block *b){
-  //if(b->p!=NULL) b->h = init_square_hitbox(b->p,BLOCK_SIZE);
+static void generate_hitbox(Block *b){
+  if(b->p!=NULL) b->h = init_hitbox(b->p,BLOCK_SIZE,BLOCK_SIZE);
 }
 
-void generate_point_from_matrix(Block *b, int i, int j){
+static void generate_point_from_matrix(Block *b, const int i, const int j){
   float x =(float)(i*BLOCK_SIZE);
   float y =(float)(j*BLOCK_SIZE);
   b->p=(Point*)init_point(x,y);
@@ -66,11 +71,11 @@ void generate_point_from_matrix(Block *b, int i, int j){
 
 
 
-Block generate_block(Block_type bt, int i, int j){
+Block generate_block(const Block_type bt, const int i, const int j){
   Block *b=init_block(bt);
   generate_point_from_matrix(b,i,j);
-  //generate_hitbox(b);
-  //generate_animation(b);
+  generate_hitbox(b);
+  generate_animation(b);
   return *b;
 }
 
@@ -79,7 +84,7 @@ void free_block(Block *b){
   if(b==NULL) return;
   if(b->p!=NULL) free_point(b->p);
   if(b->anim!=NULL) free_animation(b->anim);
-  //if(b->h!=NULL) free_hitbox(b->h);
+  if(b->h!=NULL) free_hitbox(b->h);
   free(b);
 }
 

@@ -8,7 +8,8 @@
 #define CHARACTER_H_
 
 #include <string.h>
-#include <iostream.h>
+#include <stdio.h>
+
 
 #include "Point.h"
 #include "Hitbox.h"
@@ -26,7 +27,7 @@
 * @brief
 * Represents a character in our game
 */
-struct Character {
+typedef struct {
     Point* pcoords;						// Where the character is currently at.
     Point* pspeed;						// Vector to the speed the character currently has. Speed in game unit per second (keeps increasing while the button is pressedtill max speed is reached)
     
@@ -38,7 +39,7 @@ struct Character {
     Hitbox* phit_box;           		// Pointer to the hitbox
 
     AnimationGroup* panimation_group;
-}
+}Character;
 
 // Constructors/Destructors
 Character* newCharacter();

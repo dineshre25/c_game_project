@@ -12,7 +12,7 @@
  * @param[in] : no arguments
  * @return :
  */
-Character* newCharacter() {
+Character* new_character() {
 	Character* newCharacter = malloc(sizeof(Character));
 	
 	newCharacter->pcoords = createPoint();
