@@ -7,7 +7,7 @@
 
 #include <SFML/Graphics.h>
 #include "../core/core_includes.h"
-#include "../core/functions_utils.h"
+#include "../view/functions_utils.h"
 
 
 
@@ -54,10 +54,10 @@ void test_hitbox(sfRenderWindow *window, sfSprite *sprite);
 
 
 // Characters and animations
-void render(Animation* panimation, Window* pwindow, Renderer* prenderer, Point position);
-void render(AnimationGroup* panimation_group, Window* pwindow, Renderer* prenderer, Point position);
-void renderCharacter(Character* pcharacter, Window* pwindow, Renderer* prenderer, Point position);
-void renderBlock(Block* pblock, Window* pwindow, Renderer* prenderer, Point position);
+void renderAnimation(Animation* panimation, sfRenderWindow* pwindow, Point position);
+void renderAnimationGroup(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position);
+void renderCharacter(Character* pcharacter, sfRenderWindow* pwindow, Point position);
+void renderBlock(Block* pblock, sfRenderWindow* pwindow, Point position);
 
 
 #endif /* DISPLAY_H_ */

@@ -49,7 +49,7 @@ void free_animation(Animation* panimation){
  * Creates a copy from another Animation
  */
 Animation* copy_animation(Animation* panimation){
-	float info[6]={panimation->w, panimation->h, panimation->start_x, panimation->start_y, panimation->nb_sprites, panimation->duration};
+	float info[7]={panimation->w, panimation->h, panimation->start_x, panimation->start_y, panimation->scale, panimation->nb_sprites, panimation->duration};
 	return new_animation(panimation->filename, info);
 }
 
@@ -59,7 +59,7 @@ Animation* copy_animation(Animation* panimation){
  * @brief
  * Returns the filename/repertory to the source image
  */
-char* get_filename(Animation* panimation){
+char* get_filename_animation(Animation* panimation){
 	return panimation->filename;
 }
 
@@ -67,8 +67,10 @@ char* get_filename(Animation* panimation){
  * @brief
  * Changes the repertory where to find the sprites-sheet
  */
-void set_filename(Animation* panimation, char* filename){
-	panimation->filename=filename;
+void set_filename_animation(Animation* panimation, char* filename){
+	if (panimation!=NULL){
+		panimation->filename=filename;
+	}
 }
 
 /**
@@ -87,7 +89,9 @@ unsigned char get_id(Animation* panimation){
  * \id New id
  */
 void set_id(Animation* panimation, unsigned char id){
-	panimation->id=id%panimation->nb_sprites;
+	if (panimation!=NULL){
+		panimation->id=id%panimation->nb_sprites;
+	}
 }
 
 /**
@@ -106,7 +110,9 @@ unsigned char get_nb_sprites(Animation* panimation){
  * \nb_sprites New nb_sprites
  */
 void set_nb_sprites(Animation* panimation, unsigned char nb_sprites){
-	panimation->nb_sprites=nb_sprites;
+	if (panimation!=NULL){
+		panimation->nb_sprites=nb_sprites;
+	}
 }
 
 /**
@@ -125,7 +131,9 @@ float get_duration(Animation* panimation){
  * \duration New duration of the animation
  */
 void set_duration(Animation* panimation, float duration){
-	panimation->duration=duration;
+	if (panimation!=NULL){
+		panimation->duration=duration;
+	}
 }
 
 /**
@@ -144,7 +152,9 @@ unsigned int get_width(Animation* panimation){
  * \width New width of the animation
  */
 void set_width(Animation* panimation, unsigned int width){
-	panimation->w=width;
+	if (panimation!=NULL){
+		panimation->w=width;
+	}
 }
 
 /**
@@ -163,7 +173,9 @@ unsigned int get_height(Animation* panimation){
  * \height New height of the animation
  */
 void set_height(Animation* panimation, unsigned int height){
-	panimation->h=height;
+	if (panimation!=NULL){
+		panimation->h=height;
+	}
 }
 
 /**
@@ -182,7 +194,9 @@ unsigned int get_start_x(Animation* panimation){
  * \start_x New start_x of the animation
  */
 void set_start_x(Animation* panimation, unsigned int start_x){
-	panimation->start_x=start_x;
+	if (panimation!=NULL){
+		panimation->start_x=start_x;
+	}
 }
 
 /**
@@ -201,8 +215,55 @@ unsigned int get_start_y(Animation* panimation){
  * \start_y New start_y of the animation
  */
 void set_start_y(Animation* panimation, unsigned int start_y){
-	panimation->start_y=start_y;
+	if (panimation!=NULL){
+		panimation->start_y=start_y;
+	}
 }
+
+/**
+ * @brief
+ * Returns the scale of this animation.
+ * @param
+ * \panimation Pointer to the animation
+ */
+float get_scale(Animation* panimation){
+	return panimation->scale;
+}
+
+/**
+ * @brief
+ * Changes the y-beginning of this animation.
+ * @param
+ * \panimation Pointer to the animation
+ * \start_y New start_y of the animation
+ */
+void set_scale(Animation* panimation, float scale){
+	if (panimation!=NULL){
+		panimation->scale=scale;
+	}
+}
+
+/**
+ * @brief
+ * Returns the delta time spent since the beginning of the animation.
+ */
+double get_dt(Animation* panimation){
+	return panimation->dt;
+}
+
+/**
+ * @brief
+ * Adds to the delta time spent since the beginning of the animation.
+ */
+void add_dt(Animation* panimation, double dt){
+	if (panimation!=NULL){
+		panimation->dt+=dt;
+		if (panimation->dt>=panimation->duration){
+			panimation->dt=0;
+		}
+	}
+}
+
 
 
 // Methods
@@ -246,31 +307,3 @@ void last(Animation* panimation){
 	}
 }
 
-/**
- * @brief
- * Render an animation to the screen.
- * @[in]
- * \panimation: animation to be rendered
- * \p: where to be rendered on the screen
- * \pwindow: window to be rendered
- */
-void render_to_window(Animation* panimation, sfVector2f pos, sfRenderWindow* pwindow){
-	if (panimation!=NULL){
-		// Position of the frame selected in the image.
-		sfIntRect rect = {panimation->start_x, 
-			panimation->start_y, 
-			panimation->start_x+panimation->w, 
-			panimation->start_y+panimation->h};
-			
-		// Creates a texture
-		sfTexture* texture = sfTexture_createFromFile(panimation->filename, &rect);
-		
-		// Creates a new sprite.
-		sfSprite* sprite = sfSprite_create();
-		sfSprite_setPosition(sprite, pos);		// Move sprite to the desired pos.
-		sfSprite_setTexture(sprite, texture, sfTrue);
-		
-        // Render the sprite
-        sfRenderWindow_drawSprite(pwindow, sprite, NULL);
-	}
-}

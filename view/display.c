@@ -486,12 +486,12 @@ void test_hitbox(sfRenderWindow *window, sfSprite *sprite){
 /**
  * Renders an Animation at a position in the window
  */
-void render(Animation* panimation, Window* pwindow, Renderer* prenderer, Point position) {
-	sf::Texture* ptexture=create_Texture(panimation->filename);
-	sf::Sprite* psprite=create_Sprite(ptexture);
+void renderAnimation(Animation* panimation, sfRenderWindow* pwindow, Point position) {
+	sfTexture* ptexture=create_Texture(panimation->filename);
+	sfSprite* psprite=create_Sprite(ptexture);
 	
 	// Choice of the frame in sprite sheet
-	sfIntRect *rect_frame=create_IntRectangle((sfVector2f){panimation->pos_x,panimation->pos_y},panimation->w,panimation->h);
+	sfIntRect *rect_frame=create_IntRectangle((sfVector2f){get_start_x(panimation), get_start_y(panimation)},get_width(panimation),get_height(panimation));
 	set_IntRectangle_To_Sprite(rect_frame,psprite);
 	set_Position_Sprite(psprite, to_sfVector2f(position));
 	
@@ -502,21 +502,50 @@ void render(Animation* panimation, Window* pwindow, Renderer* prenderer, Point p
 /**
  * Renders an AnimationGroup at a position in the window
  */
-void render(AnimationGroup* panimation_group, Window* pwindow, Renderer* prenderer, Point position) {
+void renderAnimationGroup(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position) {
 	;
 }
 
 /**
  * Renders a Character at a position in the window
  */
-void renderCharacter(Character* pcharacter, Window* pwindow, Renderer* prenderer, Point position) {
+void renderCharacter(Character* pcharacter, sfRenderWindow* pwindow, Point position) {
 	;
 }
 
 /**
+ * @brief
+ * Render an animation to the screen.
+ * @[in]
+ * \panimation: animation to be rendered
+ * \p: where to be rendered on the screen
+ * \pwindow: window to be rendered
+ */
+/*void render_to_window(Animation* panimation, sfVector2f pos, sfRenderWindow* pwindow){
+	if (panimation!=NULL){
+		// Position of the frame selected in the image.
+		sfIntRect rect = {panimation->start_x, 
+			panimation->start_y, 
+			panimation->start_x+panimation->w, 
+			panimation->start_y+panimation->h};
+			
+		// Creates a texture
+		sfTexture* texture = sfTexture_createFromFile(panimation->filename, &rect);
+		
+		// Creates a new sprite.
+		sfSprite* sprite = sfSprite_create();
+		sfSprite_setPosition(sprite, pos);		// Move sprite to the desired pos.
+		sfSprite_setTexture(sprite, texture, sfTrue);
+		
+        // Render the sprite
+        sfRenderWindow_drawSprite(pwindow, sprite, NULL);
+	}
+}*/
+
+/**
  * Renders a Block at a position in the window
  */
-void renderBlock(Block* pblock, Window* pwindow, Renderer* prenderer, Point position) {
+void renderBlock(Block* pblock, sfRenderWindow* pwindow, Point position) {
 	;
 }
 

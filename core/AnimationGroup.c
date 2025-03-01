@@ -47,7 +47,7 @@ void free_animation_group(AnimationGroup* panimation_group){
  * @brief
  * Returns the repertory where the spritesheet can be found
  */
-char* get_filename(AnimationGroup* panimation_group){
+char* get_filename_animation_group(AnimationGroup* panimation_group){
 	return panimation_group->filename;
 }
 
@@ -55,7 +55,7 @@ char* get_filename(AnimationGroup* panimation_group){
  * @brief
  * Set the repertory to @filename (where the spritesheet can be found)
  */
-void set_filename(AnimationGroup* panimation_group, char* filename){
+void set_filename_animation_group(AnimationGroup* panimation_group, char* filename){
 	if (panimation_group!=NULL){
 		panimation_group->filename=filename;
 	}
@@ -94,9 +94,10 @@ void set_id_active(AnimationGroup* panimation_group, unsigned char id_active){
 /**
  * @brief
  * Get the actual dt in seconds spend since the begginig of the active animation.
+ * 
  */
-double get_dt(Animation* panimation){
-	return ;
+double get_dt_animation_group(AnimationGroup* panimation_group){
+	return get_dt_animation(panimation_group->panimations[panimation_group->id_active]);
 }
 
 /**
@@ -104,7 +105,11 @@ double get_dt(Animation* panimation){
  * Adds to the actual dt of the active animation.
  * @dt in seconds
  */
-void add_dt(Animation* panimation, double dt);
+void add_dt_animation_group(AnimationGroup* panimation_group, double dt){
+	if (panimation_group!=NULL){
+		set_dt_animation(panimation_group->panimations[panimation_group->id_active], dt);
+	}
+}
 
 
 // Methods
@@ -112,9 +117,9 @@ void add_dt(Animation* panimation, double dt);
  * @brief
  * Switch to the next frame
  */
-void next(AnimationGroup* panimation_group){
+void next_animation_group(AnimationGroup* panimation_group){
 	if (panimation_group!=NULL){
-		panimation_group->panimations[panimation_group->id_active]->next();
+		next_animation(panimation_group->panimations[panimation_group->id_active]);
 	}
 }
 
@@ -122,8 +127,8 @@ void next(AnimationGroup* panimation_group){
  * @brief
  * Switch to the previous frame
  */
-void previous(AnimationGroup* panimation_group){
+void previous_animation_group(AnimationGroup* panimation_group){
 	if (panimation_group!=NULL){
-		panimation_group->panimations[panimation_group->id_active]->previous();
+		previous_animation(panimation_group->panimations[panimation_group->id_active]);
 	}
 }

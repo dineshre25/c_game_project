@@ -7,8 +7,8 @@
 
 
 
-//#include <SFML/Graphics.h>
-#include <SFML/Vector2.h>
+#include <SFML/Graphics.h>
+//#include <SFML/Vector2.h>
 #include "../core/Point.h"
 
 sfVector2f to_sfVector2f(Point point);

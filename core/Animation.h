@@ -15,8 +15,8 @@
 /**
 * struct Animation
 * @brief
-* Link to a file. Cycles through 
-* the corresponding sprites in the image
+* Link to a file. Cycles through the corresponding 
+* sprites in the image given the passage of time
 */
 typedef struct{
     char* filename;						// Name of the file were to find the image.
@@ -28,7 +28,7 @@ typedef struct{
     unsigned char id;					// Id of the active sprite. Between [0, nb_sprites-1]
     
     // Time
-    std::duration dt;					// Time duration since the first frame of the animation (Maybe useless)
+    float dt;							// Time duration since the first frame of the animation (Maybe useless)
     float duration;						// Duration of the animation in seconds
 }Animation;
 
@@ -39,8 +39,8 @@ void free_animation(Animation* panimation);
 Animation* copy_animation(Animation* panimation);
 
 //Getters/Setters
-char* get_filename(Animation* panimation);
-void set_filename(Animation* panimation, char* filename);
+char* get_filename_animation(Animation* panimation);
+void set_filename_animation(Animation* panimation, char* filename);
 unsigned char get_id(Animation* panimation);
 void set_id(Animation* panimation, unsigned char id);
 unsigned char get_nb_sprites(Animation* panimation);
@@ -53,15 +53,19 @@ unsigned int get_height(Animation* panimation);
 void set_height(Animation* panimation, unsigned int height);
 unsigned int get_start_x(Animation* panimation);
 void set_start_x(Animation* panimation, unsigned int start_x);
-float get_dt(Animation* panimation);// TODO
-void add_dt(Animation* panimation, duration dt);// TODO
+unsigned int get_start_y(Animation* panimation);
+void set_start_y(Animation* panimation, unsigned int start_y);
+float get_scale(Animation* panimation);
+void set_scale(Animation* panimation, float scale);
+double get_dt(Animation* panimation);
+void add_dt(Animation* panimation, double dt);
 
-void set_t(Animation* panimation, std::difftime dt);
 
 // Methods
-void next(Animation* panimation);
-void previous(Animation* panimation);
-void first(Animation* panimation);
+void next_animation(Animation* panimation);
+void previous_animation(Animation* panimation);
+void first_animation(Animation* panimation);
+void last_animation(Animation* panimation);
 
 
 

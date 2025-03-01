@@ -33,20 +33,20 @@ AnimationGroup* new_animation_group(char* filename, float data[][6], unsigned ch
 void free_animation_group(AnimationGroup* panimation_group);
 
 //Getters/Setters
-char* get_filename(AnimationGroup* panimation_group);
-void set_filename(AnimationGroup* panimation_group, char* filename);
+char* get_filename_animation_group(AnimationGroup* panimation_group);
+void set_filename_animation_group(AnimationGroup* panimation_group, char* filename);
 unsigned char get_nb_animations(AnimationGroup* panimation_group);
 unsigned char get_id_active(AnimationGroup* panimation_group);
 void set_id_active(AnimationGroup* panimation_group, unsigned char id_active);
-double get_dt(Animation* panimation);
-void add_dt(Animation* panimation, double dt);
+double get_dt_animation_group(AnimationGroup* panimation_group);
+void add_dt_animation_group(AnimationGroup* panimation_group, double dt);
 
 /*void set_data(AnimationGroup* panimation_group, float data[][4], unsigned char nb_animations);
 void addAnimation(AnimationGroup* panimation_group, char* filename);*/
 
 // Methods
-void next(AnimationGroup* panimation_group);
-void previous(AnimationGroup* panimation_group);
+void next_animation_group(AnimationGroup* panimation_group);
+void previous_animation_group(AnimationGroup* panimation_group);
 
 
 #endif /* AnimationGroup */
