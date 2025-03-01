@@ -17,11 +17,11 @@
 /**
 * struct Level
 * @brief
-* Represents a character in our game
+* Will manage the mainloop, gravity, time, a map of the level and the characters in our game
 */
 typedef struct {
     Map* pmap;						// Map of the level
-    Character** pcharacters;           		        // Pointer to the characters
+    Character* pcharacters;           		        // Pointer to the characters
 }Level;
 
 

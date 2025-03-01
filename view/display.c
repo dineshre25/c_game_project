@@ -496,7 +496,7 @@ void render(Animation* panimation, Window* pwindow, Renderer* prenderer, Point p
 	set_Position_Sprite(psprite, to_sfVector2f(position));
 	
 	//Set sptBtnStart
-	sfSprite_setScale(sptBtnStart,(sfVector2f){0.3,0.3});
+	sfSprite_setScale(psprite,(sfVector2f){panimation->scale,panimation->scale});
 }
 
 /**

@@ -44,7 +44,7 @@ typedef struct {
 
 // Constructors/Destructors
 Character* newCharacter();
-Character* newCharacter(const Point& coords);
+Character* newCharacter(Point coords);
 //Character* newCharacter(Point coords, float speed_max, Hitbox* phit_box);
 Character* copyCharacter(const Character* pcharacter);
 void freeCharacter(Character* pcharacter);
@@ -63,6 +63,7 @@ void setMaxSpeed(Character* pcharacter, unsigned int max_speed);
 
 // Methods
 void loseLife(Character* pcharacter);
+void move(Character* pcharacter, int direction, float dt);
 void move(Character* pcharacter, int direction, float dt);
 
 int isDead(Character* pcharacter);

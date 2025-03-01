@@ -22,17 +22,19 @@ typedef struct{
     char* filename;						// Name of the file were to find the image.
     unsigned int w, h;					// Width and height of one frame in pixels
     unsigned int start_x, start_y;		// Positon of the top left corner of the first frame
+    float scale;						// Scale of the images when rendered.
     unsigned char nb_sprites;			// The number of different sprites contained by the AnimationGroup.
     //FILE* pfile;						// Pointer to the open file.
     unsigned char id;					// Id of the active sprite. Between [0, nb_sprites-1]
-    //std::duration dt;					// Duration
+    
+    // Time
+    std::duration dt;					// Time duration since the first frame of the animation (Maybe useless)
     float duration;						// Duration of the animation in seconds
 }Animation;
 
 
 // Constructors/Destructors
-/*Animation* new_animation();*/
-Animation* new_animation(char* filename, float data[6]);
+Animation* new_animation(char* filename, float data[7]);
 void free_animation(Animation* panimation);
 Animation* copy_animation(Animation* panimation);
 
@@ -51,8 +53,8 @@ unsigned int get_height(Animation* panimation);
 void set_height(Animation* panimation, unsigned int height);
 unsigned int get_start_x(Animation* panimation);
 void set_start_x(Animation* panimation, unsigned int start_x);
-unsigned int get_start_y(Animation* panimation);
-void set_start_y(Animation* panimation, unsigned int start_y);
+float get_dt(Animation* panimation);// TODO
+void add_dt(Animation* panimation, duration dt);// TODO
 
 void set_t(Animation* panimation, std::difftime dt);
 

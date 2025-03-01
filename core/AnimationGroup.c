@@ -6,14 +6,8 @@
 
 
 // Constructors/Destructors
-/*AnimationGroup* new_animation_group(){
-	AnimationGroup* panimation_group=(AnimationGroup*)malloc(sizeof(AnimationGroup));
-	panimation_group->filename="";
-	panimation_group->sz_panimations=0;
-	return panimation_group;
-}*/
-
 /**
+ * @brief
  * {{w, h, nb_sprites, duration, offsetx, offsety}, ...}
  * offsetx is an offset in reference to the left border of the image
  * offsety is an offset in reference to the precedent line
@@ -49,24 +43,44 @@ void free_animation_group(AnimationGroup* panimation_group){
 
 
 //Getters/Setters
+/**
+ * @brief
+ * Returns the repertory where the spritesheet can be found
+ */
 char* get_filename(AnimationGroup* panimation_group){
 	return panimation_group->filename;
 }
 
+/**
+ * @brief
+ * Set the repertory to @filename (where the spritesheet can be found)
+ */
 void set_filename(AnimationGroup* panimation_group, char* filename){
 	if (panimation_group!=NULL){
 		panimation_group->filename=filename;
 	}
 }
 
+/**
+ * @brief
+ * Returns the number of frames that constitute this animation.
+ */
 unsigned char get_nb_animations(AnimationGroup* panimation_group){
 	return panimation_group->nb_animations;
 }
 
+/**
+ * @brief
+ * Returns the id of the active animation (between 0 and nb_animations).
+ */
 unsigned char get_id_active(AnimationGroup* panimation_group){
 	return panimation_group->id_active;
 }
 
+/**
+ * @brief
+ * Changes the id of the active animation (between 0 and nb_animations).
+ */
 void set_id_active(AnimationGroup* panimation_group, unsigned char id_active){
 	if (panimation_group!=NULL){
 		if (id_active<nb_animations){
@@ -76,6 +90,21 @@ void set_id_active(AnimationGroup* panimation_group, unsigned char id_active){
 		}
 	}
 }
+
+/**
+ * @brief
+ * Get the actual dt in seconds spend since the begginig of the active animation.
+ */
+double get_dt(Animation* panimation){
+	return ;
+}
+
+/**
+ * @brief
+ * Adds to the actual dt of the active animation.
+ * @dt in seconds
+ */
+void add_dt(Animation* panimation, double dt);
 
 
 // Methods

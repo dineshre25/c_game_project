@@ -7,36 +7,17 @@
 
 
 // Constructors/Destructors
-/**
- * @brief
- * Creates a new instance of Animation with 
- * default arguments
- */
-/*Animation* new_animation(){
-	Animation* panimation=(Animation*) malloc(sizeof(Animation));
-	
-	panimation->filename="";
-	panimation->w=64;
-	panimation->h=64;
-	panimation->start_x=0;
-	panimation->start_y=0;
-	panimation->nb_sprites=0;
-	panimation->id=0;
-	panimation->duration=1;
-	
-	return panimation;
-}*/
 
 /**
  * @brief
  * Creates a new instance of Animation given
  * (in order) :
  * the width and heigth of a single frame, the 
- * start_x, start_y, the nb of sprites and 
- * duration of the animation.
- * Ex: ={16, 16, 0, 0, 4, 1} creates a 
+ * start_x, start_y, the scale, the nb of 
+ * sprites and duration of the animation.
+ * Ex: ={16, 16, 0, 0, 1, 4, 1} creates a 
  */
-Animation* new_animation(char* filename, float data[6]){
+Animation* new_animation(char* filename, float data[7]){
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));
 	
 	panimation->filename=filename;
@@ -44,9 +25,13 @@ Animation* new_animation(char* filename, float data[6]){
 	panimation->h=(unsigned int)data[1];
 	panimation->start_x=(unsigned int)data[2];
 	panimation->start_y=(unsigned int)data[3];
-	panimation->nb_sprites=(unsigned char)data[4];
+	panimation->scale=data[4];
+	panimation->nb_sprites=(unsigned char)data[5];
 	panimation->id=0;
-	panimation->duration=data[5];
+	
+	// Time
+	panimation->dt=0;
+	panimation->duration=data[6];
 	
 	return panimation;
 }

@@ -34,7 +34,7 @@ Character* new_character() {
  * Constructor to a new Character
  * @param[in] : \coords : Point
  */
-Character * newCharacter(const Point coords) {
+Character * newCharacter(Point coords) {
 	Character* newCharacter = malloc(sizeof(Character));
 	
 	newCharacter->pcoords = copyPoint(&coords);
