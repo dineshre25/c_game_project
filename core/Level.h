@@ -26,7 +26,7 @@ typedef struct {
 
 
 
-void loop(Level* plevel);
+void main_loop(Level* plevel);
 
 
 

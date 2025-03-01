@@ -21,7 +21,9 @@
 #define LIFE life[0]
 #define MAX_LIFE life[1]
 
-enum character_list{PEASANT, KNIGHT, WIZARD, FIREELEMENTAL, ENT};
+enum Character_type{PEASANT, KNIGHT, WIZARD, FIREELEMENTAL, ENT};
+enum Character_specifics{						// Specifics (speed, ...) attached to a class.
+	PEASANT, KNIGHT, WIZARD, FIREELEMENTAL, ENT};
 
 /**
 * struct Character
@@ -29,6 +31,7 @@ enum character_list{PEASANT, KNIGHT, WIZARD, FIREELEMENTAL, ENT};
 * Represents a character in our game
 */
 typedef struct {
+	Character_type type;
     Point* pcoords;						// Where the character is currently at.
     Point* pspeed;						// Vector to the speed the character currently has. Speed in game unit per second (keeps increasing while the button is pressedtill max speed is reached)
     
@@ -64,7 +67,7 @@ void setMaxSpeed(Character* pcharacter, unsigned int max_speed);
 // Methods
 void loseLife(Character* pcharacter);
 void move(Character* pcharacter, int direction, float dt);
-void move(Character* pcharacter, int direction, float dt);
+void jump(Character* pcharacter, int direction);
 
 int isDead(Character* pcharacter);
 

@@ -239,8 +239,16 @@ void loseLife(Character* pcharacter) {
 /**
  * Moves the character to the 
  */
-void move(Character* pcharacter, int direction, float dt){
-	;
+void move(Character* pcharacter, int direction, float dt) {
+	if (pcharacter!=NULL){
+		*pcharacter->pcoords+=*pcharacter->pspeed*dt;
+	}
+}
+
+void jump(Character* pcharacter, int direction){
+	if (pcharacter!=NULL){
+		*pcharacter->pspeed+=*dt;
+	}
 }
 
 /**
