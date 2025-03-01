@@ -21,6 +21,7 @@
 #define LIFE life[0]
 #define MAX_LIFE life[1]
 
+enum character_list{PEASANT, KNIGHT, WIZARD, FIREELEMENTAL, ENT};
 
 /**
 * struct Character
@@ -65,8 +66,5 @@ void loseLife(Character* pcharacter);
 void move(Character* pcharacter, int direction, float dt);
 
 int isDead(Character* pcharacter);
-
-// Display (temporary)
-void renderCharacter(Window* pwindow, Renderer* prenderer, Point position);
 
 #endif /*Character.h*/

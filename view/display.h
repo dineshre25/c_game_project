@@ -2,22 +2,29 @@
 // Created by eii on 2/4/25.
 //
 
-#ifndef DISPLAY_H
-#define DISPLAY_H
+#ifndef DISPLAY_H_
+#define DISPLAY_H_
 
 #include <SFML/Graphics.h>
+#include "../core/core_includes.h"
+#include "../core/functions_utils.h"
 
+
+
+// Window
 sfRenderWindow * create_Window(char *title, int width, int height);
 void display_Window(sfRenderWindow * window, sfColor color);
 sfVector2u get_sizeWindow(sfRenderWindow * window);
 void display_sizeWindow(sfRenderWindow * window);
 void destroy_Window(sfRenderWindow *window);
 
+// Texture
 sfTexture *create_Texture(char *name);
 sfVector2u get_sizeTexture(const sfTexture * texture);
 void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite);
 void destroy_Texture(sfTexture *texture);
 
+// Sprite
 sfSprite *create_Sprite(sfTexture *texture);
 void display_Sprite(const sfSprite *sprite, sfRenderWindow *window, sfColor color);
 void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWindow *window, sfColor color);
@@ -44,8 +51,13 @@ void normal_Sprite(sfSprite *sprite);
 
 void test_hitbox(sfRenderWindow *window, sfSprite *sprite);
 
-//void render(Animation* panimation, Window);
 
 
+// Characters and animations
+void render(Animation* panimation, Window* pwindow, Renderer* prenderer, Point position);
+void render(AnimationGroup* panimation_group, Window* pwindow, Renderer* prenderer, Point position);
+void renderCharacter(Character* pcharacter, Window* pwindow, Renderer* prenderer, Point position);
+void renderBlock(Block* pblock, Window* pwindow, Renderer* prenderer, Point position);
 
-#endif //DISPLAY_H
+
+#endif /* DISPLAY_H_ */

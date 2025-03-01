@@ -374,13 +374,13 @@ void set_IntRectangle(sfIntRect *rectangle, sfVector2f posInImage, int width, in
 * @return IntRect created and set or NULL if the creation fails
 */
 sfIntRect *create_IntRectangle(sfVector2f posInImage, int width, int height){
- sfIntRect *rectangle = (sfIntRect*)malloc(sizeof(sfIntRect));
- if(rectangle==NULL){
-   fprintf(stderr,"Error : Could not allocatede memory to rectangle\n");
-   return NULL;
- }
- set_IntRectangle(rectangle, posInImage, width, height);
- return rectangle;
+	sfIntRect *rectangle = (sfIntRect*)malloc(sizeof(sfIntRect));
+	if(rectangle==NULL){
+		fprintf(stderr,"Error : Could not allocatede memory to rectangle\n");
+		return NULL;
+	}
+	set_IntRectangle(rectangle, posInImage, width, height);
+	return rectangle;
 }
 
 /**
@@ -479,3 +479,44 @@ void test_hitbox(sfRenderWindow *window, sfSprite *sprite){
     }
   }
 }
+
+
+
+// Characters and animations
+/**
+ * Renders an Animation at a position in the window
+ */
+void render(Animation* panimation, Window* pwindow, Renderer* prenderer, Point position) {
+	sf::Texture* ptexture=create_Texture(panimation->filename);
+	sf::Sprite* psprite=create_Sprite(ptexture);
+	
+	// Choice of the frame in sprite sheet
+	sfIntRect *rect_frame=create_IntRectangle((sfVector2f){panimation->pos_x,panimation->pos_y},panimation->w,panimation->h);
+	set_IntRectangle_To_Sprite(rect_frame,psprite);
+	set_Position_Sprite(psprite, to_sfVector2f(position));
+	
+	//Set sptBtnStart
+	sfSprite_setScale(sptBtnStart,(sfVector2f){0.3,0.3});
+}
+
+/**
+ * Renders an AnimationGroup at a position in the window
+ */
+void render(AnimationGroup* panimation_group, Window* pwindow, Renderer* prenderer, Point position) {
+	;
+}
+
+/**
+ * Renders a Character at a position in the window
+ */
+void renderCharacter(Character* pcharacter, Window* pwindow, Renderer* prenderer, Point position) {
+	;
+}
+
+/**
+ * Renders a Block at a position in the window
+ */
+void renderBlock(Block* pblock, Window* pwindow, Renderer* prenderer, Point position) {
+	;
+}
+
