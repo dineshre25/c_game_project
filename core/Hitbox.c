@@ -189,10 +189,10 @@ int collision(Hitbox * target, Hitbox * source) {
 
  //Collision x
  int collision_x = 0;
- if(source->point->x - target->point->x >= 0 && distance_x(target->point, source->point) <= target->width) {
+ if(source->point->x - target->point->x >= 0 && distance_x(target->point, source->point) <= get_width_hitbox(target)) {
   collision_x = 1;
  }
- if(source->point->x - target->point->x <= 0 && distance_x(target->point, source->point) <= source->width) {
+ if(source->point->x - target->point->x <= 0 && distance_x(target->point, source->point) <= get_width_hitbox(source)) {
   collision_x = 1;
  }
 
@@ -208,25 +208,25 @@ int collision(Hitbox * target, Hitbox * source) {
 
 
  // Inside
- if(target->point->x <= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) < target->width
-        && target->point->y >= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) < target->heigth) {
+ if(target->point->x <= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) < get_width_hitbox(target)
+        && target->point->y >= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) < get_heigth_hitbox(target)) {
   return INSIDE;
  }
 
  // Collision left
- if(target->point->x >= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) == source->width && collision_y) {
+ if(target->point->x >= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) == get_width_hitbox(source) && collision_y) {
   return COLLISION_LEFT;
  }
  // Collision up
- if(target->point->y <= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) == source->heigth && collision_x) {
+ if(target->point->y <= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) == get_heigth_hitbox(source) && collision_x) {
   return COLLISION_TOP;
  }
  // Collision right
- if(target->point->x <= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) == target->width && collision_y) {
+ if(target->point->x <= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) == get_width_hitbox(target) && collision_y) {
   return COLLISION_RIGHT;
  }
  // Collision down
- if(target->point->y >= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) == target->heigth && collision_x) {
+ if(target->point->y >= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) == get_heigth_hitbox(target) && collision_x) {
   return COLLISION_BOTTOM;
  }
 
