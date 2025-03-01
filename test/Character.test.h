@@ -2,8 +2,8 @@
  * f
  */
 
-#ifndef CHARACTER_TEST_H
-#define CHARACTER_TEST_H
+#ifndef CHARACTER_TEST_H_
+#define CHARACTER_TEST_H_
 
 /*#include <stdint.h>
 #include <stdlib.h>
@@ -14,6 +14,7 @@
 //#include <float.h>
 
 #include "../core/Character.h"
+
 
 
 static int setup_group_character(void **state) {
@@ -37,7 +38,7 @@ static void test_init_character(void **state) {
 
 // Getters / Setters
 
-static void test_getters_setters_character(void **state) {
+static void test_getters_character(void **state) {
     Point* ppoint = init_point(1.0, 2.0);
     Character * pcharacter = new_character(PEASANT, *ppoint);
     assert_non_null(pcharacter);
@@ -57,10 +58,8 @@ static void test_getters_setters_character(void **state) {
     free_point(ppoint);
 }
 
-static void test_getters_setters_character(void **state) {
-    Point* ppoint = init_point(1.0, 2.0);
-    Character * pcharacter = new_character(PEASANT, *ppoint);
-    assert_non_null(pcharacter);
+static void test_setters_character(void **state) {
+    Character* pcharacter = (Character*)(*state);
 
 	set_life(pcharacter, 1);
 	assert_int_equal(get_life(pcharacter), 1);
@@ -71,21 +70,21 @@ static void test_getters_setters_character(void **state) {
 	set_max_life(pcharacter, -7);
 	assert_int_not_equal(get_max_life(pcharacter), -7);
 	
-	Point* ppoint2 = init_point(-1.0, 3.5);
-	set_position(pcharacter, *ppoint2);
+	Point* ppoint1 = init_point(-1.0, 3.5);
+	set_position(pcharacter, *ppoint1);
 	assert_double_equal(get_position(pcharacter).x, -1.0, 0.001);
 	assert_double_equal(get_position(pcharacter).y, 3.5, 0.001);
 	
-	Point* ppoint3 = init_point(1.2, 1.0);
-	set_speed(pcharacter, *ppoint3);
+	Point* ppoint2 = init_point(1.2, 1.0);
+	set_speed(pcharacter, *ppoint2);
 	assert_double_equal(get_speed(pcharacter).x, 1.2, 0.001);
 	assert_double_equal(get_speed(pcharacter).y, 1.0, 0.001);
 	
 	set_max_speed(pcharacter, 12)
 	assert_double_equal(get_max_speed(pcharacter), 12, 0.001);
 
-    free_point(pcharacter);
-    free_point(ppoint);
+    free_point(ppoint1);
+    free_point(ppoint2);
 }
 
 
@@ -94,17 +93,18 @@ static void test_getters_setters_character(void **state) {
 
 //Methods
 
-static void test_copy_hitbox(void **state) {
-    Hitbox * hit1 = (Hitbox *)(*state);
-    assert_non_null(hit1);
-    Point * p = init_at_origin();
-    assert_non_null(p);
-    Hitbox * hit2 = init_hitbox(p, 1.0, 1.0);
-    assert_non_null(hit2);
+static void test_copy_chracter(void **state) {
+    Character* pcharacter1 = (Character*)(*state);
+    assert_non_null(pcharacter1);
+    Point* pp = init_at_origin();
+    assert_non_null(pp);
+    Character* pcharacter2 = new_character(PEASANT, *pp);
+    assert_non_null(pcharacter2);
 
-    copy_hitbox(NULL, hit2);
-    copy_hitbox(hit1, NULL);
-    assert_double_equal(get_point_Hitbox(hit1)->x, 1.0, 0.001);
+    Character* pcharacter3 = copy_character(pcharacter1);
+    assert_non_null(pcharacter3);
+    
+    /*assert_double_equal(get_point_Hitbox(hit1)->x, 1.0, 0.001);
     assert_double_equal(get_point_Hitbox(hit1)->y, 2.0, 0.001);
     assert_double_equal(get_point_Hitbox(hit2)->x, 0.0, 0.001);
     assert_double_equal(get_point_Hitbox(hit2)->y, 0.0, 0.001);
@@ -117,51 +117,21 @@ static void test_copy_hitbox(void **state) {
     assert_double_equal(get_point_Hitbox(hit2)->x, 1.0, 0.001);
     assert_double_equal(get_point_Hitbox(hit2)->y, 2.0, 0.001);
     assert_double_equal(get_width_hitbox(hit2), 4.0, 0.001);
-    assert_double_equal(get_heigth_hitbox(hit2), 3.0, 0.001);
+    assert_double_equal(get_heigth_hitbox(hit2), 3.0, 0.001);*/
 
-    free_hitbox(hit2);
-    free_point(p);
+    free_character(pcharacter1);
+    free_character(pcharacter2);
+    free_character(pcharacter3);
+    free_point(pp);
 }
 
-static void test_collision(void **state) {
-    Hitbox * hit1 = (Hitbox *)(*state);
-    Point * p = init_at_origin();
-    Hitbox * hit2 = init_hitbox(p, 1.0, 1.0);
-
-    assert_int_equal(collision(NULL, hit2), INT_MAX);
-    assert_int_equal(collision(hit1, NULL), INT_MAX);
-
-    assert_int_equal(collision(hit1, hit2), COLLISION_LEFT); // Left collision
-    set_to(hit2->point, 2.0, 3.0);
-    assert_int_equal(collision(hit1, hit2), COLLISION_TOP); // Up collision
-    set_to(hit2->point, 5.0, 1.0);
-    assert_int_equal(collision(hit1, hit2), COLLISION_RIGHT); // Right collision
-    set_to(hit2->point, 2.0, -1.0);
-    assert_int_equal(collision(hit1, hit2), COLLISION_BOTTOM); // Down collision
-    set_to(hit2->point, 2.0, 1.0);
-    assert_int_equal(collision(hit1, hit2), 0); // Inside collision
-
-
-    // Test when no collision
-    set_to(hit2->point, -1.0, 1.0);
-    assert_int_equal(collision(hit1, hit2), NO_COLLISION); // Left no collision
-    set_to(hit2->point, 2.0, 4.0);
-    assert_int_equal(collision(hit1, hit2), NO_COLLISION); // Up no collision
-    set_to(hit2->point, 6.0, 1.0);
-    assert_int_equal(collision(hit1, hit2), NO_COLLISION); // Right no collision
-    set_to(hit2->point, 2.0, -2.0);
-    assert_int_equal(collision(hit1, hit2), NO_COLLISION); // Down no collision
-
-    free_hitbox(hit2);
-    free_point(p);
-}
 
 
 
 static int teardown_group_character(void **state) {
-    free_hitbox(*state);
+    free_character(*state);
     return 0;
 }
 
 
-#endif /* CHARACTER_TEST_H */
+#endif /* CHARACTER_TEST_H_ */
