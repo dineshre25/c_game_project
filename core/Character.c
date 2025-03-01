@@ -15,13 +15,15 @@
 Character* new_character_default() {
 	Character* newCharacter = malloc(sizeof(Character));
 	
-	newCharacter->pcoords = createPoint();
 	newCharacter->type = PEASANT;
+	newCharacter->pcoords = createPoint();
+	newCharacter->pspeed = createPoint();
 	
-	newCharacter->min_speed = 20;
-	newCharacter->speed = 0;
-	newCharacter->max_speed = 50;
-	newCharacter->accx = 10;							//10 gu/s^2
+	newCharacter->max_speed = CharacterSpecifics[newCharacter->type];
+	newCharacter->acc = 10;							//10 gu/s^2
+	
+	newCharacter->LIFE=3;
+	newCharacter->MAX_LIFE=3;
 	
 	newCharacter->phit_box=createHitbox();
 	newCharacter->panimation=copyAnimation(pcharacter->panimation);
@@ -101,6 +103,9 @@ void free_character(Character* pcharacter) {
 }
 
 
+
+
+
 // Getters/setters
 /**
  * Returns the life of the character
@@ -151,6 +156,22 @@ void set_max_life(Character* pcharacter, unsigned int max_life) {
 }
 
 /**
+ * Returns the position of the character
+ */
+Point get_position(Character* pcharacter) {
+	if (pcharacter->ppoint!=NULL){
+		return *pcharacter->ppoint;
+	}
+	return *init_point_origin();
+}
+
+/**
+ * Sets the position of the character
+ */
+void set_position(Character* pcharacter, Point pos) {
+	;
+}
+/**
  * Returns the speed of the character
  */
 unsigned int get_speed(Character* pcharacter) {
@@ -170,32 +191,6 @@ void set_speed(Character* pcharacter, unsigned int speed) {
 		pcharacter->SPEED=speed;
 	}else{
 		printf(stderr, "Error: setSpeed passed with NULL pointer\n");
-		return EXIT_FAILURE;
-	}
-}
-
-/**
- * Returns the minimum speed of the character
- * (immediate speed when pressing the button)
- */
-unsigned int get_min_speed(Character* pcharacter) {
-	if (pcharacter!=NULL) {
-		return pcharacter->MIN_SPEED;
-	}else{
-		printf(stderr, "Error: getMinSpeed passed with NULL pointer\n");
-		return EXIT_FAILURE;
-	}
-}
-
-/**
- * Sets the minimum speed of the character
- * (immediate speed when pressing the button)
- */
-void set_min_speed(Character* pcharacter, unsigned int min_speed) {
-	if (pcharacter!=NULL) {
-		pcharacter->MIN_SPEED=min_speed;
-	}else{
-		printf(stderr, "Error: setMinSpeed passed with NULL pointer\n");
 		return EXIT_FAILURE;
 	}
 }
@@ -250,7 +245,13 @@ void move(Character* pcharacter, int direction, float dt) {
 
 void jump(Character* pcharacter, int direction){
 	if (pcharacter!=NULL){
-		*pcharacter->pspeed+=*dt;
+		if (direction=1){
+			Point* add_pspeed=init_point(10, 10);
+			*pcharacter->pspeed += *add_pspeed;
+		}else if (direction=-1){
+			Point* add_pspeed=init_point(-10, 10);
+			*pcharacter->pspeed += *add_pspeed;
+		}
 	}
 }
 
