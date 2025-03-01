@@ -51,9 +51,9 @@ typedef enum {
     NO_COLLISION = -1,
     INSIDE = 0,
     COLLISION_LEFT = 1,
-    COLLISION_UP = 2,
+    COLLISION_TOP = 2,
     COLLISION_RIGHT = 3,
-    COLLISION_DOWN = 4,
+    COLLISION_BOTTOM = 4,
 } Collision_type;
 
 int collision(Hitbox * target, Hitbox * source);

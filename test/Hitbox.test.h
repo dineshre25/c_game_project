@@ -136,11 +136,11 @@ static void test_collision(void **state) {
 
     assert_int_equal(collision(hit1, hit2), COLLISION_LEFT); // Left collision
     set_to(hit2->point, 2.0, 3.0);
-    assert_int_equal(collision(hit1, hit2), COLLISION_UP); // Up collision
+    assert_int_equal(collision(hit1, hit2), COLLISION_TOP); // Up collision
     set_to(hit2->point, 5.0, 1.0);
     assert_int_equal(collision(hit1, hit2), COLLISION_RIGHT); // Right collision
     set_to(hit2->point, 2.0, -1.0);
-    assert_int_equal(collision(hit1, hit2), COLLISION_DOWN); // Down collision
+    assert_int_equal(collision(hit1, hit2), COLLISION_BOTTOM); // Down collision
     set_to(hit2->point, 2.0, 1.0);
     assert_int_equal(collision(hit1, hit2), 0); // Inside collision
 

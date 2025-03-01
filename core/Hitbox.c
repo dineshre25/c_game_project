@@ -173,12 +173,11 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
 /**
  * @brief Checks for a collision between two hitboxes.
  *
- * This function checks if two hitboxes overlap by comparing their positions
- * and dimensions on both the X and Y axes.
- *
- * @param h1 Pointer to the first hitbox.
- * @param h2 Pointer to the second hitbox.
- * @return 0 if the hitboxes collide, -1 if they do not collide.
+ * @param target Pointer to the first hitbox.
+ * @param source Pointer to the second hitbox.
+ * @return -1 if no collision, 0 if source is inside target, 1 if source collides target on the left
+ *  2 if source collides target on the top, 3 if source collides target on the rigth and 4 if source
+ *  collides target on the bottom.
  *         If either pointer is NULL, returns an error (INT_MAX).
  */
 int collision(Hitbox * target, Hitbox * source) {
@@ -220,7 +219,7 @@ int collision(Hitbox * target, Hitbox * source) {
  }
  // Collision up
  if(target->point->y <= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) == source->heigth && collision_x) {
-  return COLLISION_UP;
+  return COLLISION_TOP;
  }
  // Collision right
  if(target->point->x <= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) == target->width && collision_y) {
@@ -228,7 +227,7 @@ int collision(Hitbox * target, Hitbox * source) {
  }
  // Collision down
  if(target->point->y >= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) == target->heigth && collision_x) {
-  return COLLISION_DOWN;
+  return COLLISION_BOTTOM;
  }
 
  // No collision
