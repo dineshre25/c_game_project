@@ -12,10 +12,11 @@
  * @param[in] : no arguments
  * @return :
  */
-Character* new_character() {
+Character* new_character_default() {
 	Character* newCharacter = malloc(sizeof(Character));
 	
 	newCharacter->pcoords = createPoint();
+	newCharacter->type = PEASANT;
 	
 	newCharacter->min_speed = 20;
 	newCharacter->speed = 0;
@@ -34,9 +35,10 @@ Character* new_character() {
  * Constructor to a new Character
  * @param[in] : \coords : Point
  */
-Character * newCharacter(Point coords) {
+Character * new_character(Character_type type, Point coords) {
 	Character* newCharacter = malloc(sizeof(Character));
 	
+	newCharacter->type = type;
 	newCharacter->pcoords = copyPoint(&coords);
 	
 	newCharacter->min_speed = 20;
@@ -65,10 +67,11 @@ Character * newCharacter(Point coords) {
  * Constructor to a new Character
  * @param[in] : no arguments
  */
-Character* copyCharacter(Character* pcharacter) {
+Character* copy_character(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		Character* newCharacter = malloc(sizeof(Character));
 		
+		newCharacter->type = type;
 		newCharacter->pcoords = copyPoint(pcharacter->pcoords);
 		
 		newCharacter->min_speed = pcharacter->min_speed;
@@ -90,7 +93,7 @@ Character* copyCharacter(Character* pcharacter) {
  * Free memory to a new Character
  * @param[in] : pcharacter: the character to be freed
  */
-void freeCharacter(Character* pcharacter) {
+void free_character(Character* pcharacter) {
     free(pcharacter->pcoords);
     free(pcharacter->phit_box);
     free(pcharacter->panimation);
@@ -102,7 +105,7 @@ void freeCharacter(Character* pcharacter) {
 /**
  * Returns the life of the character
  */
-unsigned int getLife(Character* pcharacter) {
+unsigned int get_life(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		return pcharacter->LIFE;
 	}else{
@@ -114,7 +117,7 @@ unsigned int getLife(Character* pcharacter) {
 /**
  * Sets the life of the character
  */
-void setLife(Character* pcharacter, unsigned int life) {
+void set_life(Character* pcharacter, unsigned int life) {
 	if (pcharacter!=NULL) {
 		pcharacter->LIFE=life;
 	}else{
@@ -126,7 +129,7 @@ void setLife(Character* pcharacter, unsigned int life) {
 /**
  * Returns the maximum life of the character
  */
-unsigned int getMaxLife(Character* pcharacter) {
+unsigned int get_max_life(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		return pcharacter->MAX_LIFE;
 	}else{
@@ -138,7 +141,7 @@ unsigned int getMaxLife(Character* pcharacter) {
 /**
  * Sets the maximum life of the character
  */
-void setMaxLife(Character* pcharacter, unsigned int max_life) {
+void set_max_life(Character* pcharacter, unsigned int max_life) {
 	if (pcharacter!=NULL) {
 		pcharacter->MAX_LIFE=max_life;
 	}else{
@@ -150,7 +153,7 @@ void setMaxLife(Character* pcharacter, unsigned int max_life) {
 /**
  * Returns the speed of the character
  */
-unsigned int getSpeed(Character* pcharacter) {
+unsigned int get_speed(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		return pcharacter->SPEED;
 	}else{
@@ -162,7 +165,7 @@ unsigned int getSpeed(Character* pcharacter) {
 /**
  * Sets the speed of the character
  */
-void setSpeed(Character* pcharacter, unsigned int speed) {
+void set_speed(Character* pcharacter, unsigned int speed) {
 	if (pcharacter!=NULL) {
 		pcharacter->SPEED=speed;
 	}else{
@@ -175,7 +178,7 @@ void setSpeed(Character* pcharacter, unsigned int speed) {
  * Returns the minimum speed of the character
  * (immediate speed when pressing the button)
  */
-unsigned int getMinSpeed(Character* pcharacter) {
+unsigned int get_min_speed(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		return pcharacter->MIN_SPEED;
 	}else{
@@ -188,7 +191,7 @@ unsigned int getMinSpeed(Character* pcharacter) {
  * Sets the minimum speed of the character
  * (immediate speed when pressing the button)
  */
-void setMinSpeed(Character* pcharacter, unsigned int min_speed) {
+void set_min_speed(Character* pcharacter, unsigned int min_speed) {
 	if (pcharacter!=NULL) {
 		pcharacter->MIN_SPEED=min_speed;
 	}else{
@@ -200,7 +203,7 @@ void setMinSpeed(Character* pcharacter, unsigned int min_speed) {
 /**
  * Gets the maximum speed of the character (top speed)
  */
-unsigned int getMaxSpeed(Character* pcharacter) {
+unsigned int get_max_speed(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		return pcharacter->MAX_SPEED;
 	}else{
@@ -212,7 +215,7 @@ unsigned int getMaxSpeed(Character* pcharacter) {
 /**
  * Sets the maximum speed of the character (top speed)
  */
-void setMaxSpeed(Character* pcharacter, unsigned int max_speed) {
+void set_max_speed(Character* pcharacter, unsigned int max_speed) {
 	if (pcharacter!=NULL) {
 		pcharacter->MAX_SPEED=max_speed;
 	}else{
@@ -227,7 +230,7 @@ void setMaxSpeed(Character* pcharacter, unsigned int max_speed) {
 /**
  * Substract 1 life
  */
-void loseLife(Character* pcharacter) {
+void lose_life(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 	pcharacter->LIFE--;
 	}else{
@@ -254,7 +257,7 @@ void jump(Character* pcharacter, int direction){
 /**
  * @return 0 if alive, 1 if dead (life is 0).
  */
-int isDead(Character* pcharacter) {
+int is_dead(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		return pcharacter->LIFE<=0;
 	}else{
@@ -265,13 +268,6 @@ int isDead(Character* pcharacter) {
 
 
 
-/**
- * @brief Renders the character to a position in the window.
- * @param[in] : Point \p position to be rendered
- */
-void renderCharacter(Window* pwindow, Renderer* prenderer, Point position) {
-    //Character* character = (Character*)pcharacter->pcoords;
-}
 
 
 
