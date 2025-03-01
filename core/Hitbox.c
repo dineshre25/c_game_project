@@ -181,37 +181,59 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
  * @return 0 if the hitboxes collide, -1 if they do not collide.
  *         If either pointer is NULL, returns an error (INT_MAX).
  */
-int collision(Hitbox * h1, Hitbox * h2) {
- if(h1 == NULL || h2 == NULL) {
+int collision(Hitbox * target, Hitbox * source) {
+ if(target == NULL || source == NULL) {
   printf("collision - at least one of hitbox is null\n");
   return INT_MAX;
  }
 
+
  //Collision x
  int collision_x = 0;
- if(h2->point->x - h1->point->x >= 0 && distance_x(h1->point, h2->point) <= h1->width) {
+ if(source->point->x - target->point->x >= 0 && distance_x(target->point, source->point) <= target->width) {
   collision_x = 1;
  }
- if(h2->point->x - h1->point->x <= 0 && distance_x(h1->point, h2->point) <= h2->width) {
+ if(source->point->x - target->point->x <= 0 && distance_x(target->point, source->point) <= source->width) {
   collision_x = 1;
  }
 
  //Collision y
  int collision_y = 0;
- if(h2->point->y - h1->point->y >= 0 && distance_y(h1->point, h2->point) <= h2->heigth) {
+ if(source->point->y - target->point->y >= 0 && distance_y(target->point, source->point) <= source->heigth) {
   collision_y = 1;
  }
- if(h2->point->y - h1->point->y <= 0 && distance_y(h1->point, h2->point) <= h1->heigth) {
+ if(source->point->y - target->point->y <= 0 && distance_y(target->point, source->point) <= target->heigth) {
   collision_y = 1;
  }
 
- if(collision_x && collision_y) {
-  return 0;
+
+
+ // Inside
+ if(target->point->x <= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) < target->width
+        && target->point->y >= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) < target->heigth) {
+  return INSIDE;
  }
+
+ // Collision left
+ if(target->point->x >= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) == source->width && collision_y) {
+  return COLLISION_LEFT;
+ }
+ // Collision up
+ if(target->point->y <= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) == source->heigth && collision_x) {
+  return COLLISION_UP;
+ }
+ // Collision right
+ if(target->point->x <= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) == target->width && collision_y) {
+  return COLLISION_RIGHT;
+ }
+ // Collision down
+ if(target->point->y >= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) == target->heigth && collision_x) {
+  return COLLISION_DOWN;
+ }
+
+ // No collision
  return -1;
 }
-
-
 
 // Developper
 
