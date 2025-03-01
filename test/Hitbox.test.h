@@ -134,28 +134,26 @@ static void test_collision(void **state) {
     assert_int_equal(collision(NULL, hit2), INT_MAX);
     assert_int_equal(collision(hit1, NULL), INT_MAX);
 
-    // Test when collision
-
-    assert_int_equal(collision(hit1, hit2), 0); // Left collision
+    assert_int_equal(collision(hit1, hit2), COLLISION_LEFT); // Left collision
     set_to(hit2->point, 2.0, 3.0);
-    assert_int_equal(collision(hit1, hit2), 0); // Up collision
+    assert_int_equal(collision(hit1, hit2), COLLISION_TOP); // Up collision
     set_to(hit2->point, 5.0, 1.0);
-    assert_int_equal(collision(hit1, hit2), 0); // Right collision
+    assert_int_equal(collision(hit1, hit2), COLLISION_RIGHT); // Right collision
     set_to(hit2->point, 2.0, -1.0);
-    assert_int_equal(collision(hit1, hit2), 0); // Down collision
+    assert_int_equal(collision(hit1, hit2), COLLISION_BOTTOM); // Down collision
     set_to(hit2->point, 2.0, 1.0);
     assert_int_equal(collision(hit1, hit2), 0); // Inside collision
 
 
     // Test when no collision
     set_to(hit2->point, -1.0, 1.0);
-    assert_int_equal(collision(hit1, hit2), -1); // Left no collision
+    assert_int_equal(collision(hit1, hit2), NO_COLLISION); // Left no collision
     set_to(hit2->point, 2.0, 4.0);
-    assert_int_equal(collision(hit1, hit2), -1); // Up no collision
+    assert_int_equal(collision(hit1, hit2), NO_COLLISION); // Up no collision
     set_to(hit2->point, 6.0, 1.0);
-    assert_int_equal(collision(hit1, hit2), -1); // Right no collision
+    assert_int_equal(collision(hit1, hit2), NO_COLLISION); // Right no collision
     set_to(hit2->point, 2.0, -2.0);
-    assert_int_equal(collision(hit1, hit2), -1); // Down no collision
+    assert_int_equal(collision(hit1, hit2), NO_COLLISION); // Down no collision
 
     free_hitbox(hit2);
     free_point(p);
