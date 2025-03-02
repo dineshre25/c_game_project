@@ -132,7 +132,12 @@ void free_map(Map *m){
     free(m->map_matrix[i]);
   }
   free(m->map_matrix);
-
+  i=0;
+  for(i=0; i<m->nb_blocks; i++) {
+    free(&(m->blocks[i]));
+  }
+  free(m->blocks);
+  free(m->background_image);
   free(m);
 }
 

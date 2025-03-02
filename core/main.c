@@ -253,8 +253,8 @@ int main() {
   destroy_Sprite(sptbg);
   destroy_Window(fenetre);
 
-  int map_size;
-  Map *m= load_map("resources/levels/map1.txt",&map_size);
+
+  Map *m= load_map("resources/levels/map1.txt");
   print_map(m);
   free_map(m);
 

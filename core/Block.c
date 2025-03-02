@@ -83,9 +83,9 @@ Block generate_block(const Block_type bt, const int i, const int j){
 
 void free_block(Block *b){
   if(b==NULL) return;
-  if(b->p!=NULL) free_point(b->p);
-  if(b->anim!=NULL) free_animation(b->anim);
   if(b->h!=NULL) free_hitbox(b->h);
+  if(b->anim!=NULL) free_animation(b->anim);
+  if(b->p!=NULL) free_point(b->p);
   free(b);
 }
 
