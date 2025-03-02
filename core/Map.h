@@ -33,7 +33,7 @@ typedef struct {
 Map* init_map(const int l, const int w, const char *image);
 void set_map_image(Map*m,const char *image);
 
-Map * load_map(char * filename, int *map_size);
+Map * load_map(char * filename);
 void print_map(Map *m);
 void free_map(Map *m);
 

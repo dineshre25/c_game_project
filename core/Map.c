@@ -5,7 +5,7 @@
 
 #include "Map.h"
 
-Map* init_map(const w, const int h, const char * image){
+Map* init_map(const int w, const int h, const char * image){
   Map *m=(Map*)malloc(sizeof(Map));
   if(m==NULL){
     printf("%s","Problème d'allocation de la map");
@@ -35,12 +35,12 @@ Map* init_map(const w, const int h, const char * image){
 }
 
 
-void set_map_image(Map*m,const char *image){
+void set_map_image(Map *m,const char *image){
   strcpy(m->background_image, image);
 }
 
 
-void init_block_list(Map *m){
+static void init_block_list(Map *m){
   int i,j,h;
   h=0;
   for(i=0; i<m->height/BLOCK_SIZE; i++){
@@ -54,7 +54,7 @@ void init_block_list(Map *m){
   m->nb_blocks=h;
 }
 
-void generate_blocks(Map *m){
+static void generate_blocks(Map *m){
   int i,j,h = 0;
   for(j=0; j<m->height/BLOCK_SIZE; j++){
     for(i=0; i<m->width/BLOCK_SIZE; i++){
@@ -67,7 +67,7 @@ void generate_blocks(Map *m){
 }
 
 
-Map * load_map(char * filename, int *map_size){
+Map * load_map(char * filename){
   FILE *f=fopen(filename,"r");
   if(f==NULL){
     printf("Map could not be opened\n");
@@ -96,12 +96,12 @@ Map * load_map(char * filename, int *map_size){
     for(i=0; i<x; i++){
       int temp;
       fscanf(f,"%d",&temp);
-      m->map_matrix[i][j]=(char)('0'+temp);
+      m->map_matrix[i][j]=temp;
     }
   }
 
   fclose(f);
-  init_block_list(m,map_size);
+  init_block_list(m);
   generate_blocks(m);
   return m;
 
@@ -113,11 +113,11 @@ void print_map(Map *m){
   printf("%s\n",m->background_image);
   for(j=0; j<(m->height/BLOCK_SIZE); j++){
     for(i=0; i<(m->width/BLOCK_SIZE); i++){
-      if(m->map_matrix[i][j]=='0'){
+      if(m->map_matrix[i][j]==0){
         printf(" ");
       }
       else{
-      	printf("%c",m->map_matrix[i][j]);
+      	printf("%d",m->map_matrix[i][j]);
       }
     }
     printf("\n");
