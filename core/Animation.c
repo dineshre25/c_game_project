@@ -271,7 +271,7 @@ void add_dt(Animation* panimation, double dt){
  * @brief
  * Switches to the next frame.
  */
-void next(Animation* panimation){
+void next_animation(Animation* panimation){
 	if (panimation!=NULL){
 		panimation->id=(panimation->id+1)%panimation->nb_sprites;
 	}
@@ -281,7 +281,7 @@ void next(Animation* panimation){
  * @brief
  * Switches to the previous frame.
  */
-void previous(Animation* panimation){
+void previous_animation(Animation* panimation){
 	if (panimation!=NULL){
 		panimation->id=(panimation->id-1)%panimation->nb_sprites;
 	}
@@ -291,7 +291,7 @@ void previous(Animation* panimation){
  * @brief
  * Reset to the first frame.
  */
-void first(Animation* panimation){
+void first_animation(Animation* panimation){
 	if (panimation!=NULL){
 		panimation->id=0;
 	}

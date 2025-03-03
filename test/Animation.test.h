@@ -27,7 +27,7 @@ static int setup_group_animation(void **state) {
 static void test_getters_setters(void **state) {
 	// Test if created correctly.
     Animation* panim=(Animation*)(*state);
-    assert_string_equal("../resources/animation/16x/", get_filename(panim));
+    assert_string_equal("../resources/animation/16x/", get_filename_animation(panim));
     assert_int_equal(0, get_id(panim));
     assert_int_equal(4, get_nb_sprites(panim));
 	assert_int_equal(1, get_duration(panim));
@@ -38,9 +38,9 @@ static void test_getters_setters(void **state) {
 	assert_int_equal(1, get_scale(panim));
 	
 	// Test setters.
-	set_filename(panim, "Toto");
-    assert_string_equal("Toto", get_filename(panim));
-	set_filename(panim, "../resources/animation/16x/");//Reset
+	set_filename_animation(panim, "Toto");
+    assert_string_equal("Toto", get_filename_animation(panim));
+	set_filename_animation(panim, "../resources/animation/16x/");//Reset
 	
 	set_id(panim, 1);
     assert_int_equal(1, get_id(panim));
@@ -76,12 +76,12 @@ static void test_getters_setters(void **state) {
 static void test_navigation_frames(void **state) {
     Animation* panim=(Animation*)(*state);
     
-    next(panim);
+    next_animation(panim);
     assert_int_equal(1, get_id(panim));
-    previous(panim);
+    previous_animation(panim);
     assert_int_equal(0, get_id(panim));
-    next(panim);
-    first(panim);
+    next_animation(panim);
+    first_animation(panim);
     assert_int_equal(0, get_id(panim));
 }
 
