@@ -20,7 +20,7 @@ Block * init_block(Block_type bt){
   b->p=NULL;
   b->h=NULL;
   return b;
-  
+
 }
 
 

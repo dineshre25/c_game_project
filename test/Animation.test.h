@@ -2,6 +2,8 @@
 // Created by Eliott N
 //
 
+#ifndef ANIMATION_TEST_H_
+#define ANIMATION_TEST_H_
 
 #include <stdlib.h>
 #include <stdarg.h>
@@ -15,7 +17,7 @@
 
 
 static int setup_group_animation(void **state) {
-	float info[6]={16,16,0,0,4,1};
+	float info[7]={16,16,0,0,1,4,1};
     Animation* panim=new_animation("../resources/animation/16x/", info);
     *state=panim;
     return 0;
@@ -33,6 +35,7 @@ static void test_getters_setters(void **state) {
 	assert_int_equal(16, get_height(panim));
 	assert_int_equal(0, get_start_x(panim));
 	assert_int_equal(0, get_start_y(panim));
+	assert_int_equal(1, get_scale(panim));
 	
 	// Test setters.
 	set_filename(panim, "Toto");
@@ -89,3 +92,5 @@ static int teardown_group_animation(void **state) {
     }
     return 0;
 }
+
+#endif /* ANIMATION_TEST_H_ */

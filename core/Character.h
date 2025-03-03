@@ -28,14 +28,14 @@
 */
 typedef struct {
 	CharacterType type;					// Class type of the character
+    unsigned char life[2];				// In order: Actual nb of lives, Max nb of lives (typically 3)
+
     Point* pcoords;						// Where the character is currently at.
     Point* pspeed;						// Vector to the speed the character currently has. Speed in game unit per second (keeps increasing while the button is pressedtill max speed is reached)
     
     float max_speed;					// Maximum speed when running (game-unit/s)
     float acc;							// Acceleration (game-unit/s²)
     
-    unsigned char life[2];				// In order: Actual nb of lives, Max nb of lives (typically 3)
-
     Hitbox* phit_box;           		// Pointer to the hitbox
 
     AnimationGroup* panimation_group;	// Sprite-sheet
@@ -48,21 +48,29 @@ Character* copy_character(const Character* pcharacter);
 void free_character(Character* pcharacter);
 
 // Getters/setters
+CharacterType get_type(Character* pcharacter);
+void set_type(Character* pcharacter, CharacterType ch_type);// TODO
 unsigned int get_life(Character* pcharacter);
 void set_life(Character* pcharacter, unsigned int life);
 unsigned int get_max_life(Character* pcharacter);
 void set_max_life(Character* pcharacter, unsigned int max_life);
+
 Point get_position(Character* pcharacter);
 void set_position(Character* pcharacter, Point pos);
-unsigned int get_speed(Character* pcharacter);
-void set_speed(Character* pcharacter, unsigned int speed);
-unsigned int get_max_speed(Character* pcharacter);
-void set_max_speed(Character* pcharacter, unsigned int max_speed);
+Point get_speed(Character* pcharacter);
+void set_speed(Character* pcharacter, Point speed);
+float get_max_speed(Character* pcharacter);
+void set_max_speed(Character* pcharacter, float max_speed);
+float get_acc(Character* pcharacter);
+void set_acc(Character* pcharacter, float acc);
+
+Hitbox* get_hitbox(Character* pcharacter);
+AnimationGroup* get_animation_group(Character* pcharacter);
 
 // Methods
 void lose_life(Character* pcharacter);
 void move(Character* pcharacter, int direction, float dt);
-void jump(Character* pcharacter, int direction);
+void jump(Character* pcharacter);
 
 int is_dead(Character* pcharacter);
 

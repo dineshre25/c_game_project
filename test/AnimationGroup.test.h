@@ -3,6 +3,9 @@
 //
 
 
+#ifndef ANIMATION_GROUP_TEST_H_
+#define ANIMATION_GROUP_TEST_H_
+
 #include <stdlib.h>
 #include <stdarg.h>
 #include <stddef.h>
@@ -34,3 +37,6 @@ static int teardown(void **state) {
     }
     return 0;
 }
+
+#endif /* ANIMATION_GROUP_TEST_H_ */
+

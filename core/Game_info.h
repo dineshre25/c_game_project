@@ -29,7 +29,7 @@ static const char image_path [7][SIZEMAX] ={"nothing",
 // Character
 typedef enum {PEASANT, KNIGHT, WIZARD, FIREELEMENTAL, ENT} CharacterType;
 
-static const float CharacterSpecifics[5][3]={						// Specifics (max_speed, acc, jump_speed_x, jump_speed_y, ...) attached to a certain class of character.
+static const float CharacterSpecifics[5][4]={						// Specifics (max_speed, acc, jump_speed_x, jump_speed_y, ...) attached to a certain class of character.
 	{10, 10, 10, 5}, 	//PEASANT
 	{10, 10, 10, 5}, 	//KNIGHT
 	{10, 10, 10, 5}, 	//WIZARD

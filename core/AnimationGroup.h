@@ -6,6 +6,10 @@
 #ifndef ANIMATIONGROUP_H_
 #define ANIMATIONGROUP_H_
 
+#include <stdlib.h>
+
+#include "Animation.h"
+
 #define MAX_NB_ANIMATIONS 10			// Max nb of animations for an animation group
 
 
@@ -17,7 +21,7 @@
 * Accept multiple animation with different 
 * durations.
 * Animations are supposed to be stacked on 
-* top of each other in the file provided.
+* top of each other in the provided file.
 */
 typedef struct{
     char* filename;								// Name of the file where to find the image.
@@ -37,6 +41,7 @@ char* get_filename_animation_group(AnimationGroup* panimation_group);
 void set_filename_animation_group(AnimationGroup* panimation_group, char* filename);
 unsigned char get_nb_animations(AnimationGroup* panimation_group);
 unsigned char get_id_active(AnimationGroup* panimation_group);
+Animation* get_active(AnimationGroup* panimation_group);
 void set_id_active(AnimationGroup* panimation_group, unsigned char id_active);
 double get_dt_animation_group(AnimationGroup* panimation_group);
 void add_dt_animation_group(AnimationGroup* panimation_group, double dt);

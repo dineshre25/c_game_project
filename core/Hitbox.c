@@ -15,6 +15,8 @@
 
 // Constructors / Destructors
 
+
+
 /**
  * @brief Initializes a rectangular hitbox from a starting point.
  *

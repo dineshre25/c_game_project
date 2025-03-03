@@ -16,17 +16,17 @@ Character* new_character_default() {
 	Character* newCharacter = malloc(sizeof(Character));
 	
 	newCharacter->type = PEASANT;
-	newCharacter->pcoords = createPoint();
-	newCharacter->pspeed = createPoint();
+	newCharacter->pcoords = init_at_origin();
+	newCharacter->pspeed = init_at_origin();
 	
-	newCharacter->max_speed = CharacterSpecifics[newCharacter->type];
+	newCharacter->max_speed = CharacterSpecifics[newCharacter->type][0];
 	newCharacter->acc = 10;							//10 gu/s^2
 	
 	newCharacter->LIFE=3;
 	newCharacter->MAX_LIFE=3;
 	
-	newCharacter->phit_box=createHitbox();
-	newCharacter->panimation=copyAnimation(pcharacter->panimation);
+	newCharacter->phit_box=init_hitbox(newCharacter->pcoords, CharacterSpecifics[newCharacter->type][0], CharacterSpecifics[newCharacter->type][0]);
+	newCharacter->panimation_group=new_animation_group();
 	
 	return newCharacter;
 }
@@ -41,21 +41,21 @@ Character * new_character(Character_type type, Point coords) {
 	Character* newCharacter = malloc(sizeof(Character));
 	
 	newCharacter->type = type;
-	newCharacter->pcoords = copyPoint(&coords);
+	newCharacter->pcoords = create_copy(&coords);
+	newCharacter->pspeed = init_at_origin();
 	
-	newCharacter->min_speed = 20;
-	newCharacter->speed = 0;
 	newCharacter->max_speed = 50;
-	newCharacter->accx = 10;							//10 gu/s^2
+	newCharacter->acc = 10;							//10 gu/s^2
 	
-	newCharacter->phit_box=createHitbox();
-	newCharacter->panimation=copyAnimation(pcharacter->panimation);
+	newCharacter->phit_box=init_hitbox();
+	newCharacter->panimation=new_animation_group();
 	
 	return newCharacter;
 }
 
 
 /**
+ * @brief
  * Constructor to a new Character
  * @param[in] : Point coords, float speed_max, Hitbox* phit_box
  */
@@ -66,6 +66,7 @@ Character * new_character(Character_type type, Point coords) {
 
 
 /**
+ * @brief
  * Constructor to a new Character
  * @param[in] : no arguments
  */
@@ -73,15 +74,14 @@ Character* copy_character(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		Character* newCharacter = malloc(sizeof(Character));
 		
-		newCharacter->type = type;
-		newCharacter->pcoords = copyPoint(pcharacter->pcoords);
-		
-		newCharacter->min_speed = pcharacter->min_speed;
-		newCharacter->speed = 0;
+		newCharacter->type = pcharacter->type;
+		newCharacter->pcoords = create_copy(pcharacter->pcoords);
+		newCharacter->speed = init_at_origin();
+
 		newCharacter->max_speed = pcharacter->max_speed;
-		newCharacter->accx = 10;							//10 gu/s^2
+		newCharacter->acc = pcharacter->acc;							//10 gu/s^2
 		
-		newCharacter->phit_box=createHitbox();
+		newCharacter->phit_box=copy_hitbox(pcharacter->phit_box);
 		newCharacter->panimation=copyAnimation(pcharacter->panimation);
 		
 		return newCharacter;
@@ -92,13 +92,14 @@ Character* copy_character(Character* pcharacter) {
 }
 
 /**
+ * @brief
  * Free memory to a new Character
  * @param[in] : pcharacter: the character to be freed
  */
 void free_character(Character* pcharacter) {
-    free(pcharacter->pcoords);
-    free(pcharacter->phit_box);
-    free(pcharacter->panimation);
+    free_point(pcharacter->pcoords);
+    free_hitbox(pcharacter->phit_box);
+    free_animation_group(pcharacter->panimation_group);
     free(pcharacter);
 }
 
@@ -107,74 +108,106 @@ void free_character(Character* pcharacter) {
 
 
 // Getters/setters
+
 /**
+ * @brief
+ * Returns the type of the character
+ */
+CharacterType get_type(Character* pcharacter) {
+	if (pcharacter!=NULL) {
+		return pcharacter->type;
+	}
+	return 0;
+}
+
+/**
+ * @brief
+ * Sets the type of the character
+ * TODO: Changes the whole character
+ */
+void set_type(Character* pcharacter, CharacterType ch_type) {
+	if (pcharacter!=NULL) {
+		pcharacter->type=ch_type;
+	}
+}
+
+/**
+ * @brief
  * Returns the life of the character
  */
 unsigned int get_life(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		return pcharacter->LIFE;
-	}else{
-		printf(stderr, "Error: getLife passed with NULL pointer\n");
-		return EXIT_FAILURE;
 	}
+	return 0;
 }
 
 /**
+ * @brief
  * Sets the life of the character
  */
 void set_life(Character* pcharacter, unsigned int life) {
 	if (pcharacter!=NULL) {
 		pcharacter->LIFE=life;
-	}else{
-		printf(stderr, "Error: setLife passed with NULL pointer\n");
-		return EXIT_FAILURE;
 	}
 }
 
 /**
+ * @brief
  * Returns the maximum life of the character
  */
 unsigned int get_max_life(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		return pcharacter->MAX_LIFE;
-	}else{
-		printf(stderr, "Error: getMaxLife passed with NULL pointer\n");
-		return EXIT_FAILURE;
 	}
+	return 0;
 }
 
 /**
+ * @brief
  * Sets the maximum life of the character
  */
 void set_max_life(Character* pcharacter, unsigned int max_life) {
 	if (pcharacter!=NULL) {
 		pcharacter->MAX_LIFE=max_life;
-	}else{
-		printf(stderr, "Error: setMaxLife passed with NULL pointer\n");
-		return EXIT_FAILURE;
 	}
 }
 
+
+
+
 /**
+ * @brief
  * Returns the position of the character
+ * @return
+ * If @pcharacter or his coords are NULL returns the origin {0, 0}.
  */
 Point get_position(Character* pcharacter) {
-	if (pcharacter->ppoint!=NULL){
-		return *pcharacter->ppoint;
+	if (pcharacter!=NULL && pcharacter->pcoords!=NULL){
+		return *pcharacter->pcoords;
 	}
-	return *init_point_origin();
+	return *init_at_origin();
 }
 
 /**
+ * @brief
  * Sets the position of the character
  */
 void set_position(Character* pcharacter, Point pos) {
-	;
+	if (pcharacter!=NULL){
+		if (pcharacter->pcoords!=NULL){
+			pcharacter->pcoords=init_point(pos.x, pos.y);
+		}else{
+			pcharacter->pcoords=init_at_origin();
+			*pcharacter->pcoords=pos;				// TODO: Overrite = for points
+		}
+	}
 }
 /**
+ * @brief
  * Returns the speed of the character
  */
-unsigned int get_speed(Character* pcharacter) {
+Point get_speed(Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		return pcharacter->SPEED;
 	}else{
@@ -184,6 +217,7 @@ unsigned int get_speed(Character* pcharacter) {
 }
 
 /**
+ * @brief
  * Sets the speed of the character
  */
 void set_speed(Character* pcharacter, unsigned int speed) {
@@ -196,6 +230,7 @@ void set_speed(Character* pcharacter, unsigned int speed) {
 }
 
 /**
+ * @brief
  * Gets the maximum speed of the character (top speed)
  */
 unsigned int get_max_speed(Character* pcharacter) {
@@ -208,6 +243,7 @@ unsigned int get_max_speed(Character* pcharacter) {
 }
 
 /**
+ * @brief
  * Sets the maximum speed of the character (top speed)
  */
 void set_max_speed(Character* pcharacter, unsigned int max_speed) {
@@ -223,6 +259,7 @@ void set_max_speed(Character* pcharacter, unsigned int max_speed) {
 
 // Methods
 /**
+ * @brief
  * Substract 1 life
  */
 void lose_life(Character* pcharacter) {
@@ -235,6 +272,7 @@ void lose_life(Character* pcharacter) {
 }
 
 /**
+ * @brief
  * Moves the character to the 
  */
 void move(Character* pcharacter, int direction, float dt) {
@@ -243,15 +281,12 @@ void move(Character* pcharacter, int direction, float dt) {
 	}
 }
 
+/**
+ * Add vertical speed to the character
+ */
 void jump(Character* pcharacter, int direction){
-	if (pcharacter!=NULL){
-		if (direction=1){
-			Point* add_pspeed=init_point(10, 10);
-			*pcharacter->pspeed += *add_pspeed;
-		}else if (direction=-1){
-			Point* add_pspeed=init_point(-10, 10);
-			*pcharacter->pspeed += *add_pspeed;
-		}
+	if (pcharacter!=NULL && pcharacter->pspeed!=NULL){
+		pcharacter->pspeed->y += 10.0;
 	}
 }
 

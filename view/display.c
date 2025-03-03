@@ -486,32 +486,36 @@ void test_hitbox(sfRenderWindow *window, sfSprite *sprite){
 /**
  * Renders an Animation at a position in the window
  */
-void renderAnimation(Animation* panimation, sfRenderWindow* pwindow, Point position) {
-	sfTexture* ptexture=create_Texture(panimation->filename);
-	sfSprite* psprite=create_Sprite(ptexture);
-	
-	// Choice of the frame in sprite sheet
-	sfIntRect *rect_frame=create_IntRectangle((sfVector2f){get_start_x(panimation), get_start_y(panimation)},get_width(panimation),get_height(panimation));
-	set_IntRectangle_To_Sprite(rect_frame,psprite);
-	set_Position_Sprite(psprite, to_sfVector2f(position));
-	
-	//Set sptBtnStart
-	sfSprite_setScale(psprite,(sfVector2f){panimation->scale,panimation->scale});
+void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position) {
+    if (panimation!=NULL && pwindow!=NULL){
+        sfTexture* ptexture=create_Texture(panimation->filename);
+        sfSprite* psprite=create_Sprite(ptexture);
+
+        // Choice of the frame in sprite sheet
+        sfIntRect *rect_frame=create_IntRectangle((sfVector2f){get_start_x(panimation), get_start_y(panimation)},get_width(panimation),get_height(panimation));
+        set_IntRectangle_To_Sprite(rect_frame,psprite);
+        set_Position_Sprite(psprite, to_sfVector2f(position));
+
+        //Set scale
+        sfSprite_setScale(psprite,(sfVector2f){panimation->scale,panimation->scale});
+    }else{
+        fprintf(stderr, "render_animation: NULL pointer (panimation or pwindow)\n");
+    }
 }
 
 /**
  * Renders an AnimationGroup at a position in the window
  */
-void renderAnimationGroup(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position) {
-	;
+void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position) {
+	render_animation(get_active(panimation_group), pwindow, position);
 }
 
 /**
  * @brief Renders the character at a position in the window.
  * @param[in] : Point \p position to be rendered
  */
-void renderCharacter(Character* pcharacter, sfRenderWindow* pwindow, Point position) {
-	;
+void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point position) {
+	render_animation_group(panimation_group), pwindow, position);
 }
 
 /**
@@ -546,7 +550,7 @@ void renderCharacter(Character* pcharacter, sfRenderWindow* pwindow, Point posit
 /**
  * Renders a Block at a position in the window
  */
-void renderBlock(Block* pblock, sfRenderWindow* pwindow, Point position) {
+void render_block(Block* pblock, sfRenderWindow* pwindow, Point position) {
 	;
 }
 

@@ -25,7 +25,11 @@ typedef struct {
 }Level;
 
 
+//Constructors/Destructors
+Level* new_level_default();
 
+
+// Methods
 void main_loop(Level* plevel);
 
 
