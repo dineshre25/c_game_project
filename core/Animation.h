@@ -19,12 +19,14 @@
 * sprites in the image given the passage of time
 */
 typedef struct{
+    //Files
     char* filename;						// Name of the file were to find the image.
     unsigned int w, h;					// Width and height of one frame in pixels
     unsigned int start_x, start_y;		// Positon of the top left corner of the first frame
     float scale;						// Scale of the images when rendered.
+
+    //Sprites
     unsigned char nb_sprites;			// The number of different sprites contained by the AnimationGroup.
-    //FILE* pfile;						// Pointer to the open file.
     unsigned char id;					// Id of the active sprite. Between [0, nb_sprites-1]
     
     // Time
@@ -41,12 +43,6 @@ Animation* copy_animation(Animation* panimation);
 //Getters/Setters
 char* get_filename_animation(Animation* panimation);
 void set_filename_animation(Animation* panimation, char* filename);
-unsigned char get_id(Animation* panimation);
-void set_id(Animation* panimation, unsigned char id);
-unsigned char get_nb_sprites(Animation* panimation);
-void set_nb_sprites(Animation* panimation, unsigned char nb_sprites);
-float get_duration(Animation* panimation);
-void set_duration(Animation* panimation, float duration);
 unsigned int get_width(Animation* panimation);
 void set_width(Animation* panimation, unsigned int width);
 unsigned int get_height(Animation* panimation);
@@ -57,8 +53,14 @@ unsigned int get_start_y(Animation* panimation);
 void set_start_y(Animation* panimation, unsigned int start_y);
 float get_scale(Animation* panimation);
 void set_scale(Animation* panimation, float scale);
-double get_dt(Animation* panimation);
-void add_dt(Animation* panimation, double dt);
+unsigned char get_nb_sprites(Animation* panimation);
+void set_nb_sprites(Animation* panimation, unsigned char nb_sprites);
+unsigned char get_id(Animation* panimation);
+void set_id(Animation* panimation, unsigned char id);
+double get_dt_animation(Animation* panimation);
+void add_dt_animation(Animation* panimation, double dt);
+float get_duration(Animation* panimation);
+void set_duration(Animation* panimation, float duration);
 
 
 // Methods

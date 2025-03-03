@@ -78,13 +78,41 @@ static void test_navigation_frames(void **state) {
     
     next_animation(panim);
     assert_int_equal(1, get_id(panim));
+
     previous_animation(panim);
     assert_int_equal(0, get_id(panim));
+
     next_animation(panim);
     first_animation(panim);
     assert_int_equal(0, get_id(panim));
+
+    last_animation(panim);//3
+    next_animation(panim);//0
+    assert_int_equal(0, get_id(panim));
+    previous_animation(panim);//3
+    assert_int_equal(3, get_id(panim));
 }
 
+/*static void test_navigation_frames(void **state) {
+    Animation* panim=(Animation*)(*state);
+
+    next_animation(panim);
+    assert_int_equal(1, get_id(panim));
+
+    previous_animation(panim);
+    assert_int_equal(0, get_id(panim));
+
+    next_animation(panim);
+    first_animation(panim);
+    assert_int_equal(0, get_id(panim));
+
+    last_animation(panim);//3
+    next_animation(panim);//0
+    assert_int_equal(0, get_id(panim));
+    previous_animation(panim);//3
+    assert_int_equal(3, get_id(panim));
+}
+*/
 
 static int teardown_group_animation(void **state) {
     if ((*state)!=NULL) {

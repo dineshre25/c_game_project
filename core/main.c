@@ -20,13 +20,14 @@
 #include "Map.h"
 #include "../view/display.h"
 
+
 /**
  * Main (launch our game).
  */
 int main() {
 
   //Init pour fenêtre
-  sfRenderWindow *fenetre = create_Window("V-1",1200,800);
+  /*sfRenderWindow *fenetre = create_Window("V-1",1200,800);
   if (fenetre==NULL) {
     return 1;
   }
@@ -251,12 +252,12 @@ int main() {
   destroy_Sprite(sptMenubg);
   destroy_Texture(texbg);
   destroy_Sprite(sptbg);
-  destroy_Window(fenetre);
+  destroy_Window(fenetre);*/
 
-  int map_size;
+  /*int map_size;
   Map *m= load_map("resources/levels/map1.txt",&map_size);
   print_map(m);
-  free_map(m);
+  free_map(m);*/
 
 
     

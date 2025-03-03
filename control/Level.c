@@ -42,7 +42,7 @@ void main_loop(Level* plevel, unsigned int steps) {
             iterate(plevel, dt);//.
 
             printf("FPS %f\n", dt);
-            pt1=pt2;
+            t1=t2;
             if (steps!=0){//If steps is not null
                 i++;
             }

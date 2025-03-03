@@ -40,8 +40,8 @@ static void test_init_at_origin(void **state) {
 static void test_init_point(void **state) {
     Point *p = init_point(1.0, 2.0);
     assert_non_null(p);
-    assert_double_equal(get_x(p), 1.0, 0.001);
-    assert_double_equal(get_y(p), 2.0, 0.001);
+    assert_float_equal(get_x(p), 1.0, 0.001);
+    assert_float_equal(get_y(p), 2.0, 0.001);
     free(p);
 
     /*
@@ -61,8 +61,8 @@ static void test_create_copy(void **state) {
     Point* ppoint=(Point*)(*state);
     Point *pp = create_copy(ppoint);
     assert_non_null(pp);
-    assert_double_equal(get_x(pp), get_y(ppoint), 0.001);
-    assert_double_equal(get_y(pp), get_y(ppoint), 0.001);
+    assert_float_equal(get_x(pp), get_y(ppoint), 0.001);
+    assert_float_equal(get_y(pp), get_y(ppoint), 0.001);
 
     Point *pq = create_copy(NULL);   // test if pointer null
     assert_null(pq);
@@ -74,8 +74,8 @@ static void test_copy_point(void **state) {
     assert_non_null(pdst);
 
     int test_result = copy_point(ppoint, pdst);
-    assert_double_equal(get_x(ppoint), get_x(pdst), 0.001);
-    assert_double_equal(get_y(ppoint), get_y(pdst), 0.001);
+    assert_float_equal(get_x(ppoint), get_x(pdst), 0.001);
+    assert_float_equal(get_y(ppoint), get_y(pdst), 0.001);
     assert_int_equal(test_result, 0);
 
     test_result = copy_point(NULL, pdst);
@@ -90,15 +90,15 @@ static void test_copy_point(void **state) {
 static void test_getters_setters_point(void **state) {
     Point* ppoint=(Point*)(*state);
 
-    assert_double_equal(FLT_MAX, get_x(NULL), 0.001);   // test get_x with null pointeur
-    assert_double_equal(get_x(ppoint), 0, 0.001);       // test get_x with ppoint
+    assert_float_equal(FLT_MAX, get_x(NULL), 0.001);   // test get_x with null pointeur
+    assert_float_equal(get_x(ppoint), 0, 0.001);       // test get_x with ppoint
 
-    assert_double_equal(FLT_MAX, get_y(NULL), 0.001);   // test get_y with null pointeur
-    assert_double_equal(get_y(ppoint), 0, 0.001);       // test get_y with ppoint
+    assert_float_equal(FLT_MAX, get_y(NULL), 0.001);   // test get_y with null pointeur
+    assert_float_equal(get_y(ppoint), 0, 0.001);       // test get_y with ppoint
 
     set_to(ppoint, 1.0, 1.0);
-    assert_double_equal(get_x(ppoint), 1.0, 0.001);
-    assert_double_equal(get_y(ppoint), 1.0, 0.001);
+    assert_float_equal(get_x(ppoint), 1.0, 0.001);
+    assert_float_equal(get_y(ppoint), 1.0, 0.001);
 
     set_to(NULL, 1.0, 1.0);
 }
@@ -111,23 +111,23 @@ static void test_all_distance(void **state) {
     Point* pp = init_point(1.0, 2.0);
 
     // test distance_x
-    assert_double_equal(distance_x(ppoint, pp), 1.0, 0.001);
-    assert_double_equal(distance_x(NULL, ppoint), -1, 0.001);
+    assert_float_equal(distance_x(ppoint, pp), 1.0, 0.001);
+    assert_float_equal(distance_x(NULL, ppoint), -1, 0.001);
 
     //test distance_y
-    assert_double_equal(distance_y(ppoint, pp), 2.0, 0.001);
-    assert_double_equal(distance_y(NULL, ppoint), -1, 0.001);
+    assert_float_equal(distance_y(ppoint, pp), 2.0, 0.001);
+    assert_float_equal(distance_y(NULL, ppoint), -1, 0.001);
 
     //test distance
-    assert_double_equal(distance(ppoint, pp), 2.236, 0.001);
-    assert_double_equal(distance(NULL, ppoint), -1, 0.001);
+    assert_float_equal(distance(ppoint, pp), 2.236, 0.001);
+    assert_float_equal(distance(NULL, ppoint), -1, 0.001);
 }
 
 static void test_translate(void **state) {
     Point* ppoint=(Point*)(*state);
     translate(ppoint, 1.0, 2.0);
-    assert_double_equal(get_x(ppoint), 1.0, 0.001);
-    assert_double_equal(get_y(ppoint), 2.0, 0.001);
+    assert_float_equal(get_x(ppoint), 1.0, 0.001);
+    assert_float_equal(get_y(ppoint), 2.0, 0.001);
 
     translate(NULL, 1.0, 2.0);
 }
@@ -135,8 +135,8 @@ static void test_translate(void **state) {
 static void test_scale_point(void **state) {
     Point* ppoint = init_point(1.0, 2.0);
     scale_point(ppoint, 2.0);
-    assert_double_equal(get_x(ppoint), 2.0, 0.001);
-    assert_double_equal(get_y(ppoint), 4.0, 0.001);
+    assert_float_equal(get_x(ppoint), 2.0, 0.001);
+    assert_float_equal(get_y(ppoint), 4.0, 0.001);
 
     scale_point(NULL, 2.0);
 }

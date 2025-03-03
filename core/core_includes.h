@@ -11,7 +11,6 @@
 #include "../core/AnimationGroup.h"
 #include "../core/Character.h"
 #include "../core/Point.h"
-#include "../core/Level.h"
 #include "../core/Map.h"
 #include "../core/Block.h"
 #include "../core/Hitbox.h"

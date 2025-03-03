@@ -9,13 +9,16 @@
 // Constructors/Destructors
 
 /**
+ * Constructor
  * @brief
  * Creates a new instance of Animation given
  * (in order) :
  * the width and heigth of a single frame, the 
  * start_x, start_y, the scale, the nb of 
  * sprites and duration of the animation.
- * Ex: ={16, 16, 0, 0, 1, 4, 1} creates a 
+ * Ex: ={16, 16, 0, 0, 1, 4, 1} creates an animation
+ * with 4 frames of size 16x16px, starting at (0, 0)
+ * in the image sourced, scaled 1, lasting 1 second.
  */
 Animation* new_animation(char* filename, float data[7]){
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));
@@ -54,6 +57,9 @@ Animation* copy_animation(Animation* panimation){
 }
 
 
+
+
+
 //Getters/Setters
 /**
  * @brief
@@ -70,6 +76,155 @@ char* get_filename_animation(Animation* panimation){
 void set_filename_animation(Animation* panimation, char* filename){
 	if (panimation!=NULL){
 		panimation->filename=filename;
+	}
+}
+
+/**
+ * @brief
+ * Returns the width of the sprites or 0 if panimation=NULL
+ */
+unsigned int get_width(Animation* panimation){
+	if (panimation!=NULL){
+		return panimation->w;
+	}
+	return 0;
+}
+
+/**
+ * @brief
+ * Changes the width of this animation.
+ * @param
+ * \panimation Pointer to the animation
+ * \width New width of the animation
+ */
+void set_width(Animation* panimation, unsigned int width){
+	if (panimation!=NULL){
+		panimation->w=width;
+	}
+}
+
+/**
+ * @brief
+ * Returns the height of the sprites or 0 if panimation=NULL
+ */
+unsigned int get_height(Animation* panimation){
+	if (panimation!=NULL){
+		return panimation->h;
+	}
+	return 0;
+}
+
+/**
+ * @brief
+ * Changes the height of this animation.
+ * @param
+ * \panimation Pointer to the animation
+ * \height New height of the animation
+ */
+void set_height(Animation* panimation, unsigned int height){
+	if (panimation!=NULL){
+		panimation->h=height;
+	}
+}
+
+/**
+ * @brief
+ * Returns the x position where the sprite starts or -1 if panimation=NULL
+ */
+unsigned int get_start_x(Animation* panimation){
+	if (panimation!=NULL){
+		return panimation->start_x;
+	}
+	return -1;
+}
+
+/**
+ * @brief
+ * Changes the x-beginning of this animation.
+ * @param
+ * \panimation Pointer to the animation
+ * \start_x New start_x of the animation
+ */
+void set_start_x(Animation* panimation, unsigned int start_x){
+	if (panimation!=NULL){
+		panimation->start_x=start_x;
+	}
+}
+
+/**
+ * @brief
+ * Returns the y position where the sprite starts or -1 if panimation=NULL
+ */
+unsigned int get_start_y(Animation* panimation){
+	if (panimation!=NULL){
+		return panimation->start_y;
+	}
+	return -1;
+}
+
+/**
+ * @brief
+ * Changes the y-beginning of this animation.
+ * @param
+ * \panimation Pointer to the animation
+ * \start_y New start_y of the animation
+ */
+void set_start_y(Animation* panimation, unsigned int start_y){
+	if (panimation!=NULL){
+		panimation->start_y=start_y;
+	}
+}
+
+
+/**
+ * @brief
+ * Returns the number of sprites contained in this animation or 0 if @panimation=NULL.
+ */
+unsigned char get_nb_sprites(Animation* panimation){
+	if (panimation!=NULL){
+		return panimation->nb_sprites;
+	}
+	return 0;
+}
+
+/**
+ * @brief
+ * Changes the number of sprites contained in this animation.
+ * @param
+ * \panimation Pointer to the animation
+ * \nb_sprites New nb_sprites
+ */
+void set_nb_sprites(Animation* panimation, unsigned char nb_sprites){
+	if (panimation!=NULL){
+		panimation->nb_sprites=nb_sprites;
+	}
+}
+
+/**
+ * @brief
+ * Returns the scale of this animation.
+ * @param
+ * \panimation Pointer to the animation
+ * @return
+ * scale or -1 if panimation=NULL
+ */
+float get_scale(Animation* panimation){
+	if (panimation!=NULL){
+		return panimation->scale;
+	}
+	return -1;
+}
+
+/**
+ * @brief
+ * Changes the y-beginning of this animation.
+ * @param
+ * \panimation Pointer to the animation
+ * \start_y New start_y of the animation
+ */
+void set_scale(Animation* panimation, float scale){
+	if (panimation!=NULL){
+		panimation->scale=scale;
 	}
 }
 
@@ -96,31 +251,37 @@ void set_id(Animation* panimation, unsigned char id){
 
 /**
  * @brief
- * Returns the number of sprites contained in this animation
+ * Returns the delta time spent since the beginning of the animation or -1 if panimation=NULL
  */
-unsigned char get_nb_sprites(Animation* panimation){
-	return panimation->nb_sprites;
+double get_dt_animation(Animation* panimation){
+	if (panimation!=NULL){
+		return panimation->dt;
+	}
+	return -1;
 }
 
 /**
  * @brief
- * Changes the number of sprites contained in this animation.
- * @param
- * \panimation Pointer to the animation
- * \nb_sprites New nb_sprites
+ * Adds to the delta time spent since the beginning of the animation.
  */
-void set_nb_sprites(Animation* panimation, unsigned char nb_sprites){
+void add_dt_animation(Animation* panimation, double dt){
 	if (panimation!=NULL){
-		panimation->nb_sprites=nb_sprites;
+		panimation->dt+=dt;
+		if (panimation->dt>=panimation->duration){
+			panimation->dt=0;
+		}
 	}
 }
 
 /**
  * @brief
- * Returns the duration of the animation
+ * Returns the duration of the animation or -1 if @panimation=NULL
  */
 float get_duration(Animation* panimation){
-	return panimation->duration;
+	if (panimation!=NULL){
+		return panimation->duration;
+	}
+	return -1;
 }
 
 /**
@@ -136,133 +297,6 @@ void set_duration(Animation* panimation, float duration){
 	}
 }
 
-/**
- * @brief
- * Returns the width of the sprites
- */
-unsigned int get_width(Animation* panimation){
-	return panimation->w;
-}
-
-/**
- * @brief
- * Changes the width of this animation.
- * @param
- * \panimation Pointer to the animation
- * \width New width of the animation
- */
-void set_width(Animation* panimation, unsigned int width){
-	if (panimation!=NULL){
-		panimation->w=width;
-	}
-}
-
-/**
- * @brief
- * Returns the height of the sprites
- */
-unsigned int get_height(Animation* panimation){
-	return panimation->h;
-}
-
-/**
- * @brief
- * Changes the height of this animation.
- * @param
- * \panimation Pointer to the animation
- * \height New height of the animation
- */
-void set_height(Animation* panimation, unsigned int height){
-	if (panimation!=NULL){
-		panimation->h=height;
-	}
-}
-
-/**
- * @brief
- * Returns the x position where the sprite starts
- */
-unsigned int get_start_x(Animation* panimation){
-	return panimation->start_x;
-}
-
-/**
- * @brief
- * Changes the x-beginning of this animation.
- * @param
- * \panimation Pointer to the animation
- * \start_x New start_x of the animation
- */
-void set_start_x(Animation* panimation, unsigned int start_x){
-	if (panimation!=NULL){
-		panimation->start_x=start_x;
-	}
-}
-
-/**
- * @brief
- * Returns the y position where the sprite starts
- */
-unsigned int get_start_y(Animation* panimation){
-	return panimation->start_y;
-}
-
-/**
- * @brief
- * Changes the y-beginning of this animation.
- * @param
- * \panimation Pointer to the animation
- * \start_y New start_y of the animation
- */
-void set_start_y(Animation* panimation, unsigned int start_y){
-	if (panimation!=NULL){
-		panimation->start_y=start_y;
-	}
-}
-
-/**
- * @brief
- * Returns the scale of this animation.
- * @param
- * \panimation Pointer to the animation
- */
-float get_scale(Animation* panimation){
-	return panimation->scale;
-}
-
-/**
- * @brief
- * Changes the y-beginning of this animation.
- * @param
- * \panimation Pointer to the animation
- * \start_y New start_y of the animation
- */
-void set_scale(Animation* panimation, float scale){
-	if (panimation!=NULL){
-		panimation->scale=scale;
-	}
-}
-
-/**
- * @brief
- * Returns the delta time spent since the beginning of the animation.
- */
-double get_dt(Animation* panimation){
-	return panimation->dt;
-}
-
-/**
- * @brief
- * Adds to the delta time spent since the beginning of the animation.
- */
-void add_dt(Animation* panimation, double dt){
-	if (panimation!=NULL){
-		panimation->dt+=dt;
-		if (panimation->dt>=panimation->duration){
-			panimation->dt=0;
-		}
-	}
-}
 
 
 
@@ -283,7 +317,11 @@ void next_animation(Animation* panimation){
  */
 void previous_animation(Animation* panimation){
 	if (panimation!=NULL){
-		panimation->id=(panimation->id-1)%panimation->nb_sprites;
+		if (panimation->id>0){
+			panimation->id=(panimation->id-1)%panimation->nb_sprites;
+		}else{
+			panimation->id=panimation->nb_sprites-1;
+		}
 	}
 }
 
@@ -301,7 +339,7 @@ void first_animation(Animation* panimation){
  * @brief
  * Reset to the first frame.
  */
-void last(Animation* panimation){
+void last_animation(Animation* panimation){
 	if (panimation!=NULL){
 		panimation->id=panimation->nb_sprites-1;
 	}

@@ -40,7 +40,8 @@ create_build_dir:
 
 
 # Linking
-main: core/main.o view/display.o core/Point.o core/Animation.o core/Block.o core/Map.o core/Hitbox.o
+# view/display.o core/Point.o  core/Block.o core/Map.o core/Hitbox.o
+main: core/main.o core/Animation.o
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
 
 
