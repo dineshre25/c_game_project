@@ -12,7 +12,7 @@
 #include "Point.test.h"
 #include "Hitbox.test.h"
 #include "Animation.test.h"
-//#include "AnimationGroup.test.h"
+#include "AnimationGroup.test.h"
 
 
 
@@ -45,11 +45,18 @@ int main()
 	};*/
 	
 	const struct CMUnitTest tests_group_animation[] = {
-		cmocka_unit_test(test_getters_setters),
-		cmocka_unit_test(test_navigation_frames),
+		cmocka_unit_test(test_getters_setters_animation),
+		cmocka_unit_test(test_navigation_frames_animation),
+	};
+	
+	const struct CMUnitTest tests_group_animation_group[] = {
+		cmocka_unit_test(test_getters_setters_animation_group),
+		cmocka_unit_test(test_navigation_frames_animation_group),
 	};
 
-	return cmocka_run_group_tests(tests_group_point, NULL, NULL) + cmocka_run_group_tests(tests_group_animation, setup_group_animation, teardown_group_animation)
+	return cmocka_run_group_tests(tests_group_point, NULL, NULL) 
+		+ cmocka_run_group_tests(tests_group_animation, setup_group_animation, teardown_group_animation)
+		+ cmocka_run_group_tests(tests_group_animation_group, setup_group_animation_group, teardown_group_animation_group)
 		+ cmocka_run_group_tests(tests_group_hitbox, NULL, NULL);
 }
 

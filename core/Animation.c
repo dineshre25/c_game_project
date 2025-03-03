@@ -270,6 +270,7 @@ void add_dt_animation(Animation* panimation, double dt){
 		if (panimation->dt>=panimation->duration){
 			panimation->dt=0;
 		}
+		panimation->id=floor(panimation->dt/panimation->duration)*panimation->nb_sprites;
 	}
 }
 

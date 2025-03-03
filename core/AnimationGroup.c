@@ -9,14 +9,16 @@
 /**
  * @brief
  * {
- * {w, h, nb_sprites, duration, offsetx, offsety},
+ * {w, h, scale, nb_sprites, duration, offsetx, offsety},
  * ...
  * }
  * offsetx is an offset in reference to the left border of the image
  * offsety is an offset in reference to the precedent line
- * Exemple: {{16, 16, 4, 1, 0, 0}} is a single animation AnimationGroup with no offset
+ * Exemple: {
+ * 		{16, 16, 1, 4, 1, 0, 0}
+ * } is a single animation AnimationGroup with no offset
  */
-AnimationGroup* new_animation_group(char* filename, float data[][6], unsigned char nb_animations){
+AnimationGroup* new_animation_group(char* filename, float data[][7], unsigned char nb_animations){
 	AnimationGroup* panimation_group=(AnimationGroup*)malloc(sizeof(AnimationGroup));
 	
 	panimation_group->filename=filename;
@@ -25,13 +27,14 @@ AnimationGroup* new_animation_group(char* filename, float data[][6], unsigned ch
 
 	unsigned char i;
 	for (i=0 ; i<nb_animations ; i++){
-		y+=data[i][5];		// Adding the y-offset
-		float data_an[6]={data[i][4], (float)y, data[i][0], data[i][1], data[i][2], data[i][3]};
+		y+=data[i][6];		// Adding the y-offset
+		float data_an[7]={data[i][0], data[i][1], data[i][5], (float)y, data[i][2], data[i][3], data[i][4]};
 		panimations[i]=new_animation(filename, data_an);
 		y+=data[i][1];		// Adding the image height for the next animation
 	}
     panimation_group->nb_animations=nb_animations;
     panimation_group->id_active=0;
+    panimation_group->dt=0;
 	
 	return panimation_group;
 }
@@ -40,7 +43,7 @@ void free_animation_group(AnimationGroup* panimation_group){
 	if (panimation_group!=NULL){
 		unsigned char i;
 		for (i=0 ; i<panimation_group->nb_animations ; i++){
-			free(panimation_group->panimations[i]);
+			free_animation(panimation_group->panimations[i]);
 		}
 		free(panimation_group);
 	}
@@ -48,13 +51,17 @@ void free_animation_group(AnimationGroup* panimation_group){
 
 
 
+
 //Getters/Setters
 /**
  * @brief
- * Returns the repertory where the spritesheet can be found
+ * Returns the repertory where the spritesheet can be found or NULL if @panimation_group=NULL
  */
 char* get_filename_animation_group(AnimationGroup* panimation_group){
-	return panimation_group->filename;
+	if (panimation_group!=NULL){
+		return panimation_group->filename;
+	}
+	return NULL;
 }
 
 /**
@@ -69,29 +76,38 @@ void set_filename_animation_group(AnimationGroup* panimation_group, char* filena
 
 /**
  * @brief
- * Returns the number of frames that constitute this animation.
- */
-unsigned char get_nb_animations(AnimationGroup* panimation_group){
-	return panimation_group->nb_animations;
-}
-
-/**
- * @brief
- * Returns the id of the active animation (between 0 and nb_animations).
- */
-unsigned char get_id_active(AnimationGroup* panimation_group){
-	return panimation_group->id_active;
-}
-
-/**
- * @brief
  * Gets a pointer to the active animation (identified by @id_active).
  * @return
  * Returns a pointer to the active animation.
- * NULL if panimation_group was NULL.
+ * NULL if panimation_group was NULL or a problem occured.
  */
 Animation* get_active(AnimationGroup* panimation_group){
-	return panimation_group->panimations[panimation_group->id_active];
+	if (panimation_group!=NULL){
+		return panimation_group->panimations[panimation_group->id_active];
+	}
+	return NULL;
+}
+
+/**
+ * @brief
+ * Returns the number of frames that constitute this animation or 0 if @panimation_group=NULL.
+ */
+unsigned char get_nb_animations(AnimationGroup* panimation_group){
+	if (panimation_group!=NULL){
+		return panimation_group->nb_animations;
+	}
+	return 0;
+}
+
+/**
+ * @brief
+ * Returns the id of the active animation (between 0 and nb_animations) or 0 if @panimation_group=NULL.
+ */
+unsigned char get_id_active(AnimationGroup* panimation_group){
+	if (panimation_group!=NULL){
+		return panimation_group->id_active;
+	}
+	return 0;
 }
 
 /**
@@ -120,13 +136,15 @@ double get_dt_animation_group(AnimationGroup* panimation_group){
 /**
  * @brief
  * Adds to the actual dt of the active animation.
+ * @param
  * @dt in seconds
  */
 void add_dt_animation_group(AnimationGroup* panimation_group, double dt){
 	if (panimation_group!=NULL){
-		set_dt_animation(panimation_group->panimations[panimation_group->id_active], dt);
+		add_dt_animation(panimation_group->panimations[panimation_group->id_active], dt);
 	}
 }
+
 
 
 // Methods
@@ -149,3 +167,24 @@ void previous_animation_group(AnimationGroup* panimation_group){
 		previous_animation(panimation_group->panimations[panimation_group->id_active]);
 	}
 }
+
+/**
+ * @brief
+ * Reset to the first frame.
+ */
+void first_animation_group(AnimationGroup* panimation_group){
+	if (panimation_group!=NULL){
+		first_animation(panimation_group->panimations[panimation_group->id_active]);
+	}
+}
+
+/**
+ * @brief
+ * Reset to the first frame.
+ */
+void last_animation_group(AnimationGroup* panimation_group){
+	if (panimation_group!=NULL){
+		last_animation(panimation_group->panimations[panimation_group->id_active]);
+	}
+}
+

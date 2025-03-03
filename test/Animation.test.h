@@ -24,7 +24,7 @@ static int setup_group_animation(void **state) {
 }
 
 
-static void test_getters_setters(void **state) {
+static void test_getters_setters_animation(void **state) {
 	// Test if created correctly.
     Animation* panim=(Animation*)(*state);
     assert_string_equal("../resources/animation/16x/", get_filename_animation(panim));
@@ -73,7 +73,7 @@ static void test_getters_setters(void **state) {
     set_start_y(panim, 0);
 }
 
-static void test_navigation_frames(void **state) {
+static void test_navigation_frames_animation(void **state) {
     Animation* panim=(Animation*)(*state);
     
     next_animation(panim);
@@ -115,9 +115,9 @@ static void test_navigation_frames(void **state) {
 */
 
 static int teardown_group_animation(void **state) {
-    if ((*state)!=NULL) {
-        free(*state);
-    }
+    Animation* panim=(Animation*)(*state);
+    // Suppress the animation
+    free_animation(panim);
     return 0;
 }
 
