@@ -46,7 +46,7 @@ main: core/main.o view/display.o core/Point.o core/Animation.o core/Block.o core
 
 
 # Linking test
-main_test: test/main.test.o core/Point.o core/Animation.o core/Hitbox.o
+main_test: test/main.test.o core/Point.o core/Animation.o core/Hitbox.o core/Block.o
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
 
 # Compilation

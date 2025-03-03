@@ -12,6 +12,7 @@
 #include "Point.test.h"
 #include "Hitbox.test.h"
 #include "Animation.test.h"
+#include "Block.test.h"
 //#include "AnimationGroup.test.h"
 
 
@@ -40,9 +41,10 @@ int main()
 		cmocka_unit_test_setup_teardown(test_collision, setup_group_hitbox, teardown_group_hitbox),
 	};
 	
-	/*const struct CMUnitTest tests_group_point[] = {
-		cmocka_unit_test(test_init_at_origin),
-	};*/
+	const struct CMUnitTest tests_group_block[] = {
+		cmocka_unit_test(test_init_block),
+		cmocka_unit_test_setup_teardown(test_set_point_block, setup_group_block, teardown_group_block),
+	};
 	
 	const struct CMUnitTest tests_group_animation[] = {
 		cmocka_unit_test(test_getters_setters),
@@ -50,7 +52,7 @@ int main()
 	};
 
 	return cmocka_run_group_tests(tests_group_point, NULL, NULL) + cmocka_run_group_tests(tests_group_animation, setup_group_animation, teardown_group_animation)
-		+ cmocka_run_group_tests(tests_group_hitbox, NULL, NULL);
+		+ cmocka_run_group_tests(tests_group_hitbox, NULL, NULL) + cmocka_run_group_tests(tests_group_block, NULL, NULL);
 }
 
 
