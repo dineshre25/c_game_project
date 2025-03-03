@@ -284,7 +284,7 @@ void move(Character* pcharacter, int direction, float dt) {
 /**
  * Add vertical speed to the character
  */
-void jump(Character* pcharacter, int direction){
+void jump(Character* pcharacter){
 	if (pcharacter!=NULL && pcharacter->pspeed!=NULL){
 		pcharacter->pspeed->y += 10.0;
 	}

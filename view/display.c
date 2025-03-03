@@ -1,8 +1,9 @@
 
-#include "display.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <SFML/Graphics.h>
+
+#include "display.h"
 
 /**
 * @brief Create and dimension a window before to return it

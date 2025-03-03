@@ -6,6 +6,7 @@
 #define DISPLAY_H_
 
 #include <SFML/Graphics.h>
+
 #include "../core/core_includes.h"
 #include "../view/functions_utils.h"
 

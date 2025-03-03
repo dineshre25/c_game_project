@@ -9,8 +9,10 @@
 
 
 
-#include "Map.h"
-#include "Character.h"
+#include "../core/Map.h"
+#include "../core/Character.h"
+#include "../core/Game_info.h"
+#include "../core/Point.h"
 
 
 
@@ -21,7 +23,8 @@
 */
 typedef struct {
     Map* pmap;						// Map of the level
-    Character* pcharacters;           		        // Pointer to the characters
+    Character** pcharacters;           		        // Pointer to the characters
+    unsigned int nb_characters;           		        // Pointer to the characters
 }Level;
 
 

@@ -90,7 +90,7 @@ unsigned char get_id_active(AnimationGroup* panimation_group){
  * Returns a pointer to the active animation.
  * NULL if panimation_group was NULL.
  */
-Animation* get_id_active(AnimationGroup* panimation_group){
+Animation* get_active(AnimationGroup* panimation_group){
 	return panimation_group->panimations[panimation_group->id_active];
 }
 
