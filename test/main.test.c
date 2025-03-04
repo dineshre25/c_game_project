@@ -13,6 +13,7 @@
 #include "Hitbox.test.h"
 #include "Animation.test.h"
 #include "AnimationGroup.test.h"
+#include "Block.test.h"
 
 
 
@@ -40,24 +41,28 @@ int main()
 		cmocka_unit_test_setup_teardown(test_collision, setup_group_hitbox, teardown_group_hitbox),
 	};
 	
-	/*const struct CMUnitTest tests_group_point[] = {
-		cmocka_unit_test(test_init_at_origin),
-	};*/
+	const struct CMUnitTest tests_group_block[] = {
+		cmocka_unit_test(test_init_block),
+		cmocka_unit_test_setup_teardown(test_set_point_block, setup_group_block, teardown_group_block),
+		cmocka_unit_test_setup(test_free_block, setup_group_block),
+		cmocka_unit_test_setup_teardown(test_generate_block, setup_group_block, teardown_group_block),
+	};
 	
 	const struct CMUnitTest tests_group_animation[] = {
 		cmocka_unit_test(test_getters_setters_animation),
 		cmocka_unit_test(test_navigation_frames_animation),
 	};
-	
+
 	const struct CMUnitTest tests_group_animation_group[] = {
 		cmocka_unit_test(test_getters_setters_animation_group),
 		cmocka_unit_test(test_navigation_frames_animation_group),
 	};
 
-	return cmocka_run_group_tests(tests_group_point, NULL, NULL) 
+	return cmocka_run_group_tests(tests_group_point, NULL, NULL)
 		+ cmocka_run_group_tests(tests_group_animation, setup_group_animation, teardown_group_animation)
 		+ cmocka_run_group_tests(tests_group_animation_group, setup_group_animation_group, teardown_group_animation_group)
-		+ cmocka_run_group_tests(tests_group_hitbox, NULL, NULL);
+		+ cmocka_run_group_tests(tests_group_hitbox, NULL, NULL)
+		+ cmocka_run_group_tests(tests_group_block, NULL, NULL);
 }
 
 

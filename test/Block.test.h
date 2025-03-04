@@ -1,0 +1,86 @@
+//
+// Created by parallels on 3/3/25.
+//
+
+
+
+#ifndef BLOCK_TEST_H
+#define BLOCK_TEST_H
+
+#include "../core/Block.h"
+
+static int setup_group_block(void **state) {
+  char * path = "../test";
+  float data[7] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
+  Point * p = init_point(1.0,1.0);
+  Animation * a = new_animation(path, data);
+  Hitbox * h = init_hitbox(p, 2.0,2.0);
+  Block *b= (Block*) malloc(sizeof(Block));
+  if (b==NULL){
+    return -1;
+  }
+
+  b->blocktype = Sand;
+  b->anim=a;
+  b->p=p;
+  b->h=h;
+  (*state) = (Block *)b;
+  return 0;
+}
+
+static void test_init_block(void **state){
+  Block *b = init_block(Sand);
+  assert_non_null(b);
+  assert_int_equal(b->blocktype, Sand);
+  assert_null(b->anim);
+  assert_null(b->p);
+  assert_null(b->h);
+}
+
+static void test_set_point_block(void **state) {
+  Block * b = (Block*)(*state);
+  Point * p = init_at_origin();
+  assert_non_null(p);
+  set_point_block(b,p);
+  assert_double_equal(b->p->x, 0.0, 0.001);
+  assert_double_equal(b->p->y, 0.0, 0.001);
+}
+
+/*
+static void test_get_image_path(void **state) {
+  Block * b = (Block*)(*state);
+  char * path = get_image_path(b);
+  assert_string_equal(path,"../ressources/");
+}
+*/
+
+static void test_generate_block(void **state) {
+  Block b = generate_block(Sand, 0, 1);
+  // init_block
+  assert_int_equal(b.blocktype, Sand);
+  // generate_point_from_matrix
+  assert_int_equal(b.p->x, 0);
+  assert_int_equal(b.p->y, 1*BLOCK_SIZE);
+  // generate_hitbox
+  assert_double_equal(b.h->point->x, 0.0, 0.001);
+  assert_double_equal(b.h->point->y, 1.0 * BLOCK_SIZE, 0.001);
+  assert_double_equal(b.h->width, BLOCK_SIZE, 0.001);
+  assert_double_equal(b.h->heigth, BLOCK_SIZE, 0.001);
+  // generate_animation
+  assert_null(b.anim);
+}
+
+static void test_free_block(void **state) {
+  Block * b = (Block*)(*state);
+  free_block(NULL);
+  free_block(b);
+}
+
+static int teardown_group_block(void **state) {
+  free_block(*state);
+  return 0;
+}
+
+
+
+#endif //BLOCK_TEST_H
