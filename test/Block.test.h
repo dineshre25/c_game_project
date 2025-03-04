@@ -10,7 +10,20 @@
 #include "../core/Block.h"
 
 static int setup_group_block(void **state) {
-  Block *b= init_block(Sand);
+  char * path = "../test";
+  float data[7] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
+  Point * p = init_point(1.0,1.0);
+  Animation * a = new_animation(path, data);
+  Hitbox * h = init_hitbox(p, 2.0,2.0);
+  Block *b= (Block*) malloc(sizeof(Block));
+  if (b==NULL){
+    return -1;
+  }
+
+  b->blocktype = Sand;
+  b->anim=a;
+  b->p=p;
+  b->h=h;
   (*state) = (Block *)b;
   return 0;
 }
@@ -33,10 +46,26 @@ static void test_set_point_block(void **state) {
   assert_double_equal(b->p->y, 0.0, 0.001);
 }
 
+static void test_generate_block(void **state) {
+  Block b = generate_block(Sand, 0, 1);
+  // init_block
+  assert_int_equal(b.blocktype, Sand);
+  // generate_point_from_matrix
+  assert_int_equal(b.p->x, 0);
+  assert_int_equal(b.p->y, 1*BLOCK_SIZE);
+  // generate_hitbox
+  assert_double_equal(b.h->point->x, 0.0, 0.001);
+  assert_double_equal(b.h->point->y, 1.0 * BLOCK_SIZE, 0.001);
+  assert_double_equal(b.h->width, BLOCK_SIZE, 0.001);
+  assert_double_equal(b.h->heigth, BLOCK_SIZE, 0.001);
+  // generate_animation
+  assert_null(b.anim);
+}
+
 static void test_free_block(void **state) {
   Block * b = (Block*)(*state);
   free_block(NULL);
-
+  free_block(b);
 }
 
 static int teardown_group_block(void **state) {
