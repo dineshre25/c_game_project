@@ -46,6 +46,14 @@ static void test_set_point_block(void **state) {
   assert_double_equal(b->p->y, 0.0, 0.001);
 }
 
+/*
+static void test_get_image_path(void **state) {
+  Block * b = (Block*)(*state);
+  char * path = get_image_path(b);
+  assert_string_equal(path,"../ressources/");
+}
+*/
+
 static void test_generate_block(void **state) {
   Block b = generate_block(Sand, 0, 1);
   // init_block
