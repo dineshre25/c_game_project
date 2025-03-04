@@ -34,7 +34,7 @@ void set_point_block(Block *b,Point *p);
 
 char * get_image_path(Block *b);
 
-Block generate_block(Block_type bt, int i, int j);
+Block * generate_block(Block_type bt, int i, int j);
 
 void free_block(Block *b);
 

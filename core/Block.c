@@ -72,12 +72,12 @@ static void generate_point_from_matrix(Block *b, const int i, const int j){
 
 
 
-Block generate_block(const Block_type bt, const int i, const int j){
+Block * generate_block(const Block_type bt, const int i, const int j){
   Block *b=init_block(bt);
   generate_point_from_matrix(b,i,j);
   generate_hitbox(b);
   generate_animation(b);
-  return *b;
+  return b;
 }
 
 
