@@ -29,20 +29,20 @@
  * @return A pointer to the new hitbox, or NULL if allocation fails or if point is NULL.
  */
 Hitbox * init_hitbox(Point *point, float w, float h) {
- if (point == NULL) {
-  printf("init_hitbox - null point\n");
-  return NULL;
- }
+      if (point == NULL) {
+            printf("init_hitbox - null point\n");
+            return NULL;
+      }
 
- Hitbox * hitbox = (Hitbox *)malloc(sizeof(Hitbox));
- if (hitbox == NULL) {
-  fprintf(stderr, "init_hitbox - malloc failure\n");
-  return NULL;
- }
+      Hitbox * hitbox = (Hitbox *)malloc(sizeof(Hitbox));
+      if (hitbox == NULL) {
+            fprintf(stderr, "init_hitbox - malloc failure\n");
+            return NULL;
+      }
 
- hitbox->point = point;
- hitbox->width = w;
- hitbox->heigth = h;
+      hitbox->point = point;
+      hitbox->width = w;
+      hitbox->heigth = h;
 
  return hitbox;
 }
@@ -73,12 +73,12 @@ void free_hitbox(Hitbox *hitbox) {
  * @param hitbox Pointer to the hitbox.
  * @return Point* Pointer to the hitbox's point, or NULL if the hitbox is NULL.
  */
-Point * get_point_Hitbox(Hitbox * hitbox) {
- if(hitbox == NULL) {
-  printf("get_point_Hitbox - null hitbox\n");
-  return NULL;
- }
- return hitbox->point;
+Point * get_point_hitbox(Hitbox * hitbox) {
+      if(hitbox == NULL) {
+            printf("get_point_Hitbox - null hitbox\n");
+            return NULL;
+      }
+      return hitbox->point;
 }
 
 /**
@@ -88,11 +88,11 @@ Point * get_point_Hitbox(Hitbox * hitbox) {
  * @return The width of the hitbox, or 999 if the hitbox is NULL.
  */
 float get_width_hitbox(Hitbox * hitbox) {
- if(hitbox == NULL) {
-  printf("get_width_hitbox - null hitbox\n");
-  return FLT_MAX;
- }
- return hitbox->width;
+      if(hitbox == NULL) {
+            printf("get_width_hitbox - null hitbox\n");
+            return FLT_MAX;
+      }
+      return hitbox->width;
 }
 
 /**

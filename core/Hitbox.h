@@ -30,7 +30,7 @@ void free_hitbox(Hitbox *hitbox);
 
 // getters / setters
 
-Point * get_point_Hitbox(Hitbox * hitbox);
+Point * get_point_hitbox(Hitbox * hitbox);
 
 float get_width_hitbox(Hitbox * hitbox);
 
