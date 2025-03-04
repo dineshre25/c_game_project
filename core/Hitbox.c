@@ -210,25 +210,25 @@ int collision(Hitbox * target, Hitbox * source) {
 
 
  // Inside
- if(target->point->x <= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) < get_width_hitbox(target)
-        && target->point->y >= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) < get_heigth_hitbox(target)) {
+ if(target->point->x <= source->point->x && distance_x(get_point_hitbox(target), get_point_hitbox(source)) < get_width_hitbox(target)
+        && target->point->y >= source->point->y && distance_y(get_point_hitbox(target), get_point_hitbox(source)) < get_heigth_hitbox(target)) {
   return INSIDE;
  }
 
  // Collision left
- if(target->point->x >= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) == get_width_hitbox(source) && collision_y) {
+ if(target->point->x >= source->point->x && distance_x(get_point_hitbox(target), get_point_hitbox(source)) == get_width_hitbox(source) && collision_y) {
   return COLLISION_LEFT;
  }
  // Collision up
- if(target->point->y <= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) == get_heigth_hitbox(source) && collision_x) {
+ if(target->point->y <= source->point->y && distance_y(get_point_hitbox(target), get_point_hitbox(source)) == get_heigth_hitbox(source) && collision_x) {
   return COLLISION_TOP;
  }
  // Collision right
- if(target->point->x <= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) == get_width_hitbox(target) && collision_y) {
+ if(target->point->x <= source->point->x && distance_x(get_point_hitbox(target), get_point_hitbox(source)) == get_width_hitbox(target) && collision_y) {
   return COLLISION_RIGHT;
  }
  // Collision down
- if(target->point->y >= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) == get_heigth_hitbox(target) && collision_x) {
+ if(target->point->y >= source->point->y && distance_y(get_point_hitbox(target), get_point_hitbox(source)) == get_heigth_hitbox(target) && collision_x) {
   return COLLISION_BOTTOM;
  }
 

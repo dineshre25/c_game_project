@@ -42,8 +42,8 @@ static void test_set_point_block(void **state) {
   Point * p = init_at_origin();
   assert_non_null(p);
   set_point_block(b,p);
-  assert_double_equal(b->p->x, 0.0, 0.001);
-  assert_double_equal(b->p->y, 0.0, 0.001);
+  assert_float_equal(b->p->x, 0.0, 0.001);
+  assert_float_equal(b->p->y, 0.0, 0.001);
 }
 
 /*
@@ -62,10 +62,10 @@ static void test_generate_block(void **state) {
   assert_int_equal(b.p->x, 0);
   assert_int_equal(b.p->y, 1*BLOCK_SIZE);
   // generate_hitbox
-  assert_double_equal(b.h->point->x, 0.0, 0.001);
-  assert_double_equal(b.h->point->y, 1.0 * BLOCK_SIZE, 0.001);
-  assert_double_equal(b.h->width, BLOCK_SIZE, 0.001);
-  assert_double_equal(b.h->heigth, BLOCK_SIZE, 0.001);
+  assert_float_equal(b.h->point->x, 0.0, 0.001);
+  assert_float_equal(b.h->point->y, 1.0 * BLOCK_SIZE, 0.001);
+  assert_float_equal(b.h->width, BLOCK_SIZE, 0.001);
+  assert_float_equal(b.h->heigth, BLOCK_SIZE, 0.001);
   // generate_animation
   assert_null(b.anim);
 }
