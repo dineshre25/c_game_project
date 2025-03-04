@@ -90,7 +90,57 @@ static void test_load_map(void **state) {
             }
         }
     }
+    free_map(m);
 
+    load_map(NULL);
+}
+
+
+static void test_print_map(void **state) {
+    char * filename = "resources/levels/map1_test.txt";
+    FILE * ptr_fic = fopen(filename, "r");
+    Map * m = load_map(filename);
+    fclose(ptr_fic);
+
+    FILE * output = freopen("test/test_print_map.log", "w", stdout);
+    print_map(m);
+    fclose(output);
+
+    output = fopen("test/test_print_map.log", "r");
+    char buffer[256];
+    int i;
+    fgets(buffer, sizeof(buffer), output);
+    assert_string_equal(buffer, "backgroundimage\n");
+    fgets(buffer, sizeof(buffer), output);
+    assert_string_equal(buffer, "11111111111111111111\n");
+    for(i = 0; i < 4; i++) {
+        fgets(buffer, sizeof(buffer), output);
+        assert_string_equal(buffer, "                    \n");
+    }
+    for(i = 0; i < 2; i++) {
+        fgets(buffer, sizeof(buffer), output);
+        assert_string_equal(buffer, "11111111111111111111\n");
+    }
+    for(i = 0; i < 6; i++) {
+        fgets(buffer, sizeof(buffer), output);
+        assert_string_equal(buffer, "                    \n");
+    }
+    for(i = 0; i < 2; i++) {
+        fgets(buffer, sizeof(buffer), output);
+        assert_string_equal(buffer, "11111111111111111111\n");
+    }
+    for(i = 0; i < 4; i++) {
+        fgets(buffer, sizeof(buffer), output);
+        assert_string_equal(buffer, "                    \n");
+    }
+    fgets(buffer, sizeof(buffer), output);
+    assert_string_equal(buffer, "11111111111111111111\n");
+
+    free_map(m);
+}
+
+static void test_free_map(void **state) {
+    Map * m = (Map *)(*state);
     free_map(m);
 }
 
