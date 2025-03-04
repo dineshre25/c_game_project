@@ -72,20 +72,20 @@ static void generate_point_from_matrix(Block *b, const int i, const int j){
 
 
 
-Block generate_block(const Block_type bt, const int i, const int j){
+Block * generate_block(const Block_type bt, const int i, const int j){
   Block *b=init_block(bt);
   generate_point_from_matrix(b,i,j);
   generate_hitbox(b);
   generate_animation(b);
-  return *b;
+  return b;
 }
 
 
 void free_block(Block *b){
   if(b==NULL) return;
-  if(b->p!=NULL) free_point(b->p);
-  if(b->anim!=NULL) free_animation(b->anim);
   if(b->h!=NULL) free_hitbox(b->h);
+  if(b->anim!=NULL) free_animation(b->anim);
+  if(b->p!=NULL) free_point(b->p);
   free(b);
 }
 

@@ -59,7 +59,7 @@ static void generate_blocks(Map *m){
   for(j=0; j<m->height/BLOCK_SIZE; j++){
     for(i=0; i<m->width/BLOCK_SIZE; i++){
       if(m->map_matrix[i][j]!=0){
-        m->blocks[h] = generate_block(m->map_matrix[i][j],i,j);
+        m->blocks[h] = *generate_block(m->map_matrix[i][j],i,j);
         h++;
       }
    	}
@@ -132,7 +132,12 @@ void free_map(Map *m){
     free(m->map_matrix[i]);
   }
   free(m->map_matrix);
-
+  i=0;
+  for(i=0; i<m->nb_blocks; i++) {
+    free(&(m->blocks[i]));
+  }
+  free(m->blocks);
+  free(m->background_image);
   free(m);
 }
 
