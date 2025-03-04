@@ -25,8 +25,7 @@ AnimationGroup* new_animation_group(char* filename, float data[][7], unsigned ch
 	Animation** panimations=calloc(sizeof(Animation*), nb_animations);// Reserves the memory space for Animation*
 	unsigned int y=0;
 
-	unsigned char i;
-	for (i=0 ; i<nb_animations ; i++){
+	for (unsigned char i=0 ; i<nb_animations ; i++){
 		y+=data[i][6];		// Adding the y-offset
 		float data_an[7]={data[i][0], data[i][1], data[i][5], (float)y, data[i][2], data[i][3], data[i][4]};
 		panimations[i]=new_animation(filename, data_an);
@@ -127,10 +126,15 @@ void set_id_active(AnimationGroup* panimation_group, unsigned char id_active){
 /**
  * @brief
  * Get the actual dt in seconds spend since the begginig of the active animation.
+ * @return
+ * -1 if panimation_group=NULL
  * 
  */
 double get_dt_animation_group(AnimationGroup* panimation_group){
-	return get_dt_animation(panimation_group->panimations[panimation_group->id_active]);
+	if (panimation_group!=NULL){
+		return get_dt_animation(panimation_group->panimations[panimation_group->id_active]);
+	}
+	return -1;
 }
 
 /**

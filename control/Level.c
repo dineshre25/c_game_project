@@ -15,7 +15,9 @@
  * Computes one simple step.
  */
 void iterate(Level* plevel, double dt) {
-    ;
+    for (int i=0 ; i<plevel->nb_characters ; i++){
+        add_dt_animation();
+    }
 }
 /**
  * Run for the number of frames provided.
