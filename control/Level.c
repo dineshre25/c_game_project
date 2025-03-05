@@ -57,6 +57,29 @@ Level* new_level_default() {
     return plevel;
 }
 
+Level* new_level(unsigned char fps, Map* pmap, Character** pcharacters,
+    unsigned int nb_characters, const char* filename_bkgrd) {
+    Level * plevel = (Level*)malloc(sizeof(Level));
+    if(plevel == NULL) {
+        fprintf(stderr, "new_level - malloc failure\n");
+        return NULL;
+    }
+    plevel->fps = fps;
+    plevel->pmap = pmap;
+    plevel->pcharacters = pcharacters;
+    plevel->nb_characters = nb_characters;
+
+    plevel->filename_bkgrd = (char*)malloc(strlen(filename_bkgrd) + 1);
+    if (plevel->filename_bkgrd == NULL) {
+        fprintf(stderr, "new_level - filename allocation failure\n");
+        free(plevel);
+        return NULL;
+    }
+    strcpy(plevel->filename_bkgrd, filename_bkgrd);
+
+    return plevel;
+}
+
 void free_level(Level * plevel) {
     if(plevel == NULL) return;
     if (plevel->filename_bkgrd != NULL) free(plevel->filename_bkgrd);
@@ -86,8 +109,9 @@ void iterate(Level* plevel, double dt) {
         add_dt_character(plevel->pcharacters[i], dt);
 
         // Apply gravit acc on the character
-        //if (plevel->pcharacters[i])
-        translate(plevel->pcharacters[i]->pspeed, 0, G);
+        if (plevel->pcharacters[i]) {
+            translate(plevel->pcharacters[i]->pspeed, 0, -G);
+        }
     }
     add_dt_map(plevel->pmap, dt);
 }
