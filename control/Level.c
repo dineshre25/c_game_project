@@ -6,8 +6,73 @@
 
 #include "Level.h"
 
+// Constructors / Destructors
 
+Level* new_level_default() {
+    Level * plevel = (Level*)malloc(sizeof(Level));
+    if(plevel == NULL) {
+        fprintf(stderr, "new_level_defaut - malloc failure\n");
+        return NULL;
+    }
+    plevel->fps = 10;
 
+    plevel->pmap = load_map("../resources/levels/map1.txt");
+    if(plevel->pmap == NULL) {
+        printf("new_level_default - map loading failed\n");
+        free(plevel);
+        return NULL;
+    }
+
+    plevel->pcharacters = (Character**)malloc(sizeof(Character*));
+    if(plevel->pcharacters == NULL) {
+        printf("new_level_default - ppcharacter loading failed\n");
+        free(plevel->pmap);
+        free(plevel);
+        return NULL;
+    }
+
+    plevel->pcharacters[0] = (Character*)malloc(sizeof(Character));
+    if(plevel->pcharacters[0] == NULL) {
+        printf("new_level_default - character loading failed\n");
+        free(plevel->pcharacters);
+        free(plevel->pmap);
+        free(plevel);
+        return NULL;
+    }
+
+    plevel->nb_characters = 1;
+
+    const char * path_bkgrd = "../resources/others/back_level_default.jpg";
+    plevel->filename_bkgrd = (char*)malloc(sizeof(char));
+    if(plevel->filename_bkgrd == NULL) {
+        printf("new_level_default - background loading failed\n");
+        free(plevel->pcharacters[0]);
+        free(plevel->pcharacters);
+        free(plevel->pmap);
+        free(plevel);
+        return NULL;
+    }
+    strcpy(plevel->filename_bkgrd, path_bkgrd);
+
+    return plevel;
+}
+
+void free_level(Level * plevel) {
+    if(plevel == NULL) return;
+    if (plevel->filename_bkgrd != NULL) free(plevel->filename_bkgrd);
+
+    if (plevel->pcharacters != NULL) {
+        for (unsigned int i = 0; i < plevel->nb_characters; i++) {
+            if (plevel->pcharacters[i] != NULL) {
+                free(plevel->pcharacters[i]); // Libère chaque personnage
+            }
+        }
+        free(plevel->pcharacters); // Puis libère le tableau de pointeurs
+    }
+
+    if(plevel->pmap != NULL) free(plevel->pmap);
+    free(plevel);
+}
 
 
 // Methods
