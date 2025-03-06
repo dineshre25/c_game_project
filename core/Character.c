@@ -76,13 +76,13 @@ Character* copy_character(Character* pcharacter) {
 		
 		newCharacter->type = pcharacter->type;
 		newCharacter->pcoords = create_copy(pcharacter->pcoords);
-		newCharacter->speed = init_at_origin();
+		newCharacter->pspeed = init_at_origin();
 
 		newCharacter->max_speed = pcharacter->max_speed;
 		newCharacter->acc = pcharacter->acc;							//10 gu/s^2
 		
-		newCharacter->phit_box=copy_hitbox(pcharacter->phit_box);
-		newCharacter->panimation=copyAnimation(pcharacter->panimation);
+		copy_hitbox(pcharacter->phit_box, newCharacter->phit_box);
+		newCharacter->panimation_group = copy_animation(pcharacter->panimation);
 		
 		return newCharacter;
 	}else {
@@ -277,7 +277,14 @@ AnimationGroup* get_animation_group(Character* pcharacter){
 	;
 }
 
-void add_dt_character(Character* pcharacter, double dt);
+void add_dt_character(Character* pcharacter, double dt){
+	if(pcharacter == NULL) {
+		fprintf(stderr, "add_dt_character - NULL character pointer\n");
+		return;
+	}
+	pcharacter->pcoords->x += pcharacter->pspeed->x * dt;
+	pcharacter->pcoords->y += pcharacter->pspeed->y * dt;
+}
 
 
 

@@ -99,6 +99,25 @@ void free_level(Level * plevel) {
 
 
 // Methods
+
+int handleCollision(Level * plevel) {
+    if(plevel == NULL) {
+        printf("handleCollision - plevel null\n");
+        return -1;
+    }
+    if (plevel->pmap->blocks == NULL || plevel->pcharacters == NULL) {
+        printf("handleCollision - invalid map or characters array\n");
+        return -1;
+    }
+    int collision_type;
+    for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
+        for(int j = 0; j < plevel->nb_characters; j++) {
+            return collision(plevel->pcharacters[j]->phit_box, plevel->pmap->blocks[i].h);
+        }
+    }
+    return -1;
+}
+
 /**
  * @brief
  * Computes one simple step.
@@ -109,7 +128,7 @@ void iterate(Level* plevel, double dt) {
         add_dt_character(plevel->pcharacters[i], dt);
 
         // Apply gravit acc on the character
-        if (plevel->pcharacters[i]) {
+        if (plevel->pcharacters[i] != NULL && handleCollision(plevel) != COLLISION_BOTTOM) {
             translate(plevel->pcharacters[i]->pspeed, 0, -G);
         }
     }
