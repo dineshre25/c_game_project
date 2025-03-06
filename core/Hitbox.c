@@ -270,10 +270,10 @@ void print_hitbox(Hitbox * hit) {
  float p2_Y = hit->point->y;
  //Bas droit
  float p3_X = hit->point->x + hit->width;
- float p3_Y = hit->point->y - hit->height;
+ float p3_Y = hit->point->y + hit->height;
  //Bas gauche
  float p4_X = hit->point->x;
- float p4_Y = hit->point->y - hit->height;
+ float p4_Y = hit->point->y + hit->height;
 
  //Affichage de la hitbox
  printf("Hitbox :\n");
