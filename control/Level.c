@@ -100,7 +100,13 @@ void free_level(Level * plevel) {
 
 // Methods
 
-int collision_left_manager(Level * plevel, Character * character) {
+/**
+ * @brief Check if a character had a collision on the left
+ * @param plevel
+ * @param character
+ * @return 0 if collision, -1 either
+ */
+int collision_character_left(Level * plevel, Character * character) {
     for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
         if(collision_left(character->phit_box, plevel->pmap->blocks[i].h)) {
             return 0;
@@ -109,7 +115,13 @@ int collision_left_manager(Level * plevel, Character * character) {
     return -1;
 }
 
-int collision_top_manager(Level * plevel, Character * character) {
+/**
+ * @brief Check if a character had a collision on the top
+ * @param plevel
+ * @param character
+ * @return 0 if collision, -1 either
+ */
+int collision_character_top(Level * plevel, Character * character) {
     for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
         if(collision_top(character->phit_box, plevel->pmap->blocks[i].h)) {
             return 0;
@@ -118,7 +130,13 @@ int collision_top_manager(Level * plevel, Character * character) {
     return -1;
 }
 
-int collision_right_manager(Level * plevel, Character * character) {
+/**
+ * @brief Check if a character had a collision on the right
+ * @param plevel
+ * @param character
+ * @return 0 if collision, -1 either
+ */
+int collision_character_right(Level * plevel, Character * character) {
     for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
         if(collision_right(character->phit_box, plevel->pmap->blocks[i].h)) {
             return 0;
@@ -127,7 +145,13 @@ int collision_right_manager(Level * plevel, Character * character) {
     return -1;
 }
 
-int collision_bottom_manager(Level * plevel, Character * character) {
+/**
+ * @brief Check if a character had a collision on the bottom
+ * @param plevel
+ * @param character
+ * @return 0 if collision, -1 either
+ */
+int collision_character_bottom(Level * plevel, Character * character) {
     for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
         if(collision_bottom(character->phit_box, plevel->pmap->blocks[i].h)) {
             return 0;
@@ -148,7 +172,7 @@ void iterate(Level* plevel, double dt) {
         add_dt_character(plevel->pcharacters[i], dt);
 
         // Apply gravit acc on the character
-        if (plevel->pcharacters[i] != NULL && !collision_bottom_manager(plevel, plevel->pcharacters[i])) {
+        if (plevel->pcharacters[i] != NULL && !collision_character_bottom(plevel, plevel->pcharacters[i])) {
             translate(plevel->pcharacters[i]->pspeed, 0, G);
         }
     }

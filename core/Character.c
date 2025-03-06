@@ -277,6 +277,7 @@ AnimationGroup* get_animation_group(Character* pcharacter){
 	;
 }
 
+/*
 void add_dt_character(Character* pcharacter, double dt){
 	if(pcharacter == NULL) {
 		fprintf(stderr, "add_dt_character - NULL character pointer\n");
@@ -285,7 +286,7 @@ void add_dt_character(Character* pcharacter, double dt){
 	pcharacter->pcoords->x += pcharacter->pspeed->x * dt;
 	pcharacter->pcoords->y += pcharacter->pspeed->y * dt;
 }
-
+*/
 
 
 
