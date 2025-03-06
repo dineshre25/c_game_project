@@ -65,7 +65,7 @@ static void test_generate_block(void **state) {
   assert_float_equal(b.h->point->x, 0.0, 0.001);
   assert_float_equal(b.h->point->y, 1.0 * BLOCK_SIZE, 0.001);
   assert_float_equal(b.h->width, BLOCK_SIZE, 0.001);
-  assert_float_equal(b.h->heigth, BLOCK_SIZE, 0.001);
+  assert_float_equal(b.h->height, BLOCK_SIZE, 0.001);
   // generate_animation
   assert_null(b.anim);
 }

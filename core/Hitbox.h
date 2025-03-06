@@ -17,7 +17,7 @@
 typedef struct {
     Point * point;      //Point en haut à gauche
     float width;     //Largeur de la hitbox
-    float heigth;      //Hauteur de la hitbox
+    float height;      //Hauteur de la hitbox
 }Hitbox;
 
 
