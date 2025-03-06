@@ -172,68 +172,83 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
  dst->heigth = src->heigth;
 }
 
-/**
- * @brief Checks for a collision between two hitboxes.
- *
- * @param target Pointer to the first hitbox.
- * @param source Pointer to the second hitbox.
- * @return -1 if no collision, 0 if source is inside target, 1 if source collides target on the left
- *  2 if source collides target on the top, 3 if source collides target on the rigth and 4 if source
- *  collides target on the bottom.
- *         If either pointer is NULL, returns an error (INT_MAX).
- */
-int collision(Hitbox * target, Hitbox * source) {
- if(target == NULL || source == NULL) {
+
+int collision_left(Hitbox * hit_mobil, Hitbox * hit_fixed){
+ if(hit_mobil == NULL || hit_fixed == NULL) {
+  printf("collision_left - at least one of hitbox is null\n");
+  return INT_MAX;
+ }
+ int cond1 = 0;
+ int cond2 = 0;
+ if(hit_mobil->point->x + hit_mobil->width == hit_fixed->point->x) {
+  cond1 = 1;
+ }
+ if(hit_mobil->point->y - hit_mobil->heigth <= hit_fixed->point->y &&
+   hit_mobil->point->y > hit_fixed->point->y - hit_fixed->heigth) {
+  cond2 = 1;
+   }
+ return cond1 && cond2;
+}
+
+int collision_top(Hitbox * hit_mobil, Hitbox * hit_fixed) {
+ if(hit_mobil == NULL || hit_fixed == NULL) {
+  printf("collision_top - at least one of hitbox is null\n");
+  return INT_MAX;
+ }
+ int cond1 = 0;
+ int cond2 = 0;
+ if(hit_mobil->point->x + hit_mobil->width >= hit_fixed->point->x &&
+  hit_mobil->point->x <= hit_fixed->point->x + hit_fixed->width) {
+  cond1 = 1;
+ }
+ if(hit_mobil->point->y - hit_mobil->heigth == hit_fixed->point->y) {
+  cond2 = 1;
+ }
+ return cond1 && cond2;
+}
+
+
+int collision_right(Hitbox * hit_mobil, Hitbox * hit_fixed){
+ if(hit_mobil == NULL || hit_fixed == NULL) {
+  printf("collision_right - at least one of hitbox is null\n");
+  return INT_MAX;
+ }
+ int cond1 = 0;
+ int cond2 = 0;
+ if(hit_fixed->point->x + hit_fixed->width == hit_mobil->point->x) {
+  cond1 = 1;
+ }
+ if(hit_mobil->point->y - hit_mobil->heigth <= hit_fixed->point->y &&
+   hit_mobil->point->y > hit_fixed->point->y - hit_fixed->heigth) {
+  cond2 = 1;
+   }
+ return cond1 && cond2;
+}
+
+int collision_bottom(Hitbox * hit_mobil, Hitbox * hit_fixed) {
+ if(hit_mobil == NULL || hit_fixed == NULL) {
+  printf("collision_bottom - at least one of hitbox is null\n");
+  return INT_MAX;
+ }
+ int cond1 = 0;
+ int cond2 = 0;
+ if(hit_mobil->point->x + hit_mobil->width >= hit_fixed->point->x &&
+  hit_mobil->point->x <= hit_fixed->point->x + hit_fixed->width) {
+  cond1 = 1;
+  }
+ if(hit_mobil->point->y == hit_fixed->point->y - hit_fixed->heigth) {
+  cond2 = 1;
+ }
+ return cond1 && cond2;
+}
+
+int collision(Hitbox * hit_mobil, Hitbox * hit_fixed) {
+ if(hit_mobil == NULL || hit_fixed == NULL) {
   printf("collision - at least one of hitbox is null\n");
   return INT_MAX;
  }
-
-
- //Collision x
- int collision_x = 0;
- if(source->point->x - target->point->x >= 0 && distance_x(target->point, source->point) <= get_width_hitbox(target)) {
-  collision_x = 1;
- }
- if(source->point->x - target->point->x <= 0 && distance_x(target->point, source->point) <= get_width_hitbox(source)) {
-  collision_x = 1;
- }
-
- //Collision y
- int collision_y = 0;
- if(source->point->y - target->point->y >= 0 && distance_y(target->point, source->point) <= source->heigth) {
-  collision_y = 1;
- }
- if(source->point->y - target->point->y <= 0 && distance_y(target->point, source->point) <= target->heigth) {
-  collision_y = 1;
- }
-
-
-
- // Inside
- if(target->point->x <= source->point->x && distance_x(get_point_hitbox(target), get_point_hitbox(source)) < get_width_hitbox(target)
-        && target->point->y >= source->point->y && distance_y(get_point_hitbox(target), get_point_hitbox(source)) < get_heigth_hitbox(target)) {
-  return INSIDE;
- }
-
- // Collision left
- if(target->point->x >= source->point->x && distance_x(get_point_hitbox(target), get_point_hitbox(source)) == get_width_hitbox(source) && collision_y) {
-  return COLLISION_LEFT;
- }
- // Collision up
- if(target->point->y <= source->point->y && distance_y(get_point_hitbox(target), get_point_hitbox(source)) == get_heigth_hitbox(source) && collision_x) {
-  return COLLISION_TOP;
- }
- // Collision right
- if(target->point->x <= source->point->x && distance_x(get_point_hitbox(target), get_point_hitbox(source)) == get_width_hitbox(target) && collision_y) {
-  return COLLISION_RIGHT;
- }
- // Collision down
- if(target->point->y >= source->point->y && distance_y(get_point_hitbox(target), get_point_hitbox(source)) == get_heigth_hitbox(target) && collision_x) {
-  return COLLISION_BOTTOM;
- }
-
- // No collision
- return -1;
+ return(collision_left(hit_mobil, hit_fixed) || collision_top(hit_mobil, hit_fixed) ||
+  collision_right(hit_mobil, hit_fixed) || collision_bottom(hit_mobil, hit_fixed));
 }
 
 // Developper

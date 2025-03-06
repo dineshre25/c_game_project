@@ -56,7 +56,11 @@ typedef enum {
     COLLISION_BOTTOM = 4,
 } Collision_type;
 
-int collision(Hitbox * target, Hitbox * source);
+int collision_left(Hitbox * hit_mobil, Hitbox * hit_fixed);
+int collision_top(Hitbox * hit_mobil, Hitbox * hit_fixed);
+int collision_right(Hitbox * hit_mobil, Hitbox * hit_fixed);
+int collision_bottom(Hitbox * hit_mobil, Hitbox * hit_fixed);
+int collision(Hitbox * hit_mobil, Hitbox * hit_fixed);
 
 
 // Developper
