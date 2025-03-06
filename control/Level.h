@@ -43,11 +43,13 @@ void free_level(Level* plevel);
 
 
 // Methods
-/*
-void removeCharacter(Level* level, Character* character);
-void applyGravity(Level* level);
-*/
-int handleCollision(Level * plevel);
+
+int collision_left_manager(Level * plevel, Character * character);
+int collision_top_manager(Level * plevel, Character * character);
+int collision_right_manager(Level * plevel, Character * character);
+
+int collision_bottom_manager(Level * plevel, Character * character);
+
 
 void iterate(Level* plevel, double dt); // dt = time
 
