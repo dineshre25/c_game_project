@@ -8,12 +8,17 @@
 
 // Constructors / Destructors
 
+/**
+ * Returns a new level
+ */
 Level* new_level_default() {
     Level * plevel = (Level*)malloc(sizeof(Level));
     if(plevel == NULL) {
         fprintf(stderr, "new_level_defaut - malloc failure\n");
         return NULL;
     }
+    
+    plevel->pwindow=create_Window("Level", 1800, 700);
     plevel->fps = 10;
 
     plevel->pmap = load_map("../resources/levels/map1.txt");
@@ -171,8 +176,8 @@ void iterate(Level* plevel, double dt) {
     for (int i=0 ; i<plevel->nb_characters ; i++){
         add_dt_character(plevel->pcharacters[i], dt);
 
-        // Apply gravit acc on the character
-        if (plevel->pcharacters[i] != NULL && !collision_character_bottom(plevel, plevel->pcharacters[i])) {
+        // Apply gravit acc on the character if the character is in the air.
+        if (plevel->pcharacters[i] != NULL && !collision_character_bottom(plevel, plevel->pcharacters[i]) && !collision_character_bottom(plevel, plevel->pcharacters[i]) {
             translate(plevel->pcharacters[i]->pspeed, 0, G);
         }
     }
@@ -197,7 +202,7 @@ void main_loop(Level* plevel, unsigned int steps) {
         if (dt>=1/plevel->fps){
             iterate(plevel, dt);//.
 
-            printf("FPS %f\n", dt);
+            printf("FPS %f\n", 1/dt);
             t1=t2;
             if (steps!=0){//If steps is not null
                 i++;

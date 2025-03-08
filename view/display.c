@@ -485,7 +485,12 @@ void test_hitbox(sfRenderWindow *window, sfSprite *sprite){
 
 // Characters and animations
 /**
+ * @brief
  * Renders an Animation at a position in the window
+ * @[in]
+ * \panimation: animation to be rendered
+ * \pwindow: window to be rendered
+ * \position: where to be rendered on the screen
  */
 void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position) {
     if (panimation!=NULL && pwindow!=NULL){
@@ -508,7 +513,9 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
  * Renders an AnimationGroup at a position in the window
  */
 void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position) {
-	render_animation(get_active(panimation_group), pwindow, position);
+    if (panimation_group!=NULL && pwindow!=NULL){
+        render_animation(get_active(panimation_group), pwindow, position);
+    }
 }
 
 /**
@@ -516,7 +523,9 @@ void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pw
  * @param[in] : Point \p position to be rendered
  */
 void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point position) {
-	render_animation_group(panimation_group), pwindow, position);
+    if (pcharacter!=NULL && pwindow!=NULL){
+        render_animation_group(pcharacter->panimation_group, pwindow, position);
+    }
 }
 
 /**

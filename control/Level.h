@@ -13,20 +13,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "../core/Map.h"
-#include "../core/Character.h"
-#include "../core/Game_info.h"
-#include "../core/Point.h"
-
+#include "../core/core_includes.h"
 
 
 /**
-* struct Level
-* @brief
-* Will manage the mainloop, gravity, time, a map of the level and the characters in our game
-*/
+ * struct Level
+ * @brief
+ * Will manage the mainloop, gravity, time, a map of the level and the characters in our game
+ */
 typedef struct {
     unsigned char fps;
+    RenderWindow* pwindow;
+    
     Map* pmap;						// Map of the level
     Character** pcharacters;           		    // Pointer to the characters
     unsigned int nb_characters;           		// Actual number of characters
@@ -37,7 +35,7 @@ typedef struct {
 
 //Constructors/Destructors
 Level* new_level_default();
-Level* new_level(unsigned char fps, Map* pmap, Character** pcharacters,
+Level* new_level(unsigned char fps, Map* pmap, Character** pcharacters, 
     unsigned int nb_characters, char* filename_bkgrd);
 void free_level(Level* plevel);
 
