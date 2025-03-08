@@ -62,8 +62,12 @@ Level* new_level_default() {
     return plevel;
 }
 
+/**
+ * @brief
+ * Create a new Level from a Map, and a list of characters
+ */
 Level* new_level(unsigned char fps, Map* pmap, Character** pcharacters,
-    unsigned int nb_characters, const char* filename_bkgrd) {
+    unsigned int nb_characters, char* filename_bkgrd) {
     Level * plevel = (Level*)malloc(sizeof(Level));
     if(plevel == NULL) {
         fprintf(stderr, "new_level - malloc failure\n");
@@ -85,6 +89,10 @@ Level* new_level(unsigned char fps, Map* pmap, Character** pcharacters,
     return plevel;
 }
 
+/**
+ * @brief
+ * Free the memory allocated by the Level
+ */
 void free_level(Level * plevel) {
     if(plevel == NULL) return;
     if (plevel->filename_bkgrd != NULL) free(plevel->filename_bkgrd);
@@ -92,7 +100,7 @@ void free_level(Level * plevel) {
     if (plevel->pcharacters != NULL) {
         for (unsigned int i = 0; i < plevel->nb_characters; i++) {
             if (plevel->pcharacters[i] != NULL) {
-                free(plevel->pcharacters[i]); // Libère chaque personnage
+                free_character(plevel->pcharacters[i]); // Libère chaque personnage
             }
         }
         free(plevel->pcharacters); // Puis libère le tableau de pointeurs
@@ -169,15 +177,30 @@ int collision_character_bottom(Level * plevel, Character * character) {
 
 /**
  * @brief
+ * Renders the map and cjaracters of the level.
+ */
+void render_level(Level* plevel) {
+    // Render the map
+    render_map(plevel->pmap);
+
+    // All animations on characters are rendered
+    for (int i=0 ; i<plevel->nb_characters ; i++){
+        render_character(plevel->pcharacters[i]);
+    }
+
+}
+
+/**
+ * @brief
  * Computes one simple step.
  */
 void iterate(Level* plevel, double dt) {
-    // All animtions on characters are updated
+    // All animations on characters are updated
     for (int i=0 ; i<plevel->nb_characters ; i++){
         add_dt_character(plevel->pcharacters[i], dt);
 
         // Apply gravit acc on the character if the character is in the air.
-        if (plevel->pcharacters[i] != NULL && !collision_character_bottom(plevel, plevel->pcharacters[i]) && !collision_character_bottom(plevel, plevel->pcharacters[i]) {
+        if (plevel->pcharacters[i] != NULL && !collision_character_bottom(plevel, plevel->pcharacters[i]) && !collision_character_bottom(plevel, plevel->pcharacters[i])) {
             translate(plevel->pcharacters[i]->pspeed, 0, G);
         }
     }
@@ -200,6 +223,7 @@ void main_loop(Level* plevel, unsigned int steps) {
         double dt=difftime(t2, t1);// Delta t
 
         if (dt>=1/plevel->fps){
+			render_level(plevel);
             iterate(plevel, dt);//.
 
             printf("FPS %f\n", 1/dt);

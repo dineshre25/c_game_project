@@ -9,6 +9,7 @@
 
 
 
+#include <SFML/Graphics.h>
 #include <time.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,7 +24,7 @@
  */
 typedef struct {
     unsigned char fps;
-    RenderWindow* pwindow;
+    sfRenderWindow* pwindow;
     
     Map* pmap;						// Map of the level
     Character** pcharacters;           		    // Pointer to the characters

@@ -18,8 +18,7 @@
 
 
 
-int main()
-{
+int main() {
 	// Points
 	const struct CMUnitTest tests_group_point[] = {
 		cmocka_unit_test_setup_teardown(test_init_at_origin, setup_group_point, teardown_group_point),

@@ -44,7 +44,7 @@ void display_Window(sfRenderWindow * window, sfColor color){
 * @return Size of the window in a sfVector2u
 */
 sfVector2u get_sizeWindow(sfRenderWindow * window){
-  return sfRenderWindow_getSize(window);
+	return sfRenderWindow_getSize(window);
 }
 
 /**
@@ -53,10 +53,10 @@ sfVector2u get_sizeWindow(sfRenderWindow * window){
 * @param window Window whose the size is displayed
 */
 void display_sizeWindow(sfRenderWindow * window){
-  printf("\n");
-  printf("Width of the window : %d\n", get_sizeWindow(window).x);
-  printf("Heigth of the window : %d\n", get_sizeWindow(window).y);
-  printf("\n");
+	printf("\n");
+	printf("Width of the window : %d\n", get_sizeWindow(window).x);
+	printf("Heigth of the window : %d\n", get_sizeWindow(window).y);
+	printf("\n");
 }
 
 /**
@@ -65,7 +65,7 @@ void display_sizeWindow(sfRenderWindow * window){
 * @param window Window with an allocated memory
 */
 void destroy_Window(sfRenderWindow *window){
-  sfRenderWindow_destroy(window);
+	sfRenderWindow_destroy(window);
 }
 
 /**
@@ -92,7 +92,7 @@ sfTexture *create_Texture(char *name){
 * @return Size of the texture in a sfVector2u
 */
 sfVector2u get_sizeTexture(const sfTexture * texture){
-  return sfTexture_getSize(texture);
+	return sfTexture_getSize(texture);
 }
 
 /**
@@ -103,21 +103,21 @@ sfVector2u get_sizeTexture(const sfTexture * texture){
 * @param rect IntRect of the sprite if there is one or NULL else
 */
 void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite){
-  float sizeWindowX = get_sizeWindow(window).x;
-  float sizeWindowY= get_sizeWindow(window).y;
-  if(has_IntRect(sprite)){
-  sfVector2u vectRect=get_sizeIntRect(sprite);  
-  
-    float coeffX = sizeWindowX/vectRect.x;
-    float coeffY = sizeWindowY/vectRect.y; 
-  
-    sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
-  }else{
-    float coeffX = sizeWindowX/get_sizeSprite(sprite).x;
-    float coeffY = sizeWindowY/get_sizeSprite(sprite).y; 
-  
-    sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
-  }
+	float sizeWindowX = get_sizeWindow(window).x;
+	float sizeWindowY= get_sizeWindow(window).y;
+	if(has_IntRect(sprite)){
+		sfVector2u vectRect=get_sizeIntRect(sprite);  
+
+		float coeffX = sizeWindowX/vectRect.x;
+		float coeffY = sizeWindowY/vectRect.y; 
+
+		sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+	}else{
+		float coeffX = sizeWindowX/get_sizeSprite(sprite).x;
+		float coeffY = sizeWindowY/get_sizeSprite(sprite).y; 
+
+		sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+	}
 }
 
 /**
@@ -126,7 +126,7 @@ void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite){
 * @param texture Texture with an allocated memory
 */
 void destroy_Texture(sfTexture *texture){
-  sfTexture_destroy(texture);
+	sfTexture_destroy(texture);
 }
 
 /**
@@ -137,13 +137,13 @@ void destroy_Texture(sfTexture *texture){
 * @return Sprite created or NULL if the creation fails
 */
 sfSprite *create_Sprite(sfTexture *texture){
-  sfSprite *sprite=sfSprite_create();
-  if(sprite==NULL){
-    fprintf(stderr,"Error : Could not create sprite\n");
-    return NULL;
-  }
-  sfSprite_setTexture(sprite,texture,sfTrue);
-  return sprite;
+	sfSprite *sprite=sfSprite_create();
+	if(sprite==NULL){
+		fprintf(stderr,"Error : Could not create sprite\n");
+		return NULL;
+	}
+	sfSprite_setTexture(sprite,texture,sfTrue);
+	return sprite;
 }
 
 /**
@@ -154,9 +154,9 @@ sfSprite *create_Sprite(sfTexture *texture){
 * @param color Color of background
 */
 void display_Sprite(const sfSprite *sprite, sfRenderWindow *window, sfColor color){
-  sfRenderWindow_clear(window, color);
-  sfRenderWindow_drawSprite(window,sprite,NULL);
-  sfRenderWindow_display(window);
+	sfRenderWindow_clear(window, color);
+	sfRenderWindow_drawSprite(window,sprite,NULL);
+	sfRenderWindow_display(window);
 }
 
 /**
@@ -180,10 +180,10 @@ void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWin
 * @param sprite Sprite whose the size is displayed
 */
 void display_sizeSprite(sfSprite * sprite){
-  printf("\n");
-  printf("Width of the sprite : %f\n", get_sizeSprite(sprite).x);
-  printf("Heigth of the sprite : %f\n", get_sizeSprite(sprite).y);
-  printf("\n");
+	printf("\n");
+	printf("Width of the sprite : %f\n", get_sizeSprite(sprite).x);
+	printf("Heigth of the sprite : %f\n", get_sizeSprite(sprite).y);
+	printf("\n");
 }
 
 /**
@@ -192,7 +192,7 @@ void display_sizeSprite(sfSprite * sprite){
 * @param sprite Sprite with an allocated memory
 */
 void destroy_Sprite(sfSprite *sprite){
-  sfSprite_destroy(sprite);
+	sfSprite_destroy(sprite);
 }
 
 /**
@@ -203,11 +203,11 @@ void destroy_Sprite(sfSprite *sprite){
 * @return Size of the sprite in a sfVector2f
 */
 sfVector2f get_sizeSprite(const sfSprite * sprite){
-  sfVector2f vect;
-  sfVector2f vectScale = sfSprite_getScale(sprite);
-  vect.x=get_sizeTexture(sfSprite_getTexture(sprite)).x*vectScale.x;
-  vect.y=get_sizeTexture(sfSprite_getTexture(sprite)).y*vectScale.y;
-  return vect;
+	sfVector2f vect;
+	sfVector2f vectScale = sfSprite_getScale(sprite);
+	vect.x=get_sizeTexture(sfSprite_getTexture(sprite)).x*vectScale.x;
+	vect.y=get_sizeTexture(sfSprite_getTexture(sprite)).y*vectScale.y;
+	return vect;
 }
 
 /**
@@ -217,9 +217,9 @@ sfVector2f get_sizeSprite(const sfSprite * sprite){
 * @param sprite Sprite whose the position will be set on the center
 */
 void center_Sprite(sfRenderWindow *window, sfSprite *sprite){
-  float x = (get_sizeWindow(window).x/2)-get_sizeSprite(sprite).x/2;
-  float y = (get_sizeWindow(window).y/2)-get_sizeSprite(sprite).y/2;
-  set_Position_Sprite(sprite, (sfVector2f){x,y});
+	float x = (get_sizeWindow(window).x/2)-get_sizeSprite(sprite).x/2;
+	float y = (get_sizeWindow(window).y/2)-get_sizeSprite(sprite).y/2;
+	set_Position_Sprite(sprite, (sfVector2f){x,y});
 }
 
 
@@ -240,60 +240,59 @@ void set_Position_Sprite(sfSprite *sprite, sfVector2f vector){
 * @param vector Offset two dimension which is added with the position of the sprite
 */
 void move_Position_Sprite(sfSprite *sprite, sfVector2f vector){
-  int diffx=get_Position_Sprite(sprite).x-vector.x;
-  int diffy=get_Position_Sprite(sprite).y-vector.y;
-  int diffendx=1150-(get_Position_Sprite(sprite).x+vector.x);
-  int diffendy=635-(get_Position_Sprite(sprite).y+vector.y);
-  if (vector.x>=0 && vector.y>=0) {
-    if (diffendx<0 && diffendy<0) {
-      sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y+diffendy});
-    }
-    else if (diffendx>=0 && diffendy<0) {
-      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y+diffendy});
-    }else if (diffendx<0 && diffendy>=0) {
-      sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y});
-    }else {
-      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
-    }
-  }else if (vector.x<0 && vector.y<0) {
-    if (diffx<0 && diffy<0) {
-      sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y-diffy+40});
-    }
-    else if (diffx>=0 && diffy<0) {
-      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y-diffy+40});
-    }else if (diffx<0 && diffy>=0) {
-      sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y});
-    }else {
-      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
-    }
-  }else if (vector.x>=0 && vector.y<0) {
-    if (diffendx<0 && diffy<0) {
-      sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y-diffy+40});
-    }else if (diffendx<0 && diffy>=0) {
-      sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y});
-    }else if (diffendx>=0 && diffy<0) {
-      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y-diffy+40});
-    }else {
-      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
-    }
-  }else {
-    if (diffx<0 && diffendy<0) {
-      sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y+diffendy});
-    }else if (diffx<0 && diffendy>=0) {
-      sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y});
-    }else if (diffx>=0 && diffendy<0) {
-      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y+diffendy});
-    }else {
-      sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
-    }
-  }
+	int diffx=get_Position_Sprite(sprite).x-vector.x;
+	int diffy=get_Position_Sprite(sprite).y-vector.y;
+	int diffendx=1150-(get_Position_Sprite(sprite).x+vector.x);
+	int diffendy=635-(get_Position_Sprite(sprite).y+vector.y);
+	if (vector.x>=0 && vector.y>=0) {
+		if (diffendx<0 && diffendy<0) {
+		sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y+diffendy});
+		}
+		else if (diffendx>=0 && diffendy<0) {
+			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y+diffendy});
+		}else if (diffendx<0 && diffendy>=0) {
+			sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y});
+		}else {
+			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
+		}
+	}else if (vector.x<0 && vector.y<0) {
+		if (diffx<0 && diffy<0) {
+			sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y-diffy+40});
+		}else if (diffx>=0 && diffy<0) {
+			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y-diffy+40});
+		}else if (diffx<0 && diffy>=0) {
+			sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y});
+		}else {
+			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
+		}
+	}else if (vector.x>=0 && vector.y<0) {
+		if (diffendx<0 && diffy<0) {
+			sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y-diffy+40});
+		}else if (diffendx<0 && diffy>=0) {
+			sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y});
+		}else if (diffendx>=0 && diffy<0) {
+			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y-diffy+40});
+		}else {
+			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
+		}
+	}else {
+		if (diffx<0 && diffendy<0) {
+			sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y+diffendy});
+		}else if (diffx<0 && diffendy>=0) {
+			sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y});
+		}else if (diffx>=0 && diffendy<0) {
+			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y+diffendy});
+		}else {
+			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
+		}
+	}
 
-  if (diffx<0 || diffy<0) {
-    if (diffx<0) {
-      sfSprite_move(sprite,(sfVector2f){});
-    }
-  }
-  sfSprite_move(sprite,vector);
+	if (diffx<0 || diffy<0) {
+		if (diffx<0) {
+			sfSprite_move(sprite,(sfVector2f){});
+		}
+	}
+	sfSprite_move(sprite,vector);
 }
 
 /**
@@ -305,15 +304,15 @@ void move_Position_Sprite(sfSprite *sprite, sfVector2f vector){
 * @return 1 if the left clic is in the sprite hitbox or O else
 */
 int inHitbox_Sprite(sfSprite * sprite, sfVector2f vect){
-  int xMin = get_Position_Sprite(sprite).x;
-  int xMax = xMin+get_sizeSprite(sprite).x;
-  int yMin = get_Position_Sprite(sprite).y;
-  int yMax = yMin+get_sizeSprite(sprite).y;
-  if(vect.x>=xMin && vect.x<=xMax && vect.y>=yMin && vect.y<=yMax){
-    return 1;
-  }else{
-    return 0;
-  }
+	int xMin = get_Position_Sprite(sprite).x;
+	int xMax = xMin+get_sizeSprite(sprite).x;
+	int yMin = get_Position_Sprite(sprite).y;
+	int yMax = yMin+get_sizeSprite(sprite).y;
+	if(vect.x>=xMin && vect.x<=xMax && vect.y>=yMin && vect.y<=yMax){
+		return 1;
+	}else{
+		return 0;
+	}
 }
 
 /**
@@ -324,13 +323,13 @@ int inHitbox_Sprite(sfSprite * sprite, sfVector2f vect){
 * @return 1 if the sprite has an IntRect or O else (if IntRect size equal Texture size)
 */
 int has_IntRect(sfSprite *sprite){
-  sfVector2u vectRect=get_sizeIntRect(sprite);
-  sfVector2u vectTex=get_sizeTexture(sfSprite_getTexture(sprite));
-  if(vectRect.x==vectTex.x && vectRect.y==vectTex.y){
-    return 0;
-  }else {
-    return 1;
-  }
+	sfVector2u vectRect=get_sizeIntRect(sprite);
+	sfVector2u vectTex=get_sizeTexture(sfSprite_getTexture(sprite));
+	if(vectRect.x==vectTex.x && vectRect.y==vectTex.y){
+		return 0;
+	}else {
+		return 1;
+	}
 }
 
 /**
@@ -341,7 +340,7 @@ int has_IntRect(sfSprite *sprite){
 * @return Position of the sprite
 */
 sfVector2f get_Position_Sprite(const sfSprite *sprite){
-  return sfSprite_getPosition(sprite);
+	return sfSprite_getPosition(sprite);
 }
 
 /**
@@ -355,14 +354,14 @@ sfVector2f get_Position_Sprite(const sfSprite *sprite){
 * @return
 */
 void set_IntRectangle(sfIntRect *rectangle, sfVector2f posInImage, int width, int height){
-  if(rectangle==NULL){
-    printf("Warning set_IntRectangle: rectangle NULL\n");
-  }else{
-    rectangle->left = posInImage.x;
-    rectangle->top = posInImage.y;
-    rectangle->width = width;
-    rectangle->height = height;
-  }
+	if(rectangle==NULL){
+		printf("Warning set_IntRectangle: rectangle NULL\n");
+	}else{
+		rectangle->left = posInImage.x;
+		rectangle->top = posInImage.y;
+		rectangle->width = width;
+		rectangle->height = height;
+	}
 }
 
 /**
@@ -392,8 +391,8 @@ sfIntRect *create_IntRectangle(sfVector2f posInImage, int width, int height){
 * @return Size of the IntRect in a sfVector2u
 */
 sfVector2u get_sizeIntRect(const sfSprite *sprite){
-  sfVector2u vectRect=(sfVector2u){sfSprite_getTextureRect(sprite).width,sfSprite_getTextureRect(sprite).height};
-  return vectRect;
+	sfVector2u vectRect=(sfVector2u){sfSprite_getTextureRect(sprite).width,sfSprite_getTextureRect(sprite).height};
+	return vectRect;
 }
 
 /**
@@ -403,11 +402,11 @@ sfVector2u get_sizeIntRect(const sfSprite *sprite){
 * @param sprite Sprite which will be set
 */
 void set_IntRectangle_To_Sprite(const sfIntRect *rectangle, sfSprite *sprite){
-  if(rectangle==NULL){
-    printf("Warning set_IntRectangle_To_Sprite: rectangle NULL\n");
-  }else{
-    sfSprite_setTextureRect(sprite,*rectangle);
-  }
+	if(rectangle==NULL){
+		printf("Warning set_IntRectangle_To_Sprite: rectangle NULL\n");
+	}else{
+		sfSprite_setTextureRect(sprite,*rectangle);
+	}
 }
 
 /**
@@ -420,12 +419,12 @@ void set_IntRectangle_To_Sprite(const sfIntRect *rectangle, sfSprite *sprite){
 * @param sprite Sprite which will be set
 */
 void set_IntRectangle_And_Sprite(sfIntRect *rectangle, sfVector2f posInImage, int width, int height, sfSprite *sprite){
-  if(rectangle==NULL){
-    printf("Warning set_IntRectangle_And_Sprite: rectangle NULL\n");
-  }else{
-    set_IntRectangle(rectangle, posInImage, width, height);
-    set_IntRectangle_To_Sprite(rectangle, sprite);
-  }
+	if(rectangle==NULL){
+		printf("Warning set_IntRectangle_And_Sprite: rectangle NULL\n");
+	}else{
+		set_IntRectangle(rectangle, posInImage, width, height);
+		set_IntRectangle_To_Sprite(rectangle, sprite);
+	}
 }
 
 /**
@@ -434,7 +433,7 @@ void set_IntRectangle_And_Sprite(sfIntRect *rectangle, sfVector2f posInImage, in
 * @param rect IntRectangle with an allocated memory
 */
 void destroy_IntRectangle(sfIntRect *rect){
-  free(rect);
+	free(rect);
 }
 
 /**
@@ -443,7 +442,7 @@ void destroy_IntRectangle(sfIntRect *rect){
 * @param sprite Sprite which will be reversed
 */
 void reverse_Sprite(sfSprite *sprite){
-  sfSprite_setScale(sprite,(sfVector2f){-1,1});
+	sfSprite_setScale(sprite,(sfVector2f){-1,1});
 }
 
 
@@ -463,22 +462,22 @@ void normal_Sprite(sfSprite *sprite){
 * @param sprite Sprite which which is display
 */
 void test_hitbox(sfRenderWindow *window, sfSprite *sprite){
-  set_Position_Sprite(sprite,(sfVector2f){0,0});
-  display_Sprite(sprite,window,sfBlack);
-  while(sfRenderWindow_isOpen(window)){
-    sfEvent event;
-    while(sfRenderWindow_pollEvent(window, &event)){
-      if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
-        sfRenderWindow_close(window);
-      }
-      if(event.mouseButton.button==sfMouseLeft){
-        printf("\n");
-        printf("Position X Mousse : %d\n",event.mouseButton.x);
-        printf("Position Y Mousse : %d\n",event.mouseButton.y);
-        printf("\n");
-      }
-    }
-  }
+	set_Position_Sprite(sprite,(sfVector2f){0,0});
+	display_Sprite(sprite,window,sfBlack);
+	while(sfRenderWindow_isOpen(window)){
+		sfEvent event;
+		while(sfRenderWindow_pollEvent(window, &event)){
+			if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+				sfRenderWindow_close(window);
+			}
+			if(event.mouseButton.button==sfMouseLeft){
+				printf("\n");
+				printf("Position X Mousse : %d\n",event.mouseButton.x);
+				printf("Position Y Mousse : %d\n",event.mouseButton.y);
+				printf("\n");
+			}
+		}
+	}
 }
 
 
