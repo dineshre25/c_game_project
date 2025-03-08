@@ -31,6 +31,8 @@ AnimationGroup* new_animation_group(char* filename, float data[][7], unsigned ch
 		panimations[i]=new_animation(filename, data_an);
 		y+=data[i][1];		// Adding the image height for the next animation
 	}
+    panimation_group->panimations=panimations;
+
     panimation_group->nb_animations=nb_animations;
     panimation_group->id_active=0;
     panimation_group->dt=0;
@@ -39,9 +41,14 @@ AnimationGroup* new_animation_group(char* filename, float data[][7], unsigned ch
 }
 
 void free_animation_group(AnimationGroup* panimation_group){
+	printf("\nnb_anim=%d", panimation_group->nb_animations);
 	if (panimation_group!=NULL){
-		unsigned char i;
-		for (i=0 ; i<panimation_group->nb_animations ; i++){
+		printf("\nin if");
+		for (unsigned char i=0 ; i<panimation_group->nb_animations ; i++){
+			printf("\nin for\n");
+			printf("%d", i);
+			printf("\nin for2\n");
+			printf("\n%c\n", i);
 			free_animation(panimation_group->panimations[i]);
 		}
 		free(panimation_group);

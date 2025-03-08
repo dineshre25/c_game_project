@@ -278,7 +278,7 @@ void add_dt_animation(Animation* panimation, double dt){
  * @brief
  * Returns the duration of the animation or -1 if @panimation=NULL
  */
-float get_duration(Animation* panimation){
+double get_duration(Animation* panimation){
 	if (panimation!=NULL){
 		return panimation->duration;
 	}
@@ -292,7 +292,7 @@ float get_duration(Animation* panimation){
  * \panimation Pointer to the animation
  * \duration New duration of the animation
  */
-void set_duration(Animation* panimation, float duration){
+void set_duration(Animation* panimation, double duration){
 	if (panimation!=NULL){
 		panimation->duration=duration;
 	}

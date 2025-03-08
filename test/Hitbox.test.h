@@ -17,6 +17,8 @@
 
 
 static int setup_group_hitbox(void **state) {
+	printf("\nsetup_group_hitbox\n");
+	
     Point * point = init_point(1.0, 2.0);
     Hitbox * hitbox = init_hitbox(point, 4.0, 3.0);
     *state = hitbox;
@@ -165,6 +167,8 @@ static void test_collisions_hitbox(void **state) {
 
 
 static int teardown_group_hitbox(void **state) {
+	printf("\nteardown_group_hitbox\n");
+	
     free_hitbox(*state);
     return 0;
 }

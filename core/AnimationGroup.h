@@ -7,6 +7,7 @@
 #define ANIMATIONGROUP_H_
 
 #include <stdlib.h>
+#include "stdio.h"
 
 #include "Animation.h"
 

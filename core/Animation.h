@@ -29,8 +29,8 @@ typedef struct{
     unsigned char id;					// Id of the active sprite. Between [0, nb_sprites-1]
     
     // Time
-    float dt;							// Time duration since the first frame of the animation (Maybe useless)
-    float duration;						// Duration of the animation in seconds
+    double dt;							// Time duration since the first frame of the animation (Maybe useless)
+    double duration;					// Duration of the animation in seconds
 }Animation;
 
 
@@ -58,8 +58,8 @@ unsigned char get_id(Animation* panimation);
 void set_id(Animation* panimation, unsigned char id);
 double get_dt_animation(Animation* panimation);
 void add_dt_animation(Animation* panimation, double dt);
-float get_duration(Animation* panimation);
-void set_duration(Animation* panimation, float duration);
+double get_duration(Animation* panimation);
+void set_duration(Animation* panimation, double duration);
 
 
 // Methods

@@ -20,6 +20,7 @@
 
 int main()
 {
+	// Points
 	const struct CMUnitTest tests_group_point[] = {
 		cmocka_unit_test_setup_teardown(test_init_at_origin, setup_group_point, teardown_group_point),
 		cmocka_unit_test(test_init_point),
@@ -34,6 +35,7 @@ int main()
 		cmocka_unit_test(test_scale_point),
 	};
 
+	// Hitbox
 	const struct CMUnitTest tests_group_hitbox[] = {
 		cmocka_unit_test(test_init_hitbox),
 		cmocka_unit_test_setup(test_free_hitbox, setup_group_hitbox),
@@ -42,6 +44,7 @@ int main()
 		cmocka_unit_test_setup_teardown(test_collisions_hitbox, setup_group_hitbox, teardown_group_hitbox),
 	};
 	
+	// Blocks
 	const struct CMUnitTest tests_group_block[] = {
 		cmocka_unit_test(test_init_block),
 		cmocka_unit_test_setup_teardown(test_set_point_block, setup_group_block, teardown_group_block),
@@ -49,6 +52,7 @@ int main()
 		cmocka_unit_test_setup_teardown(test_generate_block, setup_group_block, teardown_group_block),
 	};
 
+	// Map
 	const struct CMUnitTest tests_group_map[] = {
 		cmocka_unit_test(test_init_map),
 		cmocka_unit_test_setup_teardown(test_set_map_image, setup_group_map, teardown_group_map),
@@ -57,16 +61,51 @@ int main()
 		cmocka_unit_test_setup(test_free_map, setup_group_map),
 	};
 	
+	// Animation
 	const struct CMUnitTest tests_group_animation[] = {
-		cmocka_unit_test(test_getters_setters_animation),
-		cmocka_unit_test(test_navigation_frames_animation),
+		cmocka_unit_test(test_get_filename_animation),
+		cmocka_unit_test(test_get_id),
+		cmocka_unit_test(test_get_nb_sprites),
+		cmocka_unit_test(test_get_duration),
+		cmocka_unit_test(test_get_width),
+		cmocka_unit_test(test_get_height),
+		cmocka_unit_test(test_get_start_x),
+		cmocka_unit_test(test_get_start_y),
+		cmocka_unit_test(test_get_scale),
+		cmocka_unit_test(test_set_filename_animation),
+		cmocka_unit_test(test_set_id),
+		cmocka_unit_test(test_set_nb_sprites),
+		cmocka_unit_test(test_set_duration),
+		cmocka_unit_test(test_set_width),
+		cmocka_unit_test(test_set_height),
+		cmocka_unit_test(test_set_start_x),
+		cmocka_unit_test(test_set_start_y),
+		cmocka_unit_test(test_next_animation),
+		cmocka_unit_test(test_previous_animation),
+		cmocka_unit_test(test_first_animation),
+		cmocka_unit_test(test_last_animation),
+		cmocka_unit_test(test_modulo_navigation_animation),
 	};
 
+	// AnimationGroup
 	const struct CMUnitTest tests_group_animation_group[] = {
-		cmocka_unit_test(test_getters_setters_animation_group),
-		cmocka_unit_test(test_navigation_frames_animation_group),
+		cmocka_unit_test(test_get_filename_animation_group),
+		cmocka_unit_test(test_get_nb_animations),
+		cmocka_unit_test(test_get_id_active),
+		cmocka_unit_test(test_get_dt_animation_group),
+		cmocka_unit_test(test_set_filename_animation_group),
+		cmocka_unit_test(test_set_id_active),
+		//cmocka_unit_test(),
+		//cmocka_unit_test(),
+		//cmocka_unit_test(),
+		//cmocka_unit_test(),
+		//cmocka_unit_test(),
+		//cmocka_unit_test(),
+		//cmocka_unit_test(),
+		//cmocka_unit_test(),
 	};
 
+	// Launch tests
 	return cmocka_run_group_tests(tests_group_point, NULL, NULL)
 		+ cmocka_run_group_tests(tests_group_animation, setup_group_animation, teardown_group_animation)
 		+ cmocka_run_group_tests(tests_group_animation_group, setup_group_animation_group, teardown_group_animation_group)
