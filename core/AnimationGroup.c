@@ -41,14 +41,8 @@ AnimationGroup* new_animation_group(char* filename, float data[][7], unsigned ch
 }
 
 void free_animation_group(AnimationGroup* panimation_group){
-	printf("\nnb_anim=%d", panimation_group->nb_animations);
 	if (panimation_group!=NULL){
-		printf("\nin if");
 		for (unsigned char i=0 ; i<panimation_group->nb_animations ; i++){
-			printf("\nin for\n");
-			printf("%d", i);
-			printf("\nin for2\n");
-			printf("\n%c\n", i);
 			free_animation(panimation_group->panimations[i]);
 		}
 		free(panimation_group);
