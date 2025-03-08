@@ -111,6 +111,29 @@ void free_level(Level * plevel) {
 }
 
 
+
+
+
+// Getters/Setters
+/**
+ * @brief
+ * Returns the actual fps at wich the level is rendered.
+ */
+unsigned char get_fps(Level* plevel) {
+	return plevel->fps;
+}
+
+/**
+ * @brief
+ * Sets the fps at wich the level is rendered.
+ */
+void set_fps(Level* plevel, unsigned char fps) {
+	plevel->fps=fps;
+}
+
+
+
+
 // Methods
 
 /**
