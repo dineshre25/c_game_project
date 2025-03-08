@@ -76,13 +76,13 @@ Character* copy_character(Character* pcharacter) {
 		
 		newCharacter->type = pcharacter->type;
 		newCharacter->pcoords = create_copy(pcharacter->pcoords);
-		newCharacter->speed = init_at_origin();
+		newCharacter->pspeed = init_at_origin();
 
 		newCharacter->max_speed = pcharacter->max_speed;
 		newCharacter->acc = pcharacter->acc;							//10 gu/s^2
 		
-		newCharacter->phit_box=copy_hitbox(pcharacter->phit_box);
-		newCharacter->panimation=copyAnimation(pcharacter->panimation);
+		copy_hitbox(pcharacter->phit_box, newCharacter->phit_box);
+		newCharacter->panimation_group = copy_animation(pcharacter->panimation);
 		
 		return newCharacter;
 	}else {
@@ -208,52 +208,85 @@ void set_position(Character* pcharacter, Point pos) {
  * Returns the speed of the character
  */
 Point get_speed(Character* pcharacter) {
-	if (pcharacter!=NULL) {
-		return pcharacter->SPEED;
-	}else{
-		printf(stderr, "Error: getSpeed passed with NULL pointer\n");
-		return EXIT_FAILURE;
+	if (pcharacter!=NULL && pcharacter->pspeed!=NULL) {
+		return *pcharacter->pspeed;
 	}
+	return *init_at_origin();
 }
 
 /**
  * @brief
  * Sets the speed of the character
  */
-void set_speed(Character* pcharacter, unsigned int speed) {
-	if (pcharacter!=NULL) {
-		pcharacter->SPEED=speed;
-	}else{
-		printf(stderr, "Error: setSpeed passed with NULL pointer\n");
-		return EXIT_FAILURE;
+void set_speed(Character* pcharacter, Point speed) {
+	if (pcharacter!=NULL && pcharacter->pspeed!=NULL) {
+		*pcharacter->pspeed=speed;
 	}
 }
 
 /**
  * @brief
- * Gets the maximum speed of the character (top speed)
+ * Gets the maximum speed of the character (top speed), or -1 if @pcharacter=NULL
  */
-unsigned int get_max_speed(Character* pcharacter) {
+float get_max_speed(Character* pcharacter) {
 	if (pcharacter!=NULL) {
-		return pcharacter->MAX_SPEED;
-	}else{
-		printf(stderr, "Error: getMaxSpeed passed with NULL pointer\n");
-		return EXIT_FAILURE;
+		return pcharacter->max_speed;
 	}
+	return -1;
 }
 
 /**
  * @brief
  * Sets the maximum speed of the character (top speed)
  */
-void set_max_speed(Character* pcharacter, unsigned int max_speed) {
+void set_max_speed(Character* pcharacter, float max_speed) {
 	if (pcharacter!=NULL) {
-		pcharacter->MAX_SPEED=max_speed;
-	}else{
-		printf(stderr, "Error: setMaxSpeed passed with NULL pointer\n");
-		return EXIT_FAILURE;
+		pcharacter->max_speed=max_speed;
 	}
 }
+
+/**
+ * @brief
+ * Returns the acc of the character or -1 if @pcharacter=NULL
+ */
+float get_acc(Character* pcharacter) {
+	if (pcharacter!=NULL){
+		return pcharacter->acc;
+	}
+	return -1;
+}
+
+/**
+ * @brief
+ * Sets the acceleration of the character when running
+ */
+void set_acc(Character* pcharacter, float acc) {
+	if (pcharacter!=NULL){
+		pcharacter->acc=acc;
+	}
+}
+
+
+
+
+Hitbox* get_hitbox_character(Character* pcharacter){
+	;
+}
+
+AnimationGroup* get_animation_group(Character* pcharacter){
+	;
+}
+
+/*
+void add_dt_character(Character* pcharacter, double dt){
+	if(pcharacter == NULL) {
+		fprintf(stderr, "add_dt_character - NULL character pointer\n");
+		return;
+	}
+	pcharacter->pcoords->x += pcharacter->pspeed->x * dt;
+	pcharacter->pcoords->y += pcharacter->pspeed->y * dt;
+}
+*/
 
 
 

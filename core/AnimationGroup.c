@@ -25,13 +25,14 @@ AnimationGroup* new_animation_group(char* filename, float data[][7], unsigned ch
 	Animation** panimations=calloc(sizeof(Animation*), nb_animations);// Reserves the memory space for Animation*
 	unsigned int y=0;
 
-	unsigned char i;
-	for (i=0 ; i<nb_animations ; i++){
+	for (unsigned char i=0 ; i<nb_animations ; i++){
 		y+=data[i][6];		// Adding the y-offset
 		float data_an[7]={data[i][0], data[i][1], data[i][5], (float)y, data[i][2], data[i][3], data[i][4]};
 		panimations[i]=new_animation(filename, data_an);
 		y+=data[i][1];		// Adding the image height for the next animation
 	}
+    panimation_group->panimations=panimations;
+
     panimation_group->nb_animations=nb_animations;
     panimation_group->id_active=0;
     panimation_group->dt=0;
@@ -41,8 +42,7 @@ AnimationGroup* new_animation_group(char* filename, float data[][7], unsigned ch
 
 void free_animation_group(AnimationGroup* panimation_group){
 	if (panimation_group!=NULL){
-		unsigned char i;
-		for (i=0 ; i<panimation_group->nb_animations ; i++){
+		for (unsigned char i=0 ; i<panimation_group->nb_animations ; i++){
 			free_animation(panimation_group->panimations[i]);
 		}
 		free(panimation_group);
@@ -127,10 +127,15 @@ void set_id_active(AnimationGroup* panimation_group, unsigned char id_active){
 /**
  * @brief
  * Get the actual dt in seconds spend since the begginig of the active animation.
+ * @return
+ * -1 if panimation_group=NULL
  * 
  */
 double get_dt_animation_group(AnimationGroup* panimation_group){
-	return get_dt_animation(panimation_group->panimations[panimation_group->id_active]);
+	if (panimation_group!=NULL){
+		return get_dt_animation(panimation_group->panimations[panimation_group->id_active]);
+	}
+	return -1;
 }
 
 /**

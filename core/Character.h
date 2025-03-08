@@ -64,8 +64,10 @@ void set_max_speed(Character* pcharacter, float max_speed);
 float get_acc(Character* pcharacter);
 void set_acc(Character* pcharacter, float acc);
 
-Hitbox* get_hitbox(Character* pcharacter);
+Hitbox* get_hitbox_character(Character* pcharacter);
 AnimationGroup* get_animation_group(Character* pcharacter);
+
+void add_dt_character(Character* pcharacter, double dt);
 
 // Methods
 void lose_life(Character* pcharacter);

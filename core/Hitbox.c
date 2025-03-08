@@ -9,8 +9,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define ERROR_INT_MALLOC -2
-#define ERROR_INT_OBJECT -3
+#define COLLISION_TOLERANCE 0.1
+
 
 
 // Constructors / Destructors
@@ -29,20 +29,20 @@
  * @return A pointer to the new hitbox, or NULL if allocation fails or if point is NULL.
  */
 Hitbox * init_hitbox(Point *point, float w, float h) {
- if (point == NULL) {
-  printf("init_hitbox - null point\n");
-  return NULL;
- }
+      if (point == NULL) {
+            printf("init_hitbox - null point\n");
+            return NULL;
+      }
 
- Hitbox * hitbox = (Hitbox *)malloc(sizeof(Hitbox));
- if (hitbox == NULL) {
-  fprintf(stderr, "init_hitbox - malloc failure\n");
-  return NULL;
- }
+      Hitbox * hitbox = (Hitbox *)malloc(sizeof(Hitbox));
+      if (hitbox == NULL) {
+            fprintf(stderr, "init_hitbox - malloc failure\n");
+            return NULL;
+      }
 
- hitbox->point = point;
- hitbox->width = w;
- hitbox->heigth = h;
+      hitbox->point = point;
+      hitbox->width = w;
+      hitbox->height = h;
 
  return hitbox;
 }
@@ -73,12 +73,12 @@ void free_hitbox(Hitbox *hitbox) {
  * @param hitbox Pointer to the hitbox.
  * @return Point* Pointer to the hitbox's point, or NULL if the hitbox is NULL.
  */
-Point * get_point_Hitbox(Hitbox * hitbox) {
- if(hitbox == NULL) {
-  printf("get_point_Hitbox - null hitbox\n");
-  return NULL;
- }
- return hitbox->point;
+Point * get_point_hitbox(Hitbox * hitbox) {
+      if(hitbox == NULL) {
+            printf("get_point_Hitbox - null hitbox\n");
+            return NULL;
+      }
+      return hitbox->point;
 }
 
 /**
@@ -88,11 +88,11 @@ Point * get_point_Hitbox(Hitbox * hitbox) {
  * @return The width of the hitbox, or 999 if the hitbox is NULL.
  */
 float get_width_hitbox(Hitbox * hitbox) {
- if(hitbox == NULL) {
-  printf("get_width_hitbox - null hitbox\n");
-  return FLT_MAX;
- }
- return hitbox->width;
+      if(hitbox == NULL) {
+            printf("get_width_hitbox - null hitbox\n");
+            return FLT_MAX;
+      }
+      return hitbox->width;
 }
 
 /**
@@ -106,7 +106,7 @@ float get_heigth_hitbox(Hitbox * hitbox) {
   printf("get_heigth_hitbox - null hitbox\n");
   return FLT_MAX;
  }
- return hitbox->heigth;
+ return hitbox->height;
 }
 
 /**
@@ -150,7 +150,7 @@ void set_heigth_hitbox(Hitbox * hitbox, float heigth) {
   printf("set_width_hitbox - null hitbox\n");
   return;
  }
- hitbox->heigth = heigth;
+ hitbox->height = heigth;
 }
 
 
@@ -169,71 +169,80 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
  }
  copy_point(src->point, dst->point);
  dst->width = src->width;
- dst->heigth = src->heigth;
+ dst->height = src->height;
 }
 
-/**
- * @brief Checks for a collision between two hitboxes.
- *
- * @param target Pointer to the first hitbox.
- * @param source Pointer to the second hitbox.
- * @return -1 if no collision, 0 if source is inside target, 1 if source collides target on the left
- *  2 if source collides target on the top, 3 if source collides target on the rigth and 4 if source
- *  collides target on the bottom.
- *         If either pointer is NULL, returns an error (INT_MAX).
- */
-int collision(Hitbox * target, Hitbox * source) {
- if(target == NULL || source == NULL) {
+
+int collision_left(Hitbox * hit_mobil, Hitbox * hit_fixed){
+ int cond1 = 0;
+ int cond2 = 0;
+ // Horizontal verification (x)
+ if(hit_mobil->point->x + hit_mobil->width > hit_fixed->point->x - COLLISION_TOLERANCE &&
+  hit_mobil->point->x + hit_mobil->width <= hit_fixed->point->x) {
+  cond1 = 1;
+ }
+ // Vertical verification (y)
+ if(hit_mobil->point->y < hit_fixed->point->y + hit_fixed->height &&
+     hit_mobil->point->y + hit_mobil->height > hit_fixed->point->y) {
+  cond2 = 1;
+   }
+ return cond1 && cond2;
+}
+
+int collision_top(Hitbox * hit_mobil, Hitbox * hit_fixed) {
+ int cond1 = 0;
+ int cond2 = 0;
+
+ // Horizontal verification (x)
+ if (hit_mobil->point->x + hit_mobil->width > hit_fixed->point->x &&
+     hit_mobil->point->x < hit_fixed->point->x + hit_fixed->width) {
+  cond1 = 1;
+     }
+ // Vertical verification (y)
+ if (hit_mobil->point->y + hit_mobil->height > hit_fixed->point->y - COLLISION_TOLERANCE &&
+     hit_mobil->point->y + hit_mobil->height <= hit_fixed->point->y) {
+  cond2 = 1;
+     }
+ return cond1 && cond2;
+}
+
+int collision_right(Hitbox * hit_mobil, Hitbox * hit_fixed){
+ int cond1 = 0;
+ int cond2 = 0;
+ // Horizontal verification (x)
+ if(hit_mobil->point->x >= hit_fixed->point->x + hit_fixed->width &&
+  hit_mobil->point->x < hit_fixed->point->x + hit_fixed->width + COLLISION_TOLERANCE) {
+  cond1 = 1;
+ }
+ // Vertical verification (y)
+ if(hit_mobil->point->y + hit_mobil->height > hit_fixed->point->y &&
+   hit_mobil->point->y < hit_fixed->point->y + hit_fixed->height) {
+  cond2 = 1;
+   }
+ return cond1 && cond2;
+}
+
+int collision_bottom(Hitbox * hit_mobil, Hitbox * hit_fixed) {
+ int cond1 = 0;
+ int cond2 = 0;
+ if(hit_mobil->point->x + hit_mobil->width > hit_fixed->point->x &&
+  hit_mobil->point->x < hit_fixed->point->x + hit_fixed->width) {
+  cond1 = 1;
+  }
+ if(hit_mobil->point->y >= hit_fixed->point->y + hit_fixed->height &&
+  hit_mobil->point->y < hit_fixed->point->y + hit_fixed->height + COLLISION_TOLERANCE) {
+  cond2 = 1;
+ }
+ return cond1 && cond2;
+}
+
+int collision(Hitbox * hit_mobil, Hitbox * hit_fixed) {
+ if(hit_mobil == NULL || hit_fixed == NULL) {
   printf("collision - at least one of hitbox is null\n");
   return INT_MAX;
  }
-
-
- //Collision x
- int collision_x = 0;
- if(source->point->x - target->point->x >= 0 && distance_x(target->point, source->point) <= get_width_hitbox(target)) {
-  collision_x = 1;
- }
- if(source->point->x - target->point->x <= 0 && distance_x(target->point, source->point) <= get_width_hitbox(source)) {
-  collision_x = 1;
- }
-
- //Collision y
- int collision_y = 0;
- if(source->point->y - target->point->y >= 0 && distance_y(target->point, source->point) <= source->heigth) {
-  collision_y = 1;
- }
- if(source->point->y - target->point->y <= 0 && distance_y(target->point, source->point) <= target->heigth) {
-  collision_y = 1;
- }
-
-
-
- // Inside
- if(target->point->x <= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) < get_width_hitbox(target)
-        && target->point->y >= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) < get_heigth_hitbox(target)) {
-  return INSIDE;
- }
-
- // Collision left
- if(target->point->x >= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) == get_width_hitbox(source) && collision_y) {
-  return COLLISION_LEFT;
- }
- // Collision up
- if(target->point->y <= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) == get_heigth_hitbox(source) && collision_x) {
-  return COLLISION_TOP;
- }
- // Collision right
- if(target->point->x <= source->point->x && distance_x(get_point_Hitbox(target), get_point_Hitbox(source)) == get_width_hitbox(target) && collision_y) {
-  return COLLISION_RIGHT;
- }
- // Collision down
- if(target->point->y >= source->point->y && distance_y(get_point_Hitbox(target), get_point_Hitbox(source)) == get_heigth_hitbox(target) && collision_x) {
-  return COLLISION_BOTTOM;
- }
-
- // No collision
- return -1;
+ return(collision_left(hit_mobil, hit_fixed) || collision_top(hit_mobil, hit_fixed) ||
+  collision_right(hit_mobil, hit_fixed) || collision_bottom(hit_mobil, hit_fixed));
 }
 
 // Developper
@@ -261,10 +270,10 @@ void print_hitbox(Hitbox * hit) {
  float p2_Y = hit->point->y;
  //Bas droit
  float p3_X = hit->point->x + hit->width;
- float p3_Y = hit->point->y - hit->heigth;
+ float p3_Y = hit->point->y + hit->height;
  //Bas gauche
  float p4_X = hit->point->x;
- float p4_Y = hit->point->y - hit->heigth;
+ float p4_Y = hit->point->y + hit->height;
 
  //Affichage de la hitbox
  printf("Hitbox :\n");

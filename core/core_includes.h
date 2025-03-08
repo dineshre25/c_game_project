@@ -14,6 +14,7 @@
 #include "../core/Map.h"
 #include "../core/Block.h"
 #include "../core/Hitbox.h"
+#include "../core/Game_info.h"
 
 
 #endif /* CORE_INCLUDES_H_ */

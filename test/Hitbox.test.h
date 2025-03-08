@@ -17,6 +17,8 @@
 
 
 static int setup_group_hitbox(void **state) {
+	printf("\nsetup_group_hitbox\n");
+	
     Point * point = init_point(1.0, 2.0);
     Hitbox * hitbox = init_hitbox(point, 4.0, 3.0);
     *state = hitbox;
@@ -40,7 +42,7 @@ static void test_init_hitbox(void **state) {
     assert_float_equal(h2->point->x, 1.0, 0.001);
     assert_float_equal(h2->point->y, 2.0, 0.001);
     assert_float_equal(h2->width, 4.0, 0.001);
-    assert_float_equal(h2->heigth, 3.0, 0.001);
+    assert_float_equal(h2->height, 3.0, 0.001);
 
     free(h2);
     free_point(point);
@@ -61,9 +63,9 @@ static void test_getters_setters_hitbox(void **state) {
     Hitbox * hit = (Hitbox *)(*state);
     assert_non_null(hit);
 
-    Point * p1 = get_point_Hitbox(NULL);
+    Point * p1 = get_point_hitbox(NULL);
     assert_null(p1);
-    Point * p2 = get_point_Hitbox(hit);
+    Point * p2 = get_point_hitbox(hit);
     assert_non_null(p2);
     assert_float_equal(p2->x, 1.0, 0.001);
     assert_float_equal(p2->y, 2.0, 0.001);
@@ -86,7 +88,7 @@ static void test_getters_setters_hitbox(void **state) {
 
     set_heigth_hitbox(NULL, 1.0);
     set_heigth_hitbox(hit, 1.0);
-    assert_float_equal(hit->heigth, 1.0, 0.001);
+    assert_float_equal(hit->height, 1.0, 0.001);
 
     free_point(p2);
     free_point(p3);
@@ -107,18 +109,18 @@ static void test_copy_hitbox(void **state) {
 
     copy_hitbox(NULL, hit2);
     copy_hitbox(hit1, NULL);
-    assert_float_equal(get_point_Hitbox(hit1)->x, 1.0, 0.001);
-    assert_float_equal(get_point_Hitbox(hit1)->y, 2.0, 0.001);
-    assert_float_equal(get_point_Hitbox(hit2)->x, 0.0, 0.001);
-    assert_float_equal(get_point_Hitbox(hit2)->y, 0.0, 0.001);
+    assert_float_equal(get_point_hitbox(hit1)->x, 1.0, 0.001);
+    assert_float_equal(get_point_hitbox(hit1)->y, 2.0, 0.001);
+    assert_float_equal(get_point_hitbox(hit2)->x, 0.0, 0.001);
+    assert_float_equal(get_point_hitbox(hit2)->y, 0.0, 0.001);
     assert_float_equal(get_width_hitbox(hit1), 4.0, 0.001);
     assert_float_equal(get_heigth_hitbox(hit1), 3.0, 0.001);
     assert_float_equal(get_width_hitbox(hit2), 1.0, 0.001);
     assert_float_equal(get_heigth_hitbox(hit2), 1.0, 0.001);
 
     copy_hitbox(hit1, hit2);
-    assert_float_equal(get_point_Hitbox(hit2)->x, 1.0, 0.001);
-    assert_float_equal(get_point_Hitbox(hit2)->y, 2.0, 0.001);
+    assert_float_equal(get_point_hitbox(hit2)->x, 1.0, 0.001);
+    assert_float_equal(get_point_hitbox(hit2)->y, 2.0, 0.001);
     assert_float_equal(get_width_hitbox(hit2), 4.0, 0.001);
     assert_float_equal(get_heigth_hitbox(hit2), 3.0, 0.001);
 
@@ -126,34 +128,37 @@ static void test_copy_hitbox(void **state) {
     free_point(p);
 }
 
-static void test_collision(void **state) {
+static void test_collisions_hitbox(void **state) {
     Hitbox * hit1 = (Hitbox *)(*state);
-    Point * p = init_at_origin();
+    Point * p = init_point(0.0, 2.0);
     Hitbox * hit2 = init_hitbox(p, 1.0, 1.0);
 
     assert_int_equal(collision(NULL, hit2), INT_MAX);
     assert_int_equal(collision(hit1, NULL), INT_MAX);
 
-    assert_int_equal(collision(hit1, hit2), COLLISION_LEFT); // Left collision
-    set_to(hit2->point, 2.0, 3.0);
-    assert_int_equal(collision(hit1, hit2), COLLISION_TOP); // Up collision
-    set_to(hit2->point, 5.0, 1.0);
-    assert_int_equal(collision(hit1, hit2), COLLISION_RIGHT); // Right collision
-    set_to(hit2->point, 2.0, -1.0);
-    assert_int_equal(collision(hit1, hit2), COLLISION_BOTTOM); // Down collision
+
+    assert_int_equal(collision_left(hit2, hit1), 1); // Left collision
+    assert_int_equal(collision(hit2, hit1), 1);
     set_to(hit2->point, 2.0, 1.0);
-    assert_int_equal(collision(hit1, hit2), 0); // Inside collision
+    assert_int_equal(collision_top(hit2, hit1), 1); // Up collision
+    assert_int_equal(collision(hit2, hit1), 1);
+    set_to(hit2->point, 5.0, 3.0);
+    assert_int_equal(collision_right(hit2, hit1), 1); // Right collision
+    assert_int_equal(collision(hit2, hit1), 1);
+    set_to(hit2->point, 2.0, 5.0);
+    assert_int_equal(collision_bottom(hit2, hit1), 1); // Down collision
+    assert_int_equal(collision(hit2, hit1), 1);
 
 
     // Test when no collision
-    set_to(hit2->point, -1.0, 1.0);
-    assert_int_equal(collision(hit1, hit2), NO_COLLISION); // Left no collision
-    set_to(hit2->point, 2.0, 4.0);
-    assert_int_equal(collision(hit1, hit2), NO_COLLISION); // Up no collision
-    set_to(hit2->point, 6.0, 1.0);
-    assert_int_equal(collision(hit1, hit2), NO_COLLISION); // Right no collision
-    set_to(hit2->point, 2.0, -2.0);
-    assert_int_equal(collision(hit1, hit2), NO_COLLISION); // Down no collision
+    set_to(hit2->point, -1.0, 3.0);
+    assert_int_equal(collision(hit2, hit1), 0); // Left no collision
+    set_to(hit2->point, 2.0, 0.0);
+    assert_int_equal(collision(hit2, hit1), 0); // Up no collision
+    set_to(hit2->point, 6.0, 3.0);
+    assert_int_equal(collision(hit2, hit1), 0); // Right no collision
+    set_to(hit2->point, 2.0, 6.0);
+    assert_int_equal(collision(hit2, hit1), 0); // Down no collision
 
     free_hitbox(hit2);
     free_point(p);
@@ -162,6 +167,8 @@ static void test_collision(void **state) {
 
 
 static int teardown_group_hitbox(void **state) {
+	printf("\nteardown_group_hitbox\n");
+	
     free_hitbox(*state);
     return 0;
 }

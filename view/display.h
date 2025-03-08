@@ -55,10 +55,10 @@ void test_hitbox(sfRenderWindow *window, sfSprite *sprite);
 
 
 // Characters and animations
-void renderAnimation(Animation* panimation, sfRenderWindow* pwindow, Point position);
-void renderAnimationGroup(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position);
-void renderCharacter(Character* pcharacter, sfRenderWindow* pwindow, Point position);
-void renderBlock(Block* pblock, sfRenderWindow* pwindow, Point position);
+void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position);
+void render_animationGroup(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position);
+void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point position);
+void render_block(Block* pblock, sfRenderWindow* pwindow, Point position);
 
 
 #endif /* DISPLAY_H_ */
