@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <SFML/Graphics.h>
+#include <math.h>
 
 #include "display.h"
 
@@ -559,7 +560,36 @@ void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point posi
 /**
  * Renders a Block at a position in the window
  */
-void render_block(Block* pblock, sfRenderWindow* pwindow, Point position) {
-	;
+void render_map(Map *m , sfRenderWindow* window) {
+	sfVector2u size = sfRenderWindow_getSize(window);
+	float width = (float)size.x-10;
+	float height = (float)size.y-10;
+
+	float w_size =fminf(height,width);
+	float temp = fmaxf(height,width);
+	float refx=(temp-w_size)/2;
+	float factor = w_size/(float)m->height;
+
+	int i;
+	for (i=0;i<m->nb_blocks;i++) {
+		Block *b= &m->blocks[i];
+		sfTexture texture= sfTexture_createFromFile(get_image_path(b), NULL);
+		if (!texture) {
+			printf("Failed to load texture: %s\n", blocks[i].image_path);
+			continue;
+		}
+
+		// Set sprite position (example: horizontal layout)
+		sfSprite *sprite = sfSprite_create();
+		sfSprite_setTexture(sprite, texture, sfTrue);
+		sfVector2f position = {(b->p->x)*factor+refx,(b->p->x)*factor};
+
+		sfSprite_setPosition(sprite,position);
+		sfRenderWindow_drawSprite(window, sprite, NULL);
+
+		// Cleanup (destroy sprite and texture to avoid leaks)
+		sfSprite_destroy(sprite);
+		sfTexture_destroy(texture);
+	}
 }
 
