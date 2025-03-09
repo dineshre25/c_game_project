@@ -228,11 +228,6 @@ void iterate(Level* plevel, double dt) {
             translate(plevel->pcharacters[i]->pspeed, 0, G);
         }
 
-        // Apply gravit acc on the character if the character is in the air.
-        if (plevel->pcharacters[i] != NULL && !collision_character_bottom(plevel, plevel->pcharacters[i]) && !collision_character_bottom(plevel, plevel->pcharacters[i])) {
-            translate(plevel->pcharacters[i]->pspeed, 0, G);
-        }
-
         // Manage keyboard input
         if (plevel->pcharacters[i] != NULL && sfKeyboard_isKeyPressed(sfKeyLeft) && !collision_character_left(plevel, plevel->pcharacters[i])) {
             plevel->pcharacters[i]->pspeed->x -= SPEED;
