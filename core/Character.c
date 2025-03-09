@@ -181,7 +181,11 @@ unsigned int get_life(Character* pcharacter) {
  */
 void set_life(Character* pcharacter, unsigned int life) {
 	if (pcharacter!=NULL) {
-		pcharacter->LIFE=life;
+		if (life<=pcharacter->MAX_LIFE){
+			pcharacter->LIFE=life;
+		}else{
+			pcharacter->LIFE=pcharacter->MAX_LIFE;
+		}
 	}
 }
 

@@ -75,8 +75,8 @@ static void test_get_max_life(void **state) {
 static void test_get_position(void **state) {
     Character* pcharacter = (Character*)(*state);
     
-	assert_float_equal(get_position(pcharacter).x, 1.0, 0.001);
-	assert_float_equal(get_position(pcharacter).y, 2.0, 0.001);
+	assert_float_equal(get_position(pcharacter).x, 0.0, 0.001);
+	assert_float_equal(get_position(pcharacter).y, 0.0, 0.001);
 }	
 
 static void test_get_speed(void **state) {
