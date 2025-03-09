@@ -28,9 +28,9 @@ typedef struct {
     unsigned char fps;
     sfRenderWindow* pwindow;
     
-    Map* pmap;						// Map of the level
-    Character** pcharacters;           		    // Pointer to the characters
-    unsigned int nb_characters;           		// Actual number of characters
+    Map* pmap;								// Map of the level
+    Character** pcharacters;           		// Pointer to the characters
+    unsigned int nb_characters;           	// Actual number of characters
 
     char* filename_bkgrd;					// Filename to the background image
 }Level;
