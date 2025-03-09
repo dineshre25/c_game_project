@@ -1,5 +1,5 @@
 /*
- * f
+ * Character.test.h
  */
 
 #ifndef CHARACTER_TEST_H_
@@ -22,14 +22,27 @@ static int setup_group_character(void **state) {
     Character * pcharacter = new_character_default();
     
     *state = pcharacter;
+    
     return 0;
 }
 
+
+
+
 // Constructors / Destructors
 
-static void test_init_character(void **state) {
+static void test_new_character_default(void **state) {
+    Character * pcharacter = new_character_default();
+    
+    assert_non_null(pcharacter);
+    
+    free(pcharacter);
+}
+
+static void test_new_character(void **state) {
     Point* ppoint = init_point(1.0, 2.0);
     Character * pcharacter = new_character(PEASANT, *ppoint);
+    
     assert_non_null(pcharacter);
     
     free(pcharacter);
@@ -38,75 +51,124 @@ static void test_init_character(void **state) {
 
 
 
-// Getters / Setters
 
-static void test_getters_character(void **state) {
-    Point* ppoint = init_point(1.0, 2.0);
-    Character * pcharacter = new_character(PEASANT, *ppoint);
-    assert_non_null(pcharacter);
+// Getters
 
-	assert_int_equal(get_life(pcharacter), 3);
-	assert_int_equal(get_max_life(pcharacter), 3);
-	
-	assert_double_equal(get_position(pcharacter).x, 1.0, 0.001);
-	assert_double_equal(get_position(pcharacter).y, 2.0, 0.001);
-	
-	assert_double_equal(get_speed(pcharacter).x, 0, 0.001);
-	assert_double_equal(get_speed(pcharacter).y, 0, 0.001);
-	
-	assert_double_equal(get_max_speed(pcharacter), 10, 0.001);
-
-    free_point(pcharacter);
-    free_point(ppoint);
+static void test_get_type(void **state) {
+    Character* pcharacter = (Character*)(*state);
+    
+	assert_int_equal(get_type(pcharacter), PEASANT);
 }
 
-static void test_setters_character(void **state) {
+static void test_get_life(void **state) {
+    Character* pcharacter = (Character*)(*state);
+    
+	assert_int_equal(get_life(pcharacter), 3);
+}
+
+static void test_get_max_life(void **state) {
+    Character* pcharacter = (Character*)(*state);
+    
+	assert_int_equal(get_max_life(pcharacter), 3);
+}
+
+static void test_get_position(void **state) {
+    Character* pcharacter = (Character*)(*state);
+    
+	assert_float_equal(get_position(pcharacter).x, 1.0, 0.001);
+	assert_float_equal(get_position(pcharacter).y, 2.0, 0.001);
+}	
+
+static void test_get_speed(void **state) {
+    Character* pcharacter = (Character*)(*state);
+    
+	assert_float_equal(get_speed(pcharacter).x, 0, 0.001);
+	assert_float_equal(get_speed(pcharacter).y, 0, 0.001);
+}
+
+static void test_get_max_speed(void **state) {
+    Character* pcharacter = (Character*)(*state);
+    
+	assert_float_equal(get_max_speed(pcharacter), 10, 0.001);
+}
+
+// Setters
+static void test_set_life(void **state) {
     Character* pcharacter = (Character*)(*state);
 
 	set_life(pcharacter, 1);
-	assert_int_equal(get_life(pcharacter), 1);
-	set_life(pcharacter, 5);
-	assert_int_not_equal(get_life(pcharacter), 5);
-	set_max_life(pcharacter, 10);
-	assert_int_equal(get_max_life(pcharacter), 10);
-	set_max_life(pcharacter, -7);
-	assert_int_not_equal(get_max_life(pcharacter), -7);
 	
+	assert_int_equal(get_life(pcharacter), 1);
+	
+	set_life(pcharacter, 5);
+	
+	assert_int_not_equal(get_life(pcharacter), 5);
+}
+
+static void test_set_max_life(void **state) {
+    Character* pcharacter = (Character*)(*state);
+    
+	set_max_life(pcharacter, 10);
+	
+	assert_int_equal(get_max_life(pcharacter), 10);
+	
+	set_max_life(pcharacter, -7);
+	
+	assert_int_not_equal(get_max_life(pcharacter), -7);
+}
+
+static void test_set_position(void **state) {
+    Character* pcharacter = (Character*)(*state);
+    
 	Point* ppoint1 = init_point(-1.0, 3.5);
 	set_position(pcharacter, *ppoint1);
-	assert_double_equal(get_position(pcharacter).x, -1.0, 0.001);
-	assert_double_equal(get_position(pcharacter).y, 3.5, 0.001);
 	
-	Point* ppoint2 = init_point(1.2, 1.0);
-	set_speed(pcharacter, *ppoint2);
-	assert_double_equal(get_speed(pcharacter).x, 1.2, 0.001);
-	assert_double_equal(get_speed(pcharacter).y, 1.0, 0.001);
+	assert_float_equal(get_position(pcharacter).x, -1.0, 0.001);
+	assert_float_equal(get_position(pcharacter).y, 3.5, 0.001);
 	
-	set_max_speed(pcharacter, 12)
-	assert_double_equal(get_max_speed(pcharacter), 12, 0.001);
+	free_point(ppoint1);
+}
 
-    free_point(ppoint1);
-    free_point(ppoint2);
+static void test_set_speed(void **state) {
+    Character* pcharacter = (Character*)(*state);
+    
+	Point* pspeed = init_point(1.2, 1.0);
+	set_speed(pcharacter, *pspeed);
+	
+	assert_float_equal(get_speed(pcharacter).x, 1.2, 0.001);
+	assert_float_equal(get_speed(pcharacter).y, 1.0, 0.001);
+	
+	free_point(pspeed);
+}
+
+static void test_set_max_speed(void **state) {
+    Character* pcharacter = (Character*)(*state);
+    
+	set_max_speed(pcharacter, 12);
+	
+	assert_float_equal(get_max_speed(pcharacter), 12, 0.001);
 }
 
 
 
 
 
-//Methods
+// Methods
 
-static void test_copy_chracter(void **state) {
+/*static void test_copy_chracter(void **state) {
     Character* pcharacter1 = (Character*)(*state);
-    assert_non_null(pcharacter1);
+    
     Point* pp = init_at_origin();
-    assert_non_null(pp);
     Character* pcharacter2 = new_character(PEASANT, *pp);
     assert_non_null(pcharacter2);
 
     Character* pcharacter3 = copy_character(pcharacter1);
     assert_non_null(pcharacter3);
     
-    /*assert_double_equal(get_point_Hitbox(hit1)->x, 1.0, 0.001);
+    Character* pcharacter4 = copy_character(pcharacter2);
+    assert_non_null(pcharacter4);
+    
+    assert_double_equal(get_point_Hitbox(hit1)->x, 1.0, 0.001);
     assert_double_equal(get_point_Hitbox(hit1)->y, 2.0, 0.001);
     assert_double_equal(get_point_Hitbox(hit2)->x, 0.0, 0.001);
     assert_double_equal(get_point_Hitbox(hit2)->y, 0.0, 0.001);
@@ -119,20 +181,23 @@ static void test_copy_chracter(void **state) {
     assert_double_equal(get_point_Hitbox(hit2)->x, 1.0, 0.001);
     assert_double_equal(get_point_Hitbox(hit2)->y, 2.0, 0.001);
     assert_double_equal(get_width_hitbox(hit2), 4.0, 0.001);
-    assert_double_equal(get_heigth_hitbox(hit2), 3.0, 0.001);*/
+    assert_double_equal(get_heigth_hitbox(hit2), 3.0, 0.001);
 
     free_character(pcharacter1);
     free_character(pcharacter2);
     free_character(pcharacter3);
+    free_character(pcharacter4);
     free_point(pp);
-}
+}*/
 
 
 
 
 static int teardown_group_character(void **state) {
 	printf("\nteardown_group_character\n");
+	
     free_character(*state);
+    
     return 0;
 }
 

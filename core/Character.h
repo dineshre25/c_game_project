@@ -34,6 +34,7 @@ typedef struct {
     Point* pspeed;						// Vector to the speed the character currently has. Speed in game unit per second (keeps increasing while the button is pressedtill max speed is reached)
     
     float max_speed;					// Maximum speed when running (game-unit/s)
+    float jump_speed;					// Vertical speed that is added when the character jumps (game-unit/s)
     float acc;							// Acceleration (game-unit/s²)
     
     Hitbox* phit_box;           		// Pointer to the hitbox
@@ -48,6 +49,7 @@ Character* new_character(CharacterType type, Point coords);
 Character* copy_character(const Character* pcharacter);
 void free_character(Character* pcharacter);
 
+
 // Getters/setters
 CharacterType get_type(Character* pcharacter);
 void set_type(Character* pcharacter, CharacterType ch_type);// TODO
@@ -61,16 +63,19 @@ void set_position(Character* pcharacter, Point pos);
 Point get_speed(Character* pcharacter);
 void set_speed(Character* pcharacter, Point speed);
 float get_max_speed(Character* pcharacter);
-void set_max_speed(Character* pcharacter, float max_speed);
+void set_max_speed(Character* pcharacter, float jump_speed);
+float get_jump_speed(Character* pcharacter);
+void set_jump_speed(Character* pcharacter, float jump_speed);
 float get_acc(Character* pcharacter);
 void set_acc(Character* pcharacter, float acc);
 
 Hitbox* get_hitbox_character(Character* pcharacter);
 AnimationGroup* get_animation_group(Character* pcharacter);
 
-void add_dt_character(Character* pcharacter, double dt);
 
 // Methods
+void add_dt_character(Character* pcharacter, double dt);
+void load_type_character(Character* pcharacter, CharacterType type);
 void lose_life(Character* pcharacter);
 void move(Character* pcharacter, double dt);
 void jump(Character* pcharacter);
