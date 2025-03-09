@@ -8,12 +8,14 @@
 // Constructors/Destructors
 /**
  * @brief
+ * Allocates a new AnimationGroup with the info provided.
  * {
- * {w, h, scale, nb_sprites, duration, offsetx, offsety},
- * ...
+ * 		{w, h, scale, nb_sprites, duration, offsetx, offsety},
+ * 		...
  * }
  * offsetx is an offset in reference to the left border of the image
  * offsety is an offset in reference to the precedent line
+ * 
  * Exemple: {
  * 		{16, 16, 1, 4, 1, 0, 0}
  * } is a single animation AnimationGroup with no offset
@@ -39,6 +41,11 @@ AnimationGroup* new_animation_group(char* filename, float data[][7], unsigned ch
 	
 	return panimation_group;
 }
+
+/*AnimationGroup* copy_animation_group(AnimationGroup* panimation_group) {
+	//float data[][7];
+	return new_animation_group(panimation_group->filename, );
+}*/
 
 void free_animation_group(AnimationGroup* panimation_group){
 	if (panimation_group!=NULL){

@@ -6,6 +6,10 @@
 
 
 
+/***************************
+ * Constructors/Destructors
+ ***************************/
+
 /**
  * @brief
  * Constructor to a new Character
@@ -16,43 +20,62 @@ Character* new_character_default() {
 	Character* newCharacter = malloc(sizeof(Character));
 	
 	newCharacter->type = PEASANT;
+	newCharacter->LIFE=CharacterInfos[newCharacter->type][0];
+	newCharacter->MAX_LIFE=CharacterInfos[newCharacter->type][0];
+	
 	newCharacter->pcoords = init_at_origin();
 	newCharacter->pspeed = init_at_origin();
 	
-	newCharacter->max_speed = CharacterSpecifics[newCharacter->type][0];
-	newCharacter->acc = 10;							//10 gu/s^2
+	newCharacter->max_speed = CharacterInfos[newCharacter->type][1];
+	newCharacter->jump_speed = CharacterInfos[newCharacter->type][2];
+	newCharacter->acc =  CharacterInfos[newCharacter->type][3];				//In gu/s^2
 	
-	newCharacter->LIFE=3;
-	newCharacter->MAX_LIFE=3;
-	
-	newCharacter->phit_box=init_hitbox(newCharacter->pcoords, CharacterSpecifics[newCharacter->type][0], CharacterSpecifics[newCharacter->type][0]);
-	newCharacter->panimation_group=new_animation_group();
+	newCharacter->phit_box=init_hitbox(
+								newCharacter->pcoords, 
+								CharacterInfos[newCharacter->type][4], 
+								CharacterInfos[newCharacter->type][5]
+								);
+	newCharacter->panimation_group=new_animation_group(
+								CharacterAnimationPaths[newCharacter->type],
+								CharacterAnimationGroupInfos[newCharacter->type], 
+								2
+								);
 	
 	return newCharacter;
 }
-
 
 /**
  * @brief
  * Constructor to a new Character
  * @param[in] : \coords : Point
  */
-Character * new_character(Character_type type, Point coords) {
+Character * new_character(CharacterType type, Point coords) {
 	Character* newCharacter = malloc(sizeof(Character));
 	
 	newCharacter->type = type;
+	newCharacter->LIFE=CharacterInfos[newCharacter->type][0];
+	newCharacter->MAX_LIFE=CharacterInfos[newCharacter->type][0];
+	
 	newCharacter->pcoords = create_copy(&coords);
 	newCharacter->pspeed = init_at_origin();
 	
-	newCharacter->max_speed = 50;
-	newCharacter->acc = 10;							//10 gu/s^2
+	newCharacter->max_speed = CharacterInfos[newCharacter->type][1];
+	newCharacter->jump_speed = CharacterInfos[newCharacter->type][2];
+	newCharacter->acc =  CharacterInfos[newCharacter->type][3];				//In gu/s^2
 	
-	newCharacter->phit_box=init_hitbox();
-	newCharacter->panimation=new_animation_group();
+	newCharacter->phit_box=init_hitbox(
+								newCharacter->pcoords, 
+								CharacterInfos[newCharacter->type][4], 
+								CharacterInfos[newCharacter->type][5]
+								);
+	newCharacter->panimation_group=new_animation_group(
+								CharacterAnimationPaths[newCharacter->type],
+								CharacterAnimationGroupInfos[newCharacter->type], 
+								2
+								);
 	
 	return newCharacter;
 }
-
 
 /**
  * @brief
@@ -70,19 +93,27 @@ Character * new_character(Character_type type, Point coords) {
  * Constructor to a new Character
  * @param[in] : no arguments
  */
-Character* copy_character(Character* pcharacter) {
+Character* copy_character(const Character* pcharacter) {
 	if (pcharacter!=NULL) {
 		Character* newCharacter = malloc(sizeof(Character));
 		
 		newCharacter->type = pcharacter->type;
+		newCharacter->LIFE=CharacterInfos[newCharacter->type][0];
+		newCharacter->MAX_LIFE=CharacterInfos[newCharacter->type][0];
+		
 		newCharacter->pcoords = create_copy(pcharacter->pcoords);
 		newCharacter->pspeed = init_at_origin();
 
 		newCharacter->max_speed = pcharacter->max_speed;
+		newCharacter->jump_speed = pcharacter->jump_speed;
 		newCharacter->acc = pcharacter->acc;							//10 gu/s^2
 		
 		copy_hitbox(pcharacter->phit_box, newCharacter->phit_box);
-		newCharacter->panimation_group = copy_animation(pcharacter->panimation);
+		newCharacter->panimation_group=new_animation_group(
+									CharacterAnimationPaths[newCharacter->type],
+									CharacterAnimationGroupInfos[newCharacter->type], 
+									2
+									);
 		
 		return newCharacter;
 	}else {
@@ -97,8 +128,8 @@ Character* copy_character(Character* pcharacter) {
  * @param[in] : pcharacter: the character to be freed
  */
 void free_character(Character* pcharacter) {
-    free_point(pcharacter->pcoords);
     free_hitbox(pcharacter->phit_box);
+    free_point(pcharacter->pcoords);
     free_animation_group(pcharacter->panimation_group);
     free(pcharacter);
 }
@@ -107,7 +138,9 @@ void free_character(Character* pcharacter) {
 
 
 
-// Getters/setters
+/******************
+ * Getters/setters
+ ******************/
 
 /**
  * @brief
@@ -291,6 +324,17 @@ AnimationGroup* get_animation_group(Character* pcharacter){
 }
 
 
+
+
+
+
+
+
+
+/**********
+ * Methods
+ **********/
+
 /**
  * @brief
  * Move the character given its speed
@@ -306,20 +350,24 @@ void add_dt_character(Character* pcharacter, double dt){
 	add_dt_animation_group(pcharacter->panimation_group, dt);
 }
 
+/**
+ * @brief
+ * Reload the attributes of the character type given in arguments
+ */
+void load_type_character(Character* pcharacter, CharacterType type) {
+	if (pcharacter!=NULL) {
+		//pcharacter->LIFE--;
+		;
+	}
+}
 
-
-
-// Methods
 /**
  * @brief
  * Substract 1 life
  */
 void lose_life(Character* pcharacter) {
 	if (pcharacter!=NULL) {
-	pcharacter->LIFE--;
-	}else{
-		printf(stderr, "Error: loseLife passed with NULL pointer\n");
-		return EXIT_FAILURE;
+		pcharacter->LIFE--;
 	}
 }
 

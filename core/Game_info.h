@@ -8,11 +8,17 @@
 
 
 
-// General info
+/***************
+ * General info
+ ***************/
 #define G 9.81			// Gravity (m/s²)
 #define SPEED 10		// Au pif pour l'instant
 
-// Block
+
+
+/********
+ * Block
+ ********/
 #define SIZEMAX 100		// Chai pas c quoi
 #define BLOCK_SIZE 5
 typedef enum {Void,Stone,Quarts,Sand,Water,Lava,tree} Block_type;
@@ -26,16 +32,73 @@ static const char image_path [7][SIZEMAX] ={"nothing",
     "/game_project/image/tree.png"
 };
 
-// Character
+
+
+/************
+ * Character
+ ************/
+
+/**
+ * @brief
+ * The different classes of character
+ */
 typedef enum {PEASANT, KNIGHT, WIZARD, FIREELEMENTAL, ENT} CharacterType;
 
-static const float CharacterSpecifics[5][4]={						// Specifics (max_speed, acc, jump_speed_x, jump_speed_y, ...) attached to a certain class of character.
-	{10, 10, 10, 5}, 	//PEASANT
-	{10, 10, 10, 5}, 	//KNIGHT
-	{10, 10, 10, 5}, 	//WIZARD
-	{10, 10, 10, 5}, 	//FIREELEMENTAL
-	{10, 10, 10, 5}		//ENT
+/**
+ * @brief
+ * Specifics {max_life, max_speed, jump_speed, acc} attached to a certain class of character.
+ * And the hitbox {w, h}
+ */
+static const float CharacterInfos[5][6]={
+	{3, 10, 10, 5, 5, 15}, 		//PEASANT
+	{3, 10, 10, 5, 5, 15}, 		//KNIGHT
+	{3, 10, 10, 5, 5, 15}, 		//WIZARD
+	{3, 10, 10, 5, 5, 15}, 		//FIREELEMENTAL
+	{3, 10, 10, 5, 5, 15}		//ENT
+};
+
+static const char* CharacterAnimationPaths[5]={
+	"/resources/animation/16x/man2-sprite_sheet",
+	"/resources/animation/16x/man2-sprite_sheet",
+	"/resources/animation/16x/man2-sprite_sheet",
+	"/resources/animation/16x/man2-sprite_sheet",
+	"/resources/animation/16x/man2-sprite_sheet",
+};
+
+/**
+ * Infos on the animation sheets (TODO: move this to a separate folder/file)
+ * {
+ * 		{
+ * 			{w, h, scale, nb_sprites, duration, offsetx, offsety},//First anim (idle)
+ * 			{w, h, scale, nb_sprites, duration, offsetx, offsety},//Second anim (walk)
+ * 			...
+ * 		}
+ * 		...
+ * }
+ */
+static const float CharacterAnimationGroupInfos[5][2][7]={
+	{										//man2-sprite_sheet
+		{16, 16, 1, 2, 1, 0, 0},
+		{16, 16, 1, 8, 1, 0, 0}
+	},
+	{
+		{16, 16, 1, 2, 1, 0, 0},
+		{16, 16, 1, 8, 1, 0, 0}
+	},
+	{
+		{16, 16, 1, 2, 1, 0, 0},
+		{16, 16, 1, 8, 1, 0, 0}
+	},
+	{
+		{16, 16, 1, 2, 1, 0, 0},
+		{16, 16, 1, 8, 1, 0, 0}
+	},
+	{
+		{16, 16, 1, 2, 1, 0, 0},
+		{16, 16, 1, 8, 1, 0, 0}
+	}
 };
 
 
-#endif //GAME_INFO_H
+
+#endif /* GAME_INFO_H */

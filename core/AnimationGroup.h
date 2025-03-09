@@ -36,6 +36,7 @@ typedef struct{
 
 // Constructors/Destructors
 AnimationGroup* new_animation_group(char* filename, float data[][7], unsigned char nb_animations);
+//AnimationGroup* copy_animation_group(AnimationGroup* panimation_group);
 void free_animation_group(AnimationGroup* panimation_group);
 
 //Getters/Setters
