@@ -203,6 +203,7 @@ void set_position(Character* pcharacter, Point pos) {
 		}
 	}
 }
+
 /**
  * @brief
  * Returns the speed of the character
@@ -269,24 +270,42 @@ void set_acc(Character* pcharacter, float acc) {
 
 
 
+/**
+ * @brief
+ * Returns a pointer to the Hitbox of this Character
+ */
 Hitbox* get_hitbox_character(Character* pcharacter){
-	;
+	if (pcharacter!=NULL){
+		return pcharacter->phit_box;
+	}
 }
 
+/**
+ * @brief
+ * Returns a pointer to the AnimationGroup of this Character
+ */
 AnimationGroup* get_animation_group(Character* pcharacter){
-	;
+	if (pcharacter!=NULL){
+		return pcharacter->panimation_group;
+	}
 }
 
-/*
+
+/**
+ * @brief
+ * Move the character given its speed
+ */
 void add_dt_character(Character* pcharacter, double dt){
 	if(pcharacter == NULL) {
 		fprintf(stderr, "add_dt_character - NULL character pointer\n");
 		return;
 	}
-	pcharacter->pcoords->x += pcharacter->pspeed->x * dt;
-	pcharacter->pcoords->y += pcharacter->pspeed->y * dt;
+	// Move the character's coords
+	move(pcharacter, dt);
+	// Add dt to the animation
+	add_dt_animation_group(pcharacter->panimation_group, dt);
 }
-*/
+
 
 
 
@@ -306,15 +325,16 @@ void lose_life(Character* pcharacter) {
 
 /**
  * @brief
- * Moves the character to the 
+ * Moves the character given its speed
  */
-void move(Character* pcharacter, int direction, float dt) {
-	if (pcharacter!=NULL){
-		*pcharacter->pcoords+=*pcharacter->pspeed*dt;
+void move(Character* pcharacter, double dt) {
+	if(pcharacter!=NULL && pcharacter->pcoords != NULL) {
+		translate(pcharacter->pcoords, pcharacter->pspeed->x * dt, pcharacter->pspeed->y * dt);
 	}
 }
 
 /**
+ * @brief
  * Add vertical speed to the character
  */
 void jump(Character* pcharacter){
@@ -324,7 +344,10 @@ void jump(Character* pcharacter){
 }
 
 /**
- * @return 0 if alive, 1 if dead (life is 0).
+ * @brief
+ * Checks if the Character is alive.
+ * @return
+ * 0 if alive, 1 if dead (life is 0).
  */
 int is_dead(Character* pcharacter) {
 	if (pcharacter!=NULL) {

@@ -41,6 +41,7 @@ typedef struct {
     AnimationGroup* panimation_group;	// Sprite-sheet
 }Character;
 
+
 // Constructors/Destructors
 Character* new_character_default();
 Character* new_character(CharacterType type, Point coords);
@@ -71,7 +72,7 @@ void add_dt_character(Character* pcharacter, double dt);
 
 // Methods
 void lose_life(Character* pcharacter);
-void move(Character* pcharacter, int direction, float dt);
+void move(Character* pcharacter, double dt);
 void jump(Character* pcharacter);
 
 int is_dead(Character* pcharacter);

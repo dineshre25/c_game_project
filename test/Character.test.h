@@ -18,7 +18,9 @@
 
 
 static int setup_group_character(void **state) {
+	printf("\nsetup_group_character\n");
     Character * pcharacter = new_character_default();
+    
     *state = pcharacter;
     return 0;
 }
@@ -129,6 +131,7 @@ static void test_copy_chracter(void **state) {
 
 
 static int teardown_group_character(void **state) {
+	printf("\nteardown_group_character\n");
     free_character(*state);
     return 0;
 }
