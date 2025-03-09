@@ -9,6 +9,7 @@
 // Constructors / Destructors
 
 /**
+ * @brief
  * Returns a new level
  */
 Level* new_level_default() {

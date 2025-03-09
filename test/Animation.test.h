@@ -17,7 +17,7 @@
 
 // Group Setup
 static int setup_group_animation(void **state) {
-	printf("\nsetup_animation_group\n");
+	printf("\nsetup_group_animation\n");
 	float info[7]={16,16,0,0,1,4,1};
 	
     Animation* panim=new_animation("../resources/animation/16x/", info);

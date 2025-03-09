@@ -18,15 +18,16 @@
 * @brief:
 * Used to descibe a block
 * intergrated in a map
-*it can be animated of not, depends on if the Animation pointer in NULL or not
+* it can be animated of not, depends on if the Animation pointer in NULL or not
 */
 typedef struct {
-  int **map_matrix;
-  char *background_image;
-  int width; //x
-  int height; //y
-  int nb_blocks;
-  Block * blocks;
+	int **map_matrix;
+	char *background_image;
+	int width; 				//x
+	int height; 			//y
+	int nb_blocks;
+	
+	Block * blocks;
 }Map;
 
 
@@ -39,4 +40,4 @@ void free_map(Map *m);
 
 
 
-#endif //MAP_H
+#endif /* MAP_H */
