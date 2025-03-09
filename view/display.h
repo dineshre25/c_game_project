@@ -60,5 +60,4 @@ void render_animationGroup(AnimationGroup* panimation_group, sfRenderWindow* pwi
 void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point position);
 void render_map(Map *m , sfRenderWindow* window);
 
-
 #endif /* DISPLAY_H_ */
