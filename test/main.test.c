@@ -104,11 +104,31 @@ int main() {
 		//cmocka_unit_test(),
 		//cmocka_unit_test(),
 	};
+	
+	// Character
+	const struct CMUnitTest tests_group_character[] = {
+		cmocka_unit_test(test_new_character_default),
+		cmocka_unit_test(test_new_character),
+		cmocka_unit_test(test_get_type),
+		cmocka_unit_test(test_get_life),
+		cmocka_unit_test(test_get_max_life),
+		cmocka_unit_test(test_get_position),
+		cmocka_unit_test(test_get_speed),
+		cmocka_unit_test(test_get_max_speed),
+		cmocka_unit_test(test_set_life),
+		cmocka_unit_test(test_set_max_life),
+		cmocka_unit_test(test_set_position),
+		cmocka_unit_test(test_set_speed),
+		cmocka_unit_test(test_set_max_speed),
+		//cmocka_unit_test(),
+	};
+	
 
 	// Launch tests
 	return cmocka_run_group_tests(tests_group_point, NULL, NULL)
 		+ cmocka_run_group_tests(tests_group_animation, setup_group_animation, teardown_group_animation)
 		+ cmocka_run_group_tests(tests_group_animation_group, setup_group_animation_group, teardown_group_animation_group)
+		+ cmocka_run_group_tests(tests_group_character, setup_group_character, teardown_group_character)
 		+ cmocka_run_group_tests(tests_group_hitbox, NULL, NULL)
 		//+ cmocka_run_group_tests(tests_group_block, NULL, NULL)
 		;//+ cmocka_run_group_tests(tests_group_map, NULL, NULL);
