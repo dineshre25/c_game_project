@@ -6,6 +6,8 @@
 
 #include "display.h"
 
+
+
 /**
 * @brief Create and dimension a window before to return it
 *
@@ -492,6 +494,7 @@ void test_hitbox(sfRenderWindow *window, sfSprite *sprite){
  * \pwindow: window to be rendered
  * \position: where to be rendered on the screen
  */
+/*
 void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position) {
     if (panimation!=NULL && pwindow!=NULL){
         sfTexture* ptexture=create_Texture(panimation->filename);
@@ -509,24 +512,32 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
     }
 }
 
+*/
+
+
+
 /**
  * Renders an AnimationGroup at a position in the window
  */
+/*
 void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position) {
     if (panimation_group!=NULL && pwindow!=NULL){
         render_animation(get_active(panimation_group), pwindow, position);
     }
 }
-
+*/
 /**
  * @brief Renders the character at a position in the window.
  * @param[in] : Point \p position to be rendered
  */
+/*
 void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point position) {
     if (pcharacter!=NULL && pwindow!=NULL){
         render_animation_group(pcharacter->panimation_group, pwindow, position);
     }
 }
+
+*/
 
 /**
  * @brief
@@ -560,36 +571,43 @@ void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point posi
 /**
  * Renders a Block at a position in the window
  */
+
+
+
 void render_map(Map *m , sfRenderWindow* window) {
 	sfVector2u size = sfRenderWindow_getSize(window);
-	float width = (float)size.x-10;
-	float height = (float)size.y-10;
+	float width = size.x-10;
+	float height = size.y;
 
-	float w_size =fminf(height,width);
-	float temp = fmaxf(height,width);
-	float refx=(temp-w_size)/2;
-	float factor = w_size/(float)m->height;
+	//height = fminf(height,width);
+    float ratio = m->width / m->height ;
+  	float w=height*ratio;
+	float refx=(width-w)/2;
+    float refy=5;
+	float factorx = w/(float)m->width;
+	float factory = height/(float)m->height;
+	sfTexture *texture[m->nb_blocks];
+	sfSprite *sprite[m->nb_blocks];
 
 	int i;
 	for (i=0;i<m->nb_blocks;i++) {
 		Block *b= &m->blocks[i];
-		sfTexture texture= sfTexture_createFromFile(get_image_path(b), NULL);
-		if (!texture) {
-			printf("Failed to load texture: %s\n", blocks[i].image_path);
+		texture[i] = create_Texture((char*)get_image_path(b));
+		if (!texture[i]) {
+			printf("Failed to load texture: %s\n", get_image_path(b));
 			continue;
 		}
 
 		// Set sprite position (example: horizontal layout)
-		sfSprite *sprite = sfSprite_create();
-		sfSprite_setTexture(sprite, texture, sfTrue);
-		sfVector2f position = {(b->p->x)*factor+refx,(b->p->x)*factor};
+		sprite[i] = sfSprite_create();
+		sfSprite_setTexture(sprite[i], texture[i], sfTrue);
+		sfVector2f position = {(b->p->x)*factorx+refx,(b->p->y)*factory};
 
-		sfSprite_setPosition(sprite,position);
-		sfRenderWindow_drawSprite(window, sprite, NULL);
+		sfSprite_setPosition(sprite[i],position);
+		sfRenderWindow_drawSprite(window, sprite[i], NULL);
 
 		// Cleanup (destroy sprite and texture to avoid leaks)
-		sfSprite_destroy(sprite);
-		sfTexture_destroy(texture);
+
 	}
 }
 
