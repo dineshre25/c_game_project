@@ -10,7 +10,7 @@
 
 // General info
 #define G 9.81			// Gravity (m/s²)
-
+#define SPEED 10		// Au pif pour l'instant
 
 // Block
 #define SIZEMAX 100		// Chai pas c quoi
