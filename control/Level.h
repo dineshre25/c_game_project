@@ -14,7 +14,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+
 #include "../core/core_includes.h"
+#include "../view/display.h"
 
 
 /**
