@@ -15,6 +15,7 @@
 #include "Hitbox.h"
 #include "AnimationGroup.h"
 #include "Game_info.h"
+#include "Collision.h"
 
 // Macros
 #define LIFE life[0]
@@ -26,6 +27,8 @@
 * @brief
 * Represents a character in our game
 */
+
+
 typedef struct {
 	CharacterType type;					// Class type of the character
     unsigned char life[2];				// In order: Actual nb of lives, Max nb of lives (typically 3)
@@ -38,6 +41,7 @@ typedef struct {
     float acc;							// Acceleration (game-unit/s²)
     
     Hitbox* phit_box;           		// Pointer to the hitbox
+    Collision* pcollision;                  // Store collision info
 
     AnimationGroup* panimation_group;	// Sprite-sheet
 }Character;

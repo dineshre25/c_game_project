@@ -18,6 +18,7 @@
 #include "Point.h"
 #include "Hitbox.h"
 #include "Map.h"
+#include "Collision.h"
 #include "../view/display.h"
 #include "../control/Level.h"
 

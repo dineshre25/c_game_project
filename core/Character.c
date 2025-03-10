@@ -40,6 +40,11 @@ Character* new_character_default() {
 								CharacterAnimationGroupInfos[newCharacter->type], 
 								2
 								);
+
+	newCharacter->pcollision->left = 0;
+	newCharacter->pcollision->top = 0;
+	newCharacter->pcollision->right = 0;
+	newCharacter->pcollision->bottom = 0;
 	
 	return newCharacter;
 }
@@ -73,6 +78,11 @@ Character * new_character(CharacterType type, Point coords) {
 								CharacterAnimationGroupInfos[newCharacter->type], 
 								2
 								);
+
+	newCharacter->pcollision->left = 0;
+	newCharacter->pcollision->top = 0;
+	newCharacter->pcollision->right = 0;
+	newCharacter->pcollision->bottom = 0;
 	
 	return newCharacter;
 }

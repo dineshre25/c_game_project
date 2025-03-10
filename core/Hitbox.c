@@ -172,7 +172,7 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
  dst->height = src->height;
 }
 
-
+/*
 int collision_left(Hitbox * hit_mobil, Hitbox * hit_fixed){
  int cond1 = 0;
  int cond2 = 0;
@@ -244,6 +244,7 @@ int collision(Hitbox * hit_mobil, Hitbox * hit_fixed) {
  return(collision_left(hit_mobil, hit_fixed) || collision_top(hit_mobil, hit_fixed) ||
   collision_right(hit_mobil, hit_fixed) || collision_bottom(hit_mobil, hit_fixed));
 }
+*/
 
 // Developper
 

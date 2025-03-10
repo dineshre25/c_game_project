@@ -20,6 +20,13 @@ typedef struct {
     float height;      //Hauteur de la hitbox
 }Hitbox;
 
+typedef struct {
+    int left;
+    int top;
+    int right;
+    int bottom;
+}Collision;
+
 
 // Constructors / Destructors
 
@@ -47,12 +54,13 @@ void set_heigth_hitbox(Hitbox * hitbox, float heigth);
 
 void copy_hitbox(Hitbox * src, Hitbox * dst);
 
+/*
 int collision_left(Hitbox * hit_mobil, Hitbox * hit_fixed);
 int collision_top(Hitbox * hit_mobil, Hitbox * hit_fixed);
 int collision_right(Hitbox * hit_mobil, Hitbox * hit_fixed);
 int collision_bottom(Hitbox * hit_mobil, Hitbox * hit_fixed);
 int collision(Hitbox * hit_mobil, Hitbox * hit_fixed);
-
+*/
 
 // Developper
 
