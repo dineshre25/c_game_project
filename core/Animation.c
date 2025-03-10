@@ -20,10 +20,11 @@
  * with 4 frames of size 16x16px, starting at (0, 0)
  * in the image sourced, scaled 1, lasting 1 second.
  */
-Animation* new_animation(char* filename, float data[7]){
+Animation* new_animation(const char* filename, const float data[7]){
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));
-	
-	panimation->filename=filename;
+
+	memcpy(panimation->filename, filename, MAX_LEN_FILENAME);
+	//panimation->filename=filename;
 	panimation->w=(unsigned int)data[0];
 	panimation->h=(unsigned int)data[1];
 	panimation->start_x=(unsigned int)data[2];
@@ -75,7 +76,7 @@ char* get_filename_animation(Animation* panimation){
  */
 void set_filename_animation(Animation* panimation, char* filename){
 	if (panimation!=NULL){
-		panimation->filename=filename;
+		memcpy(panimation->filename, filename, MAX_LEN_FILENAME);
 	}
 }
 

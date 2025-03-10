@@ -3,7 +3,7 @@
 # Makefile #
 ############
 
-CC			:= gcc
+CC		:= gcc
 CFLAGS		:= -Wall -Wextra -MMD
 LDFLAGS		:= #-L/usr/local/lib
 LDLIBS		:= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system -lcmocka
@@ -25,7 +25,7 @@ endif
 
 
 # Activates Testing
-TEST:=no
+TEST:=yes
 ifeq ($(TEST),yes)
 all: main_test run_test
 endif

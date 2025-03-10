@@ -18,6 +18,7 @@
 
 
 static int setup_group_point(void **state) {
+	printf("\nsetup_group_point\n");
     Point* ppoint=init_at_origin();
     *state=ppoint;
     return 0;
@@ -142,6 +143,7 @@ static void test_scale_point(void **state) {
 }
 
 static int teardown_group_point(void **state) {
+	printf("\nteardown_group_point\n");
     if ((*state)!=NULL) {
         free(*state);
     }

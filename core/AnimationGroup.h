@@ -6,12 +6,12 @@
 #ifndef ANIMATIONGROUP_H_
 #define ANIMATIONGROUP_H_
 
+#include <string.h>
 #include <stdlib.h>
 #include "stdio.h"
 
+#include "Game_info.h"
 #include "Animation.h"
-
-//#define MAX_NB_ANIMATIONS 10			// Max nb of animations for an animation group
 
 
 /**
@@ -25,7 +25,7 @@
 * top of each other in the provided file.
 */
 typedef struct{
-    char* filename;								// Name of the file where to find the image.
+    char filename[MAX_LEN_FILENAME];								// Name of the file where to find the image.
     Animation** panimations;
     unsigned char nb_animations;
     unsigned char id_active;
@@ -35,13 +35,13 @@ typedef struct{
 
 
 // Constructors/Destructors
-AnimationGroup* new_animation_group(char* filename, float data[][7], unsigned char nb_animations);
+AnimationGroup* new_animation_group(const char* filename, const float data[][7], unsigned char nb_animations);
 //AnimationGroup* copy_animation_group(AnimationGroup* panimation_group);
 void free_animation_group(AnimationGroup* panimation_group);
 
 //Getters/Setters
 char* get_filename_animation_group(AnimationGroup* panimation_group);
-void set_filename_animation_group(AnimationGroup* panimation_group, char* filename);
+void set_filename_animation_group(AnimationGroup* panimation_group, const char* filename);
 Animation* get_active(AnimationGroup* panimation_group);
 unsigned char get_nb_animations(AnimationGroup* panimation_group);
 //void set_nb_animations(AnimationGroup* panimation_group);             //TODO

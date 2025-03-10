@@ -6,9 +6,13 @@
 #ifndef ANIMATION_H_
 #define ANIMATION_H_
 
+#include <string.h>
 #include <stdlib.h>
 #include <math.h>
 #include "time.h"
+
+#include "Game_info.h"
+
 
 
 /**
@@ -19,7 +23,7 @@
 */
 typedef struct{
     //Files
-    char* filename;						// Name of the file were to find the image.
+    char filename[MAX_LEN_FILENAME];	// Name of the file were to find the image.
     unsigned int w, h;					// Width and height of one frame in pixels
     unsigned int start_x, start_y;		// Positon of the top left corner of the first frame
     float scale;						// Scale of the images when rendered.
@@ -35,7 +39,7 @@ typedef struct{
 
 
 // Constructors/Destructors
-Animation* new_animation(char* filename, float data[7]);
+Animation* new_animation(const char* filename, const float data[7]);
 void free_animation(Animation* panimation);
 Animation* copy_animation(Animation* panimation);
 

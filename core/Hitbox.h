@@ -6,6 +6,7 @@
 #define HITBOX_H
 
 #include "Point.h"
+#include "Game_info.h"
 
 /**
  * @struct Hitbox
