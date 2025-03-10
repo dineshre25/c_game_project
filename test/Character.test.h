@@ -92,6 +92,30 @@ static void test_get_max_speed(void **state) {
 	assert_float_equal(get_max_speed(pcharacter), 10, 0.001);
 }
 
+static void test_get_jump_speed(void **state) {
+    Character* pcharacter = (Character*)(*state);
+
+	assert_float_equal(get_jump_speed(pcharacter), 5, 0.001);
+}
+
+static void test_get_acc(void **state) {
+    Character* pcharacter = (Character*)(*state);
+
+	assert_float_equal(get_acc(pcharacter), 5, 0.001);
+}
+
+static void test_get_hitbox_character(void **state) {
+    Character* pcharacter = (Character*)(*state);
+
+	assert_non_null(get_hitbox_character(pcharacter));
+}
+
+static void test_get_animation_group(void **state) {
+    Character* pcharacter = (Character*)(*state);
+
+	assert_non_null(get_animation_group(pcharacter));
+}
+
 // Setters
 static void test_set_life(void **state) {
     Character* pcharacter = (Character*)(*state);
