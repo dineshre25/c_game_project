@@ -200,7 +200,7 @@ static void test_modulo_navigation_animation(void **state) {
 
 // Teardown
 static int teardown_group_animation(void **state) {
-	printf("\nteardown_group_animation_group\n");
+	printf("\nteardown_group_animation\n");
     Animation* panim=(Animation*)(*state);
     
     // Suppress the animation

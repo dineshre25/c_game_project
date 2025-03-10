@@ -20,13 +20,13 @@
  * 		{16, 16, 1, 4, 1, 0, 0}
  * } is a single animation AnimationGroup with no offset
  */
-AnimationGroup* new_animation_group(char* filename, float data[][7], unsigned char nb_animations){
+AnimationGroup* new_animation_group(const char* filename, const float data[][7], unsigned char nb_animations){
 	AnimationGroup* panimation_group=(AnimationGroup*)malloc(sizeof(AnimationGroup));
 	
-	panimation_group->filename=filename;
+	memcpy(panimation_group->filename, filename, MAX_LEN_FILENAME);
+
 	Animation** panimations=calloc(sizeof(Animation*), nb_animations);// Reserves the memory space for Animation*
 	unsigned int y=0;
-
 	for (unsigned char i=0 ; i<nb_animations ; i++){
 		y+=data[i][6];		// Adding the y-offset
 		float data_an[7]={data[i][0], data[i][1], data[i][5], (float)y, data[i][2], data[i][3], data[i][4]};
@@ -75,9 +75,9 @@ char* get_filename_animation_group(AnimationGroup* panimation_group){
  * @brief
  * Set the repertory to @filename (where the spritesheet can be found)
  */
-void set_filename_animation_group(AnimationGroup* panimation_group, char* filename){
+void set_filename_animation_group(AnimationGroup* panimation_group, const char* filename){
 	if (panimation_group!=NULL){
-		panimation_group->filename=filename;
+		memcpy(panimation_group->filename, filename, MAX_LEN_FILENAME);
 	}
 }
 

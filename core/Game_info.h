@@ -3,8 +3,22 @@
 //
 
 
+#define IGNORE_PRINTF 1
+
+#if IGNORE_PRINTF == 1
+	#define printf(fmt, ...) (0)
+#endif
+
+
+
 #ifndef GAME_INFO_H
 #define GAME_INFO_H
+
+/*#if DEBUG
+  #define PRINTF(a) printf a
+#else
+  #define PRINTF(a) (void)0
+#endif*/
 
 
 
@@ -13,6 +27,8 @@
  ***************/
 #define G 9.81			// Gravity (m/s²)
 #define SPEED 10		// Au pif pour l'instant
+#define MAX_LEN_FILENAME 100			// Max length of a filename
+
 
 
 
@@ -50,11 +66,11 @@ typedef enum {PEASANT, KNIGHT, WIZARD, FIREELEMENTAL, ENT} CharacterType;
  * And the hitbox {w, h}
  */
 static const float CharacterInfos[5][6]={
-	{3, 10, 10, 5, 5, 15}, 		//PEASANT
-	{3, 10, 10, 5, 5, 15}, 		//KNIGHT
-	{3, 10, 10, 5, 5, 15}, 		//WIZARD
-	{3, 10, 10, 5, 5, 15}, 		//FIREELEMENTAL
-	{3, 10, 10, 5, 5, 15}		//ENT
+	{3.0, 10.0, 10.0, 5.0, 5.0, 15.0}, 		//PEASANT
+	{3.0, 10.0, 10.0, 5.0, 5.0, 15.0}, 		//KNIGHT
+	{3.0, 10.0, 10.0, 5.0, 5.0, 15.0}, 		//WIZARD
+	{3.0, 10.0, 10.0, 5.0, 5.0, 15.0}, 		//FIREELEMENTAL
+	{3.0, 10.0, 10.0, 5.0, 5.0, 15.0}		//ENT
 };
 
 static const char* CharacterAnimationPaths[5]={

@@ -11,6 +11,7 @@
 
 static int setup_group_block(void **state) {
 	printf("\nsetup_group_block\n");
+
 	char * path = "../test";
 	float data[7] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
 	Point * p = init_point(1.0,1.0);
@@ -79,6 +80,7 @@ static void test_free_block(void **state) {
 
 static int teardown_group_block(void **state) {
 	printf("\nteardown_group_block\n");
+
 	free_block(*state);
 	return 0;
 }
