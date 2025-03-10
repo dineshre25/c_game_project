@@ -401,7 +401,7 @@ void lose_life(Character* pcharacter) {
  * Moves the character given its speed
  */
 void move_character(Character* pcharacter, double dt) {
-	if(pcharacter!=NULL && pcharacter->pcoords != NULL) {
+	if (pcharacter!=NULL && pcharacter->pcoords != NULL) {
 		translate(pcharacter->pcoords, pcharacter->pspeed->x * dt, pcharacter->pspeed->y * dt);
 	}
 }
@@ -411,7 +411,7 @@ void move_character(Character* pcharacter, double dt) {
  * Moves the character to the left
  */
 void left_character(Character* pcharacter, double dt) {
-	if(pcharacter!=NULL && pcharacter->pspeed != NULL) {
+	if (pcharacter!=NULL && pcharacter->pspeed != NULL) {
 		pcharacter->pspeed->x-=pcharacter->acc*dt;
 	}
 }
@@ -440,15 +440,14 @@ void jump_character(Character* pcharacter){
  * @brief
  * Checks if the Character is alive.
  * @return
- * 0 if alive, 1 if dead (life is 0).
+ * 0 if alive, 1 if dead (life is 0), -1 if error
  */
 int is_dead(Character* pcharacter) {
 	if (pcharacter!=NULL) {
-		return pcharacter->LIFE<=0;
-	}else{
-		printf(stderr, "Error: isDead passed with NULL pointer\n");
-		return EXIT_FAILURE;
+		int test=pcharacter->LIFE<=0;
+		return test;
 	}
+	return -1;
 }
 
 

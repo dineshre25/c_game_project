@@ -63,7 +63,7 @@ void set_position(Character* pcharacter, Point pos);
 Point get_speed(Character* pcharacter);
 void set_speed(Character* pcharacter, Point speed);
 float get_max_speed(Character* pcharacter);
-void set_max_speed(Character* pcharacter, float jump_speed);
+void set_max_speed(Character* pcharacter, float max_speed);
 float get_jump_speed(Character* pcharacter);
 void set_jump_speed(Character* pcharacter, float jump_speed);
 float get_acc(Character* pcharacter);

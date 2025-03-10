@@ -72,6 +72,7 @@ int main() {
 		cmocka_unit_test(test_get_start_x),
 		cmocka_unit_test(test_get_start_y),
 		cmocka_unit_test(test_get_scale),
+		
 		cmocka_unit_test(test_set_filename_animation),
 		cmocka_unit_test(test_set_id),
 		cmocka_unit_test(test_set_nb_sprites),
@@ -115,12 +116,23 @@ int main() {
 		cmocka_unit_test(test_get_position),
 		cmocka_unit_test(test_get_speed),
 		cmocka_unit_test(test_get_max_speed),
+		cmocka_unit_test(test_get_jump_speed),
+		cmocka_unit_test(test_get_acc),
+		cmocka_unit_test(test_get_hitbox_character),
+		cmocka_unit_test(test_get_animation_group),
+		
 		cmocka_unit_test(test_set_life),
 		cmocka_unit_test(test_set_max_life),
 		cmocka_unit_test(test_set_position),
 		cmocka_unit_test(test_set_speed),
 		cmocka_unit_test(test_set_max_speed),
-		//cmocka_unit_test(),
+		
+		cmocka_unit_test(test_lose_life),
+		cmocka_unit_test(test_move_character),
+		cmocka_unit_test(test_left_character),
+		cmocka_unit_test(test_right_character),
+		cmocka_unit_test(test_jump_character),
+		cmocka_unit_test(test_is_dead),
 	};
 	
 
