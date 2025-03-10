@@ -7,7 +7,8 @@
 #include "Collision.h"
 
 
-int collision(Hitbox * hit1, Hitbox * hit2){
+int collision(Hitbox * hit1, Hitbox * hit2){        //todo
+
   return 0;
 }
 

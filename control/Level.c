@@ -163,22 +163,23 @@ void iterate(Level* plevel, double dt) {
         add_dt_character(plevel->pcharacters[i], dt);
 
         // Apply gravit acc on the character if the character is in the air.
-        if (!collision_character_bottom(plevel, plevel->pcharacters[i])) {
+        collision_character(plevel->pcharacters[i], plevel);
+        if (plevel->pcharacters[i]->pcollision.bottom == 1) {
             translate(plevel->pcharacters[i]->pspeed, 0, G);
-        }else if (collision_character_bottom(plevel, plevel->pcharacters[i])// Fall damage (TODO: move cst to character)
+        }else if (plevel->pcharacters[i]->pcollision.bottom == 1)// Fall damage (TODO: move cst to character)
 				&& get_distance(pcharacters[i]->pspeed, init_at_origin() >= 10)) {
 			lose_life(plevel->pcharacters[i]);
 		}
 
         // Manage keyboard input
-        if (sfKeyboard_isKeyPressed(sfKeyLeft) && !collision_character_left(plevel, plevel->pcharacters[i])) {
+        if (sfKeyboard_isKeyPressed(sfKeyLeft) && plevel->pcharacters[i]->pcollision.left == 0) {
             plevel->pcharacters[i]->pspeed->x -= SPEED;
         }
-        if (sfKeyboard_isKeyPressed(sfKeyRight) && !collision_character_right(plevel, plevel->pcharacters[i])) {
+        if (sfKeyboard_isKeyPressed(sfKeyRight) && plevel->pcharacters[i]->pcollision.rigth == 1) {
             plevel->pcharacters[i]->pspeed->x += SPEED;
         }
         // Manage top collision
-        if(collision_character_top(plevel, plevel->pcharacters[i])) {
+        if(plevel->pcharacters[i]->pcollision.top == 1) {
             plevel->pcharacters[i]->pspeed->y = 0;
             //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
         }
