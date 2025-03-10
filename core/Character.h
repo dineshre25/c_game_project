@@ -77,8 +77,10 @@ AnimationGroup* get_animation_group(Character* pcharacter);
 void add_dt_character(Character* pcharacter, double dt);
 void load_type_character(Character* pcharacter, CharacterType type);
 void lose_life(Character* pcharacter);
-void move(Character* pcharacter, double dt);
-void jump(Character* pcharacter);
+void move_character(Character* pcharacter, double dt);
+void left_character(Character* pcharacter, double dt);
+void right_character(Character* pcharacter, double dt);
+void jump_character(Character* pcharacter);
 
 int is_dead(Character* pcharacter);
 

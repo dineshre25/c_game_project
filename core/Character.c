@@ -379,7 +379,7 @@ void lose_life(Character* pcharacter) {
  * @brief
  * Moves the character given its speed
  */
-void move(Character* pcharacter, double dt) {
+void move_character(Character* pcharacter, double dt) {
 	if(pcharacter!=NULL && pcharacter->pcoords != NULL) {
 		translate(pcharacter->pcoords, pcharacter->pspeed->x * dt, pcharacter->pspeed->y * dt);
 	}
@@ -387,9 +387,29 @@ void move(Character* pcharacter, double dt) {
 
 /**
  * @brief
+ * Moves the character to the left
+ */
+void left_character(Character* pcharacter, double dt) {
+	if(pcharacter!=NULL && pcharacter->pspeed != NULL) {
+		pcharacter->pspeed->x-=pcharacter->acc*dt;
+	}
+}
+
+/**
+ * @brief
+ * Moves the character to the right
+ */
+void right_character(Character* pcharacter, double dt) {
+	if(pcharacter!=NULL && pcharacter->pspeed != NULL) {
+		pcharacter->pspeed->x+=pcharacter->acc*dt;
+	}
+}
+
+/**
+ * @brief
  * Add vertical speed to the character
  */
-void jump(Character* pcharacter){
+void jump_character(Character* pcharacter){
 	if (pcharacter!=NULL && pcharacter->pspeed!=NULL){
 		pcharacter->pspeed->y += 10.0;
 	}
