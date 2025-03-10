@@ -39,7 +39,7 @@ void set_point_block(Block *b,Point *p){
  * @param[in] : Block *b
  * @return : the path
  */
-char * get_image_path(Block *b){
+const char* get_image_path(Block *b){
   return image_path[(int)(b->blocktype)];
 }
 
@@ -84,7 +84,7 @@ Block * generate_block(const Block_type bt, const int i, const int j){
 void free_block(Block *b){
   if(b==NULL) return;
   if(b->h!=NULL) free_hitbox(b->h);
-  if(b->anim!=NULL) free_animation(b->anim);
+  //if(b->anim!=NULL) free_animation(b->anim);
   if(b->p!=NULL) free_point(b->p);
   free(b);
 }

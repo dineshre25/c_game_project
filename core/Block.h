@@ -32,7 +32,7 @@ Block * init_block(Block_type bt);
 
 void set_point_block(Block *b,Point *p);
 
-char * get_image_path(Block *b);
+const char * get_image_path(Block *b);
 
 Block * generate_block(Block_type bt, int i, int j);
 

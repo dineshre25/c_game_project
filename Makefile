@@ -25,7 +25,7 @@ endif
 
 
 # Activates Testing
-TEST:=yes
+TEST:=no
 ifeq ($(TEST),yes)
 all: main_test run_test
 endif
@@ -41,7 +41,7 @@ create_build_dir:
 
 # Linking
 # view/display.o core/Point.o  core/Block.o core/Map.o core/Hitbox.o
-main: core/main.o core/Animation.o
+main: core/main.o  view/display.o core/Point.o  core/Block.o core/Map.o core/Hitbox.o 
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
 
 
