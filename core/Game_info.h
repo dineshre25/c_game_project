@@ -3,7 +3,7 @@
 //
 
 
-#define IGNORE_PRINTF 1
+#define IGNORE_PRINTF 0
 
 #if IGNORE_PRINTF == 1
 	#define printf(fmt, ...) (0)
@@ -14,11 +14,6 @@
 #ifndef GAME_INFO_H
 #define GAME_INFO_H
 
-/*#if DEBUG
-  #define PRINTF(a) printf a
-#else
-  #define PRINTF(a) (void)0
-#endif*/
 
 
 
