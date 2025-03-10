@@ -414,10 +414,12 @@ void move_character(Character* pcharacter, double dt) {
  */
 void left_character(Character* pcharacter, double dt) {
 	if (pcharacter!=NULL && pcharacter->pspeed != NULL) {
-		float dx=(float)((-1)*(float)pcharacter->acc * (float)dt);
-		pcharacter->pspeed->x+=dx;
-		printf("left, dx: %f\n", dx);
-		translate(pcharacter->pspeed, dx, 0.0);
+		//float dx=(float)((-1)*(float)pcharacter->acc * (float)dt);
+		//printf("precedent speedx: %f\n", pcharacter->pspeed->x);
+		//printf("left, dx: %f\n", dx);
+		translate(pcharacter->pspeed, (-1)*pcharacter->acc * (float)dt, 0.0);
+
+		//translate(pcharacter->pspeed, dx, 0.0);
 	}
 }
 
@@ -427,7 +429,7 @@ void left_character(Character* pcharacter, double dt) {
  */
 void right_character(Character* pcharacter, double dt) {
 	if(pcharacter!=NULL && pcharacter->pspeed != NULL) {
-		translate(pcharacter->pspeed, (float)pcharacter->acc * (float)dt, 0.0);
+		translate(pcharacter->pspeed, pcharacter->acc * (float)dt, 0.0);
 	}
 }
 
@@ -437,7 +439,7 @@ void right_character(Character* pcharacter, double dt) {
  */
 void jump_character(Character* pcharacter){
 	if (pcharacter!=NULL && pcharacter->pspeed!=NULL){
-		pcharacter->pspeed->y += pcharacter->jump_speed;
+		translate(pcharacter->pspeed, 0, pcharacter->jump_speed);
 	}
 }
 
