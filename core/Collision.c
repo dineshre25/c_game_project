@@ -7,6 +7,19 @@
 #include "Collision.h"
 
 
+Collision * init_collision() {
+    Collision * col = (Collision *)malloc(sizeof(Collision));
+    if(col == NULL) {
+        fprintf(stderr, "new_collision - malloc failure\n");
+        return NULL;
+    }
+    col->left = 0;
+    col->top = 0;
+    col->right = 0;
+    col->bottom = 0;
+    return col;
+}
+
 int collision(Hitbox * hit1, Hitbox * hit2){        //todo
 
   return 0;

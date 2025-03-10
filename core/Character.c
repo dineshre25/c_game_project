@@ -41,10 +41,7 @@ Character* new_character_default() {
 								2
 								);
 
-	newCharacter->pcollision->left = 0;
-	newCharacter->pcollision->top = 0;
-	newCharacter->pcollision->right = 0;
-	newCharacter->pcollision->bottom = 0;
+	newCharacter->pcollision = init_collision();
 	
 	return newCharacter;
 }

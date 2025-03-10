@@ -20,13 +20,6 @@ typedef struct {
     float height;      //Hauteur de la hitbox
 }Hitbox;
 
-typedef struct {
-    int left;
-    int top;
-    int right;
-    int bottom;
-}Collision;
-
 
 // Constructors / Destructors
 

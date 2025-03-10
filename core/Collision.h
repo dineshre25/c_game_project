@@ -10,7 +10,7 @@
 #include "AnimationGroup.h"
 #include "Game_info.h"
 #include "Character.h"
-#include "Level.h"
+#include "../control/Level.h"
 
 typedef struct {
     int left;
@@ -18,6 +18,8 @@ typedef struct {
     int right;
     int bottom;
 }Collision;
+
+Collision * init_collision();
 
 int collision(Hitbox * hit1, Hitbox * hit2);
 
