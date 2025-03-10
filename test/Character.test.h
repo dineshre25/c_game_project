@@ -179,6 +179,77 @@ static void test_set_max_speed(void **state) {
 
 // Methods
 
+
+/*static void test_add_dt_character(void **state) {
+    Character* pcharacter = (Character*)(*state);
+
+	add_dt_character(pcharacter, 12);
+
+	//assert_float_equal(get_max_speed(pcharacter), 12, 0.001);
+}
+
+static void test_load_type_character(void **state) {
+    Character* pcharacter = (Character*)(*state);
+
+	add_dt_character(pcharacter, 12);
+
+	//assert_float_equal(get_max_speed(pcharacter), 12, 0.001);
+}*/
+
+static void test_lose_life(void **state) {
+    Character* pcharacter = (Character*)(*state);
+
+	lose_life(pcharacter);
+
+	assert_int_equal(get_life(pcharacter), 2);
+}
+
+static void test_move_character(void **state) {
+    Character* pcharacter = (Character*)(*state);
+    translate(pcharacter->pspeed, 10, 10);
+	move_character(pcharacter, 1);
+
+	assert_float_equal(get_position(pcharacter).x, 10, 0.0001);
+	assert_float_equal(get_position(pcharacter).y, 10, 0.0001);
+}
+
+static void test_left_character(void **state) {
+    Character* pcharacter = (Character*)(*state);
+	left_character(pcharacter, 1);
+
+	assert_float_equal(get_speed(pcharacter).x, -5, 0.0001);
+	assert_float_equal(get_speed(pcharacter).y, 0, 0.0001);
+}
+
+static void test_right_character(void **state) {
+    Character* pcharacter = (Character*)(*state);
+	right_character(pcharacter, 1);
+
+	assert_float_equal(get_speed(pcharacter).x, 5, 0.0001);
+	assert_float_equal(get_speed(pcharacter).y, 0, 0.0001);
+}
+
+static void test_jump_character(void **state) {
+    Character* pcharacter = (Character*)(*state);
+	jump_character(pcharacter);
+
+	assert_float_equal(get_speed(pcharacter).x, 0, 0.0001);
+	assert_float_equal(get_speed(pcharacter).y, 5, 0.0001);
+}
+
+static void test_is_dead(void **state) {
+    Character* pcharacter = (Character*)(*state);
+
+	assert_int_equal(is_dead(pcharacter), 0);
+
+
+	lose_life(pcharacter);
+	lose_life(pcharacter);
+	lose_life(pcharacter);
+
+	assert_int_equal(is_dead(pcharacter), 1);
+}
+
 /*static void test_copy_chracter(void **state) {
     Character* pcharacter1 = (Character*)(*state);
     
