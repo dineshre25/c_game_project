@@ -285,6 +285,27 @@ void set_max_speed(Character* pcharacter, float max_speed) {
 
 /**
  * @brief
+ * Gets the jump speed of the character, or -1 if @pcharacter=NULL
+ */
+float get_jump_speed(Character* pcharacter) {
+	if (pcharacter!=NULL) {
+		return pcharacter->jump_speed;
+	}
+	return -1;
+}
+
+/**
+ * @brief
+ * Sets the jump speed of the character
+ */
+void set_jump_speed(Character* pcharacter, float jump_speed) {
+	if (pcharacter!=NULL) {
+		pcharacter->jump_speed=jump_speed;
+	}
+}
+
+/**
+ * @brief
  * Returns the acc of the character or -1 if @pcharacter=NULL
  */
 float get_acc(Character* pcharacter) {
@@ -349,7 +370,7 @@ void add_dt_character(Character* pcharacter, double dt){
 		return;
 	}
 	// Move the character's coords
-	move(pcharacter, dt);
+	move_character(pcharacter, dt);
 	// Add dt to the animation
 	add_dt_animation_group(pcharacter->panimation_group, dt);
 }
