@@ -6,6 +6,8 @@
 
 #include "display.h"
 
+#define NB_MAX_TAB 40
+
 
 
 /**
@@ -177,6 +179,12 @@ void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWin
     sfRenderWindow_display(window);
 }
 
+/**
+* @brief Display the window with a sprite without clear before
+*
+* @param sprite Sprite drew on the window
+* @param window Window displayed
+*/
 void display_Spritenoclear(const sfSprite *sprite, sfRenderWindow *window){
   sfRenderWindow_drawSprite(window,sprite,NULL);
   sfRenderWindow_display(window);
@@ -614,5 +622,61 @@ void render_map(Map *m , sfRenderWindow* window) {
 		// Cleanup (destroy sprite and texture to avoid leaks)
 
 	}
+}
+
+int add_TabT(sfTexture **tab, sfTexture *texture, int nbTab){
+  if(nbTab<NB_MAX_TAB){
+    tab[nbTab]=texture;
+    nbTab++;
+    return nbTab;
+  }else{
+    fprintf(stderr,"Could not add a texture\n");
+    return 0;
+  }
+}
+
+int add_TabS(sfSprite **tab, sfSprite *sprite, int nbTab){
+  if(nbTab<NB_MAX_TAB){
+    tab[nbTab]=sprite;
+    nbTab++;
+    return nbTab;
+  }else{
+    fprintf(stderr,"Could not add a sprite\n");
+    return 0;
+  }
+}
+
+int add_TabR(sfIntRect **tab, sfIntRect *rect, int nbTab){
+  if(nbTab<NB_MAX_TAB){
+    tab[nbTab]=rect;
+    nbTab++;
+    return nbTab;
+  }else{
+    fprintf(stderr,"Could not add a IntRect\n");
+    return 0;
+  }
+}
+
+void destroy_TabT(sfTexture **tab, int nbTab){
+  int i;
+  for(i=0;i<nbTab;i++){
+    destroy_Texture(tab[i]);
+  }
+}
+
+
+void destroy_TabS(sfSprite **tab, int nbTab){
+  int i;
+  for(i=0;i<nbTab;i++){
+    destroy_Sprite(tab[i]);
+  }
+}
+
+
+void destroy_TabR(sfIntRect **tab, int nbTab){
+  int i;
+  for(i=0;i<nbTab;i++){
+    destroy_IntRectangle(tab[i]);
+  }
 }
 
