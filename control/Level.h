@@ -17,6 +17,7 @@
 
 #include "../core/core_includes.h"
 #include "../view/display.h"
+#include "../core/Character.h"
 
 
 /**

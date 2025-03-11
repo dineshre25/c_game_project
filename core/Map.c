@@ -16,7 +16,7 @@ Map* init_map(const int w, const int h, const char * image){
   m->width =w;
   m->nb_blocks=0;
 
-  m->background_image = (char *) malloc(sizeof(SIZEMAX));
+  m->background_image = (char *) malloc(strlen(image)+1);
   if(image!=NULL) strcpy(m->background_image, image);
 
   int math=h/BLOCK_SIZE;
@@ -74,7 +74,7 @@ Map * load_map(char * filename){
     return NULL;
   }
   int w,h;
-  char image[SIZEMAX];
+  char image[SIZEMAX-1];
   fscanf(f,"%d",&w);
   fscanf(f,"%d",&h);
   fscanf(f,"%s",image);

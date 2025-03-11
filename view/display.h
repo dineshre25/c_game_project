@@ -9,6 +9,11 @@
 
 #include "../core/core_includes.h"
 #include "../view/functions_utils.h"
+#include "../core/Point.h"
+#include "../core/Animation.h"
+#include "../core/Hitbox.h"
+#include "../core/Map.h"
+#include "../core/AnimationGroup.h"
 
 
 
