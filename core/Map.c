@@ -75,9 +75,9 @@ Map * load_map(char * filename){
   }
   int w,h;
   char image[SIZEMAX];
-  fscanf(f,"%d",&w);
-  fscanf(f,"%d",&h);
-  fscanf(f,"%s",image);
+  fscanf(f,"%d;",&w);
+  fscanf(f,"%d;",&h);
+  fscanf(f,"%s;",image);
 
   Map *m= init_map(w,h,image);
 
@@ -95,7 +95,7 @@ Map * load_map(char * filename){
   for(j=0; j<y; j++){
     for(i=0; i<x; i++){
       int temp;
-      fscanf(f,"%d",&temp);
+      fscanf(f,"%d;",&temp);
       m->map_matrix[i][j]=temp;
     }
   }

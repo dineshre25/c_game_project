@@ -255,34 +255,10 @@ int main() {
   destroy_Sprite(sptbg);
   destroy_Window(fenetre);*/
 
-  /*int map_size;
-  Map *m= load_map("resources/levels/map1.txt",&map_size);
-  print_map(m);
-  free_map(m);*/
 
-  sfVideoMode mode = {800,500,32};
-  sfRenderWindow *fenetre = sfRenderWindow_create(mode,"V-1",sfDefaultStyle,NULL);
-  Map *m= load_map("resources/levels/map1.txt");
-
-
-  while(sfRenderWindow_isOpen(fenetre)){
-    sfEvent event;
-    sfRenderWindow_clear(fenetre,sfBlack);
-
-    while(sfRenderWindow_pollEvent(fenetre, &event)){
-      if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
-        sfRenderWindow_close(fenetre);
-      }
-    }
-    render_map(m,fenetre);
-
-    sfRenderWindow_display(fenetre);
-  }
-
-
+  Map *m= load_map("resources/levels/maps1.csv");
   print_map(m);
   free_map(m);
-
 
 
     
