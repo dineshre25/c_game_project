@@ -507,7 +507,7 @@ void test_hitbox(sfRenderWindow *window, sfSprite *sprite){
  * \pwindow: window to be rendered
  * \position: where to be rendered on the screen
  */
-/*
+
 void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position) {
     if (panimation!=NULL && pwindow!=NULL){
         sfTexture* ptexture=create_Texture(panimation->filename);
@@ -516,7 +516,7 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
         // Choice of the frame in sprite sheet
         sfIntRect *rect_frame=create_IntRectangle((sfVector2f){get_start_x(panimation), get_start_y(panimation)},get_width(panimation),get_height(panimation));
         set_IntRectangle_To_Sprite(rect_frame,psprite);
-        set_Position_Sprite(psprite, to_sfVector2f(position));
+        set_Position_Sprite(psprite, (sfVector2f){position.x,position.y});
 
         //Set scale
         sfSprite_setScale(psprite,(sfVector2f){panimation->scale,panimation->scale});
@@ -525,32 +525,30 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
     }
 }
 
-*/
-
 
 
 /**
  * Renders an AnimationGroup at a position in the window
  */
-/*
+
 void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position) {
     if (panimation_group!=NULL && pwindow!=NULL){
         render_animation(get_active(panimation_group), pwindow, position);
     }
 }
-*/
+
 /**
  * @brief Renders the character at a position in the window.
  * @param[in] : Point \p position to be rendered
  */
-/*
+
 void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point position) {
     if (pcharacter!=NULL && pwindow!=NULL){
         render_animation_group(pcharacter->panimation_group, pwindow, position);
     }
 }
 
-*/
+
 
 /**
  * @brief
@@ -560,7 +558,7 @@ void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point posi
  * \p: where to be rendered on the screen
  * \pwindow: window to be rendered
  */
-/*void render_to_window(Animation* panimation, sfVector2f pos, sfRenderWindow* pwindow){
+void render_to_window(Animation* panimation, sfVector2f pos, sfRenderWindow* pwindow){
 	if (panimation!=NULL){
 		// Position of the frame selected in the image.
 		sfIntRect rect = {panimation->start_x, 
@@ -579,7 +577,7 @@ void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point posi
         // Render the sprite
         sfRenderWindow_drawSprite(pwindow, sprite, NULL);
 	}
-}*/
+}
 
 /**
  * Renders a Block at a position in the window

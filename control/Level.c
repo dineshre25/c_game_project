@@ -19,10 +19,13 @@ Level* new_level_default() {
         return NULL;
     }
     
-    plevel->pwindow=create_Window("Level", 1800, 700);
+    plevel->pwindow=create_Window("Level", 800, 500);
+    if (plevel->pwindow==NULL) {
+    return NULL;
+    }
+    
     plevel->fps = 10;
-
-    plevel->pmap = load_map("../resources/levels/map1.txt");
+    plevel->pmap = load_map("./resources/levels/map1.txt");
     if(plevel->pmap == NULL) {
         printf("new_level_default - map loading failed\n");
         free(plevel);
@@ -48,8 +51,8 @@ Level* new_level_default() {
 
     plevel->nb_characters = 1;
 
-    const char * path_bkgrd = "../resources/others/back_level_default.jpg";
-    plevel->filename_bkgrd = (char*)malloc(sizeof(char));
+    const char * path_bkgrd = "./resources/others/backg_level.jpg";
+    plevel->filename_bkgrd = (char*)malloc(strlen(path_bkgrd)+1);
     if(plevel->filename_bkgrd == NULL) {
         printf("new_level_default - background loading failed\n");
         free(plevel->pcharacters[0]);
@@ -108,6 +111,7 @@ void free_level(Level * plevel) {
     }
 
     if(plevel->pmap != NULL) free(plevel->pmap);
+    destroy_Window(plevel->pwindow);
     free(plevel);
 }
 
@@ -205,11 +209,11 @@ int collision_character_bottom(Level * plevel, Character * character) {
  */
 void render_level(Level* plevel) {
     // Render the map
-    render_map(plevel->pmap);
+    render_map(plevel->pmap,plevel->pwindow);
 
     // All animations on characters are rendered
     for (int i=0 ; i<plevel->nb_characters ; i++){
-        render_character(plevel->pcharacters[i]);
+        render_character(plevel->pcharacters[i],plevel->pwindow, (Point){0,0}); //(pour 0 error) CHANGER POSITION 
     }
 
 }
