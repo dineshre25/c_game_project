@@ -61,5 +61,13 @@ void render_animationGroup(AnimationGroup* panimation_group, sfRenderWindow* pwi
 void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point position);
 void render_map(Map *m , sfRenderWindow* window);
 
+int add_TabT(sfTexture **tab, sfTexture *texture, int nbTab);
+int add_TabS(sfSprite **tab, sfSprite *sprite, int nbTab);
+int add_TabR(sfIntRect **tab, sfIntRect *rect, int nbTab);
+
+void destroy_TabT(sfTexture **tab, int nbTab);
+void destroy_TabS(sfSprite **tab, int nbTab);
+void destroy_TabR(sfIntRect **tab, int nbTab);
+
 
 #endif /* DISPLAY_H_ */
