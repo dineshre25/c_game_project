@@ -27,8 +27,9 @@
  */
 int main() {
 
+
   //Init pour fenêtre
-  /*sfRenderWindow *fenetre = create_Window("V-1",1200,800);
+  sfRenderWindow *fenetre = create_Window("V0",800,500);
   if (fenetre==NULL) {
     return 1;
   }
@@ -180,15 +181,18 @@ int main() {
       break;
     }
   }
-
-    
+  
+  //Init Map
+  Map *m= load_map("resources/levels/map1.txt");
+  
   //Boucle d'action Jeu
   while(sfRenderWindow_isOpen(fenetre)){
     sfEvent event;
+    sfRenderWindow_clear(fenetre,sfBlack);
     while(sfRenderWindow_pollEvent(fenetre, &event)){
       if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
         sfRenderWindow_close(fenetre);
-      }
+      }/*
       if(event.type==sfEvtKeyPressed && event.key.code==sfKeyUp){
         set_IntRectangle_To_Sprite(rectUp1,sptPerso);
         move_Position_Sprite(sptPerso,(sfVector2f){0,-5});
@@ -236,12 +240,18 @@ int main() {
         sfSleep(sfMilliseconds(50));
         set_IntRectangle_To_Sprite(rectRight1,sptPerso);
         display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
-      }
+      }*/
     }
+    render_map(m,fenetre);
+
+    sfRenderWindow_display(fenetre);
   }
 
 
   //Free des pointeurs
+  print_map(m);
+  free_map(m);
+  
   destroy_IntRectangle(rectRight1);
   destroy_IntRectangle(rectRight2);
   destroy_IntRectangle(rectUp1);
@@ -253,14 +263,14 @@ int main() {
   destroy_Sprite(sptMenubg);
   destroy_Texture(texbg);
   destroy_Sprite(sptbg);
-  destroy_Window(fenetre);*/
+  destroy_Window(fenetre);
 
   /*int map_size;
   Map *m= load_map("resources/levels/map1.txt",&map_size);
   print_map(m);
   free_map(m);*/
 
-  sfVideoMode mode = {800,500,32};
+  /*sfVideoMode mode = {800,500,32};
   sfRenderWindow *fenetre = sfRenderWindow_create(mode,"V-1",sfDefaultStyle,NULL);
   Map *m= load_map("resources/levels/map1.txt");
 
@@ -281,7 +291,7 @@ int main() {
 
 
   print_map(m);
-  free_map(m);
+  free_map(m);*/
 
 
 

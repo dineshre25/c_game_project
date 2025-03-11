@@ -18,14 +18,14 @@ all: create_build_dir main
 
 
 # Activates Debug
-DEBUG:=yes
+DEBUG:=no
 ifeq ($(DEBUG),yes)
 CFLAGS+=-g
 endif
 
 
 # Activates Testing
-TEST:=yes
+TEST:=no
 ifeq ($(TEST),yes)
 all: main_test run_test
 endif
