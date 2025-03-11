@@ -177,7 +177,7 @@ void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWin
     sfRenderWindow_display(window);
 }
 
-void display_Spritenoclear(const sfSprite *sprite, sfRenderWindow *window, sfColor color){
+void display_Spritenoclear(const sfSprite *sprite, sfRenderWindow *window){
   sfRenderWindow_drawSprite(window,sprite,NULL);
   sfRenderWindow_display(window);
 }
