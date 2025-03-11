@@ -184,67 +184,85 @@ int main() {
   
   //Init Map
   Map *m= load_map("resources/levels/map1.txt");
+  sfRenderWindow_clear(fenetre,sfBlack);
+  render_map(m,fenetre);
+  sfRenderWindow_display(fenetre);
   
   //Boucle d'action Jeu
   while(sfRenderWindow_isOpen(fenetre)){
     sfEvent event;
-    sfRenderWindow_clear(fenetre,sfBlack);
     while(sfRenderWindow_pollEvent(fenetre, &event)){
       if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
         sfRenderWindow_close(fenetre);
-      }/*
+      }
       if(event.type==sfEvtKeyPressed && event.key.code==sfKeyUp){
         set_IntRectangle_To_Sprite(rectUp1,sptPerso);
         move_Position_Sprite(sptPerso,(sfVector2f){0,-5});
-        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfRenderWindow_clear(fenetre,sfBlack);
+        render_map(m,fenetre);
+        display_Spritenoclear(sptPerso,fenetre);
         sfSleep(sfMilliseconds(10));
         set_IntRectangle_To_Sprite(rectUp2,sptPerso);
         move_Position_Sprite(sptPerso,(sfVector2f){0,-5});
-        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfRenderWindow_clear(fenetre,sfBlack);
+        render_map(m,fenetre);
+        display_Spritenoclear(sptPerso,fenetre);
         sfSleep(sfMilliseconds(10));
       }
       if(event.key.code==sfKeyDown){
         set_IntRectangle_To_Sprite(rectDown,sptPerso);
         move_Position_Sprite(sptPerso,(sfVector2f){0,10});
-        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfRenderWindow_clear(fenetre,sfBlack);
+        render_map(m,fenetre);
+        display_Spritenoclear(sptPerso,fenetre);
       }
 
       if(event.key.code==sfKeyLeft){
         set_IntRectangle_And_Sprite(rectRight2,(sfVector2f){159,45},53,45,sptPerso);
         reverse_Sprite(sptPerso);
         move_Position_Sprite(sptPerso,(sfVector2f){-5,0});
-        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfRenderWindow_clear(fenetre,sfBlack);
+        render_map(m,fenetre);
+        display_Spritenoclear(sptPerso,fenetre);
         sfSleep(sfMilliseconds(10));
         set_IntRectangle_To_Sprite(rectRight1,sptPerso);
         move_Position_Sprite(sptPerso,(sfVector2f){-5,0});
-        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfRenderWindow_clear(fenetre,sfBlack);
+        render_map(m,fenetre);
+        display_Spritenoclear(sptPerso,fenetre);
         sfSleep(sfMilliseconds(10));
         normal_Sprite(sptPerso);
       }
       if(event.key.code==sfKeyRight){
         set_IntRectangle_And_Sprite(rectRight2,(sfVector2f){159,45},53,45,sptPerso);
         move_Position_Sprite(sptPerso,(sfVector2f){5,0});
-        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfRenderWindow_clear(fenetre,sfBlack);
+        render_map(m,fenetre);
+        display_Spritenoclear(sptPerso,fenetre);
         sfSleep(sfMilliseconds(10));
         set_IntRectangle_To_Sprite(rectRight1,sptPerso);
         move_Position_Sprite(sptPerso,(sfVector2f){5,0});
-        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfRenderWindow_clear(fenetre,sfBlack);
+        render_map(m,fenetre);
+        display_Spritenoclear(sptPerso,fenetre);
         sfSleep(sfMilliseconds(10));
       }
       if(event.mouseButton.button==sfMouseLeft){
         set_Position_Sprite(sptPerso,(sfVector2f){event.mouseButton.x, event.mouseButton.y});
-        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfRenderWindow_clear(fenetre,sfBlack);
+        render_map(m,fenetre);
+        display_Spritenoclear(sptPerso,fenetre);
       }
 
       if (event.type==sfEvtKeyReleased) {
         sfSleep(sfMilliseconds(50));
         set_IntRectangle_To_Sprite(rectRight1,sptPerso);
-        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
-      }*/
+        sfRenderWindow_clear(fenetre,sfBlack);
+        render_map(m,fenetre);
+        display_Spritenoclear(sptPerso,fenetre);
+      }
     }
-    render_map(m,fenetre);
-
-    sfRenderWindow_display(fenetre);
+    
   }
 
 
