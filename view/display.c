@@ -20,7 +20,7 @@
 sfRenderWindow * create_Window(char *title, int width, int height){
     sfRenderWindow *window = NULL;
     sfVideoMode mode = {width, height, 32};
-    window= sfRenderWindow_create(mode,title,sfFullscreen | sfClose,NULL);
+    window= sfRenderWindow_create(mode,title,sfDefaultStyle | sfClose,NULL);
     if(window==NULL){
         fprintf(stderr,"Error : Could not create window\n");
         return NULL;
@@ -175,6 +175,11 @@ void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWin
     sfRenderWindow_drawSprite(window,sprite,NULL);
     sfRenderWindow_drawSprite(window,sprite2,NULL);
     sfRenderWindow_display(window);
+}
+
+void display_Spritenoclear(const sfSprite *sprite, sfRenderWindow *window, sfColor color){
+  sfRenderWindow_drawSprite(window,sprite,NULL);
+  sfRenderWindow_display(window);
 }
 
 /**
