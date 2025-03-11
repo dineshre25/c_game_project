@@ -475,7 +475,7 @@ void normal_Sprite(sfSprite *sprite){
 * @brief Display the sprite and display hitbox values thanks to the left clic of the mousse
 *
 * @param window Window where the sprite is displayed
-* @param sprite Sprite which which is display
+* @param sprite Sprite which is display
 */
 void test_hitbox(sfRenderWindow *window, sfSprite *sprite){
 	set_Position_Sprite(sprite,(sfVector2f){0,0});
@@ -624,6 +624,16 @@ void render_map(Map *m , sfRenderWindow* window) {
 	}
 }
 
+
+/**
+* @brief Add the texture in the tab
+*
+* @param tab Tab which stocks texture pointer
+* @param texture Texture pointer which is stocked
+* @param nbTab Number of textures pointer in the tab
+*
+* @return nbTab update
+*/
 int add_TabT(sfTexture **tab, sfTexture *texture, int nbTab){
   if(nbTab<NB_MAX_TAB){
     tab[nbTab]=texture;
@@ -635,6 +645,15 @@ int add_TabT(sfTexture **tab, sfTexture *texture, int nbTab){
   }
 }
 
+/**
+* @brief Add the sprite in the tab
+*
+* @param tab Tab which stocks sprite pointer
+* @param sprite Sprite pointer which is stocked
+* @param nbTab Number of sprite pointer in the tab
+*
+* @return nbTab update
+*/
 int add_TabS(sfSprite **tab, sfSprite *sprite, int nbTab){
   if(nbTab<NB_MAX_TAB){
     tab[nbTab]=sprite;
@@ -646,6 +665,15 @@ int add_TabS(sfSprite **tab, sfSprite *sprite, int nbTab){
   }
 }
 
+/**
+* @brief Add the IntRect in the tab
+*
+* @param tab Tab which stocks IntRect pointer
+* @param rect IntRect pointer which is stocked
+* @param nbTab Number of IntRect pointer in the tab
+*
+* @return nbTab update
+*/
 int add_TabR(sfIntRect **tab, sfIntRect *rect, int nbTab){
   if(nbTab<NB_MAX_TAB){
     tab[nbTab]=rect;
@@ -657,6 +685,12 @@ int add_TabR(sfIntRect **tab, sfIntRect *rect, int nbTab){
   }
 }
 
+/**
+* @brief Free the allocated memory of all the texture of the tab
+*
+* @param tab Tab of texture pointer
+* @param nbTab Number of texture pointer in the tab
+*/
 void destroy_TabT(sfTexture **tab, int nbTab){
   int i;
   for(i=0;i<nbTab;i++){
@@ -664,7 +698,12 @@ void destroy_TabT(sfTexture **tab, int nbTab){
   }
 }
 
-
+/**
+* @brief Free the allocated memory of all the sprite of the tab
+*
+* @param tab Tab of sprite pointer
+* @param nbTab Number of sprite pointer in the tab
+*/
 void destroy_TabS(sfSprite **tab, int nbTab){
   int i;
   for(i=0;i<nbTab;i++){
@@ -672,7 +711,12 @@ void destroy_TabS(sfSprite **tab, int nbTab){
   }
 }
 
-
+/**
+* @brief Free the allocated memory of all the IntRect of the tab
+*
+* @param tab Tab of IntRect pointer
+* @param nbTab Number of IntRect pointer in the tab
+*/
 void destroy_TabR(sfIntRect **tab, int nbTab){
   int i;
   for(i=0;i<nbTab;i++){
