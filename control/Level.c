@@ -24,7 +24,7 @@ Level* new_level_default() {
     return NULL;
     }
     
-    plevel->fps = 10;
+    plevel->fps = 24;
     plevel->pmap = load_map("./resources/levels/map1.txt");
     if(plevel->pmap == NULL) {
         printf("new_level_default - map loading failed\n");
@@ -140,6 +140,21 @@ void set_fps(Level* plevel, unsigned char fps) {
 
 
 // Methods
+
+/**
+ * @brief Check if a character had a collision on the left
+ * @param plevel
+ * @param character
+ * @return 0 if collision, -1 either
+ */
+int collision_character(Level * plevel, Character * character) {
+    for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
+        if(collision_left(character->phit_box, plevel->pmap->blocks[i].h)) {
+            return 0;
+        }
+    }
+    return -1;
+}
 
 /**
  * @brief Check if a character had a collision on the left

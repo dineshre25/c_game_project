@@ -44,8 +44,8 @@ Level* new_level(unsigned char fps, Map* pmap, Character** pcharacters,
 void free_level(Level* plevel);
 
 // Getters/Setters
-unsigned char get_fps(Level* plevel);
-void set_fps(Level* plevel, unsigned char fps);
+unsigned char get_fps_level(Level* plevel);
+void set_fps_level(Level* plevel, unsigned char fps);
 
 
 // Methods
