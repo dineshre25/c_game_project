@@ -172,6 +172,42 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
  dst->height = src->height;
 }
 
+/**
+ * @brief
+ * Everything is given in reference of hit 1
+ * @return
+ * Returns 0 if no collision
+ * , 1 if collision on left-bottom corner
+ * , 2 if collision on left-up corner
+ * , 3 if collision on right-up corner
+ * , 4 if collision on right-bottom corner
+ */
+int test_collision(Hitbox * hit1, Hitbox * hit2){
+    /*int cond1 = 0;
+    int cond2 = 0;
+    // Horizontal verification (x)
+    if(hit_mobil->point->x + hit_mobil->width > hit_fixed->point->x - COLLISION_TOLERANCE &&
+    hit_mobil->point->x + hit_mobil->width <= hit_fixed->point->x) {
+    cond1 = 1;
+    }
+    // Vertical verification (y)
+    if(hit_mobil->point->y < hit_fixed->point->y + hit_fixed->height &&
+    hit_mobil->point->y + hit_mobil->height > hit_fixed->point->y) {
+    cond2 = 1;
+    }
+    return cond1 && cond2;*/
+    float dx=hit2->point->x-hit1->point->x;
+    float dy=hit2->point->y-hit1->point->y;
+    float dx_min=(hit2->width-hit1->width)/2;
+    float dy_min=(hit2->height-hit1->height)/2;
+    if (fabs(dx)<=dx_min && fabs(dy)<=dy_min){// Collision if collide x axis if |x2-x1|<=(w1+w2)/2 and collide y axis if |y2-y1|<=(h1+h2)/2
+        if (dx<0 && dy<0) return 1;// Collision Left-Bottom for hit1
+        else if (dx<0 && dy>0) return 2;// Collision Left-Up for hit1
+        else if (dx>0 && dy>0) return 3;// Collision Right-Up for hit1
+        else if (dx>0 && dy<0) return 4;// Collision Right-Bottom for hit1
+    }
+    return 0;
+}
 
 int collision_left(Hitbox * hit_mobil, Hitbox * hit_fixed){
  int cond1 = 0;

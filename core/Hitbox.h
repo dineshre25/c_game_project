@@ -48,6 +48,8 @@ void set_heigth_hitbox(Hitbox * hitbox, float heigth);
 
 void copy_hitbox(Hitbox * src, Hitbox * dst);
 
+int test_collision(Hitbox * hit_mobil, Hitbox * hit_fixed);
+
 int collision_left(Hitbox * hit_mobil, Hitbox * hit_fixed);
 int collision_top(Hitbox * hit_mobil, Hitbox * hit_fixed);
 int collision_right(Hitbox * hit_mobil, Hitbox * hit_fixed);
