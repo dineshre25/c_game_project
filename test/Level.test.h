@@ -11,7 +11,7 @@
 #include <setjmp.h>
 #include <cmocka.h>
 
-#include "../core/Level.h"
+#include "../control/Level.h"
 
 
 
@@ -28,11 +28,19 @@ static int setup_group_animation(void **state) {
 
 
 
-static void test_get_filename_animation(void **state) {
+static void test_get_fps(void **state) {
 	// Test if created correctly.
     Level* plevel=(Level*)(*state);
     
-    assert_string_equal("../resources/animation/16x/", get_filename_animation(panim));
+    assert_int_equal(24, get_fps_level(plevel));
+}
+
+static void test_set_fps(void **state) {
+	// Test if created correctly.
+    Level* plevel=(Level*)(*state);
+
+    set_fps_level(plevel, 60);
+    assert_int_equal(60, get_fps_level(plevel));
 }
 
 

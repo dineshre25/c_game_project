@@ -10,9 +10,9 @@
 #endif
 
 
-
 #ifndef GAME_INFO_H
 #define GAME_INFO_H
+
 
 
 
@@ -112,7 +112,7 @@ static const float CharacterAnimationGroupInfos[5][2][7]={
 
 static const char* CharacterFiles[5]={
     "/game",
-}
+};
 
 
 #endif /* GAME_INFO_H */

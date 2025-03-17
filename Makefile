@@ -18,14 +18,14 @@ all: create_build_dir main
 
 
 # Activates Debug
-DEBUG:=no
+DEBUG:=yes
 ifeq ($(DEBUG),yes)
 CFLAGS+=-g
 endif
 
 
 # Activates Testing
-TEST:=no
+TEST:=yes
 ifeq ($(TEST),yes)
 all: main_test run_test
 endif
@@ -47,7 +47,7 @@ main: core/main.o  view/display.o core/Point.o  core/Block.o core/Map.o core/Hit
 
 
 # Linking test
-main_test: test/main.test.o core/Point.o core/Animation.o core/AnimationGroup.o core/Hitbox.o core/Character.o
+main_test: test/main.test.o core/Point.o core/Animation.o core/AnimationGroup.o core/Hitbox.o core/Character.o control/Level.o
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
 
 # Compilation
