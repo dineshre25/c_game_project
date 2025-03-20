@@ -32,6 +32,7 @@ static int setup_group_block(void **state) {
 
 static void test_init_block(void **state){
 	Block *b = init_block(Sand);
+
 	assert_non_null(b);
 	assert_int_equal(b->blocktype, Sand);
 	assert_null(b->anim);

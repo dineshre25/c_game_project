@@ -151,7 +151,7 @@ int collision_character(Level * plevel, Character * character) {
     for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
         if(collision_left(character->phit_box, plevel->pmap->blocks[i].h)) {
             return 0;
-        }
+        }else{}
     }
     return -1;
 }
