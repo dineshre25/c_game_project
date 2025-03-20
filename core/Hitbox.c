@@ -199,6 +199,7 @@ int test_collision(Hitbox * hit1, Hitbox * hit2){
     float dx=hit2->point->x-hit1->point->x;
     float dy=hit2->point->y-hit1->point->y;
     float dx_min=(hit2->width-hit1->width)/2;
+
     float dy_min=(hit2->height-hit1->height)/2;
     if (fabs(dx)<=dx_min && fabs(dy)<=dy_min){// Collision if collide x axis if |x2-x1|<=(w1+w2)/2 and collide y axis if |y2-y1|<=(h1+h2)/2
         if (dx<0 && dy<0) return 1;// Collision Left-Bottom for hit1
