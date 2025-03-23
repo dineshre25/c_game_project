@@ -62,7 +62,7 @@ int collision_right(Hitbox * hit_mobil, Hitbox * hit_fixed);
 int collision_bottom(Hitbox * hit_mobil, Hitbox * hit_fixed);
 int collision(Hitbox * hit_mobil, Hitbox * hit_fixed);
 // I think find collison is more concise than the above 5 functions.
-uint64_t find_collision(Hitbox * hit1, Hitbox * hit2)
+uint64_t find_collision(Hitbox * hit1, Hitbox * hit2);
 
 // Developper
 
