@@ -22,7 +22,7 @@
 */
 typedef struct {
 	int **map_matrix;
-	char *background_image;
+	char *background_image;		// Filename to the background image
 	int width; 				//x
 	int height; 			//y
 	int nb_blocks;

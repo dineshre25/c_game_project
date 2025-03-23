@@ -5,6 +5,12 @@
 #ifndef HITBOX_H
 #define HITBOX_H
 
+#include <bits/stdint-uintn.h>
+#include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
 #include "Point.h"
 #include "Game_info.h"
 
@@ -48,14 +54,15 @@ void set_heigth_hitbox(Hitbox * hitbox, float heigth);
 
 void copy_hitbox(Hitbox * src, Hitbox * dst);
 
-int test_collision(Hitbox * hit_mobil, Hitbox * hit_fixed);
+unsigned char test_collision(Hitbox * hit1, Hitbox * hit2);
 
-int collision_left(Hitbox * hit_mobil, Hitbox * hit_fixed);
+int collision_left(Hitbox * hit_mobil, Hitbox * hit_fixed);     //
 int collision_top(Hitbox * hit_mobil, Hitbox * hit_fixed);
 int collision_right(Hitbox * hit_mobil, Hitbox * hit_fixed);
 int collision_bottom(Hitbox * hit_mobil, Hitbox * hit_fixed);
 int collision(Hitbox * hit_mobil, Hitbox * hit_fixed);
-
+// I think find collison is more concise than the above 5 functions.
+uint64_t find_collision(Hitbox * hit1, Hitbox * hit2)
 
 // Developper
 
