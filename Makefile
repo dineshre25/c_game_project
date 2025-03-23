@@ -32,6 +32,9 @@ endif
 
 
 
+launch:
+	./build/main
+	
 run_test:
 	./build/main_test
 

@@ -3,7 +3,7 @@
 //
 
 
-#define IGNORE_PRINTF 0
+#define IGNORE_PRINTF 1
 
 #if IGNORE_PRINTF == 1
 	#define printf(fmt, ...) (0)
@@ -34,13 +34,15 @@
 #define BLOCK_SIZE 5
 typedef enum {Void,Stone,Quarts,Sand,Water,Lava,tree} Block_type;
 
-static const char image_path [7][SIZEMAX] ={"nothing",
+static const char image_path [9][SIZEMAX] ={"nothing",
     "./resources/imgs/32x/rock32x.png",
     "/game_project/image/quarts.png",
     "/game_project/image/sand.png",
     "/game_project/image/water.png",
     "/game_project/image/lava.png",
-    "/game_project/image/tree.png"
+    "/game_project/image/tree.png",
+    "/game_project/image/start.png",
+    "/game_project/image/finish.png"
 };
 
 

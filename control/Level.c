@@ -21,7 +21,7 @@ Level* new_level_default() {
     
     plevel->pwindow=create_Window("Level", 800, 500);
     if (plevel->pwindow==NULL) {
-    return NULL;
+        return NULL;
     }
     
     plevel->fps = 24;
@@ -147,14 +147,14 @@ void set_fps(Level* plevel, unsigned char fps) {
  * @param character
  * @return 0 if collision, -1 either
  */
-int collision_character(Level * plevel, Character * character) {
+/*int collision_character(Level * plevel, Character * character) {
     for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
         if(collision_left(character->phit_box, plevel->pmap->blocks[i].h)) {
             return 0;
         }else{}
     }
     return -1;
-}
+}*/
 
 /**
  * @brief Check if a character had a collision on the left

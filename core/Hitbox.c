@@ -4,10 +4,6 @@
 
 #include "Hitbox.h"
 
-#include <limits.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 #define COLLISION_TOLERANCE 0.1
 
@@ -182,20 +178,7 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
  * , 3 if collision on right-up corner
  * , 4 if collision on right-bottom corner
  */
-int test_collision(Hitbox * hit1, Hitbox * hit2){
-    /*int cond1 = 0;
-    int cond2 = 0;
-    // Horizontal verification (x)
-    if(hit_mobil->point->x + hit_mobil->width > hit_fixed->point->x - COLLISION_TOLERANCE &&
-    hit_mobil->point->x + hit_mobil->width <= hit_fixed->point->x) {
-    cond1 = 1;
-    }
-    // Vertical verification (y)
-    if(hit_mobil->point->y < hit_fixed->point->y + hit_fixed->height &&
-    hit_mobil->point->y + hit_mobil->height > hit_fixed->point->y) {
-    cond2 = 1;
-    }
-    return cond1 && cond2;*/
+unsigned char test_collision(Hitbox * hit1, Hitbox * hit2){
     float dx=hit2->point->x-hit1->point->x;
     float dy=hit2->point->y-hit1->point->y;
     float dx_min=(hit2->width-hit1->width)/2;
@@ -280,6 +263,38 @@ int collision(Hitbox * hit_mobil, Hitbox * hit_fixed) {
  }
  return(collision_left(hit_mobil, hit_fixed) || collision_top(hit_mobil, hit_fixed) ||
   collision_right(hit_mobil, hit_fixed) || collision_bottom(hit_mobil, hit_fixed));
+}
+
+/**
+ * @brief
+ * Returns an array of 4 chars coded on 4 bits (0 if no collision, 1 is collison):
+ *    (    a     b     c     d      )
+ *        2^3   2^2   2^1   2^0
+ *    2^0 is top ; 2^1 is right ; 2^2 is bottom ; 2^3 is left
+ * Powers of 2:
+ *    ***0***
+ *    3     1
+ *    ***2***
+ * Exemples:
+ *    0000 means no collision
+ *    0100 means collison on the bottom
+ *    0110 means collison on the right-bottom
+ */
+uint64_t find_collision(Hitbox * hit1, Hitbox * hit2) {
+    uint64_t answ=0;
+
+    float dx=hit2->point->x-hit1->point->x;
+    float dy=hit2->point->y-hit1->point->y;
+    float dx_min=(hit2->width-hit1->width)/2;
+    float dy_min=(hit2->height-hit1->height)/2;
+
+    if (fabs(dx)<=dx_min && fabs(dy)<=dy_min){// Collision if collide x axis if |x2-x1|<=(w1+w2)/2 and collide y axis if |y2-y1|<=(h1+h2)/2
+        if (dx<0) answ+= 1<<3;// Collision Left for hit1
+        else if (dx>0) answ+= 1<<1;// Collision Right for hit1
+        if (dy>0) answ+= 1<<0;// Collision Top for hit1
+        else if (dy<0) answ+= 1<<2;// Collision Bottom for hit1
+    }
+    return answ;
 }
 
 // Developper
