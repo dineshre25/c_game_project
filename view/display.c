@@ -569,45 +569,15 @@ void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point posi
 }*/
 
 /**
- * Renders a Block at a position in the window
+ * @brief
+ * Renders the map block by block stored in the sprites array in map
+ * @param[in] : /Map to be rendered and the window: Map *m, window *p
  */
-
-
-
 void render_map(Map *m , sfRenderWindow* window) {
-	sfVector2u size = sfRenderWindow_getSize(window);
-	float width = size.x-10;
-	float height = size.y;
-
-	//height = fminf(height,width);
-    float ratio = m->width / m->height ;
-  	float w=height*ratio;
-	float refx=(width-w)/2;
-    float refy=5;
-	float factorx = w/(float)m->width;
-	float factory = height/(float)m->height;
-	sfTexture *texture[m->nb_blocks];
-	sfSprite *sprite[m->nb_blocks];
-
 	int i;
-	for (i=0;i<m->nb_blocks;i++) {
-		Block *b= &m->blocks[i];
-		texture[i] = create_Texture((char*)get_image_path(b));
-		if (!texture[i]) {
-			printf("Failed to load texture: %s\n", get_image_path(b));
-			continue;
-		}
-
-		// Set sprite position (example: horizontal layout)
-		sprite[i] = sfSprite_create();
-		sfSprite_setTexture(sprite[i], texture[i], sfTrue);
-		sfVector2f position = {(b->p->x)*factorx+refx,(b->p->y)*factory};
-
-		sfSprite_setPosition(sprite[i],position);
-		sfRenderWindow_drawSprite(window, sprite[i], NULL);
-
-		// Cleanup (destroy sprite and texture to avoid leaks)
-
+	for (i=0;i<m->nb_sprites;i++) {
+		sfRenderWindow_drawSprite(window, m->sprites[i], NULL);
 	}
+	// Cleanup (destroy sprite and texture to avoid leaks), should be done later at the end
 }
 

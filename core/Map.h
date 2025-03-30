@@ -11,6 +11,7 @@
 #include "Point.h"
 #include "Block.h"
 #include "Game_info.h"
+#include <SFML/Graphics.h>
 
 
 /**
@@ -25,12 +26,16 @@ typedef struct {
   char *background_image;
   int width; //x
   int height; //y
-  int nb_blocks;
+  int nb_sprites;
+  sfTexture *textures;
+  sfSprite *sprites;
 }Map;
 
 
 Map* init_map(const int l, const int w, const char *image);
 void set_map_image(Map*m,const char *image);
+
+//void generate_texture(Map *m,Block* b);
 
 Map * load_map(char * filename);
 void print_map(Map *m);

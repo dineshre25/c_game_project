@@ -14,7 +14,7 @@ Map* init_map(const int w, const int h, const char * image){
 
   m->height = h;
   m->width =w;
-  m->nb_blocks=0;
+  m->nb_sprites=0;
 
   m->background_image = (char *) malloc(sizeof(SIZEMAX));
   if(image!=NULL) strcpy(m->background_image, image);
@@ -31,6 +31,10 @@ Map* init_map(const int w, const int h, const char * image){
       m->blocks[i][j]=NULL;
     }
   }
+  m->textures =(int*)calloc(BLOCK_TYPE_SIZE,sizeof(SfTexture));
+  for (i=0;i<BLOCK_TYPE_SIZE;i++) {
+    m->textures[i]=NULL;
+  }
   return m;
 }
 
@@ -39,10 +43,47 @@ void set_map_image(Map *m,const char *image){
   strcpy(m->background_image, image);
 }
 
+static void generate_texture(Map *m,Block* b) {
+  int x=(int)b->blocktype;
+  if (m->textures[x]!=NULL && x!=0) {
+    m->textures[x] = create_Texture((char*)get_image_path(b));
+  }
+}
 
 
+static void generate_sprites(Map *m,sfRenderWindow* window) {
+  sfVector2u size = sfRenderWindow_getSize(window);
+  float w_y = size.y;
+  float ratio = m->width/(float)m->height;
+  float w_x = w_y*ratio;
+  float refx=(size.x-w_x)/2;
+  float scale=(w_y*BLOCK_SIZE)/(32*(float)m->height);
+  sfVector2f scle = { scale, scale };
+  //float w_block_size = (w_y*BLOCK_SIZE)/(float)m->height;
+  float factorx = w_x/m->width;
+  float factory = w_y/m->height;
 
-Map * load_map(char * filename){
+
+  int i,j;
+  int nb=0;
+  for(j=0; j<m->height/BLOCK_SIZE; j++){
+    for(i=0; i<m->width/BLOCK_SIZE; i++){
+      if (m->blocks[i][j]!=NULL) {
+        m->sprites[nb] = sfSprite_create();
+        sfSprite_setTexture(m->sprites[nb], m->textures[int(m->blocks[i][j]->blocktype)], sfTrue);
+        sfSprite_setScale(m->sprites[nb], scle);
+        sfVector2f position = {(m->blocks[i][j]->p->x)*factorx+refx,(m->blocks[i][j]->p->y)*factory};
+        sfSprite_setPosition(m->msprite[nb],position);
+        nb++;
+      }
+    }
+  }
+  m->nb_sprites=nb;
+
+}
+
+
+Map * load_map(char * filename,sfRenderWindow* window){
   FILE *f=fopen(filename,"r");
   if(f==NULL){
     printf("Map could not be opened\n");
@@ -72,13 +113,16 @@ Map * load_map(char * filename){
       int temp;
       fscanf(f,"%d;",&temp);
       m->blocks[i][j]=generate_block(temp,i,j);
+      generate_texture(m,m->blocks[i][j]);
     }
   }
   fclose(f);
-
+  generate_sprites(m,window);
   return m;
 
 }
+
+
 
 
 void print_map(Map *m){
