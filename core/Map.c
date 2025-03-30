@@ -22,13 +22,13 @@ Map* init_map(const int w, const int h, const char * image){
   int math=h/BLOCK_SIZE;
   int matw=w/BLOCK_SIZE;
 
-  m->map_matrix=(int **)(malloc(sizeof(int*)*matw));
+  m->blocks=(Block ***)(malloc(sizeof(Block**)*matw));
   int i;
   for (i=0;i<matw;i++){
-    m->map_matrix[i]=(int*)(malloc(sizeof(int)*math));
+    m->blocks[i]=(Block**)(malloc(sizeof(Block*)*math));
     int j;
     for(j=0;j<math;j++){
-      m->map_matrix[i][j]=0;
+      m->blocks[i][j]=NULL;
     }
   }
   return m;
@@ -40,31 +40,6 @@ void set_map_image(Map *m,const char *image){
 }
 
 
-static void init_block_list(Map *m){
-  int i,j,h;
-  h=0;
-  for(i=0; i<m->height/BLOCK_SIZE; i++){
-    for(j=0; j<m->width/BLOCK_SIZE; j++){
-      if(m->map_matrix[i][j]!=0){
-        h++;
-      }
-   	}
-  }
-  m->blocks=(Block*)malloc(sizeof(Block)*h);
-  m->nb_blocks=h;
-}
-
-static void generate_blocks(Map *m){
-  int i,j,h = 0;
-  for(j=0; j<m->height/BLOCK_SIZE; j++){
-    for(i=0; i<m->width/BLOCK_SIZE; i++){
-      if(m->map_matrix[i][j]!=0){
-        m->blocks[h] = *generate_block(m->map_matrix[i][j],i,j);
-        h++;
-      }
-   	}
-  }
-}
 
 
 Map * load_map(char * filename){
@@ -96,13 +71,11 @@ Map * load_map(char * filename){
     for(i=0; i<x; i++){
       int temp;
       fscanf(f,"%d;",&temp);
-      m->map_matrix[i][j]=temp;
+      m->blocks[i][j]=generate_block(temp,i,j);
     }
   }
-
   fclose(f);
-  init_block_list(m);
-  generate_blocks(m);
+
   return m;
 
 }
@@ -113,11 +86,11 @@ void print_map(Map *m){
   printf("%s\n",m->background_image);
   for(j=0; j<(m->height/BLOCK_SIZE); j++){
     for(i=0; i<(m->width/BLOCK_SIZE); i++){
-      if(m->map_matrix[i][j]==0){
+      if(m->blocks[i][j]->blocktype==0){
         printf(" ");
       }
       else{
-      	printf("%d",m->map_matrix[i][j]);
+      	printf("%d",m->blocks[i][j]->blocktype);
       }
     }
     printf("\n");
@@ -127,14 +100,13 @@ void print_map(Map *m){
 
 
 void free_map(Map *m){
-  int i;
-  for(i=0; i<m->height/BLOCK_SIZE; i++){
-    free(m->map_matrix[i]);
-  }
-  free(m->map_matrix);
-  i=0;
-  for(i=0; i<m->nb_blocks; i++) {
-    free(&(m->blocks[i]));
+  int x=m->width/BLOCK_SIZE;
+  int y=m->height/BLOCK_SIZE;
+  int i,j;
+  for(j=0; j<y; j++){
+    for(i=0; i<x; i++){
+      free(m->blocks[i][j]);
+    }
   }
   free(m->blocks);
   free(m->background_image);

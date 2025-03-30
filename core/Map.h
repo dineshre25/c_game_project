@@ -21,12 +21,11 @@
 *it can be animated of not, depends on if the Animation pointer in NULL or not
 */
 typedef struct {
-  int **map_matrix;
+  Block *** blocks;
   char *background_image;
   int width; //x
   int height; //y
   int nb_blocks;
-  Block * blocks;
 }Map;
 
 
