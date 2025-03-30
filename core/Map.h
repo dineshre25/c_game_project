@@ -11,6 +11,7 @@
 #include "Point.h"
 #include "Block.h"
 #include "Game_info.h"
+#include <SFML/Graphics.h>
 
 
 /**
@@ -18,21 +19,23 @@
 * @brief:
 * Used to descibe a block
 * intergrated in a map
-* it can be animated of not, depends on if the Animation pointer in NULL or not
+*it can be animated of not, depends on if the Animation pointer in NULL or not
 */
 typedef struct {
-	int **map_matrix;
-	char *background_image;		// Filename to the background image
-	int width; 				//x
-	int height; 			//y
-	int nb_blocks;
-	
-	Block * blocks;
+  Block *** blocks;
+  char *background_image;
+  int width; //x
+  int height; //y
+  int nb_sprites;
+  sfTexture *textures;
+  sfSprite *sprites;
 }Map;
 
 
 Map* init_map(const int l, const int w, const char *image);
 void set_map_image(Map*m,const char *image);
+
+//void generate_texture(Map *m,Block* b);
 
 Map * load_map(char * filename);
 void print_map(Map *m);
@@ -40,4 +43,4 @@ void free_map(Map *m);
 
 
 
-#endif /* MAP_H */
+#endif //MAP_H

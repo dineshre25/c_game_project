@@ -32,6 +32,7 @@
  ********/
 #define SIZEMAX 100		// Chai pas c quoi
 #define BLOCK_SIZE 5
+#define BLOCK_TYPE_SIZE 7
 typedef enum {Void,Stone,Quarts,Sand,Water,Lava,tree} Block_type;
 
 static const char image_path [9][SIZEMAX] ={"nothing",

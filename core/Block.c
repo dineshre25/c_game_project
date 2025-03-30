@@ -23,6 +23,14 @@ Block * init_block(Block_type bt){
 
 }
 
+/**
+ * @brief
+ * Gets the block_type of the block
+ * @param[in] : /block
+ */
+int get_block_type(Block *b) {
+  return (int)b->blocktype;
+}
 
 /**
  * @brief
