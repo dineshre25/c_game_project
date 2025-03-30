@@ -5,7 +5,7 @@
  * @brief
  * Creates a new block
  * @param[in] : /block type  : bt
- * @return : /Adress of the block : Block
+ * @return : /Address of the block : Block
  */
 Block * init_block(Block_type bt){
   Block *b= (Block*) malloc(sizeof(Block));

@@ -37,7 +37,7 @@ void set_map_image(Map*m,const char *image);
 
 //void generate_texture(Map *m,Block* b);
 
-Map * load_map(char * filename);
+Map * load_map(char * filename,sfRenderWindow* window);
 void print_map(Map *m);
 void free_map(Map *m);
 
