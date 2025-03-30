@@ -5,6 +5,12 @@
 
 #include "Map.h"
 
+/**
+ * @brief
+ * Creates a new map
+ * @param[in] : /width, height and image path
+ * @return : /Address of the Map : Map
+ */
 Map* init_map(const int w, const int h, const char * image){
   Map *m=(Map*)malloc(sizeof(Map));
   if(m==NULL){
@@ -39,6 +45,11 @@ Map* init_map(const int w, const int h, const char * image){
 }
 
 
+/**
+ * @brief
+ * Sets the image path of background image
+ * @param[in] : /Map and image path
+ */
 void set_map_image(Map *m,const char *image){
   strcpy(m->background_image, image);
 }
@@ -83,6 +94,12 @@ static void generate_sprites(Map *m,sfRenderWindow* window) {
 }
 
 
+/**
+ * @brief
+ * Creates a new map from a csv file
+ * @param[in] : /Window and map file path
+ * @return : /Address of the Map : Map
+ */
 Map * load_map(char * filename,sfRenderWindow* window){
   FILE *f=fopen(filename,"r");
   if(f==NULL){
@@ -123,8 +140,11 @@ Map * load_map(char * filename,sfRenderWindow* window){
 }
 
 
-
-
+/**
+ * @brief
+ * Prints the created map for test purpose
+ * @param[in] : /Map loaded from map file
+ */
 void print_map(Map *m){
   int i,j;
   printf("%s\n",m->background_image);
@@ -141,8 +161,11 @@ void print_map(Map *m){
   }
 }
 
-
-
+/**
+ * @brief
+ * frees the map
+ * @param[in] : /Map to be freed
+ */
 void free_map(Map *m){
   int x=m->width/BLOCK_SIZE;
   int y=m->height/BLOCK_SIZE;
