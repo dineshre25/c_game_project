@@ -37,11 +37,16 @@ int main() {
 
 	// Hitbox
 	const struct CMUnitTest tests_group_hitbox[] = {
-		cmocka_unit_test(test_init_hitbox),
+		cmocka_unit_test(test_init_null_point_hitbox),
+		cmocka_unit_test(test_init_not_null_point_hitbox),
 		cmocka_unit_test_setup(test_free_hitbox, setup_group_hitbox),
 		cmocka_unit_test_setup_teardown(test_getters_setters_hitbox, setup_group_hitbox, teardown_group_hitbox),
 		cmocka_unit_test_setup_teardown(test_copy_hitbox, setup_group_hitbox, teardown_group_hitbox),
 		cmocka_unit_test_setup_teardown(test_collisions_hitbox, setup_group_hitbox, teardown_group_hitbox),
+		//cmocka_unit_test_setup_teardown(test_find_collision_top_hitbox, setup_group_hitbox, teardown_group_hitbox),
+		//cmocka_unit_test_setup_teardown(test_find_collision_right_hitbox, setup_group_hitbox, teardown_group_hitbox),
+		//cmocka_unit_test_setup_teardown(test_find_collision_bottom_hitbox, setup_group_hitbox, teardown_group_hitbox),
+		//cmocka_unit_test_setup_teardown(test_find_collision_left_hitbox, setup_group_hitbox, teardown_group_hitbox),
 	};
 	
 	// Blocks
@@ -142,7 +147,7 @@ int main() {
 		+ cmocka_run_group_tests(tests_group_animation_group, setup_group_animation_group, teardown_group_animation_group)
 		+ cmocka_run_group_tests(tests_group_character, setup_group_character, teardown_group_character)
 		+ cmocka_run_group_tests(tests_group_hitbox, NULL, NULL)
-		//+ cmocka_run_group_tests(tests_group_block, NULL, NULL)
+		+ cmocka_run_group_tests(tests_group_block, NULL, NULL)
 		;//+ cmocka_run_group_tests(tests_group_map, NULL, NULL);
 }
 

@@ -21,36 +21,39 @@ static int setup_group_hitbox(void **state) {
 	
     Point * point = init_point(1.0, 2.0);
     Hitbox * hitbox = init_hitbox(point, 4.0, 3.0);
+    
     *state = hitbox;
+    
     return 0;
 }
 
 // Constructors / Destructors
 
-static void test_init_hitbox(void **state) {
+static void test_init_null_point_hitbox(void **state) {
     Hitbox *h1 = init_hitbox(NULL, 3.0, 4.0);
     assert_null(h1);
+}
 
+static void test_init_not_null_point_hitbox(void **state) {
     Point *point = init_point(1.0, 2.0);
+    Hitbox *h1 = init_hitbox(point, 4.0, 3.0);
+    
     assert_non_null(point);
-    assert_float_equal(point->x, 1.0, 0.001);
-    assert_float_equal(point->y, 2.0, 0.001);
+    assert_non_null(h1);
+    assert_ptr_equal(h1->point, point);
+    assert_float_equal(h1->point->x, 1.0, 0.001);
+    assert_float_equal(h1->point->y, 2.0, 0.001);
+    assert_float_equal(h1->width, 4.0, 0.001);
+    assert_float_equal(h1->height, 3.0, 0.001);
 
-    Hitbox *h2 = init_hitbox(point, 4.0, 3.0);
-    assert_non_null(h2);
-    assert_ptr_equal(h2->point, point);
-    assert_float_equal(h2->point->x, 1.0, 0.001);
-    assert_float_equal(h2->point->y, 2.0, 0.001);
-    assert_float_equal(h2->width, 4.0, 0.001);
-    assert_float_equal(h2->height, 3.0, 0.001);
-
-    free(h2);
     free_point(point);
 }
 
 static void test_free_hitbox(void **state) {
     Hitbox * hitbox = (Hitbox*)(*state);
+    
     assert_non_null(hitbox);
+    
     free_hitbox(NULL);
     free_hitbox(hitbox);
 }
@@ -163,6 +166,97 @@ static void test_collisions_hitbox(void **state) {
     free_hitbox(hit2);
     free_point(p);
 }
+
+static void test_find_collision_with_NULL_hitbox(void **state) {
+	// First hitbox
+    Hitbox * hit1 = (Hitbox *)(*state);
+    
+    assert_int_equal(find_collision(NULL, hit1), 0);
+    assert_int_equal(find_collision(hit1, NULL), 0);
+}
+
+static void test_find_collision_left_hitbox(void **state) {
+	// First hitbox
+    Hitbox * hit1 = (Hitbox *)(*state);
+
+	// Second hitbox
+    Point * p = init_point(0.1, 1.0);
+    Hitbox * hit2 = init_hitbox(p, 1.0, 1.0);
+
+    assert_int_equal(find_collision(hit1, hit2), COLLIDE_LEFT); // Left collision
+
+    free_hitbox(hit2);
+    free_point(p);
+}
+
+static void test_find_collision_top_hitbox(void **state) {
+	// First hitbox
+    Hitbox * hit1 = (Hitbox *)(*state);
+
+	// Second hitbox
+    Point * p = init_point(2.0, 2.9);
+    Hitbox * hit2 = init_hitbox(p, 1.0, 1.0);
+
+    assert_int_equal(find_collision(hit1, hit2), COLLIDE_TOP); // Top collision
+
+    free_hitbox(hit2);
+    free_point(p);
+}
+
+static void test_find_collision_right_hitbox(void **state) {
+	// First hitbox
+    Hitbox * hit1 = (Hitbox *)(*state);
+
+	// Second hitbox
+    Point * p = init_point(4.9, 1.0);
+    Hitbox * hit2 = init_hitbox(p, 1.0, 1.0);
+
+    assert_int_equal(find_collision(hit1, hit2), COLLIDE_RIGHT); // Right collision
+
+    free_hitbox(hit2);
+    free_point(p);
+}
+
+static void test_find_collision_bottom_hitbox(void **state) {
+	// First hitbox
+    Hitbox * hit1 = (Hitbox *)(*state);
+
+	// Second hitbox
+    Point * p = init_point(3.0, -0.9);
+    Hitbox * hit2 = init_hitbox(p, 1.0, 1.0);
+
+    assert_int_equal(find_collision(hit1, hit2), COLLIDE_BOTTOM); // Bottom collision
+
+    free_hitbox(hit2);
+    free_point(p);
+}
+
+static void test_find_collision_not_colliding_hitbox(void **state) {// Test when no collision
+	// First hitbox
+    Hitbox * hit1 = (Hitbox *)(*state);
+
+	// Second hitbox
+    Point * p = init_point(-1.0, 3.0);
+    Hitbox * hit2 = init_hitbox(p, 1.0, 1.0);
+
+    assert_int_equal(find_collision(hit2, hit1), COLLIDE_NONE); // Left no collision
+
+    set_to(hit2->point, 2.0, 0.0);
+
+    assert_int_equal(find_collision(hit2, hit1), COLLIDE_NONE); // Up no collision
+
+    set_to(hit2->point, 6.0, 3.0);
+
+    assert_int_equal(find_collision(hit2, hit1), COLLIDE_NONE); // Right no collision
+
+    set_to(hit2->point, 2.0, 6.0);
+
+    assert_int_equal(collision(hit2, hit1), COLLIDE_NONE); // Down no collision
+
+    free_hitbox(hit2);
+    free_point(p);
+}
+
 
 
 

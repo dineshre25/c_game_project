@@ -61,7 +61,7 @@ void free_hitbox(Hitbox *hitbox) {
 
 
 
-// getters / setters
+// Getters / setters
 
 /**
  * @brief Retrieves the point associated with a hitbox.
@@ -178,7 +178,11 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
  * , 3 if collision on right-up corner
  * , 4 if collision on right-bottom corner
  */
-unsigned char test_collision(Hitbox * hit1, Hitbox * hit2){
+/*unsigned char test_collision(Hitbox * hit1, Hitbox * hit2){
+    if (hit1==NULL || hit2==NULL){
+        return 0;
+    }
+
     float dx=hit2->point->x-hit1->point->x;
     float dy=hit2->point->y-hit1->point->y;
     float dx_min=(hit2->width-hit1->width)/2;
@@ -191,7 +195,7 @@ unsigned char test_collision(Hitbox * hit1, Hitbox * hit2){
         else if (dx>0 && dy<0) return 4;// Collision Right-Bottom for hit1
     }
     return 0;
-}
+}*/
 
 int collision_left(Hitbox * hit_mobil, Hitbox * hit_fixed){
  int cond1 = 0;
@@ -267,8 +271,9 @@ int collision(Hitbox * hit_mobil, Hitbox * hit_fixed) {
 
 /**
  * @brief
+ * In referencde of hit1
  * Returns an array of 4 chars coded on 4 bits (0 if no collision, 1 is collison):
- *    (    a     b     c     d      )
+ *    (    a     b     c     d      )_2
  *        2^3   2^2   2^1   2^0
  *    2^0 is top ; 2^1 is right ; 2^2 is bottom ; 2^3 is left
  * Powers of 2:
@@ -279,23 +284,57 @@ int collision(Hitbox * hit_mobil, Hitbox * hit_fixed) {
  *    0000 means no collision
  *    0100 means collison on the bottom
  *    0110 means collison on the right-bottom
+ * The returned code is :
+ *    0: no collision
+ *    1: collision_top
+ *    2: collision_right
+ *    3:
+ *    4: collision_bottom
+ *    5:
+ *    6:
+ *    7:
+ *    8: collision_left
+ *    9:
+ *    10:
+ *    11:
+ *    12:
+ *    13:
+ * The flags defines in the header (COLLIDE_TOP, COLLIDE_RIGHT, COLLIDE_BOTTOM, COLLIDE_LEFT)
+ * can be chained using the or operator | to check for the desired output.
  */
-uint64_t find_collision(Hitbox * hit1, Hitbox * hit2) {
-    uint64_t answ=0;
-
-    float dx=hit2->point->x-hit1->point->x;
-    float dy=hit2->point->y-hit1->point->y;
-    float dx_min=(hit2->width-hit1->width)/2;
-    float dy_min=(hit2->height-hit1->height)/2;
-
-    if (fabs(dx)<=dx_min && fabs(dy)<=dy_min){// Collision if collide x axis if |x2-x1|<=(w1+w2)/2 and collide y axis if |y2-y1|<=(h1+h2)/2
-        if (dx<0) answ+= 1<<3;// Collision Left for hit1
-        else if (dx>0) answ+= 1<<1;// Collision Right for hit1
-        if (dy>0) answ+= 1<<0;// Collision Top for hit1
-        else if (dy<0) answ+= 1<<2;// Collision Bottom for hit1
+uint8_t find_collision(Hitbox* hit1, Hitbox* hit2) {
+    // Security
+    if (hit1==NULL || hit2==NULL){
+        return 0;
     }
+
+    uint8_t answ=0;
+
+    // Weird calculations because not centered
+    Point center1={hit1->point->x+hit1->width/2, hit1->point->y+hit1->height/2};
+    Point center2={hit2->point->x+hit2->width/2, hit2->point->y+hit2->height/2};
+    float dx=center2.x-center1.x;
+    float dy=center2.y-center1.y;
+    float dx_min=fabs(hit2->width-hit1->width)/2;
+    float dy_min=fabs(hit2->height-hit1->height)/2;
+
+    printf("\n#########Out\n");
+    // Collision if collide x axis if |x2-x1|<=(w1+w2)/2 and collide y axis if |y2-y1|<=(h1+h2)/2
+    if (fabs(dx)<=dx_min && fabs(dy)<=dy_min){
+        printf("\n#########In\n");
+        if (dx<=0) answ|= 1<<3;// Collision Left for hit1
+        if (dx>=0) answ|= 1<<1;// Collision Right for hit1
+        if (dy>=0) answ|= 1<<0;// Collision Top for hit1
+        if (dy<=0) answ|= 1<<2;// Collision Bottom for hit1
+    }
+
     return answ;
 }
+
+
+
+
+
 
 // Developper
 
