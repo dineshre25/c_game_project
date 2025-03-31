@@ -9,11 +9,7 @@
 
 #include "../core/core_includes.h"
 #include "../view/functions_utils.h"
-#include "../core/Point.h"
-#include "../core/Animation.h"
-#include "../core/Hitbox.h"
 #include "../core/Map.h"
-#include "../core/AnimationGroup.h"
 
 
 
@@ -34,7 +30,6 @@ void destroy_Texture(sfTexture *texture);
 sfSprite *create_Sprite(sfTexture *texture);
 void display_Sprite(const sfSprite *sprite, sfRenderWindow *window, sfColor color);
 void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWindow *window, sfColor color);
-void display_Spritenoclear(const sfSprite *sprite, sfRenderWindow *window);
 void display_sizeSprite(sfSprite * sprite);
 void destroy_Sprite(sfSprite *sprite);
 
@@ -65,14 +60,6 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
 void render_animationGroup(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position);
 void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point position);
 void render_map(Map *m , sfRenderWindow* window);
-
-int add_TabT(sfTexture **tab, sfTexture *texture, int nbTab);
-int add_TabS(sfSprite **tab, sfSprite *sprite, int nbTab);
-int add_TabR(sfIntRect **tab, sfIntRect *rect, int nbTab);
-
-void destroy_TabT(sfTexture **tab, int nbTab);
-void destroy_TabS(sfSprite **tab, int nbTab);
-void destroy_TabR(sfIntRect **tab, int nbTab);
 
 
 #endif /* DISPLAY_H_ */

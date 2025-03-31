@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <SFML/Graphics.h>
 #include <math.h>
+#include "../core/Map.h"
 
 #include "display.h"
 
@@ -584,7 +585,7 @@ void render_to_window(Animation* panimation, sfVector2f pos, sfRenderWindow* pwi
  * Renders the map block by block stored in the sprites array in map
  * @param[in] : /Map to be rendered and the window: Map *m, window *p
  */
-void render_map(Map *m , sfRenderWindow* window) {
+void render_map(Map *m, sfRenderWindow* window) {
 	int i;
 	for (i=0;i<m->nb_sprites;i++) {
 		sfRenderWindow_drawSprite(window, m->sprites[i], NULL);

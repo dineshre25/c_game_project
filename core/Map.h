@@ -11,6 +11,7 @@
 #include "Point.h"
 #include "Block.h"
 #include "Game_info.h"
+
 #include <SFML/Graphics.h>
 
 
@@ -37,7 +38,8 @@ void set_map_image(Map*m,const char *image);
 
 //void generate_texture(Map *m,Block* b);
 
-Map * load_map(char * filename,sfRenderWindow* window);
+Map * load_map(char * filename, sfRenderWindow *window);
+
 void print_map(Map *m);
 void free_map(Map *m);
 
