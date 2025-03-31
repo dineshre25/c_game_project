@@ -311,8 +311,8 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2) {
     uint8_t answ=0;
 
     // Weird calculations because not centered
-    Point center1={hit1->point->x+hit1->width/2, hit1->point->y+hit1->height/2};
-    Point center2={hit2->point->x+hit2->width/2, hit2->point->y+hit2->height/2};
+    Point center1={hit1->point->x+hit1->width/2, hit1->point->y-hit1->height/2};
+    Point center2={hit2->point->x+hit2->width/2, hit2->point->y-hit2->height/2};
     float dx=center2.x-center1.x;
     float dy=center2.y-center1.y;
     float dx_min=fabs(hit2->width-hit1->width)/2;

@@ -11,6 +11,10 @@
 #include "../view/functions_utils.h"
 #include "../core/Map.h"
 
+// Reffer to those types when outside of display.h
+#define WINDOW sfRenderWindow
+#define TEXTURE sfTexture
+#define SPRITE sfSprite
 
 
 // Window
@@ -51,7 +55,7 @@ void destroy_IntRectangle(sfIntRect *rect);
 void reverse_Sprite(sfSprite *sprite);
 void normal_Sprite(sfSprite *sprite);
 
-void test_hitbox(sfRenderWindow *window, sfSprite *sprite);
+void test_hitbox(sfRenderWindow *window, sfSprite *sprite);// USELESS
 
 
 
@@ -60,6 +64,14 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
 void render_animationGroup(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position);
 void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point position);
 void render_map(Map *m , sfRenderWindow* window);
+
+int add_TabT(sfTexture **tab, sfTexture *texture, int nbTab);// Nothing to do here
+int add_TabS(sfSprite **tab, sfSprite *sprite, int nbTab);// Nothing to do here
+int add_TabR(sfIntRect **tab, sfIntRect *rect, int nbTab);// Nothing to do here
+
+void destroy_TabT(sfTexture **tab, int nbTab);// Nothing to do here
+void destroy_TabS(sfSprite **tab, int nbTab);// Nothing to do here
+void destroy_TabR(sfIntRect **tab, int nbTab);// Nothing to do here
 
 
 #endif /* DISPLAY_H_ */

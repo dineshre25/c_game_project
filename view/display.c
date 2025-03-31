@@ -10,6 +10,9 @@
 #define NB_MAX_TAB 40
 
 
+/*
+ * Window
+ */
 
 /**
 * @brief Create and dimension a window before to return it
@@ -74,6 +77,12 @@ void destroy_Window(sfRenderWindow *window){
 	sfRenderWindow_destroy(window);
 }
 
+
+
+/*
+ * Texture
+ */
+
 /**
 * @brief Create a texture from a image
 *
@@ -134,6 +143,12 @@ void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite){
 void destroy_Texture(sfTexture *texture){
 	sfTexture_destroy(texture);
 }
+
+
+
+/*
+ * Sprite
+ */
 
 /**
 * @brief Create and set a sprite from a texture

@@ -1,6 +1,6 @@
 
 /*
- * Include all essentials from core
+ * Utilities using SFML types
  */
 #ifndef FUNCTIONS_UTILS_H_
 #define FUNCTIONS_UTILS_H_
