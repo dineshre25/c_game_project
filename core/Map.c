@@ -28,7 +28,7 @@ Map* init_map(const int w, const int h, const char * image){
   int math=h/BLOCK_SIZE;
   int matw=w/BLOCK_SIZE;
 
-  m->blocks=(Block ***)(malloc(sizeof(Block**)*matw));
+  m->blocks=(Block ***)(malloc(sizeof(Block*)*matw));
   int i;
   for (i=0;i<matw;i++){
     m->blocks[i]=(Block**)(malloc(sizeof(Block*)*math));
@@ -37,7 +37,7 @@ Map* init_map(const int w, const int h, const char * image){
       m->blocks[i][j]=NULL;
     }
   }
-  m->textures =(int**)calloc(BLOCK_TYPE_SIZE,sizeof(SfTexture*));
+  m->textures =(int**)calloc(BLOCK_TYPE_SIZE,sizeof(sfTexture*));
   for (i=0;i<BLOCK_TYPE_SIZE;i++) {
     m->textures[i]=NULL;
   }
@@ -149,7 +149,7 @@ void print_map(Map *m){
   printf("%s\n",m->background_image);
   for(j=0; j<(m->height/BLOCK_SIZE); j++){
     for(i=0; i<(m->width/BLOCK_SIZE); i++){
-      if(m->blocks[i][j]->blocktype==0){
+      if(m->blocks[i][j]==NULL){
         printf(" ");
       }
       else{
