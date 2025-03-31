@@ -3,7 +3,7 @@
 //
 
 
-#define IGNORE_PRINTF 1
+#define IGNORE_PRINTF 0
 
 #if IGNORE_PRINTF == 1
 	#define printf(fmt, ...) (0)

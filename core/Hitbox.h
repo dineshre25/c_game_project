@@ -14,6 +14,12 @@
 #include "Point.h"
 #include "Game_info.h"
 
+#define COLLIDE_NONE 0
+#define COLLIDE_TOP 1
+#define COLLIDE_RIGHT 2
+#define COLLIDE_BOTTOM 4
+#define COLLIDE_LEFT 8
+
 /**
  * @struct Hitbox
  * @brief Represents a rectangular hitbox for collision detection.
@@ -54,7 +60,7 @@ void set_heigth_hitbox(Hitbox * hitbox, float heigth);
 
 void copy_hitbox(Hitbox * src, Hitbox * dst);
 
-unsigned char test_collision(Hitbox * hit1, Hitbox * hit2);
+//unsigned char test_collision(Hitbox * hit1, Hitbox * hit2);
 
 int collision_left(Hitbox * hit_mobil, Hitbox * hit_fixed);     //
 int collision_top(Hitbox * hit_mobil, Hitbox * hit_fixed);
@@ -62,7 +68,7 @@ int collision_right(Hitbox * hit_mobil, Hitbox * hit_fixed);
 int collision_bottom(Hitbox * hit_mobil, Hitbox * hit_fixed);
 int collision(Hitbox * hit_mobil, Hitbox * hit_fixed);
 // I think find collison is more concise than the above 5 functions.
-uint64_t find_collision(Hitbox * hit1, Hitbox * hit2);
+uint8_t find_collision(Hitbox* hit1, Hitbox* hit2);
 
 // Developper
 
