@@ -9,6 +9,7 @@
 
 #include "../core/core_includes.h"
 #include "../view/functions_utils.h"
+#include "../core/Map.h"
 
 
 

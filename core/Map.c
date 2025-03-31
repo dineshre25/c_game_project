@@ -4,6 +4,11 @@
 //
 
 #include "Map.h"
+#include "../view/display.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
 
 /**
  * @brief
@@ -13,6 +18,7 @@
  */
 Map* init_map(const int w, const int h, const char * image){
   Map *m=(Map*)malloc(sizeof(Map));
+
   if(m==NULL){
     printf("%s","Problème d'allocation de la map");
     return NULL;
@@ -28,16 +34,15 @@ Map* init_map(const int w, const int h, const char * image){
   int math=h/BLOCK_SIZE;
   int matw=w/BLOCK_SIZE;
 
-  m->blocks=(Block ***)(malloc(sizeof(Block**)*matw));
-  int i;
+  m->blocks=(Block ***)(malloc(sizeof(Block*)*matw));
+  int i,j;
   for (i=0;i<matw;i++){
     m->blocks[i]=(Block**)(malloc(sizeof(Block*)*math));
-    int j;
     for(j=0;j<math;j++){
       m->blocks[i][j]=NULL;
     }
   }
-  m->textures =(int**)calloc(BLOCK_TYPE_SIZE,sizeof(SfTexture*));
+  m->textures =(sfTexture**)malloc(BLOCK_TYPE_SIZE*sizeof(sfTexture*));
   for (i=0;i<BLOCK_TYPE_SIZE;i++) {
     m->textures[i]=NULL;
   }
@@ -54,15 +59,19 @@ void set_map_image(Map *m,const char *image){
   strcpy(m->background_image, image);
 }
 
-static void generate_texture(Map *m,Block* b) {
-  int x=(int)b->blocktype;
-  if (m->textures[x]!=NULL && x!=0) {
-    m->textures[x] = create_Texture((char*)get_image_path(b));
+static void generate_texture(Map *m,Block *b) {
+  int x=b->blocktype;
+  m->textures[x] = sfTexture_createFromFile(get_image_path(b),NULL);
+
+  if (m->textures[x]!=NULL ) {
+
   }
 }
 
 
-static void generate_sprites(Map *m,sfRenderWindow* window) {
+
+
+static void generate_sprites(Map *m, sfRenderWindow *window) {
   sfVector2u size = sfRenderWindow_getSize(window);
   float w_y = size.y;
   float ratio = m->width/(float)m->height;
@@ -74,13 +83,14 @@ static void generate_sprites(Map *m,sfRenderWindow* window) {
   float factorx = w_x/m->width;
   float factory = w_y/m->height;
 
+  m->sprites=(sfSprite**)malloc(sizeof(sfSprite*)*m->nb_sprites);
   int i,j;
   int nb=0;
   for(j=0; j<m->height/BLOCK_SIZE; j++){
     for(i=0; i<m->width/BLOCK_SIZE; i++){
       if (m->blocks[i][j]!=NULL) {
         m->sprites[nb] = sfSprite_create();
-        sfSprite_setTexture(m->sprites[nb], m->textures[int(m->blocks[i][j]->blocktype)], sfTrue);
+        sfSprite_setTexture(m->sprites[nb], m->textures[(int)(m->blocks[i][j]->blocktype)], sfTrue);
         sfSprite_setScale(m->sprites[nb], scle);
         sfVector2f position = {(m->blocks[i][j]->p->x)*factorx+refx,(m->blocks[i][j]->p->y)*factory};
         sfSprite_setPosition(m->sprites[nb],position);
@@ -88,9 +98,9 @@ static void generate_sprites(Map *m,sfRenderWindow* window) {
       }
     }
   }
-  m->nb_sprites=nb;
 
 }
+
 
 
 /**
@@ -99,17 +109,25 @@ static void generate_sprites(Map *m,sfRenderWindow* window) {
  * @param[in] : /Window and map file path
  * @return : /Address of the Map : Map
  */
-Map * load_map(char * filename,sfRenderWindow* window){
+Map * load_map(char * filename,sfRenderWindow *window){
+
   FILE *f=fopen(filename,"r");
+
   if(f==NULL){
     printf("Map could not be opened\n");
     return NULL;
   }
+
+
+
   int w,h;
   char image[SIZEMAX];
-  fscanf(f,"%d;",&w);
-  fscanf(f,"%d;",&h);
-  fscanf(f,"%s;",image);
+  printf("done map");
+  fscanf(f,"%d",&w);
+  fscanf(f,"%d",&h);
+  fscanf(f,"%s",image);
+
+  printf("done map");
 
   Map *m= init_map(w,h,image);
 
@@ -120,16 +138,22 @@ Map * load_map(char * filename,sfRenderWindow* window){
   }
 
 
+
   int x=w/BLOCK_SIZE;
   int y=h/BLOCK_SIZE;
   int i,j;
+  m->nb_sprites=0;
 
   for(j=0; j<y; j++){
     for(i=0; i<x; i++){
       int temp;
-      fscanf(f,"%d;",&temp);
-      m->blocks[i][j]=generate_block(temp,i,j);
-      generate_texture(m,m->blocks[i][j]);
+      fscanf(f,"%d",&temp);
+      if (temp!=0) {
+        m->blocks[i][j]=generate_block(temp,i,j);
+        m->nb_sprites++;
+        generate_texture(m,m->blocks[i][j]);
+      }
+
     }
   }
   fclose(f);
@@ -149,7 +173,7 @@ void print_map(Map *m){
   printf("%s\n",m->background_image);
   for(j=0; j<(m->height/BLOCK_SIZE); j++){
     for(i=0; i<(m->width/BLOCK_SIZE); i++){
-      if(m->blocks[i][j]->blocktype==0){
+      if(m->blocks[i][j]==NULL){
         printf(" ");
       }
       else{
