@@ -256,9 +256,36 @@ int main() {
   destroy_Window(fenetre);*/
 
 
-  Map *m= load_map("resources/levels/maps1.csv");
+
+
+
+
+
+  sfVideoMode mode = {1000, 600, 32};
+  sfRenderWindow *window = sfRenderWindow_create (mode,"Window",sfDefaultStyle,NULL);
+  Map *m=load_map("./resources/levels/map1.txt",window);
+
+
+  while(sfRenderWindow_isOpen(window)){
+    sfEvent event;
+    while(sfRenderWindow_pollEvent(window, &event)){
+      if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+        sfRenderWindow_close(window);
+      }
+      sfRenderWindow_clear(window,sfBlack);
+      render_map(m,window);
+
+     
+      sfRenderWindow_display(window);
+
+
+    }
+
+
+  }
+
   print_map(m);
-  free_map(m);
+
 
 
     
