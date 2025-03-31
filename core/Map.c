@@ -74,7 +74,6 @@ static void generate_sprites(Map *m,sfRenderWindow* window) {
   float factorx = w_x/m->width;
   float factory = w_y/m->height;
 
-
   int i,j;
   int nb=0;
   for(j=0; j<m->height/BLOCK_SIZE; j++){
@@ -84,7 +83,7 @@ static void generate_sprites(Map *m,sfRenderWindow* window) {
         sfSprite_setTexture(m->sprites[nb], m->textures[int(m->blocks[i][j]->blocktype)], sfTrue);
         sfSprite_setScale(m->sprites[nb], scle);
         sfVector2f position = {(m->blocks[i][j]->p->x)*factorx+refx,(m->blocks[i][j]->p->y)*factory};
-        sfSprite_setPosition(m->msprite[nb],position);
+        sfSprite_setPosition(m->sprites[nb],position);
         nb++;
       }
     }
