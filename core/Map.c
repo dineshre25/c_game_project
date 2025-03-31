@@ -37,7 +37,7 @@ Map* init_map(const int w, const int h, const char * image){
       m->blocks[i][j]=NULL;
     }
   }
-  m->textures =(int*)calloc(BLOCK_TYPE_SIZE,sizeof(SfTexture));
+  m->textures =(int**)calloc(BLOCK_TYPE_SIZE,sizeof(SfTexture*));
   for (i=0;i<BLOCK_TYPE_SIZE;i++) {
     m->textures[i]=NULL;
   }

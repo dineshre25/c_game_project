@@ -27,8 +27,8 @@ typedef struct {
   int width; //x
   int height; //y
   int nb_sprites;
-  sfTexture *textures;
-  sfSprite *sprites;
+  sfTexture **textures;
+  sfSprite **sprites;
 }Map;
 
 
