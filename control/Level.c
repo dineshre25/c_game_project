@@ -25,7 +25,7 @@ Level* new_level_default() {
     }
     
     plevel->fps = 24;
-    plevel->pmap = load_map("./resources/levels/map1.txt");
+    plevel->pmap = load_map("./resources/levels/map1.txt", plevel->pwindow);
     if(plevel->pmap == NULL) {
         printf("new_level_default - map loading failed\n");
         free(plevel);
@@ -162,14 +162,14 @@ void set_fps(Level* plevel, unsigned char fps) {
  * @param character
  * @return 0 if collision, -1 either
  */
-int collision_character_left(Level * plevel, Character * character) {
-    for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
+/*int collision_character_left(Level * plevel, Character * character) {
+    for(int i = 0; i < plevel->pmap->nb_sprites; i++) {
         if(collision_left(character->phit_box, plevel->pmap->blocks[i].h)) {
             return 0;
         }
     }
     return -1;
-}
+}*/
 
 /**
  * @brief Check if a character had a collision on the top
@@ -177,14 +177,14 @@ int collision_character_left(Level * plevel, Character * character) {
  * @param character
  * @return 0 if collision, -1 either
  */
-int collision_character_top(Level * plevel, Character * character) {
-    for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
+/*int collision_character_top(Level * plevel, Character * character) {
+    for(int i = 0; i < plevel->pmap->nb_sprites; i++) {
         if(collision_top(character->phit_box, plevel->pmap->blocks[i].h)) {
             return 0;
         }
     }
     return -1;
-}
+}*/
 
 /**
  * @brief Check if a character had a collision on the right
@@ -192,14 +192,14 @@ int collision_character_top(Level * plevel, Character * character) {
  * @param character
  * @return 0 if collision, -1 either
  */
-int collision_character_right(Level * plevel, Character * character) {
-    for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
+/*int collision_character_right(Level * plevel, Character * character) {
+    for(int i = 0; i < plevel->pmap->nb_sprites; i++) {
         if(collision_right(character->phit_box, plevel->pmap->blocks[i].h)) {
             return 0;
         }
     }
     return -1;
-}
+}*/
 
 /**
  * @brief Check if a character had a collision on the bottom
@@ -207,14 +207,14 @@ int collision_character_right(Level * plevel, Character * character) {
  * @param character
  * @return 0 if collision, -1 either
  */
-int collision_character_bottom(Level * plevel, Character * character) {
+/*int collision_character_bottom(Level * plevel, Character * character) {
     for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
         if(collision_bottom(character->phit_box, plevel->pmap->blocks[i].h)) {
             return 0;
         }
     }
     return -1;
-}
+}*/
 
 
 
