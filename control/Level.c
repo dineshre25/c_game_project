@@ -243,28 +243,35 @@ void iterate(Level* plevel, double dt) {
         if(plevel->pcharacters[i] == NULL) continue;
         add_dt_character(plevel->pcharacters[i], dt);
 
-        // Apply gravit acc on the character if the character is in the air.
-        if (!collision_character_bottom(plevel, plevel->pcharacters[i])) {
-            translate(plevel->pcharacters[i]->pspeed, 0, G);
-        }else if (collision_character_bottom(plevel, plevel->pcharacters[i])// Speed limit for Fall damage (TODO: move cst to character)
-				&& distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= 10) {
-			lose_life(plevel->pcharacters[i]);
-		}
+        // Get the blocks neighbouring the character's position
+        Block* pblocks[]={};//=plevel->pmap->getNeighbours(Level, Point);
+
+        for (int j=0 ; 0/*getNbNeighbours()*/ ; j++){
+            // Apply gravit acc on the character if the character is in the air (nothing under him).
+            if ((find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_BOTTOM) != 0) {
+                translate(plevel->pcharacters[i]->pspeed, 0, G);
+            }else if ((find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_BOTTOM) == COLLIDE_BOTTOM// If hit the grounfd at Speed limit for Fall damage (TODO: move cst to character)
+                    && distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED) {
+                lose_life(plevel->pcharacters[i]);
+            }
+
+            // Manage top collision
+            if(find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h)) {
+                plevel->pcharacters[i]->pspeed->y = 0;
+                //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
+            }
+        }
 
         // Manage keyboard input
-        if (sfKeyboard_isKeyPressed(sfKeyLeft) && !collision_character_left(plevel, plevel->pcharacters[i])) {
+        if (sfKeyboard_isKeyPressed(sfKeyLeft) /*&& !collision_character_left(plevel, plevel->pcharacters[i])*/) {
             //plevel->pcharacters[i]->pspeed->x -= SPEED;
             //plevel->pcharacters[i]->pspeed->x -= plevel->pcharacters[i]->acc;
             left_character(plevel->pcharacters[i], dt);
         }
-        if (sfKeyboard_isKeyPressed(sfKeyRight) && !collision_character_right(plevel, plevel->pcharacters[i])) {
+        if (sfKeyboard_isKeyPressed(sfKeyRight) /*&& !collision_character_right(plevel, plevel->pcharacters[i])*/) {
             right_character(plevel->pcharacters[i], dt);
         }
-        // Manage top collision
-        if(collision_character_top(plevel, plevel->pcharacters[i])) {
-            plevel->pcharacters[i]->pspeed->y = 0;
-            //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
-        }
+
     }
     //add_dt_map(plevel->pmap, dt);
 }

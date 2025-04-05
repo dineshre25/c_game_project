@@ -21,7 +21,7 @@
  * General info
  ***************/
 #define G 9.81			// Gravity (m/s²)
-#define SPEED 10		// Au pif pour l'instant
+#define MAX_FALL_SPEED 10		// Max fall speed after wich you take damage
 #define MAX_LEN_FILENAME 100			// Max length of a filename
 
 
@@ -33,15 +33,15 @@
 #define SIZEMAX 100		// Chai pas c quoi
 #define BLOCK_SIZE 5
 #define BLOCK_TYPE_SIZE 7
-typedef enum {Void,Stone,Quarts,Sand,Water,Lava,tree} Block_type;
+typedef enum {Void,Stone,Quarts,Sand,Water,Lava,Bush,Start,Finish} Block_type;
 
 static const char image_path [9][SIZEMAX] ={"nothing",
-    "./resources/imgs/32x/rock32x.png",
-    "/game_project/image/quarts.png",
-    "/game_project/image/sand.png",
-    "/game_project/image/water.png",
-    "/game_project/image/lava.png",
-    "/game_project/image/tree.png",
+    "./resources/imgs/32x/stone32x.png",
+    "/game_project/image/quarts32x.png",
+    "/game_project/image/sand32x.png",
+    "/game_project/image/water32x.png",
+    "/game_project/image/lava32x.png",
+    "/game_project/image/bush32x.png",
     "/game_project/image/start.png",
     "/game_project/image/finish.png"
 };

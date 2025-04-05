@@ -41,4 +41,7 @@ Block * generate_block(Block_type bt, int i, int j);
 void free_block(Block *b);
 
 
+
+
+
 #endif //BLOCK_H
