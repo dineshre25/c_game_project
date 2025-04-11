@@ -32,6 +32,13 @@ int main() {
   if (fenetre==NULL) {
     return 1;
   }
+  //Init of Texture, Sprite and IntRect tabs
+  sfTexture **tabT;
+  sfSprite **tabS;
+  sfIntRect **tabR;
+  int nbtabT=0;
+  int nbtabS=0;
+  int nbtabR=0;
 
   //Init texture perso
   sfTexture *texPerso=create_Texture("./resources/others/persotest.png");
@@ -39,50 +46,63 @@ int main() {
     destroy_Window(fenetre);
     return 1;
   }
+  add_TabT(**tabT, texPerso, nbtabT);
 
   //Init sprite perso
   sfSprite *sptPerso=create_Sprite(texPerso);
   if (sptPerso==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_Texture(texPerso);
+    destroy_TabT(**tabT, nbtabT);
     destroy_Window(fenetre);
     return 1;
   }
+  add_TabS(**tabS, *sptPerso, nbtabS);
 
   //Init IntRect n°1
   sfIntRect *rectRight1=create_IntRectangle((sfVector2f){159,0},53,45);
+  add_TabR(**tabR,*rectRight1,nbtabR);
+  
   set_IntRectangle_To_Sprite(rectRight1,sptPerso);
   set_Position_Sprite(sptPerso,(sfVector2f){600,350});
 
   //Init texture background
   sfTexture *texbg=create_Texture("./resources/others/backg.png");
   if (texbg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+    destroy_TabT(**tabT,nbtabT);
+    destroy_TabS(**tabS,nbtabS);
+    destroy_TabR(**tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
+  add_TabT(**tabT,*texbg,ngtabT);
+  
   //Init sprite background
   sfSprite *sptbg=create_Sprite(texbg);
   if (sptbg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_Texture(texPerso);
+    destroy_TabT(**tabT,nbtabT);
+    destroy_TabS(**tabS,nbtabS);
+    destroy_TabR(**tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
+  
   //Set background in Fullscreen
   set_SpriteFullscreen(fenetre,sptbg);
   
   //Init texture Menubackg
   sfTexture *texMenubg=create_Texture("./resources/others/menubackg.png");
   if (texMenubg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_Texture(texPerso);
-    destroy_Sprite(sptbg);
+    destroy_TabT(**tabT,nbtabT);
+    destroy_TabS(**tabS,nbtabS);
+    destroy_TabR(**tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
   //Init sprite Menubackg
   sfSprite *sptMenubg=create_Sprite(texMenubg);
   if (sptMenubg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_Texture(texPerso);
-    destroy_Sprite(sptbg);
-    destroy_Texture(texMenubg);
+    destroy_TabT(**tabT,nbtabT);
+    destroy_TabS(**tabS,nbtabS);
+    destroy_TabR(**tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
@@ -95,23 +115,18 @@ int main() {
   //Init texture btnStart
   sfTexture *texBtnStart=create_Texture("./resources/others/btnStart.png");
   if (texBtnStart==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_Texture(texPerso);
-    destroy_Sprite(sptbg);
-    destroy_Texture(texMenubg);
-    destroy_Sprite(sptMenubg);
-    destroy_IntRectangle(rectMenubg);
+    destroy_TabT(**tabT,nbtabT);
+    destroy_TabS(**tabS,nbtabS);
+    destroy_TabR(**tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
   //Init sprite btnStart
   sfSprite *sptBtnStart=create_Sprite(texBtnStart);
   if (sptBtnStart==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_Texture(texPerso);
-    destroy_Sprite(sptbg);
-    destroy_Texture(texMenubg);
-    destroy_Sprite(sptMenubg);
-    destroy_IntRectangle(rectMenubg);
-    destroy_Texture(texBtnStart);
+   destroy_TabT(**tabT,nbtabT);
+    destroy_TabS(**tabS,nbtabS);
+    destroy_TabR(**tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
@@ -136,15 +151,9 @@ int main() {
   display_Sprite2(sptMenubg,sptBtnStart,fenetre,sfBlack);
 
   if (rectRight1==NULL||rectUp1==NULL||rectDown==NULL || rectRight2==NULL||rectUp2==NULL) {
-    destroy_IntRectangle(rectRight1);
-    destroy_IntRectangle(rectRight2);
-    destroy_IntRectangle(rectUp1);
-    destroy_IntRectangle(rectUp2);
-    destroy_IntRectangle(rectDown);
-    destroy_Texture(texPerso);
-    destroy_Sprite(sptPerso);
-    destroy_Texture(texbg);
-    destroy_Sprite(sptbg);
+    destroy_TabT(**tabT,nbtabT);
+    destroy_TabS(**tabS,nbtabS);
+    destroy_TabR(**tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
@@ -242,17 +251,9 @@ int main() {
 
 
   //Free des pointeurs
-  destroy_IntRectangle(rectRight1);
-  destroy_IntRectangle(rectRight2);
-  destroy_IntRectangle(rectUp1);
-  destroy_IntRectangle(rectUp2);
-  destroy_IntRectangle(rectDown);
-  destroy_Texture(texPerso);
-  destroy_Sprite(sptPerso);
-  destroy_Texture(texMenubg);
-  destroy_Sprite(sptMenubg);
-  destroy_Texture(texbg);
-  destroy_Sprite(sptbg);
+  destroy_TabT(**tabT,nbtabT);
+  destroy_TabS(**tabS,nbtabS);
+  destroy_TabR(**tabR,nbtabR);
   destroy_Window(fenetre);*/
 
 

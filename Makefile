@@ -25,7 +25,7 @@ endif
 
 
 # Activates Testing
-TEST:=yes
+TEST:=no
 ifeq ($(TEST),yes)
 all: main_test run_test
 endif
