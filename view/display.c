@@ -618,11 +618,15 @@ void render_map(Map *m, sfRenderWindow* window) {
 *
 * @return nbTab update
 */
-int add_TabT(sfTexture **tab, sfTexture *texture, int nbTab){
-  if(nbTab<NB_MAX_TAB){
-    tab[nbTab]=texture;
-    nbTab++;
+int *add_TabT(sfTexture **tab, sfTexture *texture, int *nbTab){
+  if(*nbTab<NB_MAX_TAB){
+    printf("C\n");
+    tab[(*nbTab)]=texture;
+    printf("C\n");
+    (*nbTab)++;
+    printf("C\n");
     return nbTab;
+    printf("C\n");
   }else{
     fprintf(stderr,"Could not add a texture\n");
     return 0;
@@ -638,10 +642,10 @@ int add_TabT(sfTexture **tab, sfTexture *texture, int nbTab){
 *
 * @return nbTab update
 */
-int add_TabS(sfSprite **tab, sfSprite *sprite, int nbTab){
-  if(nbTab<NB_MAX_TAB){
-    tab[nbTab]=sprite;
-    nbTab++;
+int *add_TabS(sfSprite **tab, sfSprite *sprite, int *nbTab){
+  if(*nbTab<NB_MAX_TAB){
+    tab[*nbTab]=sprite;
+    (*nbTab)++;
     return nbTab;
   }else{
     fprintf(stderr,"Could not add a sprite\n");
@@ -658,10 +662,10 @@ int add_TabS(sfSprite **tab, sfSprite *sprite, int nbTab){
 *
 * @return nbTab update
 */
-int add_TabR(sfIntRect **tab, sfIntRect *rect, int nbTab){
-  if(nbTab<NB_MAX_TAB){
-    tab[nbTab]=rect;
-    nbTab++;
+int *add_TabR(sfIntRect **tab, sfIntRect *rect, int *nbTab){
+  if(*nbTab<NB_MAX_TAB){
+    tab[*nbTab]=rect;
+    (*nbTab)++;
     return nbTab;
   }else{
     fprintf(stderr,"Could not add a IntRect\n");
@@ -675,9 +679,9 @@ int add_TabR(sfIntRect **tab, sfIntRect *rect, int nbTab){
 * @param tab Tab of texture pointer
 * @param nbTab Number of texture pointer in the tab
 */
-void destroy_TabT(sfTexture **tab, int nbTab){
+void destroy_TabT(sfTexture **tab, int *nbTab){
   int i;
-  for(i=0;i<nbTab;i++){
+  for(i=0;i<*nbTab;i++){
     destroy_Texture(tab[i]);
   }
 }
@@ -688,9 +692,9 @@ void destroy_TabT(sfTexture **tab, int nbTab){
 * @param tab Tab of sprite pointer
 * @param nbTab Number of sprite pointer in the tab
 */
-void destroy_TabS(sfSprite **tab, int nbTab){
+void destroy_TabS(sfSprite **tab, int *nbTab){
   int i;
-  for(i=0;i<nbTab;i++){
+  for(i=0;i<*nbTab;i++){
     destroy_Sprite(tab[i]);
   }
 }
@@ -701,9 +705,9 @@ void destroy_TabS(sfSprite **tab, int nbTab){
 * @param tab Tab of IntRect pointer
 * @param nbTab Number of IntRect pointer in the tab
 */
-void destroy_TabR(sfIntRect **tab, int nbTab){
+void destroy_TabR(sfIntRect **tab, int *nbTab){
   int i;
-  for(i=0;i<nbTab;i++){
+  for(i=0;i<*nbTab;i++){
     destroy_IntRectangle(tab[i]);
   }
 }

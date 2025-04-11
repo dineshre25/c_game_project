@@ -44,13 +44,13 @@ create_build_dir:
 
 # Linking
 # view/display.o core/Point.o  core/Block.o core/Map.o core/Hitbox.o
-main: core/main.o  view/display.o core/Point.o  core/Block.o core/Map.o core/Hitbox.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o
+main: core/main.o  view/display.o core/Point.o  core/Block.o core/Map.o core/Hitbox.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
 
 
 
 # Linking test
-main_test: test/main.test.o core/Point.o core/Animation.o core/AnimationGroup.o core/Hitbox.o core/Character.o core/Block.o core/Map.o control/Level.o view/display.o
+main_test: test/main.test.o core/Point.o core/Animation.o core/AnimationGroup.o core/Hitbox.o core/Character.o core/Block.o core/Map.o control/Level.o view/display.o view/menu.o
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
 
 # Compilation

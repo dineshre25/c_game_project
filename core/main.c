@@ -19,6 +19,7 @@
 #include "Hitbox.h"
 #include "Map.h"
 #include "../view/display.h"
+#include "../view/menu.h"
 #include "../control/Level.h"
 
 
@@ -46,20 +47,20 @@ int main() {
     destroy_Window(fenetre);
     return 1;
   }
-  add_TabT(**tabT, texPerso, nbtabT);
+  add_TabT(tabT,texPerso, nbtabT);
 
   //Init sprite perso
   sfSprite *sptPerso=create_Sprite(texPerso);
   if (sptPerso==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_TabT(**tabT, nbtabT);
+    destroy_TabT(tabT, nbtabT);
     destroy_Window(fenetre);
     return 1;
   }
-  add_TabS(**tabS, *sptPerso, nbtabS);
+  add_TabS(tabS, sptPerso, nbtabS);
 
   //Init IntRect n°1
   sfIntRect *rectRight1=create_IntRectangle((sfVector2f){159,0},53,45);
-  add_TabR(**tabR,*rectRight1,nbtabR);
+  add_TabR(tabR,rectRight1,nbtabR);
   
   set_IntRectangle_To_Sprite(rectRight1,sptPerso);
   set_Position_Sprite(sptPerso,(sfVector2f){600,350});
@@ -67,24 +68,24 @@ int main() {
   //Init texture background
   sfTexture *texbg=create_Texture("./resources/others/backg.png");
   if (texbg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_TabT(**tabT,nbtabT);
-    destroy_TabS(**tabS,nbtabS);
-    destroy_TabR(**tabR,nbtabR);
+    destroy_TabT(tabT,nbtabT);
+    destroy_TabS(tabS,nbtabS);
+    destroy_TabR(tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
-  add_TabT(**tabT,*texbg,nbtabT);
+  add_TabT(tabT,texbg,nbtabT);
   
   //Init sprite background
   sfSprite *sptbg=create_Sprite(texbg);
   if (sptbg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_TabT(**tabT,nbtabT);
-    destroy_TabS(**tabS,nbtabS);
-    destroy_TabR(**tabR,nbtabR);
+    destroy_TabT(tabT,nbtabT);
+    destroy_TabS(tabS,nbtabS);
+    destroy_TabR(tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
-  add_TabS(**tabS,*sptbg,nbtabS);
+  add_TabS(tabS,sptbg,nbtabS);
   
   //Set background in Fullscreen
   set_SpriteFullscreen(fenetre,sptbg);
@@ -92,28 +93,28 @@ int main() {
   //Init texture Menubackg
   sfTexture *texMenubg=create_Texture("./resources/others/menubackg.png");
   if (texMenubg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_TabT(**tabT,nbtabT);
-    destroy_TabS(**tabS,nbtabS);
-    destroy_TabR(**tabR,nbtabR);
+    destroy_TabT(tabT,nbtabT);
+    destroy_TabS(tabS,nbtabS);
+    destroy_TabR(tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
-  add_TabT(**tabT,*texMenubg,nbtabT);
+  add_TabT(tabT,texMenubg,nbtabT);
   
   //Init sprite Menubackg
   sfSprite *sptMenubg=create_Sprite(texMenubg);
   if (sptMenubg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_TabT(**tabT,nbtabT);
-    destroy_TabS(**tabS,nbtabS);
-    destroy_TabR(**tabR,nbtabR);
+    destroy_TabT(tabT,nbtabT);
+    destroy_TabS(tabS,nbtabS);
+    destroy_TabR(tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
-  add_TabS(**tabS,*sptMenubg,nbtabS);
+  add_TabS(tabS,sptMenubg,nbtabS);
   
   //Init IntRect Menubackg
   sfIntRect *rectMenubg=create_IntRectangle((sfVector2f){0,0},406,256);
-  add_TabR(**tabR,*rectMenubg,nbtabR);
+  add_TabR(tabR,rectMenubg,nbtabR);
   
   set_IntRectangle_To_Sprite(rectMenubg,sptMenubg);
   //Set sptMenubg in Fullscreen
@@ -122,28 +123,28 @@ int main() {
   //Init texture btnStart
   sfTexture *texBtnStart=create_Texture("./resources/others/btnStart.png");
   if (texBtnStart==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_TabT(**tabT,nbtabT);
-    destroy_TabS(**tabS,nbtabS);
-    destroy_TabR(**tabR,nbtabR);
+    destroy_TabT(tabT,nbtabT);
+    destroy_TabS(tabS,nbtabS);
+    destroy_TabR(tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
-  add_TabT(**tabT,*texBtnStart,nbtabT);
+  add_TabT(tabT,texBtnStart,nbtabT);
   
   //Init sprite btnStart
   sfSprite *sptBtnStart=create_Sprite(texBtnStart);
   if (sptBtnStart==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-   destroy_TabT(**tabT,nbtabT);
-    destroy_TabS(**tabS,nbtabS);
-    destroy_TabR(**tabR,nbtabR);
+   destroy_TabT(tabT,nbtabT);
+    destroy_TabS(tabS,nbtabS);
+    destroy_TabR(tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
-  add_TabS(**tabS,*sptBtnStart,nbtabS);
+  add_TabS(tabS,sptBtnStart,nbtabS);
   
   //Init IntRect btnStart
   sfIntRect *rectBtnStart=create_IntRectangle((sfVector2f){50,53},694,209);
-  add_TabR(**tabR,*rectBtnStart,nbtabR);
+  add_TabR(tabR,rectBtnStart,nbtabR);
   
   set_IntRectangle_To_Sprite(rectBtnStart,sptBtnStart);
   //Set sptBtnStart
@@ -154,25 +155,25 @@ int main() {
 
   //Init others IntRect
   sfIntRect *rectRight2=create_IntRectangle((sfVector2f){159,45},53,45);
-  add_TabR(**tabR,*rectRight2,nbtabR);
+  add_TabR(tabR,rectRight2,nbtabR);
   
   sfIntRect *rectUp1=create_IntRectangle((sfVector2f){325,60},53,55);
-  add_TabR(**tabR,*rectUp1,nbtabR);
+  add_TabR(tabR,rectUp1,nbtabR);
   
   sfIntRect *rectUp2=create_IntRectangle((sfVector2f){325,0},53,60);
-  add_TabR(**tabR,*rectUp2,nbtabR);
+  add_TabR(tabR,rectUp2,nbtabR);
   
   sfIntRect *rectDown=create_IntRectangle((sfVector2f){53,115},48,68);
-  add_TabR(**tabR,*rectDown,nbtabR);
+  add_TabR(tabR,rectDown,nbtabR);
 
     
   //Display fenetre
   display_Sprite2(sptMenubg,sptBtnStart,fenetre,sfBlack);
 
   if (rectRight1==NULL||rectUp1==NULL||rectDown==NULL || rectRight2==NULL||rectUp2==NULL) {
-    destroy_TabT(**tabT,nbtabT);
-    destroy_TabS(**tabS,nbtabS);
-    destroy_TabR(**tabR,nbtabR);
+    destroy_TabT(tabT,nbtabT);
+    destroy_TabS(tabS,nbtabS);
+    destroy_TabR(tabR,nbtabR);
     destroy_Window(fenetre);
     return 1;
   }
@@ -270,20 +271,31 @@ int main() {
 
 
   //Free des pointeurs
-  destroy_TabT(**tabT,nbtabT);
-  destroy_TabS(**tabS,nbtabS);
-  destroy_TabR(**tabR,nbtabR);
+  destroy_TabT(tabT,nbtabT);
+  destroy_TabS(tabS,nbtabS);
+  destroy_TabR(tabR,nbtabR);
   destroy_Window(fenetre);*/
 
 
 
-
-
-
-    sfVideoMode mode = {1000, 600, 32};
-    sfRenderWindow *window = sfRenderWindow_create (mode,"Window",sfDefaultStyle,NULL);
+    sfRenderWindow *window = create_Window("Window",1000,600);
     Map *m=load_map("./resources/levels/map1.txt", window);
-
+    printf("A\n");
+    
+    //Init of Texture, Sprite and IntRect tabs
+    sfTexture **tabT;
+    sfSprite **tabS;
+    sfIntRect **tabR;
+    int snbtabT=0;
+    int snbtabS=0;
+    int snbtabR=0;
+    
+    int *nbtabT=&snbtabT;
+    int *nbtabS=&snbtabS;
+    int *nbtabR=&snbtabR;
+    printf("A\n");
+    menu_loop(window, tabT, tabS, tabR, nbtabT, nbtabS, nbtabR);
+    printf("A\n");
 
     while(sfRenderWindow_isOpen(window)){
         sfEvent event;
@@ -299,9 +311,15 @@ int main() {
     }
 
     print_map(m);
+    
+    //Free des pointeurs
+  destroy_TabT(tabT,nbtabT);
+  destroy_TabS(tabS,nbtabS);
+  destroy_TabR(tabR,nbtabR);
+  destroy_Window(window);
 
-  Level* plevel=new_level_default();
-  main_loop(plevel, 0);
+  /*Level* plevel=new_level_default();
+  main_loop(plevel, 0);*/
 
 
     return 0;
