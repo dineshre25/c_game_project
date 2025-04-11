@@ -268,8 +268,12 @@ void iterate(Level* plevel, double dt) {
             //plevel->pcharacters[i]->pspeed->x -= plevel->pcharacters[i]->acc;
             left_character(plevel->pcharacters[i], dt);
         }
-        if (sfKeyboard_isKeyPressed(sfKeyRight) /*&& !collision_character_right(plevel, plevel->pcharacters[i])*/) {
+        else if (sfKeyboard_isKeyPressed(sfKeyRight) /*&& !collision_character_right(plevel, plevel->pcharacters[i])*/) {
             right_character(plevel->pcharacters[i], dt);
+        }
+        else{
+          Point speed={0.0,get_y(plevel->pcharacters[i]->pspeed)};
+          set_speed(plevel->pcharacters[i], speed);
         }
 
     }
