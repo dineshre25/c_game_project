@@ -19,28 +19,45 @@ Level* new_level_default(sfRenderWindow* pwindow) {
         return NULL;
     }
     
-    plevel->pwindow=create_Window("Level", 800, 500);
+    /*plevel->pwindow=create_Window("Level", 800, 500);
     if (plevel->pwindow==NULL) {
         return NULL;
-    }
+    }*/
     
     plevel->fps = 24;
     plevel->pmap = load_map("./resources/levels/map1.txt", plevel->pwindow);
+
+    plevel->pcharacters = (Character**)malloc(sizeof(Character*));
+
+
+    plevel->pcharacters[0] = (Character*)malloc(sizeof(Character));
+
+
+    plevel->nb_characters = 1;
+
+    const char * path_bkgrd = "./resources/others/backg_level.jpg";
+    plevel->filename_bkgrd = (char*)malloc(strlen(path_bkgrd)+1);
+    /*if(plevel->filename_bkgrd == NULL) {
+        printf("new_level_default - background loading failed\n");
+        free(plevel->pcharacters[0]);
+        free(plevel->pcharacters);
+        free(plevel->pmap);
+        free(plevel);
+        return NULL;
+    }*/
+    //strcpy(plevel->filename_bkgrd, path_bkgrd);
+
     if(plevel->pmap == NULL) {
         printf("new_level_default - map loading failed\n");
         free(plevel);
         return NULL;
     }
-
-    plevel->pcharacters = (Character**)malloc(sizeof(Character*));
     if(plevel->pcharacters == NULL) {
         printf("new_level_default - ppcharacter loading failed\n");
         free(plevel->pmap);
         free(plevel);
         return NULL;
     }
-
-    plevel->pcharacters[0] = (Character*)malloc(sizeof(Character));
     if(plevel->pcharacters[0] == NULL) {
         printf("new_level_default - character loading failed\n");
         free(plevel->pcharacters);
@@ -48,21 +65,6 @@ Level* new_level_default(sfRenderWindow* pwindow) {
         free(plevel);
         return NULL;
     }
-
-    plevel->nb_characters = 1;
-
-    const char * path_bkgrd = "./resources/others/backg_level.jpg";
-    plevel->filename_bkgrd = (char*)malloc(strlen(path_bkgrd)+1);
-    if(plevel->filename_bkgrd == NULL) {
-        printf("new_level_default - background loading failed\n");
-        free(plevel->pcharacters[0]);
-        free(plevel->pcharacters);
-        free(plevel->pmap);
-        free(plevel);
-        return NULL;
-    }
-    strcpy(plevel->filename_bkgrd, path_bkgrd);
-
     return plevel;
 }
 
@@ -82,13 +84,13 @@ Level* new_level(unsigned char fps, Map* pmap, Character** pcharacters,
     plevel->pcharacters = pcharacters;
     plevel->nb_characters = nb_characters;
 
-    plevel->filename_bkgrd = (char*)malloc(strlen(filename_bkgrd) + 1);
-    if (plevel->filename_bkgrd == NULL) {
+    //plevel->filename_bkgrd = (char*)malloc(strlen(filename_bkgrd) + 1);
+    /*if (plevel->filename_bkgrd == NULL) {
         fprintf(stderr, "new_level - filename allocation failure\n");
         free(plevel);
         return NULL;
-    }
-    strcpy(plevel->filename_bkgrd, filename_bkgrd);
+    }*/
+    //strcpy(plevel->filename_bkgrd, filename_bkgrd);
 
     return plevel;
 }
@@ -111,7 +113,7 @@ void free_level(Level * plevel) {
     }
 
     if(plevel->pmap != NULL) free(plevel->pmap);
-    destroy_Window(plevel->pwindow);
+    //destroy_Window(plevel->pwindow);
     free(plevel);
 }
 
