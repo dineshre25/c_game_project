@@ -12,7 +12,7 @@
  * @brief
  * Returns a new level
  */
-Level* new_level_default() {
+Level* new_level_default(sfRenderWindow* pwindow) {
     Level * plevel = (Level*)malloc(sizeof(Level));
     if(plevel == NULL) {
         fprintf(stderr, "new_level_defaut - malloc failure\n");

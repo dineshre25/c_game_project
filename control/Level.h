@@ -38,7 +38,7 @@ typedef struct {
 
 
 //Constructors/Destructors
-Level* new_level_default();
+Level* new_level_default(sfRenderWindow* pwindow);
 Level* new_level(unsigned char fps, Map* pmap, Character** pcharacters, 
     unsigned int nb_characters, char* filename_bkgrd);
 void free_level(Level* plevel);
