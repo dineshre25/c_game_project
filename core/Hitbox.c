@@ -315,8 +315,8 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2) {
     Point center2={hit2->point->x+hit2->width/2, hit2->point->y-hit2->height/2};
     float dx=center2.x-center1.x;
     float dy=center2.y-center1.y;
-    float dx_min=fabs(hit2->width-hit1->width)/2;
-    float dy_min=fabs(hit2->height-hit1->height)/2;
+    float dx_min=fabs(hit2->width+hit1->width)/2;
+    float dy_min=fabs(hit2->height+hit1->height)/2;
 
     printf("\n#########Out\n");
     // Collision if collide x axis if |x2-x1|<=(w1+w2)/2 and collide y axis if |y2-y1|<=(h1+h2)/2
