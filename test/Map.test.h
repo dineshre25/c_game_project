@@ -20,7 +20,7 @@ static void test_init_map(void **state) {
     assert_non_null(m);
     assert_int_equal(m->height, 100);
     assert_int_equal(m->width, 100);
-    assert_int_equal(m->nb_blocks, 0);
+    assert_int_equal(m->nb_sprites, 0);
     assert_string_equal(m->background_image, path_image);
     assert_non_null(m->map_matrix);
 

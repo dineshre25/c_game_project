@@ -9,6 +9,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <math.h>
+#include <SFML/Graphics.h>
 #include "time.h"
 
 #include "Game_info.h"
@@ -35,6 +36,9 @@ typedef struct{
     // Time
     double dt;							// Time duration since the first frame of the animation (Maybe useless)
     double duration;					// Duration of the animation in seconds
+
+    // The texture
+    sfTexture* ptexture;
 }Animation;
 
 

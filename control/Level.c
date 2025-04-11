@@ -35,8 +35,8 @@ Level* new_level_default(sfRenderWindow* pwindow) {
 
     plevel->nb_characters = 1;
 
-    const char * path_bkgrd = "./resources/others/backg_level.jpg";
-    plevel->filename_bkgrd = (char*)malloc(strlen(path_bkgrd)+1);
+    //const char * path_bkgrd = "./resources/others/backg_level.jpg";
+    //plevel->filename_bkgrd = (char*)malloc(strlen(path_bkgrd)+1);
     /*if(plevel->filename_bkgrd == NULL) {
         printf("new_level_default - background loading failed\n");
         free(plevel->pcharacters[0]);
@@ -47,24 +47,15 @@ Level* new_level_default(sfRenderWindow* pwindow) {
     }*/
     //strcpy(plevel->filename_bkgrd, path_bkgrd);
 
-    if(plevel->pmap == NULL) {
-        printf("new_level_default - map loading failed\n");
-        free(plevel);
-        return NULL;
-    }
-    if(plevel->pcharacters == NULL) {
-        printf("new_level_default - ppcharacter loading failed\n");
-        free(plevel->pmap);
-        free(plevel);
-        return NULL;
-    }
-    if(plevel->pcharacters[0] == NULL) {
+    if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL) {
         printf("new_level_default - character loading failed\n");
+        free(plevel->pcharacters[0]);
         free(plevel->pcharacters);
         free(plevel->pmap);
         free(plevel);
         return NULL;
     }
+
     return plevel;
 }
 
@@ -72,8 +63,8 @@ Level* new_level_default(sfRenderWindow* pwindow) {
  * @brief
  * Create a new Level from a Map, and a list of characters
  */
-Level* new_level(unsigned char fps, Map* pmap, Character** pcharacters,
-    unsigned int nb_characters, char* filename_bkgrd) {
+Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Character** pcharacters,
+    unsigned int nb_characters/*, char* filename_bkgrd*/) {
     Level * plevel = (Level*)malloc(sizeof(Level));
     if(plevel == NULL) {
         fprintf(stderr, "new_level - malloc failure\n");
@@ -101,7 +92,7 @@ Level* new_level(unsigned char fps, Map* pmap, Character** pcharacters,
  */
 void free_level(Level * plevel) {
     if(plevel == NULL) return;
-    if (plevel->filename_bkgrd != NULL) free(plevel->filename_bkgrd);
+    //if (plevel->filename_bkgrd != NULL) free(plevel->filename_bkgrd);
 
     if (plevel->pcharacters != NULL) {
         for (unsigned int i = 0; i < plevel->nb_characters; i++) {
