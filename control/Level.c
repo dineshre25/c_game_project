@@ -241,9 +241,6 @@ void iterate(Level* plevel, double dt) {
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if(plevel->pcharacters[i] == NULL) continue;
 
-        // All animations on characters are updated with time
-        add_dt_character(plevel->pcharacters[i], dt);
-
         // Get the blocks neighbouring the character's position
         std::pair<Block*, int> pblocks
         Block* pblocks[]=getNeighbours(plevel->pmap, plevel->pcharacters[i]->phitbox);//TODO
@@ -252,7 +249,7 @@ void iterate(Level* plevel, double dt) {
             // Apply gravit acc on the character if the character is in the air (nothing under him).
             if ((find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_BOTTOM) != 0) {
                 translate(plevel->pcharacters[i]->pspeed, 0, G);
-            }else if ((find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_BOTTOM) == COLLIDE_BOTTOM// If hit the grounfd at Speed limit for Fall damage (TODO: move cst to character)
+            }else if ((find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_BOTTOM) == COLLIDE_BOTTOM)// If hit the grounfd at Speed limit for Fall damage (TODO: move cst to character)
                     && distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED) {
                 lose_life(plevel->pcharacters[i]);
             }
@@ -264,13 +261,14 @@ void iterate(Level* plevel, double dt) {
             }
         }
 
-        // Manage keyboard input
-        if (sfKeyboard_isKeyPressed(sfKeyLeft) /*&& !collision_character_left(plevel, plevel->pcharacters[i])*/) {
-            //plevel->pcharacters[i]->pspeed->x -= SPEED;
-            //plevel->pcharacters[i]->pspeed->x -= plevel->pcharacters[i]->acc;
+        // All characters are updated with time
+        add_dt_character(plevel->pcharacters[i], dt);
+
+        // Manage keyboard input (if no collision on the direction)
+        if (sfKeyboard_isKeyPressed(sfKeyLeft) && (find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_LEFT) != COLLIDE_LEFT) {
             left_character(plevel->pcharacters[i], dt);
         }
-        if (sfKeyboard_isKeyPressed(sfKeyRight) /*&& !collision_character_right(plevel, plevel->pcharacters[i])*/) {
+        if (sfKeyboard_isKeyPressed(sfKeyRight)  && (find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_RIGHT) != COLLIDE_RIGHT) {
             right_character(plevel->pcharacters[i], dt);
         }
 
