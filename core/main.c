@@ -73,7 +73,7 @@ int main() {
     destroy_Window(fenetre);
     return 1;
   }
-  add_TabT(**tabT,*texbg,ngtabT);
+  add_TabT(**tabT,*texbg,nbtabT);
   
   //Init sprite background
   sfSprite *sptbg=create_Sprite(texbg);
@@ -84,6 +84,7 @@ int main() {
     destroy_Window(fenetre);
     return 1;
   }
+  add_TabS(**tabS,*sptbg,nbtabS);
   
   //Set background in Fullscreen
   set_SpriteFullscreen(fenetre,sptbg);
@@ -97,6 +98,8 @@ int main() {
     destroy_Window(fenetre);
     return 1;
   }
+  add_TabT(**tabT,*texMenubg,nbtabT);
+  
   //Init sprite Menubackg
   sfSprite *sptMenubg=create_Sprite(texMenubg);
   if (sptMenubg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
@@ -106,8 +109,12 @@ int main() {
     destroy_Window(fenetre);
     return 1;
   }
+  add_TabS(**tabS,*sptMenubg,nbtabS);
+  
   //Init IntRect Menubackg
   sfIntRect *rectMenubg=create_IntRectangle((sfVector2f){0,0},406,256);
+  add_TabR(**tabR,*rectMenubg,nbtabR);
+  
   set_IntRectangle_To_Sprite(rectMenubg,sptMenubg);
   //Set sptMenubg in Fullscreen
   set_SpriteFullscreen(fenetre,sptMenubg);
@@ -121,6 +128,8 @@ int main() {
     destroy_Window(fenetre);
     return 1;
   }
+  add_TabT(**tabT,*texBtnStart,nbtabT);
+  
   //Init sprite btnStart
   sfSprite *sptBtnStart=create_Sprite(texBtnStart);
   if (sptBtnStart==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
@@ -130,9 +139,12 @@ int main() {
     destroy_Window(fenetre);
     return 1;
   }
+  add_TabS(**tabS,*sptBtnStart,nbtabS);
   
   //Init IntRect btnStart
   sfIntRect *rectBtnStart=create_IntRectangle((sfVector2f){50,53},694,209);
+  add_TabR(**tabR,*rectBtnStart,nbtabR);
+  
   set_IntRectangle_To_Sprite(rectBtnStart,sptBtnStart);
   //Set sptBtnStart
   sfSprite_setScale(sptBtnStart,(sfVector2f){0.3,0.3});
@@ -142,9 +154,16 @@ int main() {
 
   //Init others IntRect
   sfIntRect *rectRight2=create_IntRectangle((sfVector2f){159,45},53,45);
+  add_TabR(**tabR,*rectRight2,nbtabR);
+  
   sfIntRect *rectUp1=create_IntRectangle((sfVector2f){325,60},53,55);
+  add_TabR(**tabR,*rectUp1,nbtabR);
+  
   sfIntRect *rectUp2=create_IntRectangle((sfVector2f){325,0},53,60);
+  add_TabR(**tabR,*rectUp2,nbtabR);
+  
   sfIntRect *rectDown=create_IntRectangle((sfVector2f){53,115},48,68);
+  add_TabR(**tabR,*rectDown,nbtabR);
 
     
   //Display fenetre
