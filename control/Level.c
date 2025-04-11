@@ -261,8 +261,11 @@ void iterate(Level* plevel, double dt) {
             }
         }
 
-        // All characters are updated with time
+        // All characters are updated with time (move + animations updated)
         add_dt_character(plevel->pcharacters[i], dt);
+
+        // Reset the horizontal speed to 0
+
 
         // Manage keyboard input (if no collision on the direction)
         if (sfKeyboard_isKeyPressed(sfKeyLeft) && (find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_LEFT) != COLLIDE_LEFT) {
@@ -271,6 +274,9 @@ void iterate(Level* plevel, double dt) {
         if (sfKeyboard_isKeyPressed(sfKeyRight)  && (find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_RIGHT) != COLLIDE_RIGHT) {
             right_character(plevel->pcharacters[i], dt);
         }
+
+        // Recenter character on the blocks if through
+
 
     }
     //add_dt_map(plevel->pmap, dt);
