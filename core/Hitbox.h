@@ -5,7 +5,7 @@
 #ifndef HITBOX_H
 #define HITBOX_H
 
-#include <bits/stdint-uintn.h>
+#include <stdint.h>
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
