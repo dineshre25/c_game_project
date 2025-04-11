@@ -33,7 +33,7 @@ typedef struct {
     Character** pcharacters;           		// Pointer to the characters
     unsigned int nb_characters;           	// Actual number of characters
 
-    char* filename_bkgrd;					// Filename to the background image
+    //char* filename_bkgrd;					// Filename to the background image
 }Level;
 
 

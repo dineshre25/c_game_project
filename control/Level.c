@@ -238,15 +238,17 @@ void render_level(Level* plevel) {
  * Computes one simple step.
  */
 void iterate(Level* plevel, double dt) {
-    // All animations on characters are updated
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if(plevel->pcharacters[i] == NULL) continue;
+
+        // All animations on characters are updated with time
         add_dt_character(plevel->pcharacters[i], dt);
 
         // Get the blocks neighbouring the character's position
-        Block* pblocks[]={};//=plevel->pmap->getNeighbours(Level, Point);
+        std::pair<Block*, int> pblocks
+        Block* pblocks[]=getNeighbours(plevel->pmap, plevel->pcharacters[i]->phitbox);//TODO
 
-        for (int j=0 ; 0/*getNbNeighbours()*/ ; j++){
+        for (int j=0 ; j<10 ; j++){//TODO
             // Apply gravit acc on the character if the character is in the air (nothing under him).
             if ((find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_BOTTOM) != 0) {
                 translate(plevel->pcharacters[i]->pspeed, 0, G);
