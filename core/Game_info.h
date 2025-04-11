@@ -117,5 +117,28 @@ static const char* CharacterFiles[5]={
     "/game",
 };
 
+static const Block_type CharacterDangerBlocks[5][2]={
+	{
+		Lava,
+		Lava
+	},
+	{
+		Lava,
+		Lava
+	},
+	{
+		Lava,
+		Lava
+	},
+	{
+		Lava,
+		Lava
+	},
+	{
+		Lava,
+		Lava
+	}
+};
+
 
 #endif /* GAME_INFO_H */

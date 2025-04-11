@@ -253,6 +253,10 @@ void iterate(Level* plevel, double dt) {
                     && distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED) {
                 lose_life(plevel->pcharacters[i]);
             }
+            // Lose a life if the character collides with a block he doesn't like.
+            if ((find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h)) != COLLIDE_NONE) {
+                lose_life(plevel->pcharacters[i]);
+            }
 
             // Manage top collision
             if(find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h)) {
@@ -264,8 +268,6 @@ void iterate(Level* plevel, double dt) {
         // All characters are updated with time (move + animations updated)
         add_dt_character(plevel->pcharacters[i], dt);
 
-        // Reset the horizontal speed to 0
-
 
         // Manage keyboard input (if no collision on the direction)
         if (sfKeyboard_isKeyPressed(sfKeyLeft) && (find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_LEFT) != COLLIDE_LEFT) {
@@ -274,6 +276,7 @@ void iterate(Level* plevel, double dt) {
         if (sfKeyboard_isKeyPressed(sfKeyRight)  && (find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_RIGHT) != COLLIDE_RIGHT) {
             right_character(plevel->pcharacters[i], dt);
         }
+
 
         // Recenter character on the blocks if through
 
