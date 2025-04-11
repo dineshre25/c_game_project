@@ -246,10 +246,10 @@ void iterate(Level* plevel, double dt) {
         Block* pblocks[]=getNeighbours(plevel->pmap, plevel->pcharacters[i]->phitbox);//TODO
 
         for (int j=0 ; j<10 ; j++){//TODO
-            // Apply gravit acc on the character if the character is in the air (nothing under him).
+            // Apply gravit acc on the character's speed if the character is in the air (nothing under him).
             if ((find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_BOTTOM) != 0) {
-                translate(plevel->pcharacters[i]->pspeed, 0, G);
-            }else if ((find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_BOTTOM) == COLLIDE_BOTTOM)// If hit the grounfd at Speed limit for Fall damage (TODO: move cst to character)
+                translate(plevel->pcharacters[i]->pspeed, 0, G*dt);
+            }else if ((find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_BOTTOM) == COLLIDE_BOTTOM// If hit the grounfd at Speed limit for Fall damage (TODO: move cst to character)
                     && distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED) {
                 lose_life(plevel->pcharacters[i]);
             }
