@@ -47,15 +47,10 @@ static const char image_path [9][SIZEMAX] ={"nothing",
 };
 
 
-static const char map_paths [9][SIZEMAX] ={"nothing",
-    "./resources/imgs/32x/stone32x.png",
-    "/game_project/image/quarts32x.png",
-    "/game_project/image/sand32x.png",
-    "/game_project/image/water32x.png",
-    "/game_project/image/lava32x.png",
-    "/game_project/image/bush32x.png",
-    "/game_project/image/start.png",
-    "/game_project/image/finish.png"
+static const char* map_paths [4] ={"./resources/levels/map1.txt",
+	"./resources/levels/map1.txt",
+	"./resources/levels/map1.txt",
+	"./resources/levels/map1.txt"
 };
 
 
