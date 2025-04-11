@@ -286,6 +286,9 @@ int main() {
     sfTexture **tabT;
     sfSprite **tabS;
     sfIntRect **tabR;
+    tabT=(sfTexture**)malloc(sizeof(sfTexture*)*20);
+    tabS=(sfSprite**)malloc(sizeof(sfSprite*)*20);
+    tabR=(sfIntRect**)malloc(sizeof(sfIntRect*)*20);
     int snbtabT=0;
     int snbtabS=0;
     int snbtabR=0;
@@ -293,9 +296,8 @@ int main() {
     int *nbtabT=&snbtabT;
     int *nbtabS=&snbtabS;
     int *nbtabR=&snbtabR;
-    printf("A\n");
+    
     menu_loop(window, tabT, tabS, tabR, nbtabT, nbtabS, nbtabR);
-    printf("A\n");
 
     while(sfRenderWindow_isOpen(window)){
         sfEvent event;

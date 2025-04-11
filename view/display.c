@@ -620,13 +620,9 @@ void render_map(Map *m, sfRenderWindow* window) {
 */
 int *add_TabT(sfTexture **tab, sfTexture *texture, int *nbTab){
   if(*nbTab<NB_MAX_TAB){
-    printf("C\n");
     tab[(*nbTab)]=texture;
-    printf("C\n");
     (*nbTab)++;
-    printf("C\n");
     return nbTab;
-    printf("C\n");
   }else{
     fprintf(stderr,"Could not add a texture\n");
     return 0;

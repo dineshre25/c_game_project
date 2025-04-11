@@ -5,7 +5,7 @@
 #include "display.h"
 
 int menu_loop(sfRenderWindow *fenetre,sfTexture **tabT,sfSprite **tabS,sfIntRect **tabR,int *nbtabT,int *nbtabS,int *nbtabR){
-  printf("B\n");
+  
   //Init texture Menubackg
   sfTexture *texMenubg=create_Texture("./resources/others/menubackg.png");
   /*if (texMenubg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
@@ -16,7 +16,7 @@ int menu_loop(sfRenderWindow *fenetre,sfTexture **tabT,sfSprite **tabS,sfIntRect
     return 1;
   }*/
   add_TabT(tabT,texMenubg,nbtabT);
-  printf("B\n");
+
   
   //Init sprite Menubackg
   sfSprite *sptMenubg=create_Sprite(texMenubg);
