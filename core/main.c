@@ -99,10 +99,6 @@ int main() {
     return 1;
   }
   
-  //A utiliser seulement pour définir une hitbox précise d'une image
-  //test_hitbox(fenetre,sptBtnStart);
-  
-  
   //Boucle d'action Jeu
   while(sfRenderWindow_isOpen(fenetre)){
     sfEvent event;

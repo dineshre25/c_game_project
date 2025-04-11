@@ -31,12 +31,8 @@ Menu *initMenu(){
 * @param texture Texture pointer which is stocked
 */
 void add_TabT(Menu *menu, sfTexture *texture){
-  printf("B\n");
-  printf("%d\n",*(menu->nbtabT));
   if(*(menu->nbtabT)<NB_MAX_TAB){
-    printf("B\n");
     menu->tabT[(*(menu->nbtabT))]=texture;
-    printf("B\n");
     (*(menu->nbtabT))++;
   }else{
     fprintf(stderr,"Could not add a texture\n");
@@ -118,26 +114,24 @@ int menu_loop(sfRenderWindow *fenetre,Menu *menu){
   
   //Init texture Menubackg
   sfTexture *texMenubg=create_Texture("./resources/others/menubackg.png");
-  /*if (texMenubg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+  if (texMenubg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
     destroy_TabT(menu);
     destroy_TabS(menu);
     destroy_TabR(menu);
     destroy_Window(fenetre);
     return 1;
-  }*/
-  printf("A\n");
+  }
   add_TabT(menu,texMenubg);
-  printf("A\n");
   
   //Init sprite Menubackg
   sfSprite *sptMenubg=create_Sprite(texMenubg);
-  /*if (sptMenubg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+  if (sptMenubg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
     destroy_TabT(menu);
     destroy_TabS(menu);
     destroy_TabR(menu);
     destroy_Window(fenetre);
     return 1;
-  }*/
+  }
   add_TabS(menu,sptMenubg);
 
   //Init IntRect Menubackg
@@ -150,24 +144,24 @@ int menu_loop(sfRenderWindow *fenetre,Menu *menu){
   
   //Init texture btnStart
   sfTexture *texBtnStart=create_Texture("./resources/others/btnStart.png");
-  /*if (texBtnStart==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+  if (texBtnStart==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
     destroy_TabT(menu);
     destroy_TabS(menu);
     destroy_TabR(menu);
     destroy_Window(fenetre);
     return 1;
-  }*/
+  }
   add_TabT(menu,texBtnStart);
 
   //Init sprite btnStart
   sfSprite *sptBtnStart=create_Sprite(texBtnStart);
-  /*if (sptBtnStart==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+  if (sptBtnStart==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
     destroy_TabT(menu);
     destroy_TabS(menu);
     destroy_TabR(menu);
     destroy_Window(fenetre);
     return 1;
-  }*/
+  }
   add_TabS(menu,sptBtnStart);
   
   //Init IntRect btnStart
@@ -179,6 +173,42 @@ int menu_loop(sfRenderWindow *fenetre,Menu *menu){
   sfSprite_setScale(sptBtnStart,(sfVector2f){0.3,0.3});
   //Set position sptBtnStart
   center_Sprite(fenetre, sptBtnStart);
+  
+  
+  //Init texture btnLevel
+  sfTexture *texBtnLevel=create_Texture("./resources/others/btnLevel.png");
+  if (texBtnLevel==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+    destroy_TabT(menu);
+    destroy_TabS(menu);
+    destroy_TabR(menu);
+    destroy_Window(fenetre);
+    return 1;
+  }
+  add_TabT(menu,texBtnLevel);
+
+  //Init sprite btnLevel
+  sfSprite *sptBtnLevel=create_Sprite(texBtnLevel);
+  if (sptBtnLevel==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+    destroy_TabT(menu);
+    destroy_TabS(menu);
+    destroy_TabR(menu);
+    destroy_Window(fenetre);
+    return 1;
+  }
+  add_TabS(menu,sptBtnLevel);
+  
+  //Init IntRect btnStart
+  sfIntRect *rectBtnLevel=create_IntRectangle((sfVector2f){31,48},348,290);
+  add_TabR(menu,rectBtnLevel);
+  
+  set_IntRectangle_To_Sprite(rectBtnLevel,sptBtnLevel);
+  //Set sptBtnLevel
+  sfSprite_setScale(sptBtnLevel,(sfVector2f){0.6,0.6});
+  //Set position sptBtnLevel
+  center_Sprite(fenetre, sptBtnLevel);
+  
+  //A utiliser seulement pour définir une hitbox précise d'une image
+  //test_hitbox(fenetre,sptBtnLevel);
   
   //Display fenetre
   display_Sprite2(sptMenubg,sptBtnStart,fenetre,sfBlack);
@@ -210,5 +240,37 @@ int menu_loop(sfRenderWindow *fenetre,Menu *menu){
       break;
     }
   }
+  
+  //Display Menu Level
+  display_Sprite2(sptMenubg,sptBtnLevel,fenetre,sfBlack);
+  
+  //Boucle d'action Menu Level
+  while(sfRenderWindow_isOpen(fenetre)){
+    sfEvent event;
+    int a = 0;
+    while(sfRenderWindow_pollEvent(fenetre, &event)){
+      if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+        sfRenderWindow_close(fenetre);
+      }
+      if(event.mouseButton.button==sfMouseLeft){
+        if(inHitbox_Sprite(sptBtnLevel,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          sfSprite_setScale(sptBtnLevel,(sfVector2f){0.4,0.4});
+          center_Sprite(fenetre, sptBtnLevel);
+          display_Sprite2(sptMenubg,sptBtnLevel,fenetre,sfBlack);
+          sfSleep(sfMilliseconds(100));
+          sfSprite_setScale(sptBtnLevel,(sfVector2f){0.3,0.3});
+          center_Sprite(fenetre, sptBtnLevel);
+          display_Sprite2(sptMenubg,sptBtnLevel,fenetre,sfBlack);
+          sfSleep(sfMilliseconds(100));
+          a++;
+          break;
+        }
+      }
+    }
+    if(a!=0){
+      break;
+    }
+  }
+  
   return 0;
 }
