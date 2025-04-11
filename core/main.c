@@ -282,22 +282,11 @@ int main() {
     Map *m=load_map("./resources/levels/map1.txt", window);
     printf("A\n");
     
-    //Init of Texture, Sprite and IntRect tabs
-    sfTexture **tabT;
-    sfSprite **tabS;
-    sfIntRect **tabR;
-    tabT=(sfTexture**)malloc(sizeof(sfTexture*)*20);
-    tabS=(sfSprite**)malloc(sizeof(sfSprite*)*20);
-    tabR=(sfIntRect**)malloc(sizeof(sfIntRect*)*20);
-    int snbtabT=0;
-    int snbtabS=0;
-    int snbtabR=0;
+    //Init Menu
+    Menu *menu = initMenu();
     
-    int *nbtabT=&snbtabT;
-    int *nbtabS=&snbtabS;
-    int *nbtabR=&snbtabR;
-    
-    menu_loop(window, tabT, tabS, tabR, nbtabT, nbtabS, nbtabR);
+    //Launch Menu loop
+    menu_loop(window, menu);
 
     while(sfRenderWindow_isOpen(window)){
         sfEvent event;
@@ -315,9 +304,9 @@ int main() {
     print_map(m);
     
     //Free des pointeurs
-  destroy_TabT(tabT,nbtabT);
-  destroy_TabS(tabS,nbtabS);
-  destroy_TabR(tabR,nbtabR);
+  destroy_TabT(menu);
+  destroy_TabS(menu);
+  destroy_TabR(menu);
   destroy_Window(window);
 
   /*Level* plevel=new_level_default();
