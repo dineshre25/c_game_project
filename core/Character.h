@@ -52,7 +52,7 @@ void free_character(Character* pcharacter);
 
 // Getters/setters
 CharacterType get_type(Character* pcharacter);
-void set_type(Character* pcharacter, CharacterType ch_type);// TODO
+void set_type(Character* pcharacter, CharacterType ch_type);
 unsigned int get_life(Character* pcharacter);
 void set_life(Character* pcharacter, unsigned int life);
 unsigned int get_max_life(Character* pcharacter);
@@ -75,7 +75,7 @@ AnimationGroup* get_animation_group(Character* pcharacter);
 
 // Methods
 void add_dt_character(Character* pcharacter, double dt);
-void load_type_character(Character* pcharacter, CharacterType type);
+void load_type_character(Character* pcharacter, CharacterType type);    // TODO: Changes the whole character
 void lose_life(Character* pcharacter);
 void move_character(Character* pcharacter, double dt);
 void left_character(Character* pcharacter, double dt);

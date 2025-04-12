@@ -157,7 +157,6 @@ CharacterType get_type(Character* pcharacter) {
 /**
  * @brief
  * Sets the type of the character
- * TODO: Changes the whole character
  */
 void set_type(Character* pcharacter, CharacterType ch_type) {
 	if (pcharacter!=NULL) {
