@@ -214,27 +214,30 @@ void iterate(Level* plevel, double dt) {
         // Get the blocks neighbouring the character's position
         int index = 0;
         Block** pblocks = get_neighbours(plevel->pmap, plevel->pcharacters[i]->phit_box, &index);
-
+        uint8_t mask;// Contains all the collisoions with the neighbouring blocs
         for (int j=0 ; j<index ; j++){//TODO
-            // Apply gravit acc on the character's speed if the character is in the air (nothing under him).
-            if ((find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_BOTTOM) != 0) {
-                translate(plevel->pcharacters[i]->pspeed, 0, G);
-            }else if ((find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_BOTTOM) == COLLIDE_BOTTOM// If hit the grounfd at Speed limit for Fall damage (TODO: move cst to character)
-                    && distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED) {
-                lose_life(plevel->pcharacters[i]);
-            }
-
-            // Manage top collision
-            if(find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h)) {
-                plevel->pcharacters[i]->pspeed->y = 0;
-                //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
-            }
+            mask|=find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h);
         }
 
+        // Apply gravit acc on the character's speed if the character is in the air (nothing under him).
+        if ((mask & COLLIDE_BOTTOM) != 0) {
+            translate(plevel->pcharacters[i]->pspeed, 0, G);
+        }else if ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM// If hit the grounfd at Speed limit for Fall damage (TODO: move cst to character)
+                && distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED) {
+            lose_life(plevel->pcharacters[i]);
+        }
+
+        // Manage top collision
+        if((mask & COLLIDE_TOP) == COLLIDE_TOP) {
+            plevel->pcharacters[i]->pspeed->y = 0;
+            //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
+        }
+
+
         // Manage keyboard input
-        if (sfKeyboard_isKeyPressed(sfKeyLeft) && (find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_LEFT == COLLIDE_NONE) {
+        if (sfKeyboard_isKeyPressed(sfKeyLeft) && (mask & COLLIDE_LEFT) == COLLIDE_NONE) {
             left_character(plevel->pcharacters[i], dt);
-        }else if (sfKeyboard_isKeyPressed(sfKeyRight) && (find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h) & COLLIDE_RIGHT == COLLIDE_NONE) {
+        }else if (sfKeyboard_isKeyPressed(sfKeyRight) && (mask & COLLIDE_RIGHT) == COLLIDE_NONE) {
             right_character(plevel->pcharacters[i], dt);
         }else {
             Point speed={0.0,get_y(plevel->pcharacters[i]->pspeed)};
