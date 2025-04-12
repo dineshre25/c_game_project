@@ -164,11 +164,17 @@ int main() {
     Map *m=load_map("./resources/levels/map1.txt", window);
     printf("A\n");
     
-    //Init Menu
-    Menu *menu = initMenu();
+    //Init Home game
+    Backg *bgHome=initBackg(window, "./resources/others/menubackg.png", (sfVector2f){0,0},406,256);
+    Button *btnStart=initButton("./resources/others/btnStart.png",(sfVector2f){50,53},694,209, (sfVector2f){0.3,0.3}, (sfVector2f){292,238});
+    Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){50,53},694,209, (sfVector2f){0.3,0.3}, (sfVector2f){292,400});
+
+    Home *home = initHome(bgHome, btnStart, btnExit);
+    
+    
     
     //Launch Menu loop
-    menu_loop(window, menu);
+    menu_loop(window, home);
 
     while(sfRenderWindow_isOpen(window)){
         sfEvent event;
@@ -186,9 +192,7 @@ int main() {
     print_map(m);
     
     //Free des pointeurs
-    destroy_TabT(menu);
-    destroy_TabS(menu);
-    destroy_TabR(menu);
+    destroy_home(home);
     destroy_Window(window);
 
   /*Level* plevel=new_level_default();

@@ -1,0 +1,202 @@
+
+/*
+ * main.c
+ *
+ *  Created on: 30 jan. 2025
+ *      Author: eliott n
+ */
+
+#ifndef MAIN_C_
+
+#define MAIN_C_
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <SFML/Graphics.h>
+#include <SFML/System.h>
+
+#include "Point.h"
+#include "Hitbox.h"
+#include "Map.h"
+#include "../view/display.h"
+#include "../view/menu.h"
+#include "../control/Level.h"
+
+
+/**
+ * Main (launch our game).
+ */
+int main() {
+  
+  /*
+  //Init texture perso
+  sfTexture *texPerso=create_Texture("./resources/others/persotest.png");
+  if (texPerso==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+    destroy_Window(fenetre);
+    return 1;
+  }
+  add_TabT(tabT,texPerso, nbtabT);
+
+  //Init sprite perso
+  sfSprite *sptPerso=create_Sprite(texPerso);
+  if (sptPerso==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+    destroy_TabT(tabT, nbtabT);
+    destroy_Window(fenetre);
+    return 1;
+  }
+  add_TabS(tabS, sptPerso, nbtabS);
+
+  //Init IntRect n°1
+  sfIntRect *rectRight1=create_IntRectangle((sfVector2f){159,0},53,45);
+  add_TabR(tabR,rectRight1,nbtabR);
+  
+  set_IntRectangle_To_Sprite(rectRight1,sptPerso);
+  set_Position_Sprite(sptPerso,(sfVector2f){600,350});
+
+  //Init texture background
+  sfTexture *texbg=create_Texture("./resources/others/backg.png");
+  if (texbg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+    destroy_TabT(tabT,nbtabT);
+    destroy_TabS(tabS,nbtabS);
+    destroy_TabR(tabR,nbtabR);
+    destroy_Window(fenetre);
+    return 1;
+  }
+  add_TabT(tabT,texbg,nbtabT);
+  
+  //Init sprite background
+  sfSprite *sptbg=create_Sprite(texbg);
+  if (sptbg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
+    destroy_TabT(tabT,nbtabT);
+    destroy_TabS(tabS,nbtabS);
+    destroy_TabR(tabR,nbtabR);
+    destroy_Window(fenetre);
+    return 1;
+  }
+  add_TabS(tabS,sptbg,nbtabS);
+  
+  //Set background in Fullscreen
+  set_SpriteFullscreen(fenetre,sptbg);
+
+  //Init others IntRect
+  sfIntRect *rectRight2=create_IntRectangle((sfVector2f){159,45},53,45);
+  add_TabR(tabR,rectRight2,nbtabR);
+  
+  sfIntRect *rectUp1=create_IntRectangle((sfVector2f){325,60},53,55);
+  add_TabR(tabR,rectUp1,nbtabR);
+  
+  sfIntRect *rectUp2=create_IntRectangle((sfVector2f){325,0},53,60);
+  add_TabR(tabR,rectUp2,nbtabR);
+  
+  sfIntRect *rectDown=create_IntRectangle((sfVector2f){53,115},48,68);
+  add_TabR(tabR,rectDown,nbtabR);
+
+  if (rectRight1==NULL||rectUp1==NULL||rectDown==NULL || rectRight2==NULL||rectUp2==NULL) {
+    destroy_TabT(tabT,nbtabT);
+    destroy_TabS(tabS,nbtabS);
+    destroy_TabR(tabR,nbtabR);
+    destroy_Window(fenetre);
+    return 1;
+  }
+  
+  //Boucle d'action Jeu
+  while(sfRenderWindow_isOpen(fenetre)){
+    sfEvent event;
+    while(sfRenderWindow_pollEvent(fenetre, &event)){
+      if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+        sfRenderWindow_close(fenetre);
+      }
+      if(event.type==sfEvtKeyPressed && event.key.code==sfKeyUp){
+        set_IntRectangle_To_Sprite(rectUp1,sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){0,-5});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfSleep(sfMilliseconds(10));
+        set_IntRectangle_To_Sprite(rectUp2,sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){0,-5});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfSleep(sfMilliseconds(10));
+      }
+      if(event.key.code==sfKeyDown){
+        set_IntRectangle_To_Sprite(rectDown,sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){0,10});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+      }
+
+      if(event.key.code==sfKeyLeft){
+        set_IntRectangle_And_Sprite(rectRight2,(sfVector2f){159,45},53,45,sptPerso);
+        reverse_Sprite(sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){-5,0});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfSleep(sfMilliseconds(10));
+        set_IntRectangle_To_Sprite(rectRight1,sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){-5,0});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfSleep(sfMilliseconds(10));
+        normal_Sprite(sptPerso);
+      }
+      if(event.key.code==sfKeyRight){
+        set_IntRectangle_And_Sprite(rectRight2,(sfVector2f){159,45},53,45,sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){5,0});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfSleep(sfMilliseconds(10));
+        set_IntRectangle_To_Sprite(rectRight1,sptPerso);
+        move_Position_Sprite(sptPerso,(sfVector2f){5,0});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+        sfSleep(sfMilliseconds(10));
+      }
+      if(event.mouseButton.button==sfMouseLeft){
+        set_Position_Sprite(sptPerso,(sfVector2f){event.mouseButton.x, event.mouseButton.y});
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+      }
+
+      if (event.type==sfEvtKeyReleased) {
+        sfSleep(sfMilliseconds(50));
+        set_IntRectangle_To_Sprite(rectRight1,sptPerso);
+        display_Sprite2(sptbg,sptPerso,fenetre,sfBlack);
+      }
+    }
+  }
+  */
+
+
+
+    sfRenderWindow *window = create_Window("Window",1000,600);
+    Map *m=load_map("./resources/levels/map1.txt", window);
+    printf("A\n");
+    
+    //Init Menu
+    Menu *menu = initMenu();
+    
+    //Launch Menu loop
+    menu_loop(window, menu);
+
+    while(sfRenderWindow_isOpen(window)){
+        sfEvent event;
+        while(sfRenderWindow_pollEvent(window, &event)){
+            if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+                sfRenderWindow_close(window);
+            }
+            sfRenderWindow_clear(window,sfBlack);
+            render_map(m,window);
+
+            sfRenderWindow_display(window);
+        }
+    }
+
+    print_map(m);
+    
+    //Free des pointeurs
+    destroy_TabT(menu);
+    destroy_TabS(menu);
+    destroy_TabR(menu);
+    destroy_Window(window);
+
+  /*Level* plevel=new_level_default();
+  main_loop(plevel, 0);*/
+
+
+    return 0;
+}
+
+
+#endif /* MAIN_C_ */

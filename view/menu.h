@@ -9,17 +9,57 @@
 #include "display.h"
 
 typedef struct {
-  sfTexture **tabT;
-  sfSprite **tabS;
-  sfIntRect **tabR;
-  
-  int *nbtabT;
-  int *nbtabS;
-  int *nbtabR;
+  sfTexture *tex;
+  sfSprite *spt;
+  sfIntRect *rect;
+}Backg;
 
+typedef struct {
+  sfTexture *tex;
+  sfSprite *spt;
+  sfIntRect *rect;
+}Button;
+
+typedef struct {
+  sfTexture *tex;
+  sfSprite *spt;
+  sfIntRect *rect;
+}Case;
+
+typedef struct {
+  Backg *backg;
+  Button *btnStart;
+  Button *btnExit;
+}Home;
+
+typedef struct {
+  Backg *backg;
+  Case **tabCase;
+  int *nbtabCase;
+  Button *btnHome;
 }Menu;
 
+typedef struct {
+  Backg *backg;
+  Button *btnMenu;
+  Button *btnPlay;
+}MenuPause;
+
+typedef struct {
+  Backg *backg;
+  Button *btnTryAgain;
+  Button *btnMenu;
+}MenuDeath;
+
+
+Home *initHome(Backg *backg, Button *btnStart, Button *btnExit);
 Menu *initMenu();
+Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int width, int height);
+Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow);
+
+void destroy_home(Home *home);
+void destroy_Backg(Backg *bg);
+void destroy_Button(Button *btn);
 
 void add_TabT(Menu *menu, sfTexture *texture);
 void add_TabS(Menu *menu, sfSprite *sprite);
@@ -29,5 +69,5 @@ void destroy_TabT(Menu *menu);
 void destroy_TabS(Menu *menu);
 void destroy_TabR(Menu *menu);
 
-int menu_loop(sfRenderWindow *fenetre,Menu *menu);
+int menu_loop(sfRenderWindow *fenetre,Home *home);
 #endif /* MAIN_C_ */
