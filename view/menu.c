@@ -177,70 +177,14 @@ void destroy_Button(Button *btn){
 
 
 
-int menu_loop(sfRenderWindow *fenetre,Home *home){
+int menu_loop(sfRenderWindow *fenetre){
   
-  //Init texture Menubackg
-  /*sfTexture *texMenubg=create_Texture("./resources/others/menubackg.png");
-  if (texMenubg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_TabT(menu);
-    destroy_TabS(menu);
-    destroy_TabR(menu);
-    destroy_Window(fenetre);
-    return 1;
-  }
-  add_TabT(menu,texMenubg);
-  
-  //Init sprite Menubackg
-  sfSprite *home->backg=create_Sprite(texMenubg);
-  if (home->backg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_TabT(menu);
-    destroy_TabS(menu);
-    destroy_TabR(menu);
-    destroy_Window(fenetre);
-    return 1;
-  }
-  add_TabS(menu,home->backg);
+  //Init btns backg and home
+  Backg *bgHome=initBackg(fenetre, "./resources/others/menubackg.png", (sfVector2f){0,0},406,256);
+    Button *btnStart=initButton("./resources/others/btnStart.png",(sfVector2f){50,53},694,209, (sfVector2f){0.3,0.3}, (sfVector2f){292,238});
+    Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){50,53},694,209, (sfVector2f){0.3,0.3}, (sfVector2f){292,400});
 
-  //Init IntRect Menubackg
-  sfIntRect *rectMenubg=create_IntRectangle((sfVector2f){0,0},406,256);
-  add_TabR(menu,rectMenubg);
-  
-  set_IntRectangle_To_Sprite(rectMenubg,home->backg);
-  //Set home->backg in Fullscreen
-  set_SpriteFullscreen(fenetre,home->backg);
-  
-  //Init texture btnStart
-  sfTexture *texBtnStart=create_Texture("./resources/others/btnStart.png");
-  if (texBtnStart==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_TabT(menu);
-    destroy_TabS(menu);
-    destroy_TabR(menu);
-    destroy_Window(fenetre);
-    return 1;
-  }
-  add_TabT(menu,texBtnStart);
-
-  //Init sprite btnStart
-  sfSprite *home->btnStart=create_Sprite(texBtnStart);
-  if (home->btnStart==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_TabT(menu);
-    destroy_TabS(menu);
-    destroy_TabR(menu);
-    destroy_Window(fenetre);
-    return 1;
-  }
-  add_TabS(menu,home->btnStart);
-  
-  //Init IntRect btnStart
-  sfIntRect *rectBtnStart=create_IntRectangle((sfVector2f){50,53},694,209);
-  add_TabR(menu,rectBtnStart);
-  
-  set_IntRectangle_To_Sprite(rectBtnStart,home->btnStart);
-  //Set home->btnStart
-  sfSprite_setScale(home->btnStart,(sfVector2f){0.3,0.3});
-  //Set position home->btnStart
-  center_Sprite(fenetre, home->btnStart);*/
-  
+    Home *home = initHome(bgHome, btnStart, btnExit);
   
   //Init texture btnLevel
   sfTexture *texBtnLevel=create_Texture("./resources/others/btnLevel.png");
@@ -329,6 +273,7 @@ int menu_loop(sfRenderWindow *fenetre,Home *home){
       break;
     }
   }
+  destroy_home(home);
   
   return 0;
 }

@@ -69,5 +69,5 @@ void destroy_TabT(Menu *menu);
 void destroy_TabS(Menu *menu);
 void destroy_TabR(Menu *menu);
 
-int menu_loop(sfRenderWindow *fenetre,Home *home);
+int menu_loop(sfRenderWindow *fenetre);
 #endif /* MAIN_C_ */
