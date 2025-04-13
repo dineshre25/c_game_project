@@ -56,7 +56,8 @@ void destroy_IntRectangle(sfIntRect *rect);
 void reverse_Sprite(sfSprite *sprite);
 void normal_Sprite(sfSprite *sprite);
 
-void test_hitbox(sfRenderWindow *window, sfSprite *sprite);// USELESS
+void test_hitbox(sfRenderWindow *window, sfSprite *sprite);// USELESS  Why ???
+void test_positionBackg(sfRenderWindow *window, sfSprite *sprite);
 
 
 

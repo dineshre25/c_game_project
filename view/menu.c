@@ -5,7 +5,7 @@
 #include "display.h"
 #include "menu.h"
 
-#define NB_MAX_TAB 40
+#define NB_MAX_TAB 10
 
 Home *initHome(Backg *backg, Button *btnStart, Button *btnExit){
   Home *home=(Home*)malloc(sizeof(Home));
@@ -17,23 +17,20 @@ Home *initHome(Backg *backg, Button *btnStart, Button *btnExit){
   return home;
 }
 
-/*
-Menu *initMenu(){
+Menu *initMenu(Backg *backg, Button *btnHome){
   Menu *menu=(Menu*)malloc(sizeof(Menu));
   
-  menu->tabT=(sfTexture**)malloc(sizeof(sfTexture*)*20);
-  menu->tabS=(sfSprite**)malloc(sizeof(sfSprite*)*20);
-  menu->tabR=(sfIntRect**)malloc(sizeof(sfIntRect*)*20);
+  menu->backg=backg;
+  menu->btnHome=btnHome;
+  menu->tabCase=(Case**)malloc(sizeof(Case*)*NB_MAX_TAB);
   
-  menu->nbtabT=(int*)malloc(sizeof(int));
-  menu->nbtabS=(int*)Menumalloc(sizeof(int));
-  menu->nbtabR=(int*)malloc(sizeof(int));
+  menu->nbtabCase=(int*)malloc(sizeof(int));
   
-  *(menu->nbtabT)=*(menu->nbtabS)=*(menu->nbtabR)=0;
+  *(menu->nbtabCase)=0;
 
   return menu;
 }
-*/
+
 
 Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int width, int height){
   Backg *bg=(Backg*)malloc(sizeof(Backg));
@@ -41,7 +38,6 @@ Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int 
   bg->spt=create_Sprite(bg->tex);
   
   if(width==0 || height==0){
-    bg->rect=NULL;
     sfVector2u vsize=get_sizeTexture(bg->tex);
     bg->rect=create_IntRectangle((sfVector2f){0,0},vsize.x,vsize.y);
     set_IntRectangle_To_Sprite(bg->rect,bg->spt);
@@ -55,24 +51,6 @@ Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int 
   return bg;
 }
 
-Backg *initBackgScale(sfRenderWindow *window, char *path, sfVector2f posInImage, int width, int height, sfVector2f scale){
-  Backg *bg=(Backg*)malloc(sizeof(Backg));
-  bg->tex=create_Texture(path);
-  bg->spt=create_Sprite(bg->tex);
-  
-  if(width==0 || height==0){
-    bg->rect=NULL;
-  }else{
-    bg->rect=create_IntRectangle(posInImage,width,height);
-    set_IntRectangle_To_Sprite(bg->rect,bg->spt);
-  }
-  
-  sfSprite_setScale(bg->spt,scale);
-  set_SpriteFullscreen(window,bg->spt);
-  
-  return bg;
-}
-
 Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow){
   Button *btn=(Button*)malloc(sizeof(Button));
   btn->tex=create_Texture(path);
@@ -80,7 +58,9 @@ Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfV
   sfSprite_setScale(btn->spt,scale);
   
   if(width==0 || height==0){
-    btn->rect=NULL;
+    sfVector2u vsize=get_sizeTexture(btn->tex);
+    btn->rect=create_IntRectangle((sfVector2f){0,0},vsize.x,vsize.y);
+    set_IntRectangle_To_Sprite(btn->rect,btn->spt);
   }else{
     btn->rect=create_IntRectangle(posInImage,width,height);
     set_IntRectangle_To_Sprite(btn->rect,btn->spt);
@@ -90,111 +70,83 @@ Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfV
   return btn;
 }
 
+Case *initCase(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow){
+  Case *newcase=(Case*)malloc(sizeof(Case));
+  newcase->tex=create_Texture(path);
+  newcase->spt=create_Sprite(newcase->tex);
+  sfSprite_setScale(newcase->spt,scale);
+  
+  if(width==0 || height==0){
+    sfVector2u vsize=get_sizeTexture(newcase->tex);
+    newcase->rect=create_IntRectangle((sfVector2f){0,0},vsize.x,vsize.y);
+    set_IntRectangle_To_Sprite(newcase->rect,newcase->spt);
+  }else{
+    newcase->rect=create_IntRectangle(posInImage,width,height);
+    set_IntRectangle_To_Sprite(newcase->rect,newcase->spt);
+  }
+  set_Position_Sprite(newcase->spt, posInWindow);
+  return newcase;
+}
+
+
 void destroy_Home(Home *home){
   destroy_Backg(home->backg);
   destroy_Button(home->btnStart);
   destroy_Button(home->btnExit);
+  free(home);
+}
+
+void destroy_Menu(Menu *menu){
+  destroy_Backg(menu->backg);
+  destroy_Button(menu->btnHome);
+  destroy_TabCase(menu);
+  free(menu->nbtabCase);
+  free(menu);
 }
 
 void destroy_Backg(Backg *bg){
   destroy_Texture(bg->tex);
   destroy_Sprite(bg->spt);
   destroy_IntRectangle(bg->rect);
+  free(bg);
 }
 
 void destroy_Button(Button *btn){
   destroy_Texture(btn->tex);
   destroy_Sprite(btn->spt);
   destroy_IntRectangle(btn->rect);
+  free(btn);
+}
+
+void destroy_Case(Case *c){
+  destroy_Texture(c->tex);
+  destroy_Sprite(c->spt);
+  destroy_IntRectangle(c->rect);
+  free(c);
+}
+
+void destroy_TabCase(Menu *menu){
+  int i;
+  for(i=0;i<(*(menu->nbtabCase));i++){
+    destroy_Case(menu->tabCase[i]);
+  }
+  free(menu->tabCase);
 }
 
 
-/**
-* @brief Add the texture in the Texture tab of the menu
-*
-* @param menu Struct which stocks the Texture tab
-* @param texture Texture pointer which is stocked
-*/
-/*void add_TabT(Menu *menu, sfTexture *texture){
-  if(*(menu->nbtabT)<NB_MAX_TAB){
-    menu->tabT[(*(menu->nbtabT))]=texture;
-    (*(menu->nbtabT))++;
+
+void add_TabCase(Menu *menu, Case *newcase){
+  if(*(menu->nbtabCase)<NB_MAX_TAB){
+    menu->tabCase[(*(menu->nbtabCase))]=newcase;
+    (*(menu->nbtabCase))++;
   }else{
-    fprintf(stderr,"Could not add a texture\n");
+    fprintf(stderr,"Could not add a new case\n");
     return NULL;
   }
-}*/
+}
 
 
-/**
-* @brief Add the sprite in the Sprite tab of the menu
-*
-* @param menu Struct which stocks the Sprite tab
-* @param sprite Sprite pointer which is stocked
-*/
-/*void add_TabS(Menu *menu, sfSprite *sprite){
-  if(*(menu->nbtabS)<NB_MAX_TAB){
-    menu->tabS[*(menu->nbtabS)]=sprite;
-    (*(menu->nbtabS))++;
-  }else{
-    fprintf(stderr,"Could not add a sprite\n");
-    return NULL;
-  }
-}*/
-
-/**
-* @brief Add the IntRect in the IntRect tab of the menu
-*
-* @param menu Struct which stocks the IntRect tab
-* @param rect IntRect pointer which is stocked
-*/
-/*void add_TabR(Menu *menu, sfIntRect *rect){
-  if(*(menu->nbtabR)<NB_MAX_TAB){
-    menu->tabR[*(menu->nbtabR)]=rect;
-    (*(menu->nbtabR))++;
-  }else{
-    fprintf(stderr,"Could not add a IntRect\n");
-    return NULL;
-  }
-}*/
-
-/**
-* @brief Free the allocated memory of all the texture of the Texture tab of the menu
-*
-* @param menu Struct which stocks the Texture tab
-*/
-/*void destroy_TabT(Menu *menu){
-  int i;
-  for(i=0;i<*(menu->nbtabT);i++){
-    destroy_Texture(menu->tabT[i]);
-  }
-}*/
-
-/**
-* @brief Free the allocated memory of all the sprite of the Sprite tab of the menu
-*
-* @param menu Struct which stocks the Sprite tab
-*/
-/*void destroy_TabS(Menu *menu){
-  int i;
-  for(i=0;i<*(menu->nbtabS);i++){
-    destroy_Sprite(menu->tabS[i]);
-  }
-}*/
-
-/**
-* @brief Free the allocated memory of all the IntRect of the IntRect tab of the menu
-*
-* @param menu Struct which stocks the IntRect tab
-*/
-/*void destroy_TabR(Menu *menu){
-  int i;
-  for(i=0;i<*(menu->nbtabR);i++){
-    destroy_IntRectangle(menu->tabR[i]);
-  }
-}*/
-
-void pressButton(sfRenderWindow *window,Home *home, sfSprite *sprite, sfVector2f scale){
+void pressButtonHome(sfRenderWindow *window,Home *home, sfSprite *sprite, sfVector2f scale){
   sfVector2f vectP=sfSprite_getPosition(sprite);
   sfVector2f newvectP;
 
@@ -211,12 +163,39 @@ void pressButton(sfRenderWindow *window,Home *home, sfSprite *sprite, sfVector2f
   }
   set_Position_Sprite(sprite,newvectP);
   display_Sprite3(home->backg->spt,home->btnStart->spt,home->btnExit->spt,window,sfBlack);
-  sfSleep(sfMilliseconds(100));
+  sfSleep(sfMilliseconds(50));
   
   sfVector2f descale=(sfVector2f){1/scale.x,1/scale.y};
   sfSprite_scale(sprite,descale);
   set_Position_Sprite(sprite,vectP);
-  sfSleep(sfMilliseconds(100));
+  display_Sprite3(home->backg->spt,home->btnStart->spt,home->btnExit->spt,window,sfBlack);
+  sfSleep(sfMilliseconds(50));
+}
+
+void pressButtonMenu(sfRenderWindow *window,Menu *menu, sfSprite *sprite, sfVector2f scale){
+  sfVector2f vectP=sfSprite_getPosition(sprite);
+  sfVector2f newvectP;
+
+  int xsize=get_sizeIntRect(sprite).x*sfSprite_getScale(sprite).x;
+  int ysize=get_sizeIntRect(sprite).y*sfSprite_getScale(sprite).y;
+  sfSprite_scale(sprite,scale);
+
+  if(scale.x>=1){
+    newvectP.x=vectP.x-(scale.x-1)*xsize/2;
+    newvectP.y=vectP.y-(scale.y-1)*ysize/2;
+  }else{
+    newvectP.x=vectP.x+scale.x*xsize/2;
+    newvectP.y=vectP.y+scale.y*ysize/2;
+  }
+  set_Position_Sprite(sprite,newvectP);
+  display_Sprite3(menu->backg->spt,menu->tabCase[0]->spt,menu->btnHome->spt,window,sfBlack);
+  sfSleep(sfMilliseconds(50));
+  
+  sfVector2f descale=(sfVector2f){1/scale.x,1/scale.y};
+  sfSprite_scale(sprite,descale);
+  set_Position_Sprite(sprite,vectP);
+  display_Sprite3(menu->backg->spt,menu->tabCase[0]->spt,menu->btnHome->spt,window,sfBlack);
+  sfSleep(sfMilliseconds(50));
 }
 
 
@@ -224,105 +203,94 @@ void pressButton(sfRenderWindow *window,Home *home, sfSprite *sprite, sfVector2f
 int menu_loop(sfRenderWindow *fenetre){
   //Init btns backg and home
   Backg *bgHome=initBackg(fenetre,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
-  Button *btnStart=initButton("./resources/others/btn.png",(sfVector2f){543,121},420,183, (sfVector2f){0.5,0.5}, (sfVector2f){395,180});
-  Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){543,756},420,183, (sfVector2f){0.5,0.5}, (sfVector2f){395,300});
+  Button *btnStart=initButton("./resources/others/btn.png",(sfVector2f){543,121},420,183, (sfVector2f){0.5,0.5}, (sfVector2f){395,150});
+  Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){543,756},420,183, (sfVector2f){0.5,0.5}, (sfVector2f){395,270});
 
   Home *home = initHome(bgHome, btnStart, btnExit);
   
-  //Init texture btnLevel
-  sfTexture *texBtnLevel=create_Texture("./resources/others/btnLevel.png");
-  if (texBtnLevel==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_Window(fenetre);
-    return 1;
-  }
-
-  //Init sprite btnLevel
-  sfSprite *sptBtnLevel=create_Sprite(texBtnLevel);
-  if (sptBtnLevel==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_Window(fenetre);
-    return 1;
-  }
+  //INit cases, btn and Menu
+  Backg *bgMenu=initBackg(fenetre,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
+  Button *btnHome=initButton("./resources/others/btn.png",(sfVector2f){543,549},420,183, (sfVector2f){0.5,0.5}, (sfVector2f){126,102});
+  Menu *menu=initMenu(bgMenu, btnHome);
+  Case *case1=initCase("./resources/others/cases.png",(sfVector2f){38,38},304,276, (sfVector2f){0.5,0.5}, (sfVector2f){424,231});
+  add_TabCase(menu, case1);
   
-  //Init IntRect btnLevel
-  sfIntRect *rectBtnLevel=create_IntRectangle((sfVector2f){31,48},348,290);
-  
-  set_IntRectangle_To_Sprite(rectBtnLevel,sptBtnLevel);
-  //Set sptBtnLevel
-  sfSprite_setScale(sptBtnLevel,(sfVector2f){0.6,0.6});
-  //Set position sptBtnLevel
-  center_Sprite(fenetre, sptBtnLevel);
+  //A utiliser seulement pour définir une position précise sur un fond (ex : backg)
+  //test_positionBackg(fenetre, home->backg->spt);
   
   //A utiliser seulement pour définir une hitbox précise d'une image
   /*sfTexture *texTest=create_Texture("./resources/others/btn.png");
   sfSprite *sptTest=create_Sprite(texTest);
   sfSprite_setScale(sptTest,(sfVector2f){0.586,0.586});
-  test_hitbox(fenetre,sptTest); // hg :  318/73  bd : 564/181     sans scale  hg 317/443 => bd : 565/549 */
-  
-  //Display fenetre
-  display_Sprite3(home->backg->spt,home->btnStart->spt,home->btnExit->spt,fenetre,sfBlack);
+  test_hitbox(fenetre,sptTest); // hg :  318/73  bd : 564/181     sans scale  hg 317/443 => bd : 565/549*/
   
   //Boucle d'action Menu
-  while(sfRenderWindow_isOpen(fenetre)){
-    sfEvent event;
-    int a = 0;
-    while(sfRenderWindow_pollEvent(fenetre, &event)){
-      if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
-        sfRenderWindow_close(fenetre);
-      }
-      if(event.mouseButton.button==sfMouseLeft){
-        if(inHitbox_Sprite(home->btnStart->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
-          pressButton(fenetre,home, btnStart->spt,(sfVector2f){1.2,1.2});
-          a++;
-          break;
-        }
-        if(inHitbox_Sprite(home->btnExit->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
-          pressButton(fenetre,home, btnExit->spt,(sfVector2f){1.2,1.2});
+  int variable = 1; // Variable de boucle entre home et menu
+  while(variable==1){
+    //Display fenetre
+    display_Sprite3(home->backg->spt,home->btnStart->spt,home->btnExit->spt,fenetre,sfBlack);
+    while(sfRenderWindow_isOpen(fenetre)){
+      sfEvent event;
+      int a=0;
+      while(sfRenderWindow_pollEvent(fenetre, &event)){
+        if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+          variable=0;
           sfRenderWindow_close(fenetre);
         }
+        if(event.mouseButton.button==sfMouseLeft){
+          if(inHitbox_Sprite(home->btnStart->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            pressButtonHome(fenetre,home, home->btnStart->spt,(sfVector2f){1.2,1.2});
+            a++;
+            break;
+          }
+          if(inHitbox_Sprite(home->btnExit->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            pressButtonHome(fenetre,home, home->btnExit->spt,(sfVector2f){1.2,1.2});
+            variable=0;
+            sfRenderWindow_close(fenetre);
+          }
+        }
+      }if(a!=0){
+        break;
       }
     }
-    if(a!=0){
-      break;
-    }
-  }
-  
-  //Display Menu Level
-  //display_Sprite2(home->backg->spt,sptBtnLevel,fenetre,sfBlack);
-  
-  //Boucle d'action Menu Level
-  while(sfRenderWindow_isOpen(fenetre)){
-    sfEvent event;
-    int a = 0;
-    while(sfRenderWindow_pollEvent(fenetre, &event)){
-      if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
-        sfRenderWindow_close(fenetre);
-      }
-      if(event.mouseButton.button==sfMouseLeft){
-        if(inHitbox_Sprite(sptBtnLevel,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
-          sfSprite_setScale(sptBtnLevel,(sfVector2f){0.4,0.4});
-          center_Sprite(fenetre, sptBtnLevel);
-          display_Sprite2(home->backg->spt,sptBtnLevel,fenetre,sfBlack);
-          sfSleep(sfMilliseconds(100));
-          sfSprite_setScale(sptBtnLevel,(sfVector2f){0.3,0.3});
-          center_Sprite(fenetre, sptBtnLevel);
-          display_Sprite2(home->backg->spt,sptBtnLevel,fenetre,sfBlack);
-          sfSleep(sfMilliseconds(100));
-          a++;
-          break;
+    
+    //Display Menu Level
+    display_Sprite3(menu->backg->spt,menu->tabCase[0]->spt,menu->btnHome->spt,fenetre,sfBlack);
+    
+    //Boucle d'action Menu Level
+    while(sfRenderWindow_isOpen(fenetre)){
+      sfEvent event;
+      int a=0;
+      while(sfRenderWindow_pollEvent(fenetre, &event)){
+        if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+          sfRenderWindow_close(fenetre);
+        }
+        if(event.mouseButton.button==sfMouseLeft){
+          if(inHitbox_Sprite(menu->btnHome->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            pressButtonMenu(fenetre,menu, menu->btnHome->spt,(sfVector2f){1.2,1.2});
+            a++;
+            break;
+          }
+          if(inHitbox_Sprite(menu->tabCase[0]->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            pressButtonMenu(fenetre,menu, menu->tabCase[0]->spt,(sfVector2f){1.2,1.2});
+            variable=0;
+            a++;
+            break;
+          }
         }
       }
-    }
-    if(a!=0){
-      break;
+      if(a!=0){
+        break;
+      }
     }
   }
   
   destroy_Home(home);
+  destroy_Menu(menu);
   
   //destroy test
   /*destroy_Texture(texTest);
   destroy_Sprite(sptTest);
   destroy_Home(home);*/
-  
   return 0;
 }

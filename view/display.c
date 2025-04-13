@@ -257,8 +257,6 @@ void center_Sprite(sfRenderWindow *window, sfSprite *sprite){ // Pas sur du bon 
 	  float x = (get_sizeWindow(window).x/2)-(get_sizeSprite(sprite).x/2)*vectScale.x;
 	  float y = (get_sizeWindow(window).y/2)-(get_sizeSprite(sprite).y/2)*vectScale.y;
 	  set_Position_Sprite(sprite, (sfVector2f){x,y});
-	  vectScale=sfSprite_getPosition(sprite);
-	  printf("Position center : %f , %f \n",vectScale.x, vectScale.y);
 	}
 }
 
@@ -521,6 +519,23 @@ void test_hitbox(sfRenderWindow *window, sfSprite *sprite){
 }
 
 
+void test_positionBackg(sfRenderWindow *window, sfSprite *sprite){
+  display_Sprite(sprite,window,sfBlack);
+  while(sfRenderWindow_isOpen(window)){
+	  sfEvent event;
+	  while(sfRenderWindow_pollEvent(window, &event)){
+		  if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+			  sfRenderWindow_close(window);
+		  }
+		  if(event.mouseButton.button==sfMouseLeft){
+			  printf("\n");
+			  printf("Position X Mousse : %d\n",event.mouseButton.x);
+			  printf("Position Y Mousse : %d\n",event.mouseButton.y);
+			  printf("\n");
+		  }
+	  }
+  }
+}
 
 // Characters and animations
 /**

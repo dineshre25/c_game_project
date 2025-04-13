@@ -158,9 +158,7 @@ int main() {
   }
   */
 
-
-
-    sfRenderWindow *window = create_Window("Window",1000,600);
+    sfRenderWindow *window = create_Window("V.1",1000,600);
     Map *m=load_map("./resources/levels/map1.txt", window);
     printf("\n");
     
