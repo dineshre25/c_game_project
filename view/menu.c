@@ -52,11 +52,29 @@ Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int 
   return bg;
 }
 
+Backg *initBackgScale(sfRenderWindow *window, char *path, sfVector2f posInImage, int width, int height, sfVector2f scale){
+  Backg *bg=(Backg*)malloc(sizeof(Backg));
+  bg->tex=create_Texture(path);
+  bg->spt=create_Sprite(bg->tex);
+  
+  if(width==0 || height==0){
+    bg->rect=NULL;
+  }else{
+    bg->rect=create_IntRectangle(posInImage,width,height);
+    set_IntRectangle_To_Sprite(bg->rect,bg->spt);
+  }
+  
+  sfSprite_setScale(bg->spt,scale);
+  set_SpriteFullscreen(window,bg->spt);
+  
+  return bg;
+}
 
 Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow){
   Button *btn=(Button*)malloc(sizeof(Button));
   btn->tex=create_Texture(path);
   btn->spt=create_Sprite(btn->tex);
+  sfSprite_setScale(btn->spt,scale);
   
   if(width==0 || height==0){
     btn->rect=NULL;
@@ -64,14 +82,12 @@ Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfV
     btn->rect=create_IntRectangle(posInImage,width,height);
     set_IntRectangle_To_Sprite(btn->rect,btn->spt);
   }
-  
-  sfSprite_setScale(btn->spt,scale);
   set_Position_Sprite(btn->spt, posInWindow);
   
   return btn;
 }
 
-void destroy_home(Home *home){
+void destroy_Home(Home *home){
   destroy_Backg(home->backg);
   destroy_Button(home->btnStart);
   destroy_Button(home->btnExit);
@@ -180,7 +196,7 @@ void destroy_Button(Button *btn){
 int menu_loop(sfRenderWindow *fenetre){
   
   //Init btns backg and home
-  Backg *bgHome=initBackg(fenetre, "./resources/others/menubackg.png", (sfVector2f){0,0},406,256);
+  Backg *bgHome=initBackg(fenetre,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
     Button *btnStart=initButton("./resources/others/btnStart.png",(sfVector2f){50,53},694,209, (sfVector2f){0.3,0.3}, (sfVector2f){292,238});
     Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){50,53},694,209, (sfVector2f){0.3,0.3}, (sfVector2f){292,400});
 
@@ -210,7 +226,10 @@ int menu_loop(sfRenderWindow *fenetre){
   center_Sprite(fenetre, sptBtnLevel);
   
   //A utiliser seulement pour définir une hitbox précise d'une image
-  //test_hitbox(fenetre,sptBtnLevel);
+  /*sfTexture *texTest=create_Texture("./resources/others/Menubg.png");
+  sfSprite *sptTest=create_Sprite(texTest);
+  sfSprite_setScale(sptTest,(sfVector2f){0.586,0.586});
+  test_hitbox(fenetre,sptTest); // hg : 103/72   bd : 822/491     sans scale  hg 176/123 => bd : 1403/838 */ 
   
   //Display fenetre
   display_Sprite2(home->backg->spt,home->btnStart->spt,fenetre,sfBlack);
@@ -273,7 +292,13 @@ int menu_loop(sfRenderWindow *fenetre){
       break;
     }
   }
-  destroy_home(home);
+  
+  destroy_Home(home);
+  
+  //destroy test
+  /*destroy_Texture(texTest);
+  destroy_Sprite(sptTest);
+  destroy_Home(home);*/
   
   return 0;
 }

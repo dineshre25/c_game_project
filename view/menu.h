@@ -55,9 +55,10 @@ typedef struct {
 Home *initHome(Backg *backg, Button *btnStart, Button *btnExit);
 Menu *initMenu();
 Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int width, int height);
+Backg *initBackgScale(sfRenderWindow *window, char *path, sfVector2f posInImage, int width, int height, sfVector2f scale);
 Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow);
 
-void destroy_home(Home *home);
+void destroy_Home(Home *home);
 void destroy_Backg(Backg *bg);
 void destroy_Button(Button *btn);
 

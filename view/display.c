@@ -117,19 +117,39 @@ sfVector2u get_sizeTexture(const sfTexture * texture){
 void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite){
 	float sizeWindowX = get_sizeWindow(window).x;
 	float sizeWindowY= get_sizeWindow(window).y;
-	if(has_IntRect(sprite)){
-		sfVector2u vectRect=get_sizeIntRect(sprite);  
+	
+	sfVector2f vectScale= sfSprite_getScale(sprite);
+	printf("%f  ,  %f  \n",vectScale.x,vectScale.y);
+	if(vectScale.x==0 && vectScale.y==0){
+	  if(has_IntRect(sprite)){
+		  sfVector2u vectRect=get_sizeIntRect(sprite);  
 
-		float coeffX = sizeWindowX/vectRect.x;
-		float coeffY = sizeWindowY/vectRect.y; 
+		  float coeffX = sizeWindowX/vectRect.x;
+		  float coeffY = sizeWindowY/vectRect.y; 
 
-		sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+		  sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+	  }else{
+		  float coeffX = sizeWindowX/get_sizeSprite(sprite).x;
+		  float coeffY = sizeWindowY/get_sizeSprite(sprite).y; 
+
+		  sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+	  }
 	}else{
-		float coeffX = sizeWindowX/get_sizeSprite(sprite).x;
-		float coeffY = sizeWindowY/get_sizeSprite(sprite).y; 
+	  if(has_IntRect(sprite)){
+		  sfVector2u vectRect=get_sizeIntRect(sprite);  
 
-		sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+		  float coeffX = (sizeWindowX/vectRect.x)*vectScale.x;
+		  float coeffY = (sizeWindowY/vectRect.y)*vectScale.y; 
+
+		  sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+	  }else{
+		  float coeffX = (sizeWindowX/get_sizeSprite(sprite).x)*vectScale.x;
+		  float coeffY = (sizeWindowY/get_sizeSprite(sprite).y)*vectScale.y; 
+
+		  sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
+	  }
 	}
+	printf("%f  ,  %f  \n",sfSprite_getScale(sprite).x,sfSprite_getScale(sprite).y);
 }
 
 /**
