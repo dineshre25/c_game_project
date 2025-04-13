@@ -70,5 +70,7 @@ void destroy_TabT(Menu *menu);
 void destroy_TabS(Menu *menu);
 void destroy_TabR(Menu *menu);
 
+void pressButton(sfRenderWindow *window,Home *home, sfSprite *sprite, sfVector2f scale);
+
 int menu_loop(sfRenderWindow *fenetre);
 #endif /* MAIN_C_ */

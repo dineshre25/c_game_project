@@ -162,7 +162,7 @@ int main() {
 
     sfRenderWindow *window = create_Window("Window",1000,600);
     Map *m=load_map("./resources/levels/map1.txt", window);
-    printf("A\n");
+    printf("\n");
     
     //Init Home game
     

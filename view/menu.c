@@ -42,11 +42,14 @@ Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int 
   
   if(width==0 || height==0){
     bg->rect=NULL;
+    sfVector2u vsize=get_sizeTexture(bg->tex);
+    bg->rect=create_IntRectangle((sfVector2f){0,0},vsize.x,vsize.y);
+    set_IntRectangle_To_Sprite(bg->rect,bg->spt);
   }else{
     bg->rect=create_IntRectangle(posInImage,width,height);
     set_IntRectangle_To_Sprite(bg->rect,bg->spt);
   }
-  
+  sfSprite_setScale(bg->spt,(sfVector2f){1,1});
   set_SpriteFullscreen(window,bg->spt);
   
   return bg;
@@ -191,16 +194,40 @@ void destroy_Button(Button *btn){
   }
 }*/
 
+void pressButton(sfRenderWindow *window,Home *home, sfSprite *sprite, sfVector2f scale){
+  sfVector2f vectP=sfSprite_getPosition(sprite);
+  sfVector2f newvectP;
+
+  int xsize=get_sizeIntRect(sprite).x*sfSprite_getScale(sprite).x;
+  int ysize=get_sizeIntRect(sprite).y*sfSprite_getScale(sprite).y;
+  sfSprite_scale(sprite,scale);
+
+  if(scale.x>=1){
+    newvectP.x=vectP.x-(scale.x-1)*xsize/2;
+    newvectP.y=vectP.y-(scale.y-1)*ysize/2;
+  }else{
+    newvectP.x=vectP.x+scale.x*xsize/2;
+    newvectP.y=vectP.y+scale.y*ysize/2;
+  }
+  set_Position_Sprite(sprite,newvectP);
+  display_Sprite3(home->backg->spt,home->btnStart->spt,home->btnExit->spt,window,sfBlack);
+  sfSleep(sfMilliseconds(100));
+  
+  sfVector2f descale=(sfVector2f){1/scale.x,1/scale.y};
+  sfSprite_scale(sprite,descale);
+  set_Position_Sprite(sprite,vectP);
+  sfSleep(sfMilliseconds(100));
+}
+
 
 
 int menu_loop(sfRenderWindow *fenetre){
-  
   //Init btns backg and home
   Backg *bgHome=initBackg(fenetre,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
-    Button *btnStart=initButton("./resources/others/btnStart.png",(sfVector2f){50,53},694,209, (sfVector2f){0.3,0.3}, (sfVector2f){292,238});
-    Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){50,53},694,209, (sfVector2f){0.3,0.3}, (sfVector2f){292,400});
+  Button *btnStart=initButton("./resources/others/btn.png",(sfVector2f){543,121},420,183, (sfVector2f){0.5,0.5}, (sfVector2f){395,180});
+  Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){543,756},420,183, (sfVector2f){0.5,0.5}, (sfVector2f){395,300});
 
-    Home *home = initHome(bgHome, btnStart, btnExit);
+  Home *home = initHome(bgHome, btnStart, btnExit);
   
   //Init texture btnLevel
   sfTexture *texBtnLevel=create_Texture("./resources/others/btnLevel.png");
@@ -226,13 +253,13 @@ int menu_loop(sfRenderWindow *fenetre){
   center_Sprite(fenetre, sptBtnLevel);
   
   //A utiliser seulement pour définir une hitbox précise d'une image
-  /*sfTexture *texTest=create_Texture("./resources/others/Menubg.png");
+  /*sfTexture *texTest=create_Texture("./resources/others/btn.png");
   sfSprite *sptTest=create_Sprite(texTest);
   sfSprite_setScale(sptTest,(sfVector2f){0.586,0.586});
-  test_hitbox(fenetre,sptTest); // hg : 103/72   bd : 822/491     sans scale  hg 176/123 => bd : 1403/838 */ 
+  test_hitbox(fenetre,sptTest); // hg :  318/73  bd : 564/181     sans scale  hg 317/443 => bd : 565/549 */
   
   //Display fenetre
-  display_Sprite2(home->backg->spt,home->btnStart->spt,fenetre,sfBlack);
+  display_Sprite3(home->backg->spt,home->btnStart->spt,home->btnExit->spt,fenetre,sfBlack);
   
   //Boucle d'action Menu
   while(sfRenderWindow_isOpen(fenetre)){
@@ -244,16 +271,13 @@ int menu_loop(sfRenderWindow *fenetre){
       }
       if(event.mouseButton.button==sfMouseLeft){
         if(inHitbox_Sprite(home->btnStart->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
-          sfSprite_setScale(home->btnStart->spt,(sfVector2f){0.4,0.4});
-          center_Sprite(fenetre, home->btnStart->spt);
-          display_Sprite2(home->backg->spt,home->btnStart->spt,fenetre,sfBlack);
-          sfSleep(sfMilliseconds(100));
-          sfSprite_setScale(home->btnStart->spt,(sfVector2f){0.3,0.3});
-          center_Sprite(fenetre, home->btnStart->spt);
-          display_Sprite2(home->backg->spt,home->btnStart->spt,fenetre,sfBlack);
-          sfSleep(sfMilliseconds(100));
+          pressButton(fenetre,home, btnStart->spt,(sfVector2f){1.2,1.2});
           a++;
           break;
+        }
+        if(inHitbox_Sprite(home->btnExit->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          pressButton(fenetre,home, btnExit->spt,(sfVector2f){1.2,1.2});
+          sfRenderWindow_close(fenetre);
         }
       }
     }
@@ -263,7 +287,7 @@ int menu_loop(sfRenderWindow *fenetre){
   }
   
   //Display Menu Level
-  display_Sprite2(home->backg->spt,sptBtnLevel,fenetre,sfBlack);
+  //display_Sprite2(home->backg->spt,sptBtnLevel,fenetre,sfBlack);
   
   //Boucle d'action Menu Level
   while(sfRenderWindow_isOpen(fenetre)){

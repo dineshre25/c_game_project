@@ -119,37 +119,11 @@ void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite){
 	float sizeWindowY= get_sizeWindow(window).y;
 	
 	sfVector2f vectScale= sfSprite_getScale(sprite);
-	printf("%f  ,  %f  \n",vectScale.x,vectScale.y);
-	if(vectScale.x==0 && vectScale.y==0){
-	  if(has_IntRect(sprite)){
-		  sfVector2u vectRect=get_sizeIntRect(sprite);  
+	sfVector2u vectRect=get_sizeIntRect(sprite);  
 
-		  float coeffX = sizeWindowX/vectRect.x;
-		  float coeffY = sizeWindowY/vectRect.y; 
-
-		  sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
-	  }else{
-		  float coeffX = sizeWindowX/get_sizeSprite(sprite).x;
-		  float coeffY = sizeWindowY/get_sizeSprite(sprite).y; 
-
-		  sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
-	  }
-	}else{
-	  if(has_IntRect(sprite)){
-		  sfVector2u vectRect=get_sizeIntRect(sprite);  
-
-		  float coeffX = (sizeWindowX/vectRect.x)*vectScale.x;
-		  float coeffY = (sizeWindowY/vectRect.y)*vectScale.y; 
-
-		  sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
-	  }else{
-		  float coeffX = (sizeWindowX/get_sizeSprite(sprite).x)*vectScale.x;
-		  float coeffY = (sizeWindowY/get_sizeSprite(sprite).y)*vectScale.y; 
-
-		  sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
-	  }
-	}
-	printf("%f  ,  %f  \n",sfSprite_getScale(sprite).x,sfSprite_getScale(sprite).y);
+	float coeffX = (sizeWindowX/vectRect.x)*vectScale.x;
+	float coeffY = (sizeWindowY/vectRect.y)*vectScale.y; 
+	 sfSprite_setScale(sprite,(sfVector2f){coeffX,coeffY});
 }
 
 /**
@@ -212,6 +186,14 @@ void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWin
     sfRenderWindow_display(window);
 }
 
+void display_Sprite3(const sfSprite *sprite,const sfSprite *sprite2,const sfSprite *sprite3, sfRenderWindow *window, sfColor color){
+    sfRenderWindow_clear(window, color);
+    sfRenderWindow_drawSprite(window,sprite,NULL);
+    sfRenderWindow_drawSprite(window,sprite2,NULL);
+    sfRenderWindow_drawSprite(window,sprite3,NULL);
+    sfRenderWindow_display(window);
+}
+
 /**
 * @brief Display the window with a sprite without clear before
 *
@@ -265,10 +247,19 @@ sfVector2f get_sizeSprite(const sfSprite * sprite){
 * @param window Window whose the size is token like references
 * @param sprite Sprite whose the position will be set on the center
 */
-void center_Sprite(sfRenderWindow *window, sfSprite *sprite){
-	float x = (get_sizeWindow(window).x/2)-get_sizeSprite(sprite).x/2;
-	float y = (get_sizeWindow(window).y/2)-get_sizeSprite(sprite).y/2;
-	set_Position_Sprite(sprite, (sfVector2f){x,y});
+void center_Sprite(sfRenderWindow *window, sfSprite *sprite){ // Pas sur du bon fonctionement (negatif)
+        sfVector2f vectScale= sfSprite_getScale(sprite);
+	if(vectScale.x==0 && vectScale.y==0){
+	  float x = (get_sizeWindow(window).x/2)-get_sizeSprite(sprite).x/2;
+	  float y = (get_sizeWindow(window).y/2)-get_sizeSprite(sprite).y/2;
+	  set_Position_Sprite(sprite, (sfVector2f){x,y});
+	}else{
+	  float x = (get_sizeWindow(window).x/2)-(get_sizeSprite(sprite).x/2)*vectScale.x;
+	  float y = (get_sizeWindow(window).y/2)-(get_sizeSprite(sprite).y/2)*vectScale.y;
+	  set_Position_Sprite(sprite, (sfVector2f){x,y});
+	  vectScale=sfSprite_getPosition(sprite);
+	  printf("Position center : %f , %f \n",vectScale.x, vectScale.y);
+	}
 }
 
 
@@ -354,9 +345,9 @@ void move_Position_Sprite(sfSprite *sprite, sfVector2f vector){
 */
 int inHitbox_Sprite(sfSprite * sprite, sfVector2f vect){
 	int xMin = get_Position_Sprite(sprite).x;
-	int xMax = xMin+get_sizeSprite(sprite).x;
+	int xMax = xMin+get_sizeIntRect(sprite).x*sfSprite_getScale(sprite).x;
 	int yMin = get_Position_Sprite(sprite).y;
-	int yMax = yMin+get_sizeSprite(sprite).y;
+	int yMax = yMin+get_sizeIntRect(sprite).y*sfSprite_getScale(sprite).y;
 	if(vect.x>=xMin && vect.x<=xMax && vect.y>=yMin && vect.y<=yMax){
 		return 1;
 	}else{
