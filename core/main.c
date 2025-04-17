@@ -162,34 +162,61 @@ int main() {
     Map *m=load_map("./resources/levels/map1.txt", window);
     printf("\n");
     
-    //Init Home game
-    
-    //Launch Menu loop
-    menu_loop(window);
-    
-    Button *btnPause=initButton("./resources/others/btn.png",(sfVector2f){61,550},440,170, (sfVector2f){0.35,0.35}, (sfVector2f){0,0});
-    while(sfRenderWindow_isOpen(window)){
-        sfEvent event;
-        while(sfRenderWindow_pollEvent(window, &event)){
-            if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
-                sfRenderWindow_close(window);
-            }
-            if(inHitbox_Sprite(btnPause->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y}){
-              menuPause_lopp(window);
-            }
-            sfRenderWindow_clear(window,sfBlack);
-            render_map(m,window);
-            sfRenderWindow_drawSprite(window, btnPause->spt, NULL);
-
-            sfRenderWindow_display(window);
+    while(1){
+      //Launch the game
+      int index=0;
+      while(1){
+        //Launch Home loop
+        index=home_loop(window);
+        if(index==3){
+          break;
         }
-    }
+        //sfRenderWindow_close(window);
+        //Launch Menu loop
+        index=menu_loop(window);
+        if(index>=2){
+          break;
+        }
+        
+        //Launch game_loop
+        Button *btnPause=initButton("./resources/others/btn.png",(sfVector2f){265,163},207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
+        while(sfRenderWindow_isOpen(window)){
+            sfEvent event;
+            while(sfRenderWindow_pollEvent(window, &event)){
+                if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+                    sfRenderWindow_close(window);
+                }
+                if(inHitbox_Sprite(btnPause->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+                  index=menuPause_loop(window);
+                  if(index>=2){
+                    break;
+                  }
+                }
+                sfRenderWindow_clear(window,sfBlack);
+                render_map(m,window);
+                sfRenderWindow_drawSprite(window, btnPause->spt, NULL);
+
+                sfRenderWindow_display(window);
+            }
+            if(index>=2){
+              break;
+            }
+        }
+        destroy_Button(btnPause);
+        if(index>=2){
+          break;
+        }
+      }
+      if(index==3){
+          break;
+      }
+  }
 
     print_map(m);
     
     //Free des pointeurs
     destroy_Window(window);
-    destroy_Button(btnPause);
+    free_map(m);
 
   /*Level* plevel=new_level_default();
   main_loop(plevel, 0);*/

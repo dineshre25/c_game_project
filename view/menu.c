@@ -31,7 +31,7 @@ Menu *initMenu(Backg *backg, Button *btnHome){
   return menu;
 }
 
-MenuPause *initMenuPause(Backg *backg, Button *btnPlay, Button *btnMenu){
+MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu){
   MenuPause *menuP=(MenuPause*)malloc(sizeof(MenuPause));
   
   menuP->backg=backg;
@@ -115,7 +115,7 @@ void destroy_Menu(Menu *menu){
 }
 
 void destroy_MenuPause(MenuPause *menuP){
-  destroy_Backg(menuP->backg);
+  destroy_Button(menuP->backg);
   destroy_Button(menuP->btnPlay);
   destroy_Button(menuP->btnMenu);
   free(menuP);
@@ -217,104 +217,122 @@ void pressButtonMenu(sfRenderWindow *window,Menu *menu, sfSprite *sprite, sfVect
 
 
 
-int menu_loop(sfRenderWindow *fenetre){
+int home_loop(sfRenderWindow *fenetre){
   //Init btns backg and home
   Backg *bgHome=initBackg(fenetre,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
-  Button *btnStart=initButton("./resources/others/btn.png",(sfVector2f){543,121},420,183, (sfVector2f){0.5,0.5}, (sfVector2f){395,150});
-  Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){543,756},420,183, (sfVector2f){0.5,0.5}, (sfVector2f){395,270});
+  Button *btnStart=initButton("./resources/others/btn.png",(sfVector2f){265,61},207,91, (sfVector2f){1,1}, (sfVector2f){398,150});
+  Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){265,369},207,91, (sfVector2f){1,1}, (sfVector2f){398,270});
 
   Home *home = initHome(bgHome, btnStart, btnExit);
   
-  //INit cases, btn and Menu
-  Backg *bgMenu=initBackg(fenetre,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
-  Button *btnHome=initButton("./resources/others/btn.png",(sfVector2f){543,549},420,183, (sfVector2f){0.5,0.5}, (sfVector2f){126,102});
-  Menu *menu=initMenu(bgMenu, btnHome);
-  Case *case1=initCase("./resources/others/cases.png",(sfVector2f){38,38},304,276, (sfVector2f){0.5,0.5}, (sfVector2f){424,231});
-  add_TabCase(menu, case1);
-  
-  int variable = 1; // Variable de boucle entre home et menu
   //A utiliser seulement pour définir une position précise sur un fond (ex : backg)
   //test_positionBackg(fenetre, home->backg->spt);
   
   //A utiliser seulement pour définir une hitbox précise d'une image
   /*sfTexture *texTest=create_Texture("./resources/others/btn.png");
   sfSprite *sptTest=create_Sprite(texTest);
-  sfSprite_setScale(sptTest,(sfVector2f){0.586,0.586});
+  sfSprite_setScale(sptTest,(sfVector2f){1,1});
   test_hitbox(fenetre,sptTest); // hg :  318/73  bd : 564/181     sans scale  hg 317/443 => bd : 565/549
-  variable=0;*/
+  destroy_Texture(texTest);
+  destroy_Sprite(sptTest);
+  sfRenderWindow_close(fenetre);*/
   
-  //Boucle d'action Menu
-  while(variable==1){
+  //Boucle d'action Home
     //Display fenetre
     display_Sprite3(home->backg->spt,home->btnStart->spt,home->btnExit->spt,fenetre,sfBlack);
     while(sfRenderWindow_isOpen(fenetre)){
       sfEvent event;
-      int a=0;
       while(sfRenderWindow_pollEvent(fenetre, &event)){
         if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
-          variable=0;
           sfRenderWindow_close(fenetre);
         }
         if(event.mouseButton.button==sfMouseLeft){
           if(inHitbox_Sprite(home->btnStart->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             pressButtonHome(fenetre,home, home->btnStart->spt,(sfVector2f){1.2,1.2});
-            a++;
-            break;
+            destroy_Home(home);
+            return 1;
           }
           if(inHitbox_Sprite(home->btnExit->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             pressButtonHome(fenetre,home, home->btnExit->spt,(sfVector2f){1.2,1.2});
-            variable=0;
             sfRenderWindow_close(fenetre);
           }
         }
-      }if(a!=0){
-        break;
       }
     }
+  
+  destroy_Home(home);
+
+  return 3;
+}
+
+int menu_loop(sfRenderWindow *window){
+  //Init cases, btn and Menu
+  Backg *bgMenu=initBackg(window,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
+  Button *btnHome=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
+  Menu *menu=initMenu(bgMenu, btnHome);
+  Case *case1=initCase("./resources/others/cases.png",(sfVector2f){38,38},304,276, (sfVector2f){0.5,0.5}, (sfVector2f){424,231});
+  add_TabCase(menu, case1);
+  
+  //Display Menu Level
+  display_Sprite3(menu->backg->spt,menu->tabCase[0]->spt,menu->btnHome->spt,window,sfBlack);
     
-    //Display Menu Level
-    display_Sprite3(menu->backg->spt,menu->tabCase[0]->spt,menu->btnHome->spt,fenetre,sfBlack);
-    
-    //Boucle d'action Menu Level
-    while(sfRenderWindow_isOpen(fenetre)){
+  //Boucle d'action Menu Level
+  while(sfRenderWindow_isOpen(window)){
       sfEvent event;
-      int a=0;
-      while(sfRenderWindow_pollEvent(fenetre, &event)){
+      while(sfRenderWindow_pollEvent(window, &event)){
         if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
-          sfRenderWindow_close(fenetre);
+          sfRenderWindow_close(window);
         }
         if(event.mouseButton.button==sfMouseLeft){
           if(inHitbox_Sprite(menu->btnHome->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
-            pressButtonMenu(fenetre,menu, menu->btnHome->spt,(sfVector2f){1.2,1.2});
-            a++;
-            break;
+            pressButtonMenu(window,menu, menu->btnHome->spt,(sfVector2f){1.2,1.2});
+            destroy_Menu(menu);
+            return 2;
           }
           if(inHitbox_Sprite(menu->tabCase[0]->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
-            pressButtonMenu(fenetre,menu, menu->tabCase[0]->spt,(sfVector2f){1.2,1.2});
-            variable=0;
-            a++;
-            break;
+            pressButtonMenu(window,menu, menu->tabCase[0]->spt,(sfVector2f){1.2,1.2});
+            destroy_Menu(menu);
+            return 1;
           }
         }
       }
-      if(a!=0){
-        break;
-      }
-    }
   }
-  
-  destroy_Home(home);
   destroy_Menu(menu);
-  
-  //destroy test
-  /*destroy_Texture(texTest);
-  destroy_Sprite(sptTest);
-  destroy_Home(home);*/
-  return 0;
+  return 3;
 }
 
 int menuPause_loop(sfRenderWindow *window){
-
-
-  return 0;
+  //Init btns backg and menuP
+  Button *bgMenuPause=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){2,2.5}, (sfVector2f){276,65});
+  Button *btnPlay=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){398,170});
+  Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){402,365});
+  
+  MenuPause *menuP=initMenuPause(bgMenuPause, btnPlay, btnMenu);
+  
+  //Draw the MenuPause to keep the game in the background
+  sfRenderWindow_drawSprite(window,menuP->backg->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuP->btnPlay->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuP->btnMenu->spt,NULL);
+  sfRenderWindow_display(window);
+  
+   while(sfRenderWindow_isOpen(window)){
+      sfEvent event;
+      while(sfRenderWindow_pollEvent(window, &event)){
+        if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+          sfRenderWindow_close(window);
+        }
+        if(event.mouseButton.button==sfMouseLeft){
+          if(inHitbox_Sprite(menuP->btnPlay->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            destroy_MenuPause(menuP);
+            return 1;
+          }
+          if(inHitbox_Sprite(menuP->btnMenu->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            destroy_MenuPause(menuP);
+            return 2;
+          }
+        }
+      }
+    }
+  destroy_MenuPause(menuP);
+  return 3;
 }
