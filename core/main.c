@@ -166,15 +166,20 @@ int main() {
     
     //Launch Menu loop
     menu_loop(window);
-
+    
+    Button *btnPause=initButton("./resources/others/btn.png",(sfVector2f){61,550},440,170, (sfVector2f){0.35,0.35}, (sfVector2f){0,0});
     while(sfRenderWindow_isOpen(window)){
         sfEvent event;
         while(sfRenderWindow_pollEvent(window, &event)){
             if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
                 sfRenderWindow_close(window);
             }
+            if(inHitbox_Sprite(btnPause->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y}){
+              menuPause_lopp(window);
+            }
             sfRenderWindow_clear(window,sfBlack);
             render_map(m,window);
+            sfRenderWindow_drawSprite(window, btnPause->spt, NULL);
 
             sfRenderWindow_display(window);
         }
@@ -184,6 +189,7 @@ int main() {
     
     //Free des pointeurs
     destroy_Window(window);
+    destroy_Button(btnPause);
 
   /*Level* plevel=new_level_default();
   main_loop(plevel, 0);*/

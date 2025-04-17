@@ -54,12 +54,14 @@ typedef struct {
 
 Home *initHome(Backg *backg, Button *btnStart, Button *btnExit);
 Menu *initMenu(Backg *backg, Button *btnHome);
+MenuPause *initHome(Backg *backg, Button *btnPlay, Button *btnMenu);
 Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int width, int height);
 Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow);
 Case *initCase(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow);
 
 void destroy_Home(Home *home);
 void destroy_Menu(Menu *menu);
+void destroy_MenuPause(MenuPause *menuP);
 void destroy_Backg(Backg *bg);
 void destroy_Button(Button *btn);
 void destroy_Case(Case *c);
@@ -70,4 +72,5 @@ void pressButtonHome(sfRenderWindow *window,Home *home, sfSprite *sprite, sfVect
 void pressButtonMenu(sfRenderWindow *window,Menu *menu, sfSprite *sprite, sfVector2f scale);
 
 int menu_loop(sfRenderWindow *fenetre);
+int menuPause_loop(sfRenderWindow *window);
 #endif /* MAIN_C_ */

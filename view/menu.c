@@ -31,6 +31,16 @@ Menu *initMenu(Backg *backg, Button *btnHome){
   return menu;
 }
 
+MenuPause *initMenuPause(Backg *backg, Button *btnPlay, Button *btnMenu){
+  MenuPause *menuP=(MenuPause*)malloc(sizeof(MenuPause));
+  
+  menuP->backg=backg;
+  menuP->btnPlay=btnPlay;
+  menuP->btnMenu=btnMenu;
+
+  return menuP;
+}
+
 
 Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int width, int height){
   Backg *bg=(Backg*)malloc(sizeof(Backg));
@@ -102,6 +112,13 @@ void destroy_Menu(Menu *menu){
   destroy_TabCase(menu);
   free(menu->nbtabCase);
   free(menu);
+}
+
+void destroy_MenuPause(MenuPause *menuP){
+  destroy_Backg(menuP->backg);
+  destroy_Button(menuP->btnPlay);
+  destroy_Button(menuP->btnMenu);
+  free(menuP);
 }
 
 void destroy_Backg(Backg *bg){
@@ -215,6 +232,7 @@ int menu_loop(sfRenderWindow *fenetre){
   Case *case1=initCase("./resources/others/cases.png",(sfVector2f){38,38},304,276, (sfVector2f){0.5,0.5}, (sfVector2f){424,231});
   add_TabCase(menu, case1);
   
+  int variable = 1; // Variable de boucle entre home et menu
   //A utiliser seulement pour définir une position précise sur un fond (ex : backg)
   //test_positionBackg(fenetre, home->backg->spt);
   
@@ -222,10 +240,10 @@ int menu_loop(sfRenderWindow *fenetre){
   /*sfTexture *texTest=create_Texture("./resources/others/btn.png");
   sfSprite *sptTest=create_Sprite(texTest);
   sfSprite_setScale(sptTest,(sfVector2f){0.586,0.586});
-  test_hitbox(fenetre,sptTest); // hg :  318/73  bd : 564/181     sans scale  hg 317/443 => bd : 565/549*/
+  test_hitbox(fenetre,sptTest); // hg :  318/73  bd : 564/181     sans scale  hg 317/443 => bd : 565/549
+  variable=0;*/
   
   //Boucle d'action Menu
-  int variable = 1; // Variable de boucle entre home et menu
   while(variable==1){
     //Display fenetre
     display_Sprite3(home->backg->spt,home->btnStart->spt,home->btnExit->spt,fenetre,sfBlack);
@@ -292,5 +310,11 @@ int menu_loop(sfRenderWindow *fenetre){
   /*destroy_Texture(texTest);
   destroy_Sprite(sptTest);
   destroy_Home(home);*/
+  return 0;
+}
+
+int menuPause_loop(sfRenderWindow *window){
+
+
   return 0;
 }
