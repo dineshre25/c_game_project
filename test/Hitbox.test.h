@@ -19,8 +19,8 @@
 static int setup_group_hitbox(void **state) {
 	printf("\nsetup_group_hitbox\n");
 	
-    Point * point = init_point(1.0, 2.0);
-    Hitbox * hitbox = init_hitbox(point, 4.0, 3.0);
+    Point * point = init_point(1.0, 3.0);// Top Left corner
+    Hitbox * hitbox = init_hitbox(point, 4.0, 4.0);//Box {(1;3), (5;-1})
     
     *state = hitbox;
     
@@ -194,7 +194,7 @@ static void test_find_collision_top_hitbox(void **state) {
     Hitbox * hit1 = (Hitbox *)(*state);
 
 	// Second hitbox
-    Point * p = init_point(2.0, 2.9);
+    Point * p = init_point(2.0, 3.9);
     Hitbox * hit2 = init_hitbox(p, 1.0, 1.0);
 
     assert_int_equal(find_collision(hit1, hit2), COLLIDE_TOP); // Top collision

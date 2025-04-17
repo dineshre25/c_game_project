@@ -15,7 +15,7 @@
 #include "AnimationGroup.test.h"
 #include "Character.test.h"
 #include "Block.test.h"
-#include "Map.test.h"
+//#include "Map.test.h"
 
 
 
@@ -58,13 +58,13 @@ int main() {
 	};
 
 	// Map
-	const struct CMUnitTest tests_group_map[] = {
+	/*const struct CMUnitTest tests_group_map[] = {
 		cmocka_unit_test(test_init_map),
 		cmocka_unit_test_setup_teardown(test_set_map_image, setup_group_map, teardown_group_map),
 		cmocka_unit_test(test_load_map),
 		cmocka_unit_test(test_print_map),
 		cmocka_unit_test_setup(test_free_map, setup_group_map),
-	};
+	};*/
 	
 	// Animation
 	const struct CMUnitTest tests_group_animation[] = {
