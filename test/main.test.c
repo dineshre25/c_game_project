@@ -52,7 +52,9 @@ int main() {
 	// Blocks
 	const struct CMUnitTest tests_group_block[] = {
 		cmocka_unit_test(test_init_block),
+		cmocka_unit_test_setup_teardown(test_get_block_type, setup_group_block, teardown_group_block),
 		cmocka_unit_test_setup_teardown(test_set_point_block, setup_group_block, teardown_group_block),
+		cmocka_unit_test_setup_teardown(test_get_image_path, setup_group_block, teardown_group_block),
 		cmocka_unit_test_setup(test_free_block, setup_group_block),
 		cmocka_unit_test_setup_teardown(test_generate_block, setup_group_block, teardown_group_block),
 	};

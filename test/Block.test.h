@@ -16,7 +16,7 @@ static int setup_group_block(void **state) {
 	float data[7] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
 	Point * p = init_point(1.0,1.0);
 	Animation * a = new_animation(path, data);
-	Hitbox * h = init_hitbox(p, 2.0,2.0);
+	Hitbox * h = init_hitbox(p, BLOCK_SIZE,BLOCK_SIZE);
 	Block *b= (Block*) malloc(sizeof(Block));
 	if (b==NULL){
 		return -1;
@@ -49,13 +49,18 @@ static void test_set_point_block(void **state) {
 	assert_float_equal(b->p->y, 0.0, 0.001);
 }
 
-/*
-static void test_get_image_path(void **state) {
-  Block * b = (Block*)(*state);
-  char * path = get_image_path(b);
-  assert_string_equal(path,"../ressources/");
+
+static void test_get_block_type(void **state) {
+	assert_int_equal(get_block_type(*state), Sand);
 }
-*/
+
+
+
+static void test_get_image_path(void **state) {
+  Block * b = *state;
+  assert_string_equal(get_image_path(b),"/game_project/image/sand32x.png");
+}
+
 
 static void test_generate_block(void **state) {
 	Block* b = generate_block(Sand, 0, 1);
