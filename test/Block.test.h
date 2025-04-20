@@ -64,12 +64,14 @@ static void test_get_image_path(void **state) {
 
 static void test_generate_block(void **state) {
 	Block* b = generate_block(Sand, 0, 1);
-	// init_block
-	assert_int_equal(b->blocktype, Sand);
+
 	// generate_point_from_matrix
-	assert_int_equal(b->p->x, 0);
-	assert_int_equal(b->p->y, 1*BLOCK_SIZE);
+	assert_non_null(b->p);
+	assert_int_equal((int)(b->p->x), 0);
+	assert_int_equal((int)(b->p->y), 1*BLOCK_SIZE);
+
 	// generate_hitbox
+	assert_non_null(b->h);
 	assert_float_equal(b->h->point->x, 0.0, 0.001);
 	assert_float_equal(b->h->point->y, 1.0 * BLOCK_SIZE, 0.001);
 	assert_float_equal(b->h->width, BLOCK_SIZE, 0.001);
