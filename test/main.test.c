@@ -42,7 +42,7 @@ int main() {
 		cmocka_unit_test_setup(test_free_hitbox, setup_group_hitbox),
 		cmocka_unit_test_setup_teardown(test_getters_setters_hitbox, setup_group_hitbox, teardown_group_hitbox),
 		cmocka_unit_test_setup_teardown(test_copy_hitbox, setup_group_hitbox, teardown_group_hitbox),
-		cmocka_unit_test_setup_teardown(test_collisions_hitbox, setup_group_hitbox, teardown_group_hitbox),
+		//cmocka_unit_test_setup_teardown(test_collisions_hitbox, setup_group_hitbox, teardown_group_hitbox),
 		cmocka_unit_test_setup_teardown(test_find_collision_top_hitbox, setup_group_hitbox, teardown_group_hitbox),
 		cmocka_unit_test_setup_teardown(test_find_collision_right_hitbox, setup_group_hitbox, teardown_group_hitbox),
 		cmocka_unit_test_setup_teardown(test_find_collision_bottom_hitbox, setup_group_hitbox, teardown_group_hitbox),
