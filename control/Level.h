@@ -47,8 +47,8 @@ void free_level(Level* plevel);
 unsigned char get_fps_level(Level* plevel);
 void set_fps_level(Level* plevel, unsigned char fps);
 
-sfRenderWindow get_window_level(Level* plevel);
-unsigned char set_window_level(Level* plevel, sfRenderWindow* pwindow);
+sfRenderWindow* get_window_level(Level* plevel);
+void set_window_level(Level* plevel, sfRenderWindow* pwindow);
 
 
 // Methods

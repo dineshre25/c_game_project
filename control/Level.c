@@ -106,6 +106,22 @@ void set_fps(Level* plevel, unsigned char fps) {
 	plevel->fps=fps;
 }
 
+/**
+ * @brief
+ * Returns the window.
+ */
+sfRenderWindow* get_window_level(Level* plevel) {
+	return plevel->pwindow;
+}
+
+/**
+ * @brief
+ * Sets the window
+ */
+void set_window_level(Level* plevel, sfRenderWindow* pwindow) {
+	plevel->pwindow=pwindow;
+}
+
 
 
 
