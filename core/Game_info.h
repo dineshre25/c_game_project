@@ -37,13 +37,13 @@ typedef enum {Void,Stone,Quarts,Sand,Water,Lava,Bush,Start,Finish} Block_type;
 
 static const char image_path [9][SIZEMAX] ={"nothing",
     "./resources/imgs/32x/stone32x.png",
-    "/game_project/image/quarts32x.png",
-    "/game_project/image/sand32x.png",
-    "/game_project/image/water32x.png",
-    "/game_project/image/lava32x.png",
-    "/game_project/image/bush32x.png",
-    "/game_project/image/start.png",
-    "/game_project/image/finish.png"
+    "./resources/imgs/32x/quarts32x.png",
+    "./resources/imgs/32x/sand32x.png",
+    "./resources/imgs/32x/water32x.png",
+    "./resources/imgs/32x/lava32x.png",
+    "./resources/imgs/32x/bush32x.png",
+    "./resources/imgs/32x/start32x.png",
+    "./resources/imgs/32x/finish32x.png"
 };
 
 
