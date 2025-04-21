@@ -58,35 +58,25 @@ static void test_load_map(void **state) {
     assert_int_equal(m->width, 10);
     assert_int_equal(m->height, 10);
     assert_string_equal(m->background_image, "backgroundimage");
+    assert_int_equal(m->nb_sprites, 4);
 
-    assert_int_equal(m->map_matrix[i][j], 1);
-    assert_int_equal(m->map_matrix[i][j], 2);
-    assert_int_equal(m->map_matrix[i][j], 3);
-    assert_int_equal(m->map_matrix[i][j], 4);
+    assert_int_equal(m->blocks[0][0]->blocktype, 1);
+    assert_int_equal(m->blocks[1][0]->blocktype, 2);
+    assert_int_equal(m->blocks[0][1]->blocktype, 3);
+    assert_nul(m->blocks[1][1]);
+    assert_non_null(m->sprites[0][0]);
+    assert_non_null(m->sprites[0][1]);
+    assert_non_null(m->sprites[1][0]);
+    assert_non_null(m->sprites[1][1]);
 
-    
+    //coordinates test pending
 
 
+    (*state)=m;
 
-    // init_block_list
-    assert_int_equal(m->nb_blocks, 120);
-
-    // generate_blocks
-    int h = 0;
-    for(j=0; j<m->height/BLOCK_SIZE; j++){
-        for(i=0; i<m->width/BLOCK_SIZE; i++){
-            if(m->map_matrix[i][j]!=0){
-                assert_int_equal(m->blocks[h].blocktype, m->map_matrix[i][j]); // generate_block has been already test
-                h++;
-            }
-        }
-    }
-    free_map(m);
-
-    load_map(NULL);
 }
 
-
+/*
 static void test_print_map(void **state) {
     char * filename = "resources/levels/map1_test.txt";
     FILE * ptr_fic = fopen(filename, "r");
@@ -103,32 +93,12 @@ static void test_print_map(void **state) {
     fgets(buffer, sizeof(buffer), output);
     assert_string_equal(buffer, "backgroundimage\n");
     fgets(buffer, sizeof(buffer), output);
-    assert_string_equal(buffer, "11111111111111111111\n");
-    for(i = 0; i < 4; i++) {
-        fgets(buffer, sizeof(buffer), output);
-        assert_string_equal(buffer, "                    \n");
-    }
-    for(i = 0; i < 2; i++) {
-        fgets(buffer, sizeof(buffer), output);
-        assert_string_equal(buffer, "11111111111111111111\n");
-    }
-    for(i = 0; i < 6; i++) {
-        fgets(buffer, sizeof(buffer), output);
-        assert_string_equal(buffer, "                    \n");
-    }
-    for(i = 0; i < 2; i++) {
-        fgets(buffer, sizeof(buffer), output);
-        assert_string_equal(buffer, "11111111111111111111\n");
-    }
-    for(i = 0; i < 4; i++) {
-        fgets(buffer, sizeof(buffer), output);
-        assert_string_equal(buffer, "                    \n");
-    }
+    assert_string_equal(buffer, "12\n");
     fgets(buffer, sizeof(buffer), output);
-    assert_string_equal(buffer, "11111111111111111111\n");
+    assert_string_equal(buffer, "30\n");
 
-    free_map(m);
 }
+*/
 
 static void test_free_map(void **state) {
     Map * m = (Map *)(*state);

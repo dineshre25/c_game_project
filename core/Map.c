@@ -70,7 +70,6 @@ static void generate_texture(Map *m,Block *b) {
 
 
 
-
 static void generate_sprites(Map *m, sfRenderWindow *window) {
   sfVector2u size = sfRenderWindow_getSize(window);
   float w_y = size.y;
@@ -118,8 +117,6 @@ Map * load_map(char * filename,sfRenderWindow *window){
     return NULL;
   }
 
-
-
   int w,h;
   char image[SIZEMAX];
   printf("done map");
@@ -136,8 +133,6 @@ Map * load_map(char * filename,sfRenderWindow *window){
     fclose(f);
     return NULL;
   }
-
-
 
   int x=w/BLOCK_SIZE;
   int y=h/BLOCK_SIZE;
