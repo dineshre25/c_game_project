@@ -18,7 +18,7 @@
 * @param width Number pixels of the window's width created 
 * @param height Number pixels of the window's height created
 *
-* @return Window created or NULL if the malloc() fails
+* @return Window created or NULL if the malloc fails
 */
 sfRenderWindow * create_Window(char *title, int width, int height){
     sfRenderWindow *window = NULL;
@@ -186,6 +186,15 @@ void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWin
     sfRenderWindow_display(window);
 }
 
+/**
+* @brief Display the window with three sprites and a background's color
+*
+* @param sprite First sprite drew on the window
+* @param sprite2 Second sprite drew on the window
+* @param sprite3 Third sprite drew on the window
+* @param window Window displayed
+* @param color Color of background
+*/
 void display_Sprite3(const sfSprite *sprite,const sfSprite *sprite2,const sfSprite *sprite3, sfRenderWindow *window, sfColor color){
     sfRenderWindow_clear(window, color);
     sfRenderWindow_drawSprite(window,sprite,NULL);
@@ -194,7 +203,13 @@ void display_Sprite3(const sfSprite *sprite,const sfSprite *sprite2,const sfSpri
     sfRenderWindow_display(window);
 }
 
-
+/**
+* @brief Display the window with the menu and its levels
+*
+* @param menu Menu displayed on the window
+* @param window Window displayed
+* @param color Color of background
+*/
 void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color){
     sfRenderWindow_clear(window, color);
     sfRenderWindow_drawSprite(window,menu->backg->spt,NULL);
@@ -288,7 +303,7 @@ void set_Position_Sprite(sfSprite *sprite, sfVector2f vector){
 * @param sprite Sprite whose the position will be changed
 * @param vector Offset two dimension which is added with the position of the sprite
 */
-void move_Position_Sprite(sfSprite *sprite, sfVector2f vector){
+void move_Position_Sprite(sfSprite *sprite, sfVector2f vector){     // A sup car collision ?
 	int diffx=get_Position_Sprite(sprite).x-vector.x;
 	int diffy=get_Position_Sprite(sprite).y-vector.y;
 	int diffendx=1150-(get_Position_Sprite(sprite).x+vector.x);
@@ -529,7 +544,12 @@ void test_hitbox(sfRenderWindow *window, sfSprite *sprite){
 	}
 }
 
-
+/**
+* @brief Display the background and display mouse coordinates
+*
+* @param window Window where the background would be displayed
+* @param sprite Sprite of the background which would be displayed
+*/
 void test_positionBackg(sfRenderWindow *window, sfSprite *sprite){
   display_Sprite(sprite,window,sfBlack);
   while(sfRenderWindow_isOpen(window)){

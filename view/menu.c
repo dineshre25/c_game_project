@@ -7,8 +7,22 @@
 
 #define NB_MAX_TAB 10
 
+
+/**
+* @brief Initialize the home of the video game
+*
+* @param backg Background of the home
+* @param btnStart Button to enter in the menu of the video game 
+* @param btnExit Button to exit the video game and close the window
+*
+* @return Home initialized or NULL if the malloc fails
+*/
 Home *initHome(Backg *backg, Button *btnStart, Button *btnExit){
   Home *home=(Home*)malloc(sizeof(Home));
+  if(home==NULL){
+    printf("Could not allocted memory for home\n");
+    return NULL;
+  }
   
   home->backg=backg;
   home->btnStart=btnStart;
@@ -17,8 +31,21 @@ Home *initHome(Backg *backg, Button *btnStart, Button *btnExit){
   return home;
 }
 
+/**
+* @brief Initialize the menu of the video game
+*
+* @param backg Background of the menu
+* @param btnHome Button to come back in the home of the video game 
+*
+* @return Menu initialized or NULL if the malloc fails
+*/
 Menu *initMenu(Backg *backg, Button *btnHome){
   Menu *menu=(Menu*)malloc(sizeof(Menu));
+  if(menu==NULL){
+    printf("Could not allocted memory for menu\n");
+    return NULL;
+  }
+  
   
   menu->backg=backg;
   menu->btnHome=btnHome;
@@ -31,8 +58,23 @@ Menu *initMenu(Backg *backg, Button *btnHome){
   return menu;
 }
 
+
+/**
+* @brief Initialize the menu Pause of the game
+*
+* @param backg Background of the menu Pause
+* @param btnPlay Button to come back in the game 
+* @param btnMenu Button to come back in the menu of the game 
+*
+* @return MenuPause initialized or NULL if the malloc fails
+*/
 MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu){
   MenuPause *menuP=(MenuPause*)malloc(sizeof(MenuPause));
+  if(menuP==NULL){
+    printf("Could not allocted memory for menu Pause\n");
+    return NULL;
+  }
+  
   
   menuP->backg=backg;
   menuP->btnPlay=btnPlay;
@@ -41,9 +83,24 @@ MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu){
   return menuP;
 }
 
-
+/**
+* @brief Initialize the background
+*
+* @param window Window where the background would be displayed in fullscreen
+* @param path Path of the texture in folders 
+* @param posInImage Origin of the sprite for a potential IntRect
+* @param width Width of the sprite for a potential IntRect
+* @param height Height of the sprite for a potential IntRect
+*
+* @return Backg initialized or NULL if the malloc fails
+*/
 Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int width, int height){
   Backg *bg=(Backg*)malloc(sizeof(Backg));
+  if(bg==NULL){
+    printf("Could not allocted memory for background\n");
+    return NULL;
+  }
+  
   bg->tex=create_Texture(path);
   bg->spt=create_Sprite(bg->tex);
   
@@ -61,8 +118,26 @@ Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int 
   return bg;
 }
 
+/**
+* @brief Initialize the button
+*
+* @param path Path of the texture in folders 
+* @param posInImage Origin of the sprite for the IntRect
+* @param width Width of the sprite for the IntRect
+* @param height Height of the sprite for the IntRect
+* @param scale Coefficient to resize the sprite
+* @param posInWindow Position of the sprite displayed in the window
+*
+* @return Button initialized or NULL if the malloc fails
+*/
 Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow){
   Button *btn=(Button*)malloc(sizeof(Button));
+  if(btn==NULL){
+    printf("Could not allocted memory for button\n");
+    return NULL;
+  }
+  
+  
   btn->tex=create_Texture(path);
   btn->spt=create_Sprite(btn->tex);
   sfSprite_setScale(btn->spt,scale);
@@ -80,8 +155,25 @@ Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfV
   return btn;
 }
 
+/**
+* @brief Initialize the case of the level
+*
+* @param path Path of the texture in folders 
+* @param posInImage Origin of the sprite for the IntRect
+* @param width Width of the sprite for the IntRect
+* @param height Height of the sprite for the IntRect
+* @param scale Coefficient to resize the sprite
+* @param posInWindow Position of the sprite displayed in the window
+*
+* @return Case initialized or NULL if the malloc fails
+*/
 Case *initCase(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow){
   Case *newcase=(Case*)malloc(sizeof(Case));
+  if(newcase==NULL){
+    printf("Could not allocted memory for case \n");
+    return NULL;
+  }
+  
   newcase->tex=create_Texture(path);
   newcase->spt=create_Sprite(newcase->tex);
   sfSprite_setScale(newcase->spt,scale);
@@ -98,7 +190,11 @@ Case *initCase(char *path, sfVector2f posInImage, int width, int height, sfVecto
   return newcase;
 }
 
-
+/**
+* @brief Free the allocated memory of the home
+*
+* @param home Home with an allocated memory
+*/
 void destroy_Home(Home *home){
   destroy_Backg(home->backg);
   destroy_Button(home->btnStart);
@@ -106,6 +202,11 @@ void destroy_Home(Home *home){
   free(home);
 }
 
+/**
+* @brief Free the allocated memory of the menu
+*
+* @param menu Menu with an allocated memory
+*/
 void destroy_Menu(Menu *menu){
   destroy_Backg(menu->backg);
   destroy_Button(menu->btnHome);
@@ -114,6 +215,11 @@ void destroy_Menu(Menu *menu){
   free(menu);
 }
 
+/**
+* @brief Free the allocated memory of the  menu Pause
+*
+* @param menuP MenuPause with an allocated memory
+*/
 void destroy_MenuPause(MenuPause *menuP){
   destroy_Button(menuP->backg);
   destroy_Button(menuP->btnPlay);
@@ -121,6 +227,11 @@ void destroy_MenuPause(MenuPause *menuP){
   free(menuP);
 }
 
+/**
+* @brief Free the allocated memory of the background
+*
+* @param bg Background with an allocated memory
+*/
 void destroy_Backg(Backg *bg){
   destroy_Texture(bg->tex);
   destroy_Sprite(bg->spt);
@@ -128,6 +239,11 @@ void destroy_Backg(Backg *bg){
   free(bg);
 }
 
+/**
+* @brief Free the allocated memory of the button
+*
+* @param btn Button with an allocated memory
+*/
 void destroy_Button(Button *btn){
   destroy_Texture(btn->tex);
   destroy_Sprite(btn->spt);
@@ -135,6 +251,11 @@ void destroy_Button(Button *btn){
   free(btn);
 }
 
+/**
+* @brief Free the allocated memory of the case
+*
+* @param c Case with an allocated memory
+*/
 void destroy_Case(Case *c){
   destroy_Texture(c->tex);
   destroy_Sprite(c->spt);
@@ -142,6 +263,11 @@ void destroy_Case(Case *c){
   free(c);
 }
 
+/**
+* @brief Free the allocated memory of the tabCase
+*
+* @param menu Menu whose the tabCase has an allocated memory
+*/
 void destroy_TabCase(Menu *menu){
   int i;
   for(i=0;i<(*(menu->nbtabCase));i++){
@@ -150,8 +276,12 @@ void destroy_TabCase(Menu *menu){
   free(menu->tabCase);
 }
 
-
-
+/**
+* @brief Add the case in the tabCase of the menu and update the counting variable
+*
+* @param menu Menu with the tab of the cases
+* @param newcase Case which would be added in the tabCase of the menu
+*/
 void add_TabCase(Menu *menu, Case *newcase){
   if(*(menu->nbtabCase)<NB_MAX_TAB){
     menu->tabCase[(*(menu->nbtabCase))]=newcase;
@@ -162,7 +292,14 @@ void add_TabCase(Menu *menu, Case *newcase){
   }
 }
 
-
+/**
+* @brief Displayed the press animation for home button
+*
+* @param window Window where the button is displayed
+* @param home Home of the video game
+* @param sprite Sprite of the button which is displayed
+* @param scale Coefficient to resize the button during the animation
+*/
 void pressButtonHome(sfRenderWindow *window,Home *home, sfSprite *sprite, sfVector2f scale){
   sfVector2f vectP=sfSprite_getPosition(sprite);
   sfVector2f newvectP;
@@ -189,6 +326,14 @@ void pressButtonHome(sfRenderWindow *window,Home *home, sfSprite *sprite, sfVect
   sfSleep(sfMilliseconds(50));
 }
 
+/**
+* @brief Displayed the press animation for menu button
+*
+* @param window Window where the button is displayed
+* @param menu Menu of the video game
+* @param sprite Sprite of the button which is displayed
+* @param scale Coefficient to resize the button during the animation
+*/
 void pressButtonMenu(sfRenderWindow *window,Menu *menu, sfSprite *sprite, sfVector2f scale){
   sfVector2f vectP=sfSprite_getPosition(sprite);
   sfVector2f newvectP;
@@ -216,45 +361,51 @@ void pressButtonMenu(sfRenderWindow *window,Menu *menu, sfSprite *sprite, sfVect
 }
 
 
-
-int home_loop(sfRenderWindow *fenetre){
+/**
+* @brief Loop of the home of the video game
+*
+* @param window Window where the home is displayed
+*
+* @return 1 if Start is pressed or 3 for exit
+*/
+int home_loop(sfRenderWindow *window){
   //Init btns backg and home
-  Backg *bgHome=initBackg(fenetre,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
+  Backg *bgHome=initBackg(window,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
   Button *btnStart=initButton("./resources/others/btn.png",(sfVector2f){265,61},207,91, (sfVector2f){1,1}, (sfVector2f){398,150});
   Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){265,369},207,91, (sfVector2f){1,1}, (sfVector2f){398,270});
 
   Home *home = initHome(bgHome, btnStart, btnExit);
   
   //A utiliser seulement pour définir une position précise sur un fond (ex : backg)
-  //test_positionBackg(fenetre, home->backg->spt);
+  //test_positionBackg(window, home->backg->spt);
   
   //A utiliser seulement pour définir une hitbox précise d'une image
   /*sfTexture *texTest=create_Texture("./resources/others/cases.png");
   sfSprite *sptTest=create_Sprite(texTest);
   sfSprite_setScale(sptTest,(sfVector2f){1,1});
-  test_hitbox(fenetre,sptTest); // hg :  318/73  bd : 564/181     sans scale  hg 317/443 => bd : 565/549
+  test_hitbox(window,sptTest); // hg :  318/73  bd : 564/181     sans scale  hg 317/443 => bd : 565/549
   destroy_Texture(texTest);
   destroy_Sprite(sptTest);
-  sfRenderWindow_close(fenetre);*/
+  sfRenderWindow_close(window);*/
   
   //Boucle d'action Home
-    //Display fenetre
-    display_Sprite3(home->backg->spt,home->btnStart->spt,home->btnExit->spt,fenetre,sfBlack);
-    while(sfRenderWindow_isOpen(fenetre)){
+    //Display window
+    display_Sprite3(home->backg->spt,home->btnStart->spt,home->btnExit->spt,window,sfBlack);
+    while(sfRenderWindow_isOpen(window)){
       sfEvent event;
-      while(sfRenderWindow_pollEvent(fenetre, &event)){
+      while(sfRenderWindow_pollEvent(window, &event)){
         if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
-          sfRenderWindow_close(fenetre);
+          sfRenderWindow_close(window);
         }
         if(event.mouseButton.button==sfMouseLeft){
           if(inHitbox_Sprite(home->btnStart->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
-            pressButtonHome(fenetre,home, home->btnStart->spt,(sfVector2f){1.2,1.2});
+            pressButtonHome(window,home, home->btnStart->spt,(sfVector2f){1.2,1.2});
             destroy_Home(home);
             return 1;
           }
           if(inHitbox_Sprite(home->btnExit->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
-            pressButtonHome(fenetre,home, home->btnExit->spt,(sfVector2f){1.2,1.2});
-            sfRenderWindow_close(fenetre);
+            pressButtonHome(window,home, home->btnExit->spt,(sfVector2f){1.2,1.2});
+            sfRenderWindow_close(window);
           }
         }
       }
@@ -265,19 +416,29 @@ int home_loop(sfRenderWindow *fenetre){
   return 3;
 }
 
+/**
+* @brief Loop of the menu of the video game
+*
+* @param window Window where the menu is displayed
+*
+* @return 1 if a level is chosen, 2 if Home is pressed or 3 if the window is closed
+*/
 int menu_loop(sfRenderWindow *window){
   //Init cases, btn and Menu
   Backg *bgMenu=initBackg(window,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
   Button *btnHome=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
   Menu *menu=initMenu(bgMenu, btnHome);
-  Case *case1=initCase("./resources/others/cases.png",(sfVector2f){45,41},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){200,231});
+  Case *case1=initCase("./resources/others/cases.png",(sfVector2f){45,41},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){150,231});
   add_TabCase(menu, case1);
-  Case *case2=initCase("./resources/others/cases.png",(sfVector2f){230,41},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){375,231});
+  Case *case2=initCase("./resources/others/cases.png",(sfVector2f){230,41},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){300,231});
   add_TabCase(menu, case2);
-  Case *case3=initCase("./resources/others/cases.png",(sfVector2f){415,41},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){550,231});
+  Case *case3=initCase("./resources/others/cases.png",(sfVector2f){415,41},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){450,231});
   add_TabCase(menu, case3);
-  Case *case4=initCase("./resources/others/cases.png",(sfVector2f){45,225},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){725,231});
+  Case *case4=initCase("./resources/others/cases.png",(sfVector2f){45,225},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){600,231});
   add_TabCase(menu, case4);
+  Case *case5=initCase("./resources/others/cases.png",(sfVector2f){415,225},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){750,231});
+  add_TabCase(menu, case5);
+
 
   //Display Menu Level
   display_cases(menu, window, sfBlack);
@@ -307,6 +468,13 @@ int menu_loop(sfRenderWindow *window){
   return 3;
 }
 
+/**
+* @brief Loop of the menuPause of the game
+*
+* @param window Window where the menu is displayed
+*
+* @return 1 if Play is pressed, 2 if Menu is pressed or 3 if the window is closed
+*/
 int menuPause_loop(sfRenderWindow *window){
   //Init btns backg and menuP
   Button *bgMenuPause=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){2,2.5}, (sfVector2f){276,65});
