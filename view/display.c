@@ -194,6 +194,17 @@ void display_Sprite3(const sfSprite *sprite,const sfSprite *sprite2,const sfSpri
     sfRenderWindow_display(window);
 }
 
+
+void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color){
+    sfRenderWindow_clear(window, color);
+    sfRenderWindow_drawSprite(window,menu->backg->spt,NULL);
+    for(int i=0;i<*(menu->nbtabCase);i++){
+      sfRenderWindow_drawSprite(window,menu->tabCase[i]->spt,NULL);
+    }
+    sfRenderWindow_drawSprite(window,menu->btnHome->spt,NULL);
+    sfRenderWindow_display(window);
+}
+
 /**
 * @brief Display the window with a sprite without clear before
 *

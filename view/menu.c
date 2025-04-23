@@ -229,7 +229,7 @@ int home_loop(sfRenderWindow *fenetre){
   //test_positionBackg(fenetre, home->backg->spt);
   
   //A utiliser seulement pour définir une hitbox précise d'une image
-  /*sfTexture *texTest=create_Texture("./resources/others/btn.png");
+  /*sfTexture *texTest=create_Texture("./resources/others/cases.png");
   sfSprite *sptTest=create_Sprite(texTest);
   sfSprite_setScale(sptTest,(sfVector2f){1,1});
   test_hitbox(fenetre,sptTest); // hg :  318/73  bd : 564/181     sans scale  hg 317/443 => bd : 565/549
@@ -270,11 +270,17 @@ int menu_loop(sfRenderWindow *window){
   Backg *bgMenu=initBackg(window,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
   Button *btnHome=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
   Menu *menu=initMenu(bgMenu, btnHome);
-  Case *case1=initCase("./resources/others/cases.png",(sfVector2f){38,38},304,276, (sfVector2f){0.5,0.5}, (sfVector2f){424,231});
+  Case *case1=initCase("./resources/others/cases.png",(sfVector2f){45,41},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){200,231});
   add_TabCase(menu, case1);
-  
+  Case *case2=initCase("./resources/others/cases.png",(sfVector2f){230,41},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){375,231});
+  add_TabCase(menu, case2);
+  Case *case3=initCase("./resources/others/cases.png",(sfVector2f){415,41},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){550,231});
+  add_TabCase(menu, case3);
+  Case *case4=initCase("./resources/others/cases.png",(sfVector2f){45,225},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){725,231});
+  add_TabCase(menu, case4);
+
   //Display Menu Level
-  display_Sprite3(menu->backg->spt,menu->tabCase[0]->spt,menu->btnHome->spt,window,sfBlack);
+  display_cases(menu, window, sfBlack);
     
   //Boucle d'action Menu Level
   while(sfRenderWindow_isOpen(window)){
