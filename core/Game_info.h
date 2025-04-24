@@ -6,7 +6,7 @@
 #define IGNORE_PRINTF 1
 
 #if IGNORE_PRINTF == 1
-	#define printf(fmt, ...) (0)
+	//#define printf(fmt, ...) (0)  //Fait tout beguer
 #endif
 
 
@@ -30,7 +30,7 @@
 /********
  * Block
  ********/
-#define SIZEMAX 100		// Chai pas c quoi
+#define SIZEMAX 100		// Chai pas c quoi    => C'est la taille pour le nom de l'image dans Map.c ligne32
 #define BLOCK_SIZE 5
 #define BLOCK_TYPE_SIZE 7
 typedef enum {Void,Stone,Quarts,Sand,Water,Lava,Bush,Start,Finish} Block_type;

@@ -27,7 +27,6 @@
  * Main (launch our game).
  */
 int main() {
-  
   /*
   //Init texture perso
   sfTexture *texPerso=create_Texture("./resources/others/persotest.png");
@@ -144,10 +143,9 @@ int main() {
     }
   }
   */
-
     sfRenderWindow *window = create_Window("V.1",1000,600);
-    Map *m=load_map("./resources/levels/map1.txt", window);
-    printf("\n");
+    //Map *m=load_map("./resources/levels/map1.txt", window);
+    Level* plevel=new_level_default(window);
     
     while(1){
       //Launch the game
@@ -180,7 +178,7 @@ int main() {
                   }
                 }
                 sfRenderWindow_clear(window,sfBlack);
-                render_map(m,window);
+                render_map(plevel->pmap,window);
                 sfRenderWindow_drawSprite(window, btnPause->spt, NULL);
 
                 sfRenderWindow_display(window);
@@ -198,15 +196,15 @@ int main() {
           break;
       }
   }
-
-    print_map(m);
-    
+    print_map(plevel->pmap);
+  
     //Free des pointeurs
     destroy_Window(window);
-    free_map(m);
+    free_level(plevel);
+    //free_map(m);
 
-    /*Level* plevel=new_level_default(window);  // Voir où le mettre dans la boucle
-    main_loop(plevel, 0);*/
+    
+    //main_loop(plevel, 0);
 
 
     return 0;

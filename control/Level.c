@@ -18,7 +18,8 @@ Level* new_level_default(sfRenderWindow* pwindow) {
         fprintf(stderr, "new_level_defaut - malloc failure\n");
         return NULL;
     }
-
+    
+    plevel->pwindow=pwindow;
     plevel->fps = 24;
     plevel->pmap = load_map("./resources/levels/map1.txt", plevel->pwindow);
 
@@ -264,7 +265,7 @@ void main_loop(Level* plevel, unsigned int steps) {
         double dt=difftime(t2, t1);// Delta t
 
         if (dt>=1/plevel->fps){
-			render_level(plevel);
+	    render_level(plevel);
             iterate(plevel, dt);//.
 
             printf("FPS %f\n", 1/dt);
