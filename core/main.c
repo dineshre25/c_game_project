@@ -218,8 +218,8 @@ int main() {
     destroy_Window(window);
     free_map(m);
 
-  /*Level* plevel=new_level_default();
-  main_loop(plevel, 0);*/
+    /*Level* plevel=new_level_default(window);
+    main_loop(plevel, 0);*/
 
 
     return 0;

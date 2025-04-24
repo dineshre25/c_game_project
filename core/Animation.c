@@ -36,6 +36,9 @@ Animation* new_animation(const char* filename, const float data[7]){
 	// Time
 	panimation->dt=0;
 	panimation->duration=data[6];
+
+	// Texture
+	panimation->ptexture=NULL;
 	
 	return panimation;
 }

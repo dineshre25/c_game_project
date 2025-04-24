@@ -70,7 +70,6 @@ static void generate_texture(Map *m,Block *b) {
 
 
 
-
 static void generate_sprites(Map *m, sfRenderWindow *window) {
   sfVector2u size = sfRenderWindow_getSize(window);
   float w_y = size.y;
@@ -118,8 +117,6 @@ Map * load_map(char * filename,sfRenderWindow *window){
     return NULL;
   }
 
-
-
   int w,h;
   char image[SIZEMAX];
   printf("done map");
@@ -136,8 +133,6 @@ Map * load_map(char * filename,sfRenderWindow *window){
     fclose(f);
     return NULL;
   }
-
-
 
   int x=w/BLOCK_SIZE;
   int y=h/BLOCK_SIZE;
@@ -201,5 +196,47 @@ void free_map(Map *m){
   free(m->blocks);
   free(m->background_image);
   free(m);
+}
+
+
+/**
+ * @brief
+ * get the list of the neighbours blocks
+ * @param m map
+ * @param hit hitbox
+ * @param nb_neighbours number of neighbour blocks
+ * @return list 1D of neighbours blocks
+ */
+Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
+  if (hit == NULL || m == NULL || nb_neighbours == NULL) {
+      printf("get_blocks_in_hitbox - at least one parameter is null\n");
+      return NULL;
+  }
+
+  int i1 = hit->point->x / BLOCK_SIZE;
+  int j1 = hit->point->y / BLOCK_SIZE;
+  int i2 = (hit->point->x + hit->width  - 1) / BLOCK_SIZE;
+  int j2 = (hit->point->y + hit->height - 1) / BLOCK_SIZE;
+
+  int nb_cols = m->width / BLOCK_SIZE;
+  int nb_rows = m->height / BLOCK_SIZE;
+
+  if (i1 < 0) i1 = 0;
+  if (j1 < 0) j1 = 0;
+  if (i2 >= nb_cols) i2 = nb_cols - 1;
+  if (j2 >= nb_rows) j2 = nb_rows - 1;
+
+  int malloc_size = (i2 - i1 + 1) * (j2 - j1 + 1);
+  Block** neighbors = malloc(malloc_size * sizeof(Block*));
+
+  int count = 0;
+  for (int j = j1; j <= j2; j++) {
+      for (int i = i1; i <= i2; i++) {
+          neighbors[count++] = m->blocks[j][i]; // [j][i] = [y][x]
+      }
+  }
+
+  *nb_neighbours = count;
+  return neighbors;
 }
 

@@ -43,6 +43,8 @@ Map * load_map(char * filename, sfRenderWindow *window);
 void print_map(Map *m);
 void free_map(Map *m);
 
+Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours);
+
 
 
 #endif //MAP_H

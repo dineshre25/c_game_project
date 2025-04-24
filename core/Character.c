@@ -47,7 +47,8 @@ Character* new_character_default() {
 /**
  * @brief
  * Constructor to a new Character
- * @param[in] : \coords : Point
+ * @param[in] : \type : Type of the character
+ * @param[in] : \coords : Point (Upper-left corner)
  */
 Character * new_character(CharacterType type, Point coords) {
 	Character* newCharacter = malloc(sizeof(Character));
@@ -156,7 +157,6 @@ CharacterType get_type(Character* pcharacter) {
 /**
  * @brief
  * Sets the type of the character
- * TODO: Changes the whole character
  */
 void set_type(Character* pcharacter, CharacterType ch_type) {
 	if (pcharacter!=NULL) {

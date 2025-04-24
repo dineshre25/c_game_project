@@ -3,7 +3,7 @@
 //
 
 
-#define IGNORE_PRINTF 0
+#define IGNORE_PRINTF 1
 
 #if IGNORE_PRINTF == 1
 	#define printf(fmt, ...) (0)
@@ -37,15 +37,21 @@ typedef enum {Void,Stone,Quarts,Sand,Water,Lava,Bush,Start,Finish} Block_type;
 
 static const char image_path [9][SIZEMAX] ={"nothing",
     "./resources/imgs/32x/stone32x.png",
-    "/game_project/image/quarts32x.png",
-    "/game_project/image/sand32x.png",
-    "/game_project/image/water32x.png",
-    "/game_project/image/lava32x.png",
-    "/game_project/image/bush32x.png",
-    "/game_project/image/start.png",
-    "/game_project/image/finish.png"
+    "./resources/imgs/32x/quarts32x.png",
+    "./resources/imgs/32x/sand32x.png",
+    "./resources/imgs/32x/water32x.png",
+    "./resources/imgs/32x/lava32x.png",
+    "./resources/imgs/32x/bush32x.png",
+    "./resources/imgs/32x/start32x.png",
+    "./resources/imgs/32x/finish32x.png"
 };
 
+
+static const char* map_paths [4] ={"./resources/levels/map1.txt",
+	"./resources/levels/map1.txt",
+	"./resources/levels/map1.txt",
+	"./resources/levels/map1.txt"
+};
 
 
 /************
@@ -116,6 +122,62 @@ static const float CharacterAnimationGroupInfos[5][2][7]={
 static const char* CharacterFiles[5]={
     "/game",
 };
+
+static const Block_type CharacterDangerBlocks[5][2]={
+	{
+		Lava,
+		Lava
+	},
+	{
+		Lava,
+		Lava
+	},
+	{
+		Lava,
+		Lava
+	},
+	{
+		Lava,
+		Lava
+	},
+	{
+		Lava,
+		Lava
+	}
+};
+
+
+
+/********
+ * Level
+ ********/
+
+/**
+ * @brief
+ * The different classes of character
+ */
+//typedef enum {LEVEL1, LEVEL2} LevelFiles;
+
+/**
+ * @brief
+ * Specifics {max_life, max_speed, jump_speed, acc} attached to a certain class of character.
+ * And the hitbox {w, h}
+ */
+/*static const float CharacterInfos[5][6]={
+	{3.0, 10.0, 10.0, 5.0, 5.0, 15.0}, 		//PEASANT
+	{3.0, 10.0, 10.0, 5.0, 5.0, 15.0}, 		//KNIGHT
+	{3.0, 10.0, 10.0, 5.0, 5.0, 15.0}, 		//WIZARD
+	{3.0, 10.0, 10.0, 5.0, 5.0, 15.0}, 		//FIREELEMENTAL
+	{3.0, 10.0, 10.0, 5.0, 5.0, 15.0}		//ENT
+};
+
+static const char* LevelPaths[2]={
+	"/resources/animation/16x/man2-sprite_sheet",
+	"/resources/animation/16x/man2-sprite_sheet",
+	"/resources/animation/16x/man2-sprite_sheet",
+	"/resources/animation/16x/man2-sprite_sheet",
+	"/resources/animation/16x/man2-sprite_sheet",
+};*/
 
 
 #endif /* GAME_INFO_H */

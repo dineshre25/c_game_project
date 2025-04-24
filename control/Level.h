@@ -24,6 +24,7 @@
  * struct Level
  * @brief
  * Will manage the mainloop, gravity, time, a map of the level and the characters in our game
+ * Window is not handled locally but provided to Level
  */
 typedef struct {
     unsigned char fps;
@@ -33,14 +34,13 @@ typedef struct {
     Character** pcharacters;           		// Pointer to the characters
     unsigned int nb_characters;           	// Actual number of characters
 
-    char* filename_bkgrd;					// Filename to the background image
+    //char* filename_bkgrd;					// Filename to the background image
 }Level;
 
 
 //Constructors/Destructors
-Level* new_level_default();
-Level* new_level(unsigned char fps, Map* pmap, Character** pcharacters, 
-    unsigned int nb_characters, char* filename_bkgrd);
+Level* new_level_default(sfRenderWindow* pwindow);
+Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Character** pcharacters, unsigned int nb_characters);
 void free_level(Level* plevel);
 
 // Getters/Setters
@@ -53,14 +53,13 @@ unsigned char set_window_level(Level* plevel, sfRenderWindow* pwindow);
 
 // Methods
 
-int collision_character_left(Level * plevel, Character * character);
-int collision_character_top(Level * plevel, Character * character);
-int collision_character_right(Level * plevel, Character * character);
-int collision_character_bottom(Level * plevel, Character * character);
+//int collision_character_left(Level * plevel, Character * character);
+//int collision_character_top(Level * plevel, Character * character);
+//int collision_character_right(Level * plevel, Character * character);
+//int collision_character_bottom(Level * plevel, Character * character);
 
 
 void iterate(Level* plevel, double dt); // dt = time
-
 void main_loop(Level* plevel, unsigned int steps);
 
 
