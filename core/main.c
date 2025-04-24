@@ -64,19 +64,6 @@ int main() {
   }
   add_TabT(tabT,texbg,nbtabT);
   
-  //Init sprite background
-  sfSprite *sptbg=create_Sprite(texbg);
-  if (sptbg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_TabT(tabT,nbtabT);
-    destroy_TabS(tabS,nbtabS);
-    destroy_TabR(tabR,nbtabR);
-    destroy_Window(fenetre);
-    return 1;
-  }
-  add_TabS(tabS,sptbg,nbtabS);
-  
-  //Set background in Fullscreen
-  set_SpriteFullscreen(fenetre,sptbg);
 
   //Init others IntRect
   sfIntRect *rectRight2=create_IntRectangle((sfVector2f){159,45},53,45);
@@ -218,7 +205,7 @@ int main() {
     destroy_Window(window);
     free_map(m);
 
-    /*Level* plevel=new_level_default(window);
+    /*Level* plevel=new_level_default(window);  // Voir où le mettre dans la boucle
     main_loop(plevel, 0);*/
 
 
