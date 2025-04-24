@@ -20,7 +20,7 @@ all: create_build_dir main
 # Activates Debug
 DEBUG:=yes
 ifeq ($(DEBUG),yes)
-CFLAGS+=-g
+CFLAGS+=-g -O0
 endif
 
 

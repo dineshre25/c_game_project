@@ -131,6 +131,7 @@ Character* copy_character(const Character* pcharacter) {
 void free_character(Character* pcharacter) {
     free_hitbox(pcharacter->phit_box);
     free_point(pcharacter->pcoords);
+    free_point(pcharacter->pspeed);
     free_animation_group(pcharacter->panimation_group);
     free(pcharacter);
 }
