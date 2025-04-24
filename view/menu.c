@@ -288,7 +288,6 @@ void add_TabCase(Menu *menu, Case *newcase){
     (*(menu->nbtabCase))++;
   }else{
     fprintf(stderr,"Could not add a new case\n");
-    return NULL;
   }
 }
 
