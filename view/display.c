@@ -135,6 +135,18 @@ void destroy_Texture(sfTexture *texture){
 	sfTexture_destroy(texture);
 }
 
+/**
+* @brief Free the allocated memory of the tab of textures
+*
+* @param texture Tab with an allocated memory for it and for all its textures
+* @param nb_Texture Number of textures in the tab
+*/
+void destroy_TabTexture(sfTexture **texture, int nb_Texture){
+  for(int i=0; i<nb_Texture;i++){
+          destroy_Texture(texture[i]);
+        }
+  free(texture);
+}
 
 
 /*
@@ -251,6 +263,20 @@ void display_sizeSprite(sfSprite * sprite){
 void destroy_Sprite(sfSprite *sprite){
 	sfSprite_destroy(sprite);
 }
+
+/**
+* @brief Free the allocated memory of the tab of sprites
+*
+* @param sprite Tab with an allocated memory for it and for all its sprites
+* @param nb_Sprite Number of sprites in the tab
+*/
+void destroy_TabSprite(sfSprite **sprite, int nb_Sprite){
+  for(int i=0; i<nb_Sprite;i++){
+          destroy_Sprite(sprite[i]);
+        }
+  free(sprite);
+}
+
 
 /**
 * @brief Get the size of the sprite

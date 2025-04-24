@@ -81,6 +81,7 @@ void free_level(Level * plevel) {
 
     if(plevel->pmap != NULL) free(plevel->pmap);
     //destroy_Window(plevel->pwindow);
+    free_map(plevel->pmap);
     free(plevel);
 }
 

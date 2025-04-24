@@ -30,6 +30,7 @@ sfTexture *create_Texture(char *name);
 sfVector2u get_sizeTexture(const sfTexture * texture);
 void set_SpriteFullscreen(sfRenderWindow * window, sfSprite *sprite);
 void destroy_Texture(sfTexture *texture);
+void destroy_TabTexture(sfTexture **texture, int nb_Texture);
 
 // Sprite
 sfSprite *create_Sprite(sfTexture *texture);
@@ -39,6 +40,7 @@ void display_Sprite3(const sfSprite *sprite,const sfSprite *sprite2,const sfSpri
 void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color);
 void display_sizeSprite(sfSprite * sprite);
 void destroy_Sprite(sfSprite *sprite);
+void destroy_TabSprite(sfSprite **sprite, int nb_Sprite);
 
 sfVector2f get_sizeSprite(const sfSprite * sprite);
 void center_Sprite(sfRenderWindow *window, sfSprite *sprite);

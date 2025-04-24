@@ -1,6 +1,0 @@
-==6374== Memcheck, a memory error detector
-==6374== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==6374== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==6374== Command: ./build/main
-==6374== Parent PID: 5802
-==6374== 

@@ -144,7 +144,6 @@ int main() {
   }
   */
     sfRenderWindow *window = create_Window("V.1",1000,600);
-    //Map *m=load_map("./resources/levels/map1.txt", window);
     Level* plevel=new_level_default(window);
     
     while(1){
@@ -199,10 +198,8 @@ int main() {
     print_map(plevel->pmap);
   
     //Free des pointeurs
-    destroy_Window(window);
     free_level(plevel);
-    //free_map(m);
-
+    destroy_Window(window);
     
     //main_loop(plevel, 0);
 
