@@ -32,10 +32,10 @@
  ********/
 #define SIZEMAX 100		// Chai pas c quoi    => C'est la taille pour le nom de l'image dans Map.c ligne32
 #define BLOCK_SIZE 5
-#define BLOCK_TYPE_SIZE 7
-typedef enum {Void,Stone,Quarts,Sand,Water,Lava,Bush,Start,Finish} Block_type;
+#define BLOCK_TYPE_SIZE 10
+typedef enum {Void,Stone,Quarts,Sand,Water,Lava,Bush,Start,Finish,Gold} Block_type;
 
-static const char image_path [9][SIZEMAX] ={"nothing",
+static const char image_path [10][SIZEMAX] ={"nothing",
     "./resources/imgs/32x/stone32x.png",
     "./resources/imgs/32x/quarts32x.png",
     "./resources/imgs/32x/sand32x.png",
@@ -43,7 +43,8 @@ static const char image_path [9][SIZEMAX] ={"nothing",
     "./resources/imgs/32x/lava32x.png",
     "./resources/imgs/32x/bush32x.png",
     "./resources/imgs/32x/start32x.png",
-    "./resources/imgs/32x/finish32x.png"
+    "./resources/imgs/32x/finish32x.png",
+	"./resources/imgs/32x/gold32x.png"
 };
 
 
