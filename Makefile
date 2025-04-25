@@ -63,8 +63,11 @@ main_test: test/main.test.o core/Point.o core/Animation.o core/AnimationGroup.o 
 # Cleaning options
 DFILES := $(shell find core test view -name '*.d')
 OFILES := $(shell find core test view -name '*.o')
+
 clean:
-	$(RM) -f $(DFILES) $(OFILES) -r $(DOCREP) $(BLDREP)
+	$(RM) -f $(DFILES) $(OFILES)
+	$(RM) -r -f $(DOCREP) $(BLDREP)
+
 
 
 
