@@ -15,7 +15,7 @@
 #include "AnimationGroup.test.h"
 #include "Character.test.h"
 #include "Block.test.h"
-//#include "Map.test.h"
+#include "Map.test.h"
 
 
 

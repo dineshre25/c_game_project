@@ -14,7 +14,7 @@ BLDREP		:= build
 .PHONY: all clean
 
 
-all: create_build_dir main
+all: create_build_dir main_example main
 
 
 # Activates Debug
@@ -25,7 +25,7 @@ endif
 
 
 # Activates Testing
-TEST:=no
+TEST:=yes
 ifeq ($(TEST),yes)
 all: main_test run_test
 endif
@@ -43,10 +43,13 @@ create_build_dir:
 
 
 # Linking
-# view/display.o core/Point.o  core/Block.o core/Map.o core/Hitbox.o
 main: core/main.o  view/display.o core/Point.o  core/Block.o core/Map.o core/Hitbox.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
 
+
+# Linking example
+main_example: core/main_example.o  view/display.o core/Point.o  core/Block.o core/Map.o core/Hitbox.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o
+	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
 
 
 # Linking test

@@ -108,7 +108,7 @@ static void generate_sprites(Map *m, sfRenderWindow *window) {
  * @param[in] : /Window and map file path
  * @return : /Address of the Map : Map
  */
-Map * load_map(char * filename,sfRenderWindow *window){
+Map * load_map(const char * filename,sfRenderWindow *window){
 
   FILE *f=fopen(filename,"r");
 

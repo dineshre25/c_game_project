@@ -5,7 +5,16 @@
 #ifndef MAP_TEST_H
 #define MAP_TEST_H
 
+#include <stdint.h>
+#include <stdlib.h>
+#include <stdarg.h>
+#include <stddef.h>
+#include <setjmp.h>
+#include <cmocka.h>
+#include <float.h>
+
 #include "../core/Map.h"
+#include "../view/display.h"
 
 static int setup_group_map(void **state) {
     char * path_image = "test";
@@ -34,7 +43,8 @@ static void test_init_map(void **state) {
             assert_int_equal(m->blocks[i][j], 0);
         }
     }
-    assert_int_equal(sizeof(m->block),sizeof(Block*)*matw);
+    assert_int_equal(sizeof(m->blocks),sizeof(Block*)*matw);
+
     free_map(m);
 }
 
@@ -63,16 +73,16 @@ static void test_load_map(void **state) {
     assert_int_equal(m->blocks[0][0]->blocktype, 1);
     assert_int_equal(m->blocks[1][0]->blocktype, 2);
     assert_int_equal(m->blocks[0][1]->blocktype, 3);
-    assert_nul(m->blocks[1][1]);
-    assert_non_null(m->sprites[0][0]);
-    assert_non_null(m->sprites[0][1]);
-    assert_non_null(m->sprites[1][0]);
-    assert_non_null(m->sprites[1][1]);
+    assert_null(m->blocks[1][1]);
+    assert_non_null(m->sprites[0]);
+    assert_non_null(m->sprites[1]);
 
     //coordinates test pending
 
 
-    (*state)=m;
+    //(*state)=m;
+    free_map(m);
+    destroy_Window(window);;
 
 }
 
@@ -101,7 +111,7 @@ static void test_print_map(void **state) {
 */
 
 static void test_free_map(void **state) {
-    Map * m = (Map *)(*state);
+    Map * m = init_map(10, 10, "test");
     free_map(m);
 }
 

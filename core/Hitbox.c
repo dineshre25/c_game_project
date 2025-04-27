@@ -51,12 +51,12 @@ Hitbox * init_hitbox(Point *point, float w, float h) {
  * @param hitbox Pointer to the hitbox to be freed.
  */
 void free_hitbox(Hitbox *hitbox) {
- if(hitbox == NULL) {
-  printf("free_hitbox - null hitbox\n");
-  return;
- }
- free_point(hitbox->point);
- free(hitbox);
+    if(hitbox == NULL) {
+    printf("free_hitbox - null hitbox\n");
+    return;
+    }
+    //free_point(hitbox->point);
+    free(hitbox);
 }
 
 

@@ -698,6 +698,7 @@ void render_map(Map *m, sfRenderWindow* window) {
  *
  * @return nbTab update
  */
+#define NB_MAX_TAB 255 // TODO move to somewhere else
 int add_TabT(sfTexture **tab, sfTexture *texture, int nbTab){
   if(nbTab<NB_MAX_TAB){
     tab[nbTab]=texture;

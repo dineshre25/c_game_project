@@ -21,12 +21,12 @@ Level* new_level_default(sfRenderWindow* pwindow) {
     
     plevel->pwindow=pwindow;
     plevel->fps = 24;
-    plevel->pmap = load_map("./resources/levels/map1.txt", plevel->pwindow);
+    plevel->pmap = load_map(MapPaths[0], plevel->pwindow);
 
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
 
 
-    plevel->pcharacters[0] = (Character*)malloc(sizeof(Character));
+    plevel->pcharacters[0] = new_character_default();
 
 
     plevel->nb_characters = 1;
@@ -214,7 +214,9 @@ void render_level(Level* plevel) {
 
     // All animations on characters are rendered
     for (int i=0 ; i<plevel->nb_characters ; i++){
-        render_character(plevel->pcharacters[i],plevel->pwindow, *plevel->pcharacters[i]->pcoords); // Not sure about the pos
+        if (plevel->pcharacters[i]!=NULL && plevel->pcharacters[i]->pcoords!=NULL){
+            render_character(plevel->pcharacters[i],plevel->pwindow, *plevel->pcharacters[i]->pcoords); // Not sure about the pos
+        }
     }
 
 }
@@ -282,7 +284,7 @@ void main_loop(Level* plevel, unsigned int steps) {
         double dt=difftime(t2, t1);// Delta t
 
         if (dt>=1/plevel->fps){
-	    render_level(plevel);
+            render_level(plevel);
             iterate(plevel, dt);//.
 
             printf("FPS %f\n", 1/dt);

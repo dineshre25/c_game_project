@@ -58,7 +58,7 @@ static void test_get_block_type(void **state) {
 
 static void test_get_image_path(void **state) {
   Block * b = *state;
-  assert_string_equal(get_image_path(b),"/game_project/image/sand32x.png");
+  assert_string_equal(get_image_path(b),"../resources/imgs/32x/sand32x.png");
 }
 
 

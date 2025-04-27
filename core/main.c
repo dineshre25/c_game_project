@@ -177,10 +177,13 @@ int main() {
                   }
                 }
                 sfRenderWindow_clear(window,sfBlack);
+
                 render_map(plevel->pmap,window);
                 sfRenderWindow_drawSprite(window, btnPause->spt, NULL);
 
                 sfRenderWindow_display(window);
+
+                main_loop(plevel, 0);
             }
             if(index>=2){
               break;

@@ -24,8 +24,9 @@
  * @struct Hitbox
  * @brief Represents a rectangular hitbox for collision detection.
  *
- * This structure defines a hitbox using a point in the top left corner ('p'), the width,
- * and the heigth.
+ * This structure defines a hitbox using a point in the top left corner
+ * (it is a reference so not deleted when the Hitbox is deleted),
+ * the width, and the heigth.
  */
 typedef struct {
     Point * point;      //Point en haut à gauche
