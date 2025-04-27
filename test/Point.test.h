@@ -13,7 +13,7 @@
 #include <cmocka.h>
 #include <float.h>
 
-
+#include "../core/Game_info.h"
 #include "../core/Point.h"
 
 

@@ -12,6 +12,7 @@
 #include <cmocka.h>
 //#include <SFML/Graphics.h>
 
+#include "../core/Game_info.h"
 #include "../control/Level.h"
 
 

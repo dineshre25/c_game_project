@@ -13,6 +13,7 @@
 #include <cmocka.h>
 #include <float.h>
 
+#include "../core/Game_info.h"
 #include "../core/Hitbox.h"
 
 
@@ -255,7 +256,7 @@ static void test_find_collision_not_colliding_hitbox(void **state) {// Test when
 
     set_to(hit2->point, 2.0, 6.0);
 
-    assert_int_equal(collision(hit2, hit1), COLLIDE_NONE); // Down no collision
+    assert_int_equal(find_collision(hit2, hit1), COLLIDE_NONE); // Down no collision
 
     free_hitbox(hit2);
     free_point(p);
