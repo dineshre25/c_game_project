@@ -9,6 +9,8 @@
 
 #include "../core/Block.h"
 
+
+
 static int setup_group_block(void **state) {
 	printf("\nsetup_group_block\n");
 
@@ -30,6 +32,8 @@ static int setup_group_block(void **state) {
 	return 0;
 }
 
+// Constructors / Destructors
+
 static void test_init_block(void **state){
 	Block *b = init_block(Sand);
 
@@ -43,6 +47,7 @@ static void test_init_block(void **state){
 static void test_set_point_block(void **state) {
 	Block * b = (Block*)(*state);
 	Point * p = init_at_origin();
+
 	assert_non_null(p);
 	set_point_block(b,p);
 	assert_float_equal(b->p->x, 0.0, 0.001);
@@ -58,6 +63,7 @@ static void test_get_block_type(void **state) {
 
 static void test_get_image_path(void **state) {
   Block * b = *state;
+
   assert_string_equal(get_image_path(b),"../resources/imgs/32x/sand32x.png");
 }
 
@@ -78,10 +84,13 @@ static void test_generate_block(void **state) {
 	assert_float_equal(b->h->height, BLOCK_SIZE, 0.001);
 	// generate_animation
 	assert_null(b->anim);
+
+	free_block(b);
 }
 
 static void test_free_block(void **state) {
-	Block * b = (Block*)(*state);
+	Block * b = generate_block(Sand, 0, 1);
+
 	free_block(NULL);
 	free_block(b);
 }

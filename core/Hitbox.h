@@ -25,7 +25,7 @@
  * @brief Represents a rectangular hitbox for collision detection.
  *
  * This structure defines a hitbox using a point in the top left corner
- * (it is a reference so not deleted when the Hitbox is deleted),
+ * (it is a reference so it is not deleted when the Hitbox is deleted),
  * the width, and the heigth.
  */
 typedef struct {
