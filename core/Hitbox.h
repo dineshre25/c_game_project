@@ -41,7 +41,7 @@ Hitbox * init_hitbox(Point *point, float w, float h);
 void free_hitbox(Hitbox *hitbox);
 
 
-// getters / setters
+// Getters / setters
 
 Point * get_point_hitbox(Hitbox * hitbox);
 
