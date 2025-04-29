@@ -8,9 +8,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "debug.h"
+#include "Game_info.h"
 #include "Point.h"
 #include "Block.h"
-#include "Game_info.h"
 
 #include <SFML/Graphics.h>
 

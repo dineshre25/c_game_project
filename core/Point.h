@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <float.h>
 
+#include "debug.h"
 #include "Game_info.h"
 
 

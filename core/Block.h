@@ -5,12 +5,14 @@
 #ifndef BLOCK_H
 #define BLOCK_H
 
-#include "Point.h"
-#include "Animation.h"
-#include "Game_info.h"
-#include "Hitbox.h"
 #include <stdio.h>
 #include <stdlib.h>
+
+#include "debug.h"
+#include "Game_info.h"
+#include "Point.h"
+#include "Animation.h"
+#include "Hitbox.h"
 
 
 

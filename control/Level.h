@@ -15,6 +15,8 @@
 #include <stdlib.h>
 
 
+#include "../core/debug.h"
+//nclude "../core/Game_info.h"
 #include "../core/core_includes.h"
 #include "../view/display.h"
 #include "../core/Character.h"

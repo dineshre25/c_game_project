@@ -11,8 +11,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "Point.h"
 #include "Game_info.h"
+#include "debug.h"
+#include "Point.h"
 
 #define COLLIDE_NONE 0
 #define COLLIDE_TOP 1

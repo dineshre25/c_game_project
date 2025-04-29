@@ -12,6 +12,7 @@
 #include <SFML/Graphics.h>
 #include "time.h"
 
+#include "debug.h"
 #include "Game_info.h"
 
 

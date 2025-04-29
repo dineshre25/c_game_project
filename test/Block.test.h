@@ -7,7 +7,7 @@
 #ifndef BLOCK_TEST_H
 #define BLOCK_TEST_H
 
-#include "../core/Game_info.h"
+//#include "../core/Game_info.h"
 #include "../core/Block.h"
 
 

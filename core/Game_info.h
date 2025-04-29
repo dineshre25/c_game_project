@@ -3,17 +3,9 @@
 //
 
 
-#define IGNORE_PRINTF 1
 
-#if IGNORE_PRINTF == 1
-	//#define printf(fmt, ...) (0)  //Fait tout beguer
-#endif
-
-
-#ifndef GAME_INFO_H
-#define GAME_INFO_H
-
-
+#ifndef GAME_INFO_H_
+#define GAME_INFO_H_
 
 
 
@@ -191,4 +183,4 @@ static const char* LevelPaths[2]={
 };*/
 
 
-#endif /* GAME_INFO_H */
+#endif /* GAME_INFO_H_ */

@@ -12,7 +12,7 @@
 #include <setjmp.h>
 #include <cmocka.h>
 
-#include "../core/Game_info.h"
+//#include "../core/Game_info.h"
 #include "../core/AnimationGroup.h"
 
 

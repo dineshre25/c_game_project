@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include "stdio.h"
 
+#include "debug.h"
 #include "Game_info.h"
 #include "Animation.h"
 

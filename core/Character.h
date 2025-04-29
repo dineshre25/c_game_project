@@ -10,11 +10,10 @@
 #include <string.h>
 #include <stdio.h>
 
-
+#include "debug.h"
 #include "Point.h"
 #include "Hitbox.h"
 #include "AnimationGroup.h"
-#include "Game_info.h"
 
 // Macros
 #define LIFE life[0]

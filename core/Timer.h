@@ -5,12 +5,7 @@
 #ifndef TIMER_H_
 #define TIMER_H_
 
-/*#include <stdint.h>
-#include <limits.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>*/
-
+#include "debug.h"
 #include "Game_info.h"
 
 
