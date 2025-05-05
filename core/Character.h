@@ -38,6 +38,8 @@ typedef struct {
     
     Hitbox* phit_box;           		// Pointer to the hitbox
 
+    sfTexture* ptexture;                // Pointer to the texture
+    sfSprite* psprite;                  // Poiter to the sprite
     AnimationGroup* panimation_group;	// Sprite-sheet
 }Character;
 

@@ -12,6 +12,7 @@
 
 #include "debug.h"
 #include "Game_info.h"
+#include "../view/display.h"
 #include "Animation.h"
 
 
@@ -32,6 +33,9 @@ typedef struct{
     unsigned char id_active;
     // Time
     double dt;
+
+    sfTexture* ptexture;                // Pointer to the texture
+    sfSprite* psprite;                  // Poiter to the sprite
 }AnimationGroup;
 
 

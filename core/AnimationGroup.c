@@ -38,6 +38,9 @@ AnimationGroup* new_animation_group(const char* filename, const float data[][7],
     panimation_group->nb_animations=nb_animations;
     panimation_group->id_active=0;
     panimation_group->dt=0;
+
+    panimation_group->ptexture=NULL;
+    panimation_group->psprite=NULL;
 	
 	return panimation_group;
 }
@@ -52,6 +55,8 @@ void free_animation_group(AnimationGroup* panimation_group){
 		for (unsigned char i=0 ; i<panimation_group->nb_animations ; i++){
 			free_animation(panimation_group->panimations[i]);
 		}
+		destroy_Texture(panimation_group->ptexture);
+		destroy_Sprite(panimation_group->psprite);
 		free(panimation_group);
 	}
 }

@@ -199,7 +199,7 @@ Map* load_map(const char * filename,sfRenderWindow *window){
             if (temp!=0) {
                 m->blocks[i][j]=generate_block(temp,i,j);
                 m->nb_sprites++;
-                generate_texture(m,m->blocks[i][j]);
+                generate_texture(m, m->blocks[i][j]);
             }
         }
     }

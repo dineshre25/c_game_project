@@ -35,6 +35,7 @@ Character* new_character_default() {
 								CharacterInfos[newCharacter->type][4], 
 								CharacterInfos[newCharacter->type][5]
 								);
+
 	newCharacter->panimation_group=new_animation_group(
 								CharacterAnimationPaths[newCharacter->type],
 								CharacterAnimationGroupInfos[newCharacter->type], 

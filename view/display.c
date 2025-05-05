@@ -5,7 +5,7 @@
 #include <math.h>
 #include "../core/Map.h"
 
-#include "display.h"
+//#include "display.h"
 
 /*
  * Window
@@ -222,7 +222,7 @@ void display_Sprite3(const sfSprite *sprite,const sfSprite *sprite2,const sfSpri
 * @param window Window displayed
 * @param color Color of background
 */
-void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color){
+void display_cases^(const Menu *menu, sfRenderWindow *window, sfColor color){
     sfRenderWindow_clear(window, color);
     sfRenderWindow_drawSprite(window,menu->backg->spt,NULL);
     for(int i=0;i<*(menu->nbtabCase);i++){
