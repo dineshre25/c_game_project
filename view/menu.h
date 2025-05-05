@@ -74,4 +74,7 @@ void pressButtonMenu(sfRenderWindow *window,Menu *menu, sfSprite *sprite, sfVect
 int home_loop(sfRenderWindow *fenetre);
 int menu_loop(sfRenderWindow *fenetre);
 int menuPause_loop(sfRenderWindow *window);
-#endif /* MAIN_C_ */
+
+void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color);
+
+#endif /* MENU_H_ */

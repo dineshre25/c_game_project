@@ -10,7 +10,7 @@
 #include <stdlib.h>
 #include <math.h>
 
-#include "menu.h"
+//#include "menu.h"
 //#include "../core/core_includes.h"
 #include "../view/functions_utils.h"
 
@@ -39,7 +39,6 @@ sfSprite *create_Sprite(sfTexture *texture);
 void display_Sprite(const sfSprite *sprite, sfRenderWindow *window, sfColor color);
 void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWindow *window, sfColor color);
 void display_Sprite3(const sfSprite *sprite,const sfSprite *sprite2,const sfSprite *sprite3, sfRenderWindow *window, sfColor color);
-void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color);
 void display_sizeSprite(sfSprite * sprite);
 void destroy_Sprite(sfSprite *sprite);
 void destroy_TabSprite(sfSprite **sprite, int nb_Sprite);

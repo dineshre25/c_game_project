@@ -509,3 +509,22 @@ int menuPause_loop(sfRenderWindow *window){
   destroy_MenuPause(menuP);
   return 3;
 }
+
+
+
+/**
+* @brief Display the window with the menu and its levels
+*
+* @param menu Menu displayed on the window
+* @param window Window displayed
+* @param color Color of background
+*/
+void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color){
+    sfRenderWindow_clear(window, color);
+    sfRenderWindow_drawSprite(window,menu->backg->spt,NULL);
+    for(int i=0;i<*(menu->nbtabCase);i++){
+		sfRenderWindow_drawSprite(window,menu->tabCase[i]->spt,NULL);
+    }
+    sfRenderWindow_drawSprite(window,menu->btnHome->spt,NULL);
+    sfRenderWindow_display(window);
+}
