@@ -27,11 +27,11 @@
  * paths to the maps
  */
 static const char* MapPaths[5]={
-	"../resources/levels/map1.txt",
-	"../resources/levels/map1.txt",
-	"../resources/levels/map1.txt",
-	"../resources/levels/map1.txt",
-	"../resources/levels/map1.txt",
+	"../resources/levels/maps1.csv",
+	"../resources/levels/maps1.csv",
+	"../resources/levels/maps1.csv",
+	"../resources/levels/maps1.csv",
+	"../resources/levels/maps1.csv",
 };
 
 
@@ -39,7 +39,7 @@ static const char* MapPaths[5]={
 /********
  * Block
  ********/
-#define SIZEMAX 100		// Chai pas c quoi    => C'est la taille pour le nom de l'image dans Map.c ligne32
+#define SIZEMAX 100		// C'est la taille pour le nom de l'image dans Map.c ligne32
 #define BLOCK_SIZE 5
 #define BLOCK_TYPE_SIZE 10
 typedef enum {Void,Stone,Quarts,Sand,Water,Lava,Bush,Start,Finish,Gold} Block_type;

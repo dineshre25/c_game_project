@@ -25,17 +25,18 @@
 *it can be animated of not, depends on if the Animation pointer in NULL or not
 */
 typedef struct {
-  Block *** blocks;
-  char *background_image;
-  int width; //x
-  int height; //y
-  int nb_sprites;
+    Block *** blocks;
+    char *background_image;
+    int width; //x
+    int height; //y
+    int nb_sprites;
 
-  sfTexture **textures;
-  sfSprite **sprites;
+    sfTexture **textures;
+    sfSprite **sprites;
 }Map;
 
 
+Map* init_map_default();
 Map* init_map(const int l, const int w, const char *image);
 void set_map_image(Map*m, const char *image);
 
@@ -50,4 +51,4 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours);
 
 
 
-#endif //MAP_H
+#endif /* MAP_H */

@@ -34,7 +34,10 @@ endif
 
 launch:
 	./build/main
-	
+
+run_example:
+	./build/main_example
+
 run_test:
 	./build/main_test
 

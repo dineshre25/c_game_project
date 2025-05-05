@@ -10,18 +10,58 @@
 #include <string.h>
 
 
+
+/**
+ * @brief
+ * Creates a new map with default characteristics
+ * @param[in] : none
+ * @return : Pointer to a new Map
+ */
+Map* init_map_default(){
+    Map* m=(Map*)malloc(sizeof(Map));
+
+    if(m==NULL){
+        printf("%s","Problème d'allocation de la map");
+        return NULL;
+    }
+
+    m->height = 100;
+    m->width = 100;
+    m->nb_sprites = 0;
+
+    m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
+    strcpy(m->background_image, MapPaths[0]);
+
+    int math=40/BLOCK_SIZE;
+    int matw=40/BLOCK_SIZE;
+
+    m->blocks=(Block ***)(malloc(sizeof(Block*)*matw));
+    int i,j;
+    for (i=0;i<matw;i++){
+        m->blocks[i]=(Block**)(malloc(sizeof(Block*)*math));
+        for(j=0;j<math;j++){
+            m->blocks[i][j]=NULL;
+        }
+    }
+    m->textures =(sfTexture**)malloc(BLOCK_TYPE_SIZE*sizeof(sfTexture*));
+    for (i=0 ; i<BLOCK_TYPE_SIZE ; i++) {
+        m->textures[i]=NULL;
+    }
+    return m;
+}
+
 /**
  * @brief
  * Creates a new map
- * @param[in] : /width, height and image path
+ * @param[in] : /width, height and image path for background
  * @return : /Address of the Map : Map
  */
 Map* init_map(const int w, const int h, const char * image){
   Map *m=(Map*)malloc(sizeof(Map));
 
   if(m==NULL){
-    printf("%s","Problème d'allocation de la map");
-    return NULL;
+      printf("%s","Problème d'allocation de la map");
+      return NULL;
   }
 
   m->height = h;
@@ -37,14 +77,14 @@ Map* init_map(const int w, const int h, const char * image){
   m->blocks=(Block ***)(malloc(sizeof(Block*)*matw));
   int i,j;
   for (i=0;i<matw;i++){
-    m->blocks[i]=(Block**)(malloc(sizeof(Block*)*math));
-    for(j=0;j<math;j++){
-      m->blocks[i][j]=NULL;
-    }
+      m->blocks[i]=(Block**)(malloc(sizeof(Block*)*math));
+      for(j=0;j<math;j++){
+          m->blocks[i][j]=NULL;
+      }
   }
   m->textures =(sfTexture**)malloc(BLOCK_TYPE_SIZE*sizeof(sfTexture*));
   for (i=0;i<BLOCK_TYPE_SIZE;i++) {
-    m->textures[i]=NULL;
+      m->textures[i]=NULL;
   }
   return m;
 }
@@ -164,6 +204,8 @@ Map * load_map(const char * filename,sfRenderWindow *window){
  * @param[in] : /Map loaded from map file
  */
 void print_map(Map *m){
+  if (m == NULL) return;
+
   int i,j;
   printf("%s\n",m->background_image);
   for(j=0; j<(m->height/BLOCK_SIZE); j++){
