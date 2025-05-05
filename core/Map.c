@@ -25,8 +25,8 @@ Map* init_map_default(){
         return NULL;
     }
 
-    m->height = 100;
-    m->width = 100;
+    m->height = 10;
+    m->width = 10;
     m->nb_sprites = 0;
 
     m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
@@ -36,17 +36,27 @@ Map* init_map_default(){
     int matw=40/BLOCK_SIZE;
 
     m->blocks=(Block ***)(malloc(sizeof(Block*)*matw));
+    if(m->blocks==NULL){
+        printf("%s","Problème d'allocation des blocs");
+        return NULL;
+    }
     int i,j;
-    for (i=0;i<matw;i++){
-        m->blocks[i]=(Block**)(malloc(sizeof(Block*)*math));
-        for(j=0;j<math;j++){
-            m->blocks[i][j]=NULL;
-        }
+    for (i=0 ; i<matw ; i++){
+        m->blocks[i]=(Block**)(calloc(sizeof(Block*), math));
+       // m->blocks[i]=(Block**)(malloc(sizeof(Block*)*math));
+        //for(j=0 ; j<math ; j++){
+        //    m->blocks[i][j]=NULL;
+        //}
     }
-    m->textures =(sfTexture**)malloc(BLOCK_TYPE_SIZE*sizeof(sfTexture*));
-    for (i=0 ; i<BLOCK_TYPE_SIZE ; i++) {
-        m->textures[i]=NULL;
+    m->textures = (sfTexture**)calloc(sizeof(sfTexture*), BLOCK_TYPE_SIZE);
+    if(m->textures == NULL){
+        printf("%s","Problème d'allocation des textures");
+        return NULL;
     }
+    //for (i=0 ; i<BLOCK_TYPE_SIZE ; i++) {
+    //    m->textures[i]=NULL;
+    //}
+
     return m;
 }
 
@@ -70,6 +80,9 @@ Map* init_map(const int w, const int h, const char * image){
 
   m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
   if(image!=NULL) strcpy(m->background_image, image);
+  else{
+    return NULL;
+  }
 
   int math=h/BLOCK_SIZE;
   int matw=w/BLOCK_SIZE;
@@ -96,47 +109,47 @@ Map* init_map(const int w, const int h, const char * image){
  * @param[in] : /Map and image path
  */
 void set_map_image(Map *m,const char *image){
-  strcpy(m->background_image, image);
+    strcpy(m->background_image, image);
 }
 
 static void generate_texture(Map *m,Block *b) {
-  int x=b->blocktype;
-  m->textures[x] = sfTexture_createFromFile(get_image_path(b),NULL);
+    int x=b->blocktype;
+    m->textures[x] = sfTexture_createFromFile(get_image_path(b),NULL);
 
-  if (m->textures[x]!=NULL ) {
+    if (m->textures[x]!=NULL ) {
 
-  }
+    }
 }
 
 
 
 static void generate_sprites(Map *m, sfRenderWindow *window) {
-  sfVector2u size = sfRenderWindow_getSize(window);
-  float w_y = size.y;
-  float ratio = m->width/(float)m->height;
-  float w_x = w_y*ratio;
-  float refx=(size.x-w_x)/2;
-  float scale=(w_y*BLOCK_SIZE)/(32*(float)m->height);
-  sfVector2f scle = { scale, scale };
-  //float w_block_size = (w_y*BLOCK_SIZE)/(float)m->height;
-  float factorx = w_x/m->width;
-  float factory = w_y/m->height;
+    sfVector2u size = sfRenderWindow_getSize(window);
+    float w_y = size.y;
+    float ratio = m->width/(float)m->height;
+    float w_x = w_y*ratio;
+    float refx=(size.x-w_x)/2;
+    float scale=(w_y*BLOCK_SIZE)/(32*(float)m->height);
+    sfVector2f scle = { scale, scale };
+    //float w_block_size = (w_y*BLOCK_SIZE)/(float)m->height;
+    float factorx = w_x/m->width;
+    float factory = w_y/m->height;
 
-  m->sprites=(sfSprite**)malloc(sizeof(sfSprite*)*m->nb_sprites);
-  int i,j;
-  int nb=0;
-  for(j=0; j<m->height/BLOCK_SIZE; j++){
-    for(i=0; i<m->width/BLOCK_SIZE; i++){
-      if (m->blocks[i][j]!=NULL) {
-        m->sprites[nb] = sfSprite_create();
-        sfSprite_setTexture(m->sprites[nb], m->textures[(int)(m->blocks[i][j]->blocktype)], sfTrue);
-        sfSprite_setScale(m->sprites[nb], scle);
-        sfVector2f position = {(m->blocks[i][j]->p->x)*factorx+refx,(m->blocks[i][j]->p->y)*factory};
-        sfSprite_setPosition(m->sprites[nb],position);
-        nb++;
-      }
+    m->sprites=(sfSprite**)malloc(sizeof(sfSprite*)*m->nb_sprites);
+    int i,j;
+    int nb=0;
+    for(j=0; j<m->height/BLOCK_SIZE; j++){
+        for(i=0; i<m->width/BLOCK_SIZE; i++){
+            if (m->blocks[i][j]!=NULL) {
+              m->sprites[nb] = sfSprite_create();
+              sfSprite_setTexture(m->sprites[nb], m->textures[(int)(m->blocks[i][j]->blocktype)], sfTrue);
+              sfSprite_setScale(m->sprites[nb], scle);
+              sfVector2f position = {(m->blocks[i][j]->p->x)*factorx+refx,(m->blocks[i][j]->p->y)*factory};
+              sfSprite_setPosition(m->sprites[nb],position);
+              nb++;
+            }
+        }
     }
-  }
 
 }
 
@@ -148,53 +161,52 @@ static void generate_sprites(Map *m, sfRenderWindow *window) {
  * @param[in] : /Window and map file path
  * @return : /Address of the Map : Map
  */
-Map * load_map(const char * filename,sfRenderWindow *window){
+Map* load_map(const char * filename,sfRenderWindow *window){
 
-  FILE *f=fopen(filename,"r");
+    FILE *f=fopen(filename,"r");
 
-  if(f==NULL){
-    printf("Map could not be opened\n");
-    return NULL;
-  }
-
-  int w,h;
-  char image[SIZEMAX];
-  printf("done map\n");
-  fscanf(f,"%d",&w);
-  fscanf(f,"%d",&h);
-  fscanf(f,"%s",image);
-
-  printf("done map\n");
-
-  Map *m= init_map(w,h,image);
-
-  if(m==NULL){
-    printf("Map could not be created\n");
-    fclose(f);
-    return NULL;
-  }
-
-  int x=w/BLOCK_SIZE;
-  int y=h/BLOCK_SIZE;
-  int i,j;
-  m->nb_sprites=0;
-
-  for(j=0; j<y; j++){
-    for(i=0; i<x; i++){
-      int temp;
-      fscanf(f,"%d",&temp);
-      if (temp!=0) {
-        m->blocks[i][j]=generate_block(temp,i,j);
-        m->nb_sprites++;
-        generate_texture(m,m->blocks[i][j]);
-      }
-
+    if(f==NULL){
+        printf("Map could not be opened\n");
+        return NULL;
     }
-  }
-  fclose(f);
-  generate_sprites(m,window);
-  return m;
 
+    int w,h;
+    char image[SIZEMAX];
+    //printf("done map\n");
+    fscanf(f,"%d",&w);
+    fscanf(f,"%d",&h);
+    fscanf(f,"%s",image);
+
+    printf("done map\n");
+
+    Map *m= init_map(w,h,image);
+
+    if(m==NULL){
+        printf("Map could not be created\n");
+        fclose(f);
+        return NULL;
+    }
+
+    int x=w/BLOCK_SIZE;
+    int y=h/BLOCK_SIZE;
+    int i,j;
+    m->nb_sprites=0;
+
+    for(j=0; j<y; j++){
+        for(i=0; i<x; i++){
+            int temp;
+            fscanf(f,"%d",&temp);
+            if (temp!=0) {
+                m->blocks[i][j]=generate_block(temp,i,j);
+                m->nb_sprites++;
+                generate_texture(m,m->blocks[i][j]);
+            }
+        }
+    }
+    fclose(f);
+    generate_sprites(m, window);
+
+    return m;
 }
 
 

@@ -24,6 +24,31 @@ static int setup_group_map(void **state) {
     return 0;
 }
 
+static void test_init_map_default(void **state) {
+    char * path_image = "test";
+    Map * m = init_map_default();
+    assert_non_null(m);
+    assert_int_equal(m->height, 10);
+    assert_int_equal(m->width, 10);
+    assert_int_equal(m->nb_sprites, 0);
+    assert_string_equal(m->background_image, path_image);
+    assert_non_null(m->blocks);
+
+    int math=m->height/BLOCK_SIZE;
+    int matw=m->width/BLOCK_SIZE;
+
+    int i, j = 0;
+    for(i = 0; i < matw; i++) {
+        assert_non_null(m->blocks[i]);
+        for(j = 0; j < math; j++) {
+            assert_null(m->blocks[i][j]);
+        }
+    }
+    assert_int_equal(sizeof(m->blocks), sizeof(Block*)*matw);
+
+    free_map(m);
+}
+
 static void test_init_map(void **state) {
     char * path_image = "test";
     Map * m = init_map(10, 10, path_image);
