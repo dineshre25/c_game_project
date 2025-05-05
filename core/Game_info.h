@@ -27,7 +27,7 @@
  * paths to the maps
  */
 static const char* MapPaths[5]={
-	"../resources/levels/maps1.csv",
+	"../resources/levels/maps1.txt",
 	"../resources/levels/maps1.csv",
 	"../resources/levels/maps1.csv",
 	"../resources/levels/maps1.csv",
