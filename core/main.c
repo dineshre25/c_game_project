@@ -144,7 +144,10 @@ int main() {
   }
   */
     sfRenderWindow *window = create_Window("V.1",1000,600);
+    
     Level* plevel=new_level_default(window);
+    //print_map(plevel->pmap);
+    
     
     while(1){
       //Launch the game
@@ -189,6 +192,8 @@ int main() {
               break;
             }
         }
+        //Free des pointeurs
+        free_level(plevel);
         destroy_Button(btnPause);
         if(index>=2){
           break;
@@ -198,10 +203,7 @@ int main() {
           break;
       }
   }
-    print_map(plevel->pmap);
-  
-    //Free des pointeurs
-    free_level(plevel);
+    
     destroy_Window(window);
     
     //main_loop(plevel, 0);
