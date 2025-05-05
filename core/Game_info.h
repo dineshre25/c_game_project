@@ -27,11 +27,11 @@
  * paths to the maps
  */
 static const char* MapPaths[5]={
-	"../resources/levels/map1.txt",
-	"../resources/levels/maps1.csv",
-	"../resources/levels/maps1.csv",
-	"../resources/levels/maps1.csv",
-	"../resources/levels/maps1.csv",
+	"./resources/levels/map1.txt",
+	"./resources/levels/maps1.csv",
+	"./resources/levels/maps1.csv",
+	"./resources/levels/maps1.csv",
+	"./resources/levels/maps1.csv",
 };
 
 
@@ -45,15 +45,15 @@ static const char* MapPaths[5]={
 typedef enum {Void,Stone,Quarts,Sand,Water,Lava,Bush,Start,Finish,Gold} Block_type;
 
 static const char image_path [10][SIZEMAX] ={"nothing",
-    "../resources/imgs/32x/stone32x.png",
-    "../resources/imgs/32x/quarts32x.png",
-    "../resources/imgs/32x/sand32x.png",
-    "../resources/imgs/32x/water32x.png",
-    "../resources/imgs/32x/lava32x.png",
-    "../resources/imgs/32x/bush32x.png",
-    "../resources/imgs/32x/start32x.png",
-    "../resources/imgs/32x/finish32x.png",
-	"../resources/imgs/32x/gold32x.png"
+    "./resources/imgs/32x/stone32x.png",
+    "./resources/imgs/32x/quarts32x.png",
+    "./resources/imgs/32x/sand32x.png",
+    "./resources/imgs/32x/water32x.png",
+    "./resources/imgs/32x/lava32x.png",
+    "./resources/imgs/32x/bush32x.png",
+    "./resources/imgs/32x/start32x.png",
+    "./resources/imgs/32x/finish32x.png",
+	"./resources/imgs/32x/gold32x.png"
 };
 
 
