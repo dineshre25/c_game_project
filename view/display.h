@@ -6,11 +6,13 @@
 #define DISPLAY_H_
 
 #include <SFML/Graphics.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
 
 #include "menu.h"
-#include "../core/core_includes.h"
+//#include "../core/core_includes.h"
 #include "../view/functions_utils.h"
-//#include "../core/Map.h"
 
 // Reffer to those types when outside of display.h
 #define WINDOW sfRenderWindow
@@ -64,11 +66,5 @@ void test_hitbox(sfRenderWindow *window, sfSprite *sprite);// USELESS  Why ???
 void test_positionBackg(sfRenderWindow *window, sfSprite *sprite);
 
 
-
-// Characters and animations
-void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position);
-void render_animationGroup(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position);
-void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point position);
-void render_map(Map *m , sfRenderWindow* window);
 
 #endif /* DISPLAY_H_ */

@@ -1,6 +1,23 @@
+//
+// Created by eii on 2/4/25.
+//
+
+#ifndef RENDERS_H_
+#define RENDERS_H_
+
+#include <SFML/Graphics.h>
+
+#include "../core/debug.h"
+#include "menu.h"
+#include "../core/core_includes.h"
+#include "../view/functions_utils.h"
+//#include "../core/Map.h"
 
 // Characters and animations
 void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position);
 void render_animationGroup(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position);
 void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point position);
+void render_to_window(Animation* panimation, sfVector2f pos, sfRenderWindow* pwindow);
 void render_map(Map *m , sfRenderWindow* window);
+
+#endif /* RENDERS_H_ */

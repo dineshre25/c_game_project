@@ -46,7 +46,7 @@ create_build_dir:
 
 
 # Linking
-main: core/main.o  view/display.o core/Point.o  core/Block.o core/Map.o core/Hitbox.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o
+main: core/main.o  view/display.o view/renders.o core/Point.o  core/Block.o core/Map.o core/Hitbox.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
 
 
