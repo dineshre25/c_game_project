@@ -27,7 +27,7 @@ make
 ```
 Followed by:
 ```bash
-./main
+build/main
 ```
 
 
