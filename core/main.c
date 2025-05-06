@@ -22,11 +22,11 @@
 #include "../view/menu.h"
 #include "../control/Level.h"
 
-
+/*
 /**
  * Main (launch our game).
  */
-int main() {
+//int main() {
   /*
   //Init texture perso
   sfTexture *texPerso=create_Texture("./resources/others/persotest.png");
@@ -143,6 +143,8 @@ int main() {
     }
   }
   */
+
+  /*
     sfRenderWindow *window = create_Window("V.1",1000,600);
     
     Level* plevel=new_level_default(window);
@@ -237,6 +239,68 @@ int main() {
   }
 
     return 0;
+}
+*/
+
+
+int main() {
+  sfRenderWindow *window = create_Window("V.1", 1000, 600);
+  if (!window) return EXIT_FAILURE;
+
+  GameState state = STATE_HOME;
+  Level *plevel = NULL;
+
+  while (state != STATE_EXIT && sfRenderWindow_isOpen(window)) {
+      switch (state) {
+          case STATE_HOME:
+              state = home_loop(window); // return STATE_MENU, STATE_EXIT, etc.
+              break;
+
+          case STATE_MENU:
+              state = menu_loop(window);
+              if (state == STATE_GAME) {
+                  plevel = new_level_default(window);
+                  if (!plevel) {
+                      fprintf(stderr, "Erreur chargement niveau\n");
+                      state = STATE_MENU;
+                  }
+              }
+              break;
+
+          case STATE_GAME: {
+              Button *btnPause = initButton("./resources/others/btn.png", (sfVector2f){265,163}, 207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
+              while (sfRenderWindow_isOpen(window) && state == STATE_GAME) {
+                  sfEvent event;
+                  while (sfRenderWindow_pollEvent(window, &event)) {
+                      if (event.type == sfEvtClosed) {
+                          sfRenderWindow_close(window);
+                      }
+                      if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})) {
+                          state = menuPause_loop(window); // returns STATE_MENU, STATE_EXIT, etc.
+                      }
+                  }
+
+                  sfRenderWindow_clear(window, sfWhite);
+                  render_level(plevel);
+                  sfRenderWindow_drawSprite(window, btnPause->spt, NULL);
+                  sfRenderWindow_display(window);
+
+                  main_loop(plevel, 0);
+              }
+              destroy_Button(btnPause);
+              free_level(plevel);
+              plevel = NULL;
+              break;
+          }
+
+          default:
+              state = STATE_EXIT;
+              break;
+      }
+  }
+
+  destroy_Window(window);
+  return 0;
 }
 
 

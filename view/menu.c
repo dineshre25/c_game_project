@@ -395,16 +395,20 @@ int home_loop(sfRenderWindow *window){
       while(sfRenderWindow_pollEvent(window, &event)){
         if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
           sfRenderWindow_close(window);
+          destroy_Home(home);
+          return STATE_EXIT;
         }
         if(event.mouseButton.button==sfMouseLeft){
           if(inHitbox_Sprite(home->btnStart->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             pressButtonHome(window,home, home->btnStart->spt,(sfVector2f){1.2,1.2});
             destroy_Home(home);
-            return 1;
+            return STATE_MENU;
           }
           if(inHitbox_Sprite(home->btnExit->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             pressButtonHome(window,home, home->btnExit->spt,(sfVector2f){1.2,1.2});
             sfRenderWindow_close(window);
+            destroy_Home(home);
+            return STATE_EXIT;
           }
         }
       }
@@ -412,7 +416,7 @@ int home_loop(sfRenderWindow *window){
   
   destroy_Home(home);
 
-  return 3;
+  return STATE_HOME;
 }
 
 /**
@@ -448,23 +452,25 @@ int menu_loop(sfRenderWindow *window){
       while(sfRenderWindow_pollEvent(window, &event)){
         if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
           sfRenderWindow_close(window);
+          destroy_Menu(menu);
+          return STATE_EXIT;
         }
         if(event.mouseButton.button==sfMouseLeft){
           if(inHitbox_Sprite(menu->btnHome->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             pressButtonMenu(window,menu, menu->btnHome->spt,(sfVector2f){1.2,1.2});
             destroy_Menu(menu);
-            return 2;
+            return STATE_HOME;
           }
           if(inHitbox_Sprite(menu->tabCase[0]->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             pressButtonMenu(window,menu, menu->tabCase[0]->spt,(sfVector2f){1.2,1.2});
             destroy_Menu(menu);
-            return 1;
+            return STATE_GAME;
           }
         }
       }
   }
   destroy_Menu(menu);
-  return 3;
+  return STATE_MENU;
 }
 
 /**

@@ -51,6 +51,14 @@ typedef struct {
   Button *btnMenu;
 }MenuDeath;
 
+typedef enum {
+  STATE_EXIT = 0,
+  STATE_GAME = 1,
+  STATE_HOME = 2,
+  STATE_MENU = 3
+} GameState;
+
+
 
 Home *initHome(Backg *backg, Button *btnStart, Button *btnExit);
 Menu *initMenu(Backg *backg, Button *btnHome);
