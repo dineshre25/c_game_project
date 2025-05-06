@@ -27,7 +27,6 @@ Level* new_level_default(sfRenderWindow* pwindow) {
 
     plevel->pcharacters[0] =new_character(PEASANT, (Point){500,480});
 
-
     plevel->nb_characters = 1;
 
     if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL) {
