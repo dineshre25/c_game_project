@@ -278,19 +278,23 @@ void iterate(Level* plevel, double dt) {
  */
 void main_loop(Level* plevel, unsigned int steps) {
 
-    time_t t1=time(NULL);// First time point
+    //time_t t1=time(NULL);// First time point
+    clock_t t1=clock();
 
     unsigned int i=0;
     while (i<=steps){
-        time_t t2=time(NULL);// Second time point
+        //time_t t2=time(NULL);// Second time point
+        clock_t t2=clock();
 
-        double dt=difftime(t2, t1);// Delta t
+        //double dt=difftime(t2, t1);// Delta t
+        double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
 
-        if (dt>=1/plevel->fps){
+        if ((double)1./dt<=(double)plevel->fps){
             render_level(plevel);
             iterate(plevel, dt);//.
 
-            printf("FPS %f\n", 1/dt);
+            printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps);
+            printf("dt %lf\n", dt);
             t1=t2;
             if (steps!=0){//If steps is not null (if steps=0 infinite loop)
                 i++;
