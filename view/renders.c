@@ -48,11 +48,11 @@ void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pw
  * @param[in] : Point \p position to be rendered
  */
 
-/*void render_characters(Character** pcharacters, sfRenderWindow* pwindow, Point position) {
+void render_characters(Character* pcharacter, sfRenderWindow* pwindow, Point position) {
     if (pcharacter!=NULL && pwindow!=NULL){
         render_animation_group(pcharacter->panimation_group, pwindow, position);
     }
-}*/
+}
 
 /**
  * @brief Renders the character at a position in the window.

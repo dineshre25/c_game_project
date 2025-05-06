@@ -81,11 +81,12 @@ static const float CharacterInfos[5][6]={
 };
 
 static const char* CharacterAnimationPaths[5]={
-	"../resources/animation/16x/man2-sprite_sheet.png",
-	"../resources/animation/16x/man2-sprite_sheet.png",
-	"../resources/animation/16x/man2-sprite_sheet.png",
-	"../resources/animation/16x/man2-sprite_sheet.png",
-	"../resources/animation/16x/man2-sprite_sheet.png",
+
+	"./resources/animation/16x/man2-sprite_sheet.png",
+	"./resources/animation/16x/man2-sprite_sheet.png",
+	"./resources/animation/16x/man2-sprite_sheet.png",
+	"./resources/animation/16x/man2-sprite_sheet.png",
+	"./resources/animation/16x/man2-sprite_sheet.png",
 };
 
 /**
@@ -101,24 +102,24 @@ static const char* CharacterAnimationPaths[5]={
  */
 static const float CharacterAnimationGroupInfos[5][2][7]={
 	{										//man2-sprite_sheet
-		{16, 16, 1, 2, 1, 0, 0},
-		{16, 16, 1, 8, 1, 0, 0}
+		{16, 16, 6, 2, 1, 0, 0},
+		{16, 16, 6, 8, 1, 0, 0}
 	},
 	{
-		{16, 16, 1, 2, 1, 0, 0},
-		{16, 16, 1, 8, 1, 0, 0}
+		{16, 16, 6, 2, 1, 0, 0},
+		{16, 16, 6, 8, 1, 0, 0}
 	},
 	{
-		{16, 16, 1, 2, 1, 0, 0},
-		{16, 16, 1, 8, 1, 0, 0}
+		{16, 16, 6, 2, 1, 0, 0},
+		{16, 16, 6, 8, 1, 0, 0}
 	},
 	{
-		{16, 16, 1, 2, 1, 0, 0},
-		{16, 16, 1, 8, 1, 0, 0}
+		{16, 16, 6, 2, 1, 0, 0},
+		{16, 16, 6, 8, 1, 0, 0}
 	},
 	{
-		{16, 16, 1, 2, 1, 0, 0},
-		{16, 16, 1, 8, 1, 0, 0}
+		{16, 16, 6, 2, 1, 0, 0},
+		{16, 16, 6, 8, 1, 0, 0}
 	}
 };
 

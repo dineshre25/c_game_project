@@ -25,8 +25,9 @@ Level* new_level_default(sfRenderWindow* pwindow) {
 
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
 
+    //plevel->pcharacters[0] = new_character_default();
 
-    plevel->pcharacters[0] = new_character_default();
+    plevel->pcharacters[0] =new_character(PEASANT, (Point){500,480});
 
     plevel->nb_characters = 1;
 
@@ -209,7 +210,7 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow) {
  */
 void render_level(Level* plevel) {
     // Clear the window
-    sfRenderWindow_clear(plevel->pwindow, sfBlack);
+    sfRenderWindow_clear(plevel->pwindow, sfWhite);
 
     // Render the map
     render_map(plevel->pmap,plevel->pwindow);

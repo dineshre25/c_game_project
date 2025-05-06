@@ -150,13 +150,40 @@ int main() {
     
     
     while(1){
-        //Launch the game
-        int index=0;
-        while(1){
-            //Launch Home loop
-            index=home_loop(window);
-            if(index==3){
-                break;
+      //Launch the game
+      int index=0;
+      while(1){
+        //Launch Home loop
+        index=home_loop(window);
+        if(index==3){
+          break;
+        }
+        //sfRenderWindow_close(window);
+        //Launch Menu loop
+        index=menu_loop(window);
+        if(index>=2){
+          break;
+        }
+        
+        //Launch game_loop
+        Button *btnPause=initButton("./resources/others/btn.png",(sfVector2f){265,163},207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
+        while(sfRenderWindow_isOpen(window)){
+            sfEvent event;
+            while(sfRenderWindow_pollEvent(window, &event)){
+                if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+                    sfRenderWindow_close(window);
+                }
+                if(inHitbox_Sprite(btnPause->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+                  index=menuPause_loop(window);
+                  if(index>=2){
+                    break;
+                  }
+                }
+                sfRenderWindow_clear(window,sfWhite);
+                render_level(plevel);
+                sfRenderWindow_drawSprite(window, btnPause->spt, NULL);
+
+                sfRenderWindow_display(window);
             }
             //sfRenderWindow_close(window);
             //Launch Menu loop
@@ -179,7 +206,7 @@ int main() {
                             break;
                         }
                     }
-                    sfRenderWindow_clear(window,sfBlack);
+                    sfRenderWindow_clear(window,sfWhite);
 
                     render_map(plevel->pmap,window);
                     sfRenderWindow_drawSprite(window, btnPause->spt, NULL);
@@ -207,7 +234,7 @@ int main() {
     destroy_Window(window);
     
     //main_loop(plevel, 0);
-
+  }
 
     return 0;
 }

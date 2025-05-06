@@ -571,6 +571,15 @@ void test_positionBackg(sfRenderWindow *window, sfSprite *sprite){
   }
 }
 
+// Characters and animations
+/**
+ * @brief
+ * Renders an Animation at a position in the window
+ * @[in]
+ * \panimation: animation to be rendered
+ * \pwindow: window to be rendered
+ * \position: where to be rendered on the screen
+ */
 
 
 /**
