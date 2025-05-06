@@ -25,9 +25,8 @@ Level* new_level_default(sfRenderWindow* pwindow) {
 
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
 
-    //plevel->pcharacters[0] = new_character_default();
-
     plevel->pcharacters[0] =new_character(PEASANT, (Point){500,480});
+
 
     plevel->nb_characters = 1;
 
