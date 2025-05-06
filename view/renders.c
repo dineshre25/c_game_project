@@ -23,6 +23,9 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
 
         //Set scale
         sfSprite_setScale(psprite,(sfVector2f){panimation->scale,panimation->scale});
+
+        // Render to the window
+        sfRenderWindow_drawSprite(pwindow, psprite, NULL);
     }else{
         fprintf(stderr, "render_animation: NULL pointer (panimation or pwindow)\n");
     }
@@ -39,6 +42,17 @@ void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pw
         render_animation(get_active(panimation_group), pwindow, position);
     }
 }
+
+/**
+ * @brief Renders the character at a position in the window.
+ * @param[in] : Point \p position to be rendered
+ */
+
+/*void render_characters(Character** pcharacters, sfRenderWindow* pwindow, Point position) {
+    if (pcharacter!=NULL && pwindow!=NULL){
+        render_animation_group(pcharacter->panimation_group, pwindow, position);
+    }
+}*/
 
 /**
  * @brief Renders the character at a position in the window.

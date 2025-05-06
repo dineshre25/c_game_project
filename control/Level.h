@@ -38,6 +38,7 @@ typedef struct {
     unsigned int nb_characters;           	// Actual number of characters
 
     //char* filename_bkgrd;					// Filename to the background image
+    Point* pview_center;
 }Level;
 
 
@@ -61,7 +62,7 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow);
 //int collision_character_right(Level * plevel, Character * character);
 //int collision_character_bottom(Level * plevel, Character * character);
 
-
+void render_level(Level* plevel);
 void iterate(Level* plevel, double dt); // dt = time
 void main_loop(Level* plevel, unsigned int steps);
 

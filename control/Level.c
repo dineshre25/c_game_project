@@ -28,7 +28,6 @@ Level* new_level_default(sfRenderWindow* pwindow) {
 
     plevel->pcharacters[0] = new_character_default();
 
-
     plevel->nb_characters = 1;
 
     if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL) {
@@ -71,7 +70,7 @@ void free_level(Level * plevel) {
     //if (plevel->filename_bkgrd != NULL) free(plevel->filename_bkgrd);
 
     if (plevel->pcharacters != NULL) {
-        for (unsigned int i = 0; i < plevel->nb_characters; i++) {
+        for (unsigned int i = 0 ; i < plevel->nb_characters ; i++) {
             if (plevel->pcharacters[i] != NULL) {
                 free_character(plevel->pcharacters[i]); // Libère chaque personnage
             }
@@ -209,16 +208,21 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow) {
  * Renders the map and characters of the level.
  */
 void render_level(Level* plevel) {
+    // Clear the window
+    sfRenderWindow_clear(plevel->pwindow, sfBlack);
+
     // Render the map
     render_map(plevel->pmap,plevel->pwindow);
 
     // All animations on characters are rendered
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if (plevel->pcharacters[i]!=NULL && plevel->pcharacters[i]->pcoords!=NULL){
-            render_character(plevel->pcharacters[i],plevel->pwindow, *plevel->pcharacters[i]->pcoords); // Not sure about the pos
+            render_character(plevel->pcharacters[i], plevel->pwindow, *plevel->pcharacters[i]->pcoords); // Not sure about the pos
         }
     }
 
+
+    sfRenderWindow_display(plevel->pwindow);
 }
 
 /**
