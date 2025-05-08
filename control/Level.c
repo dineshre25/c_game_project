@@ -315,18 +315,20 @@ int main_loop(Level* plevel, unsigned int steps) {
              sfRenderWindow_close(plevel->pwindow);
              return STATE_EXIT;
             }
-            if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})) {
-              int state = menuPause_loop(plevel->pwindow);  // returns STATE_MENU, STATE_EXIT, etc.
-              if(state == STATE_EXIT){
-                destroy_Button(btnPause);
-                return STATE_EXIT;
-              }
-              if(state == STATE_MENU){ 
-                destroy_Button(btnPause);
-                return STATE_MENU;
-              }
-              if(state == STATE_GAME){ 
-                valgame=0; //pour réafficher la map sans le cadre de pause
+            if(event.mouseButton.button==sfMouseLeft){
+              if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})) {
+                int state = menuPause_loop(plevel->pwindow);  // returns STATE_MENU, STATE_EXIT, etc.
+                if(state == STATE_EXIT){
+                  destroy_Button(btnPause);
+                  return STATE_EXIT;
+                }
+                if(state == STATE_MENU){ 
+                  destroy_Button(btnPause);
+                  return STATE_MENU;
+                }
+                if(state == STATE_GAME){ 
+                  valgame=0; //pour réafficher la map sans le cadre de pause
+                }
               }
             }
           }

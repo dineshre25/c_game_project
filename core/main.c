@@ -28,63 +28,6 @@
  */
 //int main() {
   /*
-  //Init texture perso
-  sfTexture *texPerso=create_Texture("./resources/others/persotest.png");
-  if (texPerso==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_Window(fenetre);
-    return 1;
-  }
-  add_TabT(tabT,texPerso, nbtabT);
-
-  //Init sprite perso
-  sfSprite *sptPerso=create_Sprite(texPerso);
-  if (sptPerso==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_TabT(tabT, nbtabT);
-    destroy_Window(fenetre);
-    return 1;
-  }
-  add_TabS(tabS, sptPerso, nbtabS);
-
-  //Init IntRect n°1
-  sfIntRect *rectRight1=create_IntRectangle((sfVector2f){159,0},53,45);
-  add_TabR(tabR,rectRight1,nbtabR);
-  
-  set_IntRectangle_To_Sprite(rectRight1,sptPerso);
-  set_Position_Sprite(sptPerso,(sfVector2f){600,350});
-
-  //Init texture background
-  sfTexture *texbg=create_Texture("./resources/others/backg.png");
-  if (texbg==NULL) {                                      //Est ce qu'on veut vrmt stopper ?
-    destroy_TabT(tabT,nbtabT);
-    destroy_TabS(tabS,nbtabS);
-    destroy_TabR(tabR,nbtabR);
-    destroy_Window(fenetre);
-    return 1;
-  }
-  add_TabT(tabT,texbg,nbtabT);
-  
-
-  //Init others IntRect
-  sfIntRect *rectRight2=create_IntRectangle((sfVector2f){159,45},53,45);
-  add_TabR(tabR,rectRight2,nbtabR);
-  
-  sfIntRect *rectUp1=create_IntRectangle((sfVector2f){325,60},53,55);
-  add_TabR(tabR,rectUp1,nbtabR);
-  
-  sfIntRect *rectUp2=create_IntRectangle((sfVector2f){325,0},53,60);
-  add_TabR(tabR,rectUp2,nbtabR);
-  
-  sfIntRect *rectDown=create_IntRectangle((sfVector2f){53,115},48,68);
-  add_TabR(tabR,rectDown,nbtabR);
-
-  if (rectRight1==NULL||rectUp1==NULL||rectDown==NULL || rectRight2==NULL||rectUp2==NULL) {
-    destroy_TabT(tabT,nbtabT);
-    destroy_TabS(tabS,nbtabS);
-    destroy_TabR(tabR,nbtabR);
-    destroy_Window(fenetre);
-    return 1;
-  }
-  
   //Boucle d'action Jeu
   while(sfRenderWindow_isOpen(fenetre)){
     sfEvent event;
