@@ -268,28 +268,8 @@ int main() {
               break;
 
           case STATE_GAME: {
-              Button *btnPause = initButton("./resources/others/btn.png", (sfVector2f){265,163}, 207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
-              while (sfRenderWindow_isOpen(window) && state == STATE_GAME) {
-                  sfEvent event;
-                  while (sfRenderWindow_pollEvent(window, &event)) {
-                      if (event.type == sfEvtClosed) {
-                          sfRenderWindow_close(window);
-                      }
-                      if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})) {
-                          state = menuPause_loop(window); // returns STATE_MENU, STATE_EXIT, etc.
-                      }
-                  }
 
-                  sfRenderWindow_clear(window, sfWhite);
-                  render_level(plevel);
-                  sfRenderWindow_drawSprite(window, btnPause->spt, NULL);
-                  sfRenderWindow_display(window);
-
-                  main_loop(plevel, 0);
-              }
-              destroy_Button(btnPause);
-              free_level(plevel);
-              plevel = NULL;
+              state = main_loop(plevel, 0);
               break;
           }
 
@@ -299,6 +279,7 @@ int main() {
       }
   }
 
+  free_level(plevel);
   destroy_Window(window);
   return 0;
 }

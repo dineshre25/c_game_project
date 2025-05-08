@@ -53,9 +53,9 @@ typedef struct {
 
 typedef enum {
   STATE_EXIT = 0,
-  STATE_GAME = 1,
-  STATE_HOME = 2,
-  STATE_MENU = 3
+  STATE_HOME = 1,
+  STATE_MENU = 2,
+  STATE_GAME = 3,
 } GameState;
 
 

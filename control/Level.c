@@ -25,7 +25,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
 
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
 
-    plevel->pcharacters[0] =new_character(PEASANT, (Point){500,480});
+    plevel->pcharacters[0] =new_character(PEASANT, (Point){500,525});
 
     plevel->nb_characters = 1;
 
@@ -79,7 +79,6 @@ void free_level(Level * plevel) {
 
     if(plevel->pmap != NULL) free(plevel->pmap);
     //destroy_Window(plevel->pwindow);
-    free_map(plevel->pmap);
     free(plevel);
 }
 
@@ -276,29 +275,63 @@ void iterate(Level* plevel, double dt) {
  * Run for the number of frames provided.
  * If @steps=0 infinite loop
  */
-void main_loop(Level* plevel, unsigned int steps) {
-
+int main_loop(Level* plevel, unsigned int steps) {
+    Button *btnPause = initButton("./resources/others/btn.png", (sfVector2f){265,163}, 207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
+    
     //time_t t1=time(NULL);// First time point
     clock_t t1=clock();
-
     unsigned int i=0;
     while (i<=steps){
         //time_t t2=time(NULL);// Second time point
         clock_t t2=clock();
-
         //double dt=difftime(t2, t1);// Delta t
         double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
-
-        if ((double)1./dt<=(double)plevel->fps){
+        
+        //valeur pour affichage après "play" lors de la pause"
+        int valgame = 0;  
+        while (sfRenderWindow_isOpen(plevel->pwindow)) {
+          sfEvent event;
+          
+          if(valgame==0){
             render_level(plevel);
-            iterate(plevel, dt);//.
-
-            printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps);
-            printf("dt %lf\n", dt);
-            t1=t2;
-            if (steps!=0){//If steps is not null (if steps=0 infinite loop)
-                i++;
+            sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
+            sfRenderWindow_display(plevel->pwindow);
+            iterate(plevel, dt);
+          }
+          valgame=1; //pour ne pas réafficher la map tout le temps
+          
+          if ((double)1./dt<=(double)plevel->fps){ //condition ne fonctionne jamais
+          
+              printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps); //remplit trop le terminal
+              printf("dt %lf\n", dt); //remplit trop le terminal
+              t1=t2;
+              if (steps!=0){//If steps is not null (if steps=0 infinite loop)
+                  i++;
+              }
+          }
+          while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
+      
+            if (event.type == sfEvtClosed) {
+             sfRenderWindow_close(plevel->pwindow);
+             return STATE_EXIT;
             }
+            if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})) {
+              int state = menuPause_loop(plevel->pwindow);  // returns STATE_MENU, STATE_EXIT, etc.
+              if(state == STATE_EXIT){
+                destroy_Button(btnPause);
+                return STATE_EXIT;
+              }
+              if(state == STATE_MENU){ 
+                destroy_Button(btnPause);
+                return STATE_MENU;
+              }
+              if(state == STATE_GAME){ 
+                valgame=0; //pour réafficher la map sans le cadre de pause
+              }
+            }
+          }
         }
     }
+    destroy_Button(btnPause);
+    return STATE_EXIT;
 }

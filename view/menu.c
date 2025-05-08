@@ -416,7 +416,7 @@ int home_loop(sfRenderWindow *window){
   
   destroy_Home(home);
 
-  return STATE_HOME;
+  return STATE_EXIT;
 }
 
 /**
@@ -470,7 +470,7 @@ int menu_loop(sfRenderWindow *window){
       }
   }
   destroy_Menu(menu);
-  return STATE_MENU;
+  return STATE_EXIT;
 }
 
 /**
@@ -499,21 +499,22 @@ int menuPause_loop(sfRenderWindow *window){
       while(sfRenderWindow_pollEvent(window, &event)){
         if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
           sfRenderWindow_close(window);
+          return STATE_EXIT;
         }
         if(event.mouseButton.button==sfMouseLeft){
           if(inHitbox_Sprite(menuP->btnPlay->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             destroy_MenuPause(menuP);
-            return 1;
+            return STATE_GAME;
           }
           if(inHitbox_Sprite(menuP->btnMenu->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             destroy_MenuPause(menuP);
-            return 2;
+            return STATE_MENU;
           }
         }
       }
     }
   destroy_MenuPause(menuP);
-  return 3;
+  return STATE_EXIT;
 }
 
 

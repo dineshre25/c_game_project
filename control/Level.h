@@ -19,6 +19,7 @@
 //nclude "../core/Game_info.h"
 #include "../core/core_includes.h"
 #include "../view/display.h"
+#include "../view/menu.h"
 #include "../view/renders.h"
 //#include "../core/Character.h"
 
@@ -64,7 +65,7 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow);
 
 void render_level(Level* plevel);
 void iterate(Level* plevel, double dt); // dt = time
-void main_loop(Level* plevel, unsigned int steps);
+int main_loop(Level* plevel, unsigned int steps);
 
 
 
