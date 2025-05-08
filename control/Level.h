@@ -38,6 +38,7 @@ typedef struct {
     unsigned int nb_characters;           	// Actual number of characters
 
     //char* filename_bkgrd;					// Filename to the background image
+
     Point* pview_center;
 }Level;
 

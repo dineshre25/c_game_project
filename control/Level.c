@@ -29,6 +29,8 @@ Level* new_level_default(sfRenderWindow* pwindow) {
 
     plevel->nb_characters = 1;
 
+    plevel->pview_center=init_at_origin();
+
     if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL) {
         printf("new_level_default - character loading failed\n");
         free(plevel->pcharacters[0]);
@@ -56,6 +58,7 @@ Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Characte
     plevel->pmap = pmap;
     plevel->pcharacters = pcharacters;
     plevel->nb_characters = nb_characters;
+    plevel->pview_center=init_at_origin();
 
     return plevel;
 }
@@ -230,43 +233,46 @@ void render_level(Level* plevel) {
  */
 void iterate(Level* plevel, double dt) {
     for (int i=0 ; i<plevel->nb_characters ; i++){
-        if(plevel->pcharacters[i] == NULL) continue;
-        // All characters are updated
-        add_dt_character(plevel->pcharacters[i], dt);
+        if(plevel->pcharacters[i] != NULL) {
+            // All characters are updated
+            add_dt_character(plevel->pcharacters[i], dt);
 
-        // Get the blocks neighbouring the character's position
-        int index = 0;
-        Block** pblocks = get_neighbours(plevel->pmap, plevel->pcharacters[i]->phit_box, &index);
-        uint8_t mask;// Contains all the collisoions with the neighbouring blocs
-        for (int j=0 ; j<index ; j++){//TODO
-            mask|=find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h);
+            // Get the blocks neighbouring the character's position
+            int index = 0;
+            Block** pblocks = get_neighbours(plevel->pmap, plevel->pcharacters[i]->phit_box, &index);
+            uint8_t mask;// Contains all the collisions with the neighbouring blocks
+            for (int j=0 ; j<index ; j++){//TODO
+                mask|=find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h);
+            }
+
+            printf("\n######mask:\n");
+            printBinary(mask);
+
+            // Apply gravit acc on the character's speed if the character is in the air (nothing under him).
+            if ((mask & COLLIDE_BOTTOM) != 0) {
+                translate(plevel->pcharacters[i]->pspeed, 0, G);
+            }else if ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM// If hit the grounfd at Speed limit for Fall damage (TODO: move cst to character)
+                    && distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED) {
+                lose_life(plevel->pcharacters[i]);
+            }
+
+            // Manage top collision
+            if((mask & COLLIDE_TOP) == COLLIDE_TOP) {
+                plevel->pcharacters[i]->pspeed->y = 0;
+                //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
+            }
+
+
+            // Manage keyboard input
+            if (sfKeyboard_isKeyPressed(sfKeyLeft) && (mask & COLLIDE_LEFT) == COLLIDE_NONE) {
+                left_character(plevel->pcharacters[i], dt);
+            }else if (sfKeyboard_isKeyPressed(sfKeyRight) && (mask & COLLIDE_RIGHT) == COLLIDE_NONE) {
+                right_character(plevel->pcharacters[i], dt);
+            }else {
+                Point speed={0.0,get_y(plevel->pcharacters[i]->pspeed)};
+                set_speed(plevel->pcharacters[i], speed);
+            }
         }
-
-        // Apply gravit acc on the character's speed if the character is in the air (nothing under him).
-        if ((mask & COLLIDE_BOTTOM) != 0) {
-            translate(plevel->pcharacters[i]->pspeed, 0, G);
-        }else if ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM// If hit the grounfd at Speed limit for Fall damage (TODO: move cst to character)
-                && distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED) {
-            lose_life(plevel->pcharacters[i]);
-        }
-
-        // Manage top collision
-        if((mask & COLLIDE_TOP) == COLLIDE_TOP) {
-            plevel->pcharacters[i]->pspeed->y = 0;
-            //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
-        }
-
-
-        // Manage keyboard input
-        if (sfKeyboard_isKeyPressed(sfKeyLeft) && (mask & COLLIDE_LEFT) == COLLIDE_NONE) {
-            left_character(plevel->pcharacters[i], dt);
-        }else if (sfKeyboard_isKeyPressed(sfKeyRight) && (mask & COLLIDE_RIGHT) == COLLIDE_NONE) {
-            right_character(plevel->pcharacters[i], dt);
-        }else {
-            Point speed={0.0,get_y(plevel->pcharacters[i]->pspeed)};
-            set_speed(plevel->pcharacters[i], speed);
-        }
-
     }
     //add_dt_map(plevel->pmap, dt);
 }
@@ -290,11 +296,13 @@ void main_loop(Level* plevel, unsigned int steps) {
         double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
 
         if ((double)1./dt<=(double)plevel->fps){
+            // Renders the level to the window
             render_level(plevel);
+            // Iterate (physics, game logic, ...)
             iterate(plevel, dt);//.
 
             printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps);
-            printf("dt %lf\n", dt);
+            //printf("dt %lf\n", dt);
             t1=t2;
             if (steps!=0){//If steps is not null (if steps=0 infinite loop)
                 i++;
