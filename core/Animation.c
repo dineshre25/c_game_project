@@ -272,7 +272,8 @@ void add_dt_animation(Animation* panimation, double dt){
 	if (panimation!=NULL){
 		printf("add_dt_animation\n");
 		panimation->dt+=dt;
-		if (panimation->dt>=panimation->duration){
+		// Loops
+		if (panimation->dt >= panimation->duration){
 			panimation->dt=0;
 		}
 		panimation->id=(char)floor(panimation->dt/panimation->duration*(double)panimation->nb_sprites);
