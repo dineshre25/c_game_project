@@ -419,7 +419,8 @@ void left_character(Character* pcharacter, double dt) {
 		//float dx=(float)((-1)*(float)pcharacter->acc * (float)dt);
 		//printf("precedent speedx: %f\n", pcharacter->pspeed->x);
 		//printf("left, dx: %f\n", dx);
-		translate(pcharacter->pcoords, (-1)*pcharacter->acc * (float)dt, 0.0);
+		translate(pcharacter->pspeed, (-1)*pcharacter->acc * (float)dt, 0.0);
+		set_id_active(pcharacter->panimation_group, 1);
 
 		//translate(pcharacter->pspeed, dx, 0.0);
 	}
@@ -431,7 +432,8 @@ void left_character(Character* pcharacter, double dt) {
  */
 void right_character(Character* pcharacter, double dt) {
 	if(pcharacter!=NULL && pcharacter->pspeed != NULL) {
-		translate(pcharacter->pcoords, pcharacter->acc * (float)dt, 0.0);
+		translate(pcharacter->pspeed, pcharacter->acc * (float)dt, 0.0);
+		set_id_active(pcharacter->panimation_group, 1);
 	}
 }
 
