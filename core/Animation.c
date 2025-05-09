@@ -270,11 +270,18 @@ double get_dt_animation(Animation* panimation){
  */
 void add_dt_animation(Animation* panimation, double dt){
 	if (panimation!=NULL){
+		printf("add_dt_animation\n");
 		panimation->dt+=dt;
 		if (panimation->dt>=panimation->duration){
 			panimation->dt=0;
 		}
-		panimation->id=floor(panimation->dt/panimation->duration)*panimation->nb_sprites;
+		panimation->id=(char)floor(panimation->dt/panimation->duration*(double)panimation->nb_sprites);
+		printf("panimation->nb_sprites:%d\n", panimation->nb_sprites);
+		printf("panimation->dt:%lf\n", panimation->dt);
+		printf("panimation->duration:%lf\n", panimation->duration);
+		printf("panimation->id:%d\n", panimation->id);
+	}else{
+		printf("panimation is NULL\n");
 	}
 }
 

@@ -3,6 +3,7 @@
 #define DEBUG_H_
 
 #include <stdio.h>
+#include <stdint.h>
 
 #define IGNORE_PRINTF 0
 
@@ -14,6 +15,7 @@
 
 
 void printBinary(int n);
+void printBinaryChar(uint8_t n);
 
 
 #endif /* DEBUG_H_ */
