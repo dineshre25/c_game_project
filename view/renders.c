@@ -13,12 +13,20 @@
 
 void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position) {
     if (panimation!=NULL && pwindow!=NULL){
+        // Creates Texture and Sprite
         sfTexture* ptexture=create_Texture(panimation->filename);
         sfSprite* psprite=create_Sprite(ptexture);
 
         // Choice of the frame in sprite sheet
-        sfIntRect *rect_frame=create_IntRectangle((sfVector2f){get_start_x(panimation), get_start_y(panimation)},get_width(panimation),get_height(panimation));
-        set_IntRectangle_To_Sprite(rect_frame,psprite);
+        sfIntRect *rect_frame=create_IntRectangle(
+                                            (sfVector2f){
+                                                get_start_x(panimation) + panimation->w * floor(panimation->dt/panimation->duration*panimation->nb_sprites),
+                                                get_start_y(panimation) + panimation->h
+                                            },
+                                            get_width(panimation),
+                                            get_height(panimation)
+                                            );
+        set_IntRectangle_To_Sprite(rect_frame, psprite);
         set_Position_Sprite(psprite, (sfVector2f){position.x,position.y});
 
         //Set scale
