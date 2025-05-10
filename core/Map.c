@@ -53,6 +53,7 @@ Map* init_map_default(){
         printf("%s","Problème d'allocation des textures");
         return NULL;
     }
+
     //for (i=0 ; i<BLOCK_TYPE_SIZE ; i++) {
     //    m->textures[i]=NULL;
     //}
@@ -138,9 +139,11 @@ void set_pixel_scale(Map *m,sfRenderWindow *window){
     //float w_block_size = (w_y*BLOCK_SIZE)/(float)m->height;
     float factorx = w_x/m->width;
     float factory = w_y/m->height;
-    m->factor = {factorx, factory};
+    m->factor.x = factorx;
+	m->factor.y =factory;
     m->scale = scle;
-    m->ref = {refx, 0};
+    m->ref.x = refx;
+    m->ref.y = 0;
 }
 
 
