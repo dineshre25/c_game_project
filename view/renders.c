@@ -106,7 +106,8 @@ void render_map(Map *m, sfRenderWindow* window) {
     sfVector2u current_size = sfRenderWindow_getSize(window);
      if (current_size.x != last_size.x || current_size.y != last_size.y){
         set_pixel_scale(m, window);
-        last_size = current_size;
+        last_size.x = current_size.x;
+     	last_size.y = current_size.y;
         update_sprites(m);
      }
     // Render the background image            
