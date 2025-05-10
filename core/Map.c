@@ -118,7 +118,7 @@ static void generate_texture(Map *m,Block *b) {
     m->textures[x] = sfTexture_createFromFile(get_image_path(b),NULL);
 
     if (m->textures[x]!=NULL ) {
-
+        ;// TODO
     }
 }
 
@@ -199,7 +199,7 @@ static void generate_sprites(Map *m, sfRenderWindow *window) {
  * @param[in] : /Window and map file path
  * @return : /Address of the Map : Map
  */
-Map* load_map(const char * filename,sfRenderWindow *window){
+Map* load_map(const char * filename, sfRenderWindow *window){
 
     FILE *f=fopen(filename,"r");
 
@@ -210,7 +210,6 @@ Map* load_map(const char * filename,sfRenderWindow *window){
 
     int w,h;
     char image[SIZEMAX];
-    //printf("done map\n");
     fscanf(f,"%d",&w);
     fscanf(f,"%d",&h);
     fscanf(f,"%s",image);
