@@ -27,10 +27,11 @@
 typedef struct {
     Block *** blocks;
     char *background_image;
-    int width; //x
-    int height; //y
+    int width; //nb of blocks in width
+    int height; //nb of blocks in height
     int nb_sprites;
 
+    // For rendering stores the textures and sprites
     sfTexture **textures;
     sfSprite **sprites;
 }Map;
