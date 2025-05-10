@@ -282,6 +282,9 @@ void free_map(Map *m){
       free(m->blocks[i][j]);
     }
   }
+  for(i=0; i<x; i++){
+    free(m->blocks[i]);
+  }
   free(m->blocks);
   free(m->background_image);
   destroy_TabSprite(m->sprites, m->nb_sprites);
