@@ -30,6 +30,9 @@ typedef struct {
     int width; //x
     int height; //y
     int nb_sprites;
+    sfVector2f factor;
+    sfVector2f scale;
+    sfVector2f ref;
 
     sfTexture **textures;
     sfSprite **sprites;
@@ -43,6 +46,9 @@ void set_map_image(Map*m, const char *image);
 //void generate_texture(Map *m,Block* b);
 
 Map * load_map(const char * filename, sfRenderWindow *window);
+
+void set_pixel_scale(Map *m,sfRenderWindow *window);
+void update_sprites(Map *m);
 
 void print_map(Map *m);
 void free_map(Map *m);

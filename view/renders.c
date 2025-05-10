@@ -102,7 +102,15 @@ void render_to_window(Animation* panimation, sfVector2f pos, sfRenderWindow* pwi
  * @param[in] : /Map to be rendered and the window: Map *m, window *p
  */
 void render_map(Map *m, sfRenderWindow* window) {
-	int i;
+	static sfVector2u last_size = {0, 0}; // Static variable to store the last size
+    sfVector2u current_size = sfRenderWindow_getSize(window);
+     if (current_size.x != last_size.x || current_size.y != last_size.y){
+        set_pixel_scale(m, window);
+        last_size = current_size;
+        update_sprites(m);
+     }
+    // Render the background image            
+    int i;
 	for (i=0;i<m->nb_sprites;i++) {
 		sfRenderWindow_drawSprite(window, m->sprites[i], NULL);
 	}
