@@ -311,7 +311,7 @@ int main_loop(Level* plevel, unsigned int steps) {
           }
           while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
       
-            if (event.type == sfEvtClosed) {
+            if (event.type == sfEvtClosed || event.key.code==sfKeyEscape) {
              sfRenderWindow_close(plevel->pwindow);
              return STATE_EXIT;
             }
@@ -330,6 +330,21 @@ int main_loop(Level* plevel, unsigned int steps) {
                   valgame=0; //pour réafficher la map sans le cadre de pause
                 }
               }
+            }
+            if(event.type==sfEvtKeyPressed && event.key.code==sfKeyUp){
+              jump_character(plevel->pcharacters[0]);
+              valgame=0;
+            }
+            if(event.key.code==sfKeyDown){
+              
+            }
+            if(event.key.code==sfKeyLeft){
+              left_character(plevel->pcharacters[0],2.0);
+              valgame=0;
+            }
+            if(event.key.code==sfKeyRight){
+              right_character(plevel->pcharacters[0],2.0);
+               valgame=0;
             }
           }
         }
