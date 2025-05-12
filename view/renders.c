@@ -26,11 +26,12 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
                                             get_width(panimation),
                                             get_height(panimation)
                                             );
+
         set_IntRectangle_To_Sprite(rect_frame, psprite);
-        set_Position_Sprite(psprite, (sfVector2f){position.x,position.y});
+        set_Position_Sprite(psprite, (sfVector2f){position.x, position.y});
 
         //Set scale
-        sfSprite_setScale(psprite,(sfVector2f){panimation->scale,panimation->scale});
+        sfSprite_setScale(psprite,(sfVector2f){panimation->scale, panimation->scale});
 
         // Render to the window
         sfRenderWindow_drawSprite(pwindow, psprite, NULL);

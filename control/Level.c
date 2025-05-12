@@ -270,16 +270,18 @@ void iterate(Level* plevel, double dt) {
             // Manage keyboard input
 
 
-            int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft) && ((mask & COLLIDE_LEFT) == COLLIDE_NONE);
-            int mv_right=sfKeyboard_isKeyPressed(sfKeyRight) && ((mask & COLLIDE_RIGHT) == COLLIDE_NONE);
+            int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft); //&& ((mask & COLLIDE_LEFT) == COLLIDE_NONE);
+            int mv_right=sfKeyboard_isKeyPressed(sfKeyRight); //&& ((mask & COLLIDE_RIGHT) == COLLIDE_NONE);
+            printf("press left %d\n", sfKeyboard_isKeyPressed(sfKeyLeft));
+            printf("press right %d\n", sfKeyboard_isKeyPressed(sfKeyRight));
             printf("mv_left %d\n", mv_left);
             printf("mv_right %d\n", mv_right);
 
-            if (mv_left) {
+            if (mv_left!=0) {
                 printf("go left\n");
                 left_character(plevel->pcharacters[i], dt);
             }
-            if (mv_right) {
+            if (mv_right!=0) {
                 printf("go right\n");
                 right_character(plevel->pcharacters[i], dt);
             }
