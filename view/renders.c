@@ -88,7 +88,7 @@ void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point posi
  * \p: where to be rendered on the screen
  * \pwindow: window to be rendered
  */
-void render_to_window(Animation* panimation, sfVector2f pos, sfRenderWindow* pwindow){
+/*void render_to_window(Animation* panimation, sfVector2f pos, sfRenderWindow* pwindow){
 	if (panimation!=NULL){
 		// Position of the frame selected in the image.
 		sfIntRect rect = {panimation->start_x,
@@ -107,7 +107,7 @@ void render_to_window(Animation* panimation, sfVector2f pos, sfRenderWindow* pwi
         // Render the sprite
         sfRenderWindow_drawSprite(pwindow, sprite, NULL);
 	}
-}
+}*/
 
 /**
  * @brief
