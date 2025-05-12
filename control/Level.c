@@ -218,7 +218,7 @@ void render_level(Level* plevel) {
     // All animations on characters are rendered
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if (plevel->pcharacters[i]!=NULL && plevel->pcharacters[i]->pcoords!=NULL){
-			//Point *p = init_point(plevel->pcharacters[i]->pcoords->x*(mfactor.x)+(mref.x), plevel->pcharacters[i]->pcoords->y*(mfactor.y)+(mref.y));
+			Point *p = init_point(plevel->pcharacters[i]->pcoords->x*(mfactor.x)+(mref.x), plevel->pcharacters[i]->pcoords->y*(mfactor.y)+(mref.y));
             render_character(plevel->pcharacters[i], plevel->pwindow, *(plevel->pcharacters[i]->pcoords)); // Not sure about the pos
         }
     }
