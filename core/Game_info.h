@@ -7,6 +7,7 @@
 #ifndef GAME_INFO_H_
 #define GAME_INFO_H_
 
+#include <SFML/Graphics.h>
 
 
 /***************
@@ -17,6 +18,12 @@
 #define MAX_LEN_FILENAME 100			// Max length of a filename
 
 
+/***************
+ * Scaling info for sprites
+ ***************/
+sfVector2f factor;
+sfVector2f scale;
+sfVector2f ref;
 
 
 /******

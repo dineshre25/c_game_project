@@ -12,6 +12,7 @@
 #include "../core/core_includes.h"
 #include "../view/functions_utils.h"
 #include "../core/Map.h"
+#include "../core/Game_info.h"
 
 // Characters and animations
 void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position);
