@@ -311,36 +311,19 @@ int main_loop(Level* plevel, unsigned int steps) {
         clock_t t2=clock();
         //double dt=difftime(t2, t1);// Delta t
         double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
-<<<<<<< HEAD
         
         //valeur pour affichage après "play" lors de la pause"
         int valgame = 0;  
         while (sfRenderWindow_isOpen(plevel->pwindow)) {
-          sfEvent event;
+            sfEvent event;
           
-          if(valgame==0){
-            render_level(plevel);
-            sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
-            sfRenderWindow_display(plevel->pwindow);
-            iterate(plevel, dt);
-          }
-          valgame=1; //pour ne pas réafficher la map tout le temps
-          
-          if ((double)1./dt<=(double)plevel->fps){ //condition ne fonctionne jamais
-          
-              printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps); //remplit trop le terminal
-              printf("dt %lf\n", dt); //remplit trop le terminal
-              t1=t2;
-              if (steps!=0){//If steps is not null (if steps=0 infinite loop)
-                  i++;
-              }
-          }
-          while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
-      
-            if (event.type == sfEvtClosed || event.key.code==sfKeyEscape) {
-             sfRenderWindow_close(plevel->pwindow);
-             return STATE_EXIT;
-=======
+            if(valgame==0){
+                render_level(plevel);
+                sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
+                sfRenderWindow_display(plevel->pwindow);
+                iterate(plevel, dt);
+            }
+            valgame=1; //pour ne pas réafficher la map tout le temps
 
         if ((double)1./dt<=(double)plevel->fps){
             // Renders the level to the window
@@ -353,8 +336,14 @@ int main_loop(Level* plevel, unsigned int steps) {
             t1=t2;
             if (steps!=0){//If steps is not null (if steps=0 infinite loop)
                 i++;
->>>>>>> 5f84157 (added printBianary to print masks - for example - in binary)
             }
+            }
+            while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
+
+                if (event.type == sfEvtClosed || event.key.code==sfKeyEscape) {
+                sfRenderWindow_close(plevel->pwindow);
+                return STATE_EXIT;
+
             if(event.mouseButton.button==sfMouseLeft){
               if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})) {
                 int state = menuPause_loop(plevel->pwindow);  // returns STATE_MENU, STATE_EXIT, etc.
