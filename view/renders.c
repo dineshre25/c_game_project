@@ -32,6 +32,7 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
 
         //Set scale
         sfSprite_setScale(psprite,(sfVector2f){panimation->scale, panimation->scale});
+		//sfSprite_setScale(psprite, mscale);
 
         // Render to the window
         sfRenderWindow_drawSprite(pwindow, psprite, NULL);

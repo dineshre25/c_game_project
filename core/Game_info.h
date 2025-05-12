@@ -21,9 +21,14 @@
 /***************
  * Scaling info for sprites
  ***************/
-sfVector2f factor;
-sfVector2f scale;
-sfVector2f ref;
+#ifndef SCALE_FACTOR
+#define SCALE_FACTOR
+#include <SFML/Graphics.h>
+static sfVector2f mfactor;
+static sfVector2f mscale;
+static sfVector2f mref;
+#endif
+
 
 
 /******
