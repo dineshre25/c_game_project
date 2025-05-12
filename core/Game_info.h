@@ -17,6 +17,10 @@
 #define MAX_LEN_FILENAME 100			// Max length of a filename
 
 
+/***************
+ * Scaling info for render
+ ***************/
+
 
 
 /******
