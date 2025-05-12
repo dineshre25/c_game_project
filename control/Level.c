@@ -306,77 +306,80 @@ int main_loop(Level* plevel, unsigned int steps) {
     //time_t t1=time(NULL);// First time point
     clock_t t1=clock();
     unsigned int i=0;
-    while (i<=steps){
+    while (i<=steps && sfRenderWindow_isOpen(plevel->pwindow)){
         //time_t t2=time(NULL);// Second time point
         clock_t t2=clock();
         //double dt=difftime(t2, t1);// Delta t
         double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
         
         //valeur pour affichage après "play" lors de la pause"
-        int valgame = 0;  
-        while (sfRenderWindow_isOpen(plevel->pwindow)) {
+        //int valgame = 0;
+        //while () {
             sfEvent event;
           
-            if(valgame==0){
+            /*if(valgame==0){
                 render_level(plevel);
                 sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
                 sfRenderWindow_display(plevel->pwindow);
                 iterate(plevel, dt);
             }
             valgame=1; //pour ne pas réafficher la map tout le temps
+*/
+            if ((double)1./dt<=(double)plevel->fps){
+                // Renders the level to the window
+                render_level(plevel);
+                // Iterate (physics, game logic, ...)
+                iterate(plevel, dt);//.
 
-        if ((double)1./dt<=(double)plevel->fps){
-            // Renders the level to the window
-            render_level(plevel);
-            // Iterate (physics, game logic, ...)
-            iterate(plevel, dt);//.
-
-            printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps);
-            //printf("dt %lf\n", dt);
-            t1=t2;
-            if (steps!=0){//If steps is not null (if steps=0 infinite loop)
-                i++;
+                printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps);
+                //printf("dt %lf\n", dt);
+                t1=t2;
+                if (steps!=0){//If steps is not null (if steps=0 infinite loop)
+                    i++;
+                }
             }
-            }
+            /*
             while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
 
                 if (event.type == sfEvtClosed || event.key.code==sfKeyEscape) {
                 sfRenderWindow_close(plevel->pwindow);
                 return STATE_EXIT;
 
-            if(event.mouseButton.button==sfMouseLeft){
-              if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})) {
-                int state = menuPause_loop(plevel->pwindow);  // returns STATE_MENU, STATE_EXIT, etc.
-                if(state == STATE_EXIT){
-                  destroy_Button(btnPause);
-                  return STATE_EXIT;
+            if (event.mouseButton.button==sfMouseLeft){
+                if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})) {
+                    int state = menuPause_loop(plevel->pwindow);  // returns STATE_MENU, STATE_EXIT, etc.
+                    if(state == STATE_EXIT){
+                        destroy_Button(btnPause);
+                        return STATE_EXIT;
+                    }
+                    if(state == STATE_MENU){
+                        destroy_Button(btnPause);
+                        return STATE_MENU;
+                    }
+                    if(state == STATE_GAME){
+                        valgame=0; //pour réafficher la map sans le cadre de pause
+                    }
                 }
-                if(state == STATE_MENU){ 
-                  destroy_Button(btnPause);
-                  return STATE_MENU;
-                }
-                if(state == STATE_GAME){ 
-                  valgame=0; //pour réafficher la map sans le cadre de pause
-                }
-              }
             }
+
             if(event.type==sfEvtKeyPressed && event.key.code==sfKeyUp){
-              jump_character(plevel->pcharacters[0]);
-              valgame=0;
+                jump_character(plevel->pcharacters[0]);
+                valgame=0;
             }
             if(event.key.code==sfKeyDown){
               
             }
             if(event.key.code==sfKeyLeft){
-              left_character(plevel->pcharacters[0],2.0);
-              valgame=0;
+                left_character(plevel->pcharacters[0],2.0);
+                valgame=0;
             }
             if(event.key.code==sfKeyRight){
-              right_character(plevel->pcharacters[0],2.0);
-               valgame=0;
+                right_character(plevel->pcharacters[0],2.0);
+                valgame=0;
             }
           }
-        }
+        }*/
+        //}
     }
     destroy_Button(btnPause);
     return STATE_EXIT;
