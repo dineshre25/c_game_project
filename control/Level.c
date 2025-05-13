@@ -125,85 +125,6 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow) {
 
 
 
-// Methods
-
-/**
- * @brief Check if a character had a collision on the left
- * @param plevel
- * @param character
- * @return 0 if collision, -1 either
- */
-/*int collision_character(Level * plevel, Character * character) {
-    for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
-        if(collision_left(character->phit_box, plevel->pmap->blocks[i].h)) {
-            return 0;
-        }else{}
-    }
-    return -1;
-}*/
-
-/**
- * @brief Check if a character had a collision on the left
- * @param plevel
- * @param character
- * @return 0 if collision, -1 either
- */
-/*int collision_character_left(Level * plevel, Character * character) {
-    for(int i = 0; i < plevel->pmap->nb_sprites; i++) {
-        if(collision_left(character->phit_box, plevel->pmap->blocks[i].h)) {
-            return 0;
-        }
-    }
-    return -1;
-}*/
-
-/**
- * @brief Check if a character had a collision on the top
- * @param plevel
- * @param character
- * @return 0 if collision, -1 either
- */
-/*int collision_character_top(Level * plevel, Character * character) {
-    for(int i = 0; i < plevel->pmap->nb_sprites; i++) {
-        if(collision_top(character->phit_box, plevel->pmap->blocks[i].h)) {
-            return 0;
-        }
-    }
-    return -1;
-}*/
-
-/**
- * @brief Check if a character had a collision on the right
- * @param plevel
- * @param character
- * @return 0 if collision, -1 either
- */
-/*int collision_character_right(Level * plevel, Character * character) {
-    for(int i = 0; i < plevel->pmap->nb_sprites; i++) {
-        if(collision_right(character->phit_box, plevel->pmap->blocks[i].h)) {
-            return 0;
-        }
-    }
-    return -1;
-}*/
-
-/**
- * @brief Check if a character had a collision on the bottom
- * @param plevel
- * @param character
- * @return 0 if collision, -1 either
- */
-/*int collision_character_bottom(Level * plevel, Character * character) {
-    for(int i = 0; i < plevel->pmap->nb_blocks; i++) {
-        if(collision_bottom(character->phit_box, plevel->pmap->blocks[i].h)) {
-            return 0;
-        }
-    }
-    return -1;
-}*/
-
-
-
 /**
  * @brief
  * Renders the map and characters of the level.
@@ -235,14 +156,31 @@ void iterate(Level* plevel, double dt) {
             // All characters are updated
             add_dt_character(plevel->pcharacters[i], dt);
 
+            printf("plevel->pmap->width = %d \n", plevel->pmap->width);
+
+
             //Collisions
             // Get the blocks neighbouring the character's position
-            int index = 0;
-            Block** pblocks = get_neighbours(plevel->pmap, plevel->pcharacters[i]->phit_box, &index);
-            uint8_t mask;// Contains all the collisions with the neighbouring blocks
-            for (int j=0 ; j<index ; j++){//TODO
-                mask|=find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h);
+
+            /* -- À conserver -- */
+            // int index = 0;
+            // Block** pblocks = get_neighbours(plevel->pmap, plevel->pcharacters[i]->phit_box, &index);
+            // uint8_t mask;// Contains all the collisions with the neighbouring blocks
+            // for (int j=0 ; j<index ; j++){//TODO
+            //     mask|=find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h);
+            // }
+            /* -- À conserver -- */
+
+            uint8_t mask = 0;// Contains all the collisions with the neighbouring blocks
+            for (int j=0 ; j < (plevel->pmap->height/BLOCK_SIZE); j++){
+                for (int k=0; k < (plevel->pmap->width/BLOCK_SIZE) ; k++){
+                    if(plevel->pmap->blocks[j][k] != NULL){
+                        printf("test\n");
+                        mask|=find_collision(plevel->pcharacters[i]->phit_box, plevel->pmap->blocks[j][k]->h);
+                    }
+                }
             }
+
 
             printf("\n######mask:\n");
             printBinaryChar(mask);
