@@ -209,8 +209,6 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow) {
  * Renders the map and characters of the level.
  */
 void render_level(Level* plevel) {
-    // Clear the window
-    sfRenderWindow_clear(plevel->pwindow, sfWhite);
 
     // Render the map
     render_map(plevel->pmap,plevel->pwindow);
@@ -316,7 +314,7 @@ int main_loop(Level* plevel, unsigned int steps) {
         //valeur pour affichage après "play" lors de la pause"
         //int valgame = 0;
         //while () {
-            sfEvent event;
+        sfEvent event;
           
             /*if(valgame==0){
                 render_level(plevel);
@@ -325,44 +323,51 @@ int main_loop(Level* plevel, unsigned int steps) {
                 iterate(plevel, dt);
             }
             valgame=1; //pour ne pas réafficher la map tout le temps
-*/
-            if ((double)1./dt<=(double)plevel->fps){
-                // Renders the level to the window
-                render_level(plevel);
-                // Iterate (physics, game logic, ...)
-                iterate(plevel, dt);//.
+            */
 
-                printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps);
+        if ((double)1./dt<=(double)plevel->fps){
+
+            // Clear the window
+            sfRenderWindow_clear(plevel->pwindow, sfWhite);
+            // Render the button
+            sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
+            // Renders the level to the window
+            render_level(plevel);
+                // Iterate (physics, game logic, ...)
+            iterate(plevel, dt);//.
+
+            printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps);
                 //printf("dt %lf\n", dt);
-                t1=t2;
-                if (steps!=0){//If steps is not null (if steps=0 infinite loop)
-                    i++;
-                }
+            t1=t2;
+            if (steps!=0){//If steps is not null (if steps=0 infinite loop)
+                i++;
             }
-            /*
-            while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
+        }
+            
+        while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
 
                 if (event.type == sfEvtClosed || event.key.code==sfKeyEscape) {
-                sfRenderWindow_close(plevel->pwindow);
-                return STATE_EXIT;
+                    sfRenderWindow_close(plevel->pwindow);
+                    return STATE_EXIT;
+                }
 
-            if (event.mouseButton.button==sfMouseLeft){
-                if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})) {
-                    int state = menuPause_loop(plevel->pwindow);  // returns STATE_MENU, STATE_EXIT, etc.
-                    if(state == STATE_EXIT){
-                        destroy_Button(btnPause);
-                        return STATE_EXIT;
-                    }
-                    if(state == STATE_MENU){
-                        destroy_Button(btnPause);
-                        return STATE_MENU;
-                    }
-                    if(state == STATE_GAME){
-                        valgame=0; //pour réafficher la map sans le cadre de pause
+                if (event.mouseButton.button==sfMouseLeft){
+                    if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})) {
+                        int state = menuPause_loop(plevel->pwindow);
+                        if(state == STATE_EXIT){
+                            destroy_Button(btnPause);
+                            return STATE_EXIT;
+                        }
+                        if(state == STATE_MENU){
+                            destroy_Button(btnPause);
+                            return STATE_MENU;
+                        }
+                        if(state == STATE_GAME){
+                            return STATE_GAME;
+                        }
                     }
                 }
-            }
-
+            /*
             if(event.type==sfEvtKeyPressed && event.key.code==sfKeyUp){
                 jump_character(plevel->pcharacters[0]);
                 valgame=0;
@@ -378,10 +383,10 @@ int main_loop(Level* plevel, unsigned int steps) {
                 right_character(plevel->pcharacters[0],2.0);
                 valgame=0;
             }
-          }
-        }*/
-        //}
+            }*/
+            //}
+        }
     }
     destroy_Button(btnPause);
-    return STATE_EXIT;
+    return STATE_EXIT;    
 }
