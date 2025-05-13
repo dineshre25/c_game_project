@@ -333,11 +333,10 @@ int main_loop(Level* plevel, unsigned int steps) {
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
             // Renders the level to the window
             render_level(plevel);
-                // Iterate (physics, game logic, ...)
+            // Iterate (physics, game logic, ...)
             iterate(plevel, dt);//.
 
             printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps);
-                //printf("dt %lf\n", dt);
             t1=t2;
             if (steps!=0){//If steps is not null (if steps=0 infinite loop)
                 i++;
@@ -354,10 +353,6 @@ int main_loop(Level* plevel, unsigned int steps) {
                 if (event.mouseButton.button==sfMouseLeft){
                     if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})) {
                         int state = menuPause_loop(plevel->pwindow);
-                        if(state == STATE_EXIT){
-                            destroy_Button(btnPause);
-                            return STATE_EXIT;
-                        }
                         if(state == STATE_MENU){
                             destroy_Button(btnPause);
                             return STATE_MENU;

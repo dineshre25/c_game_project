@@ -38,7 +38,7 @@ int main() {
   while (state != STATE_EXIT && sfRenderWindow_isOpen(window)) {
       switch (state) {
           case STATE_HOME:
-              state = home_loop(window); // return STATE_MENU, STATE_EXIT, etc.
+              state = home_loop(window);
               break;
 
           case STATE_MENU:
@@ -52,13 +52,11 @@ int main() {
               }
               break;
 
-          case STATE_GAME: {
-
+          case STATE_GAME:
               state = main_loop(plevel, 0);
               free_level(plevel);
               plevel=NULL;
               break;
-          }
 
           default:
               state = STATE_EXIT;
