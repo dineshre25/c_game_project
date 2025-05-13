@@ -306,24 +306,11 @@ int main_loop(Level* plevel, unsigned int steps) {
     clock_t t1=clock();
     unsigned int i=0;
     while (i<=steps && sfRenderWindow_isOpen(plevel->pwindow)){
-        //time_t t2=time(NULL);// Second time point
+
         clock_t t2=clock();
-        //double dt=difftime(t2, t1);// Delta t
         double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
         
-        //valeur pour affichage après "play" lors de la pause"
-        //int valgame = 0;
-        //while () {
         sfEvent event;
-          
-            /*if(valgame==0){
-                render_level(plevel);
-                sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
-                sfRenderWindow_display(plevel->pwindow);
-                iterate(plevel, dt);
-            }
-            valgame=1; //pour ne pas réafficher la map tout le temps
-            */
 
         if ((double)1./dt<=(double)plevel->fps){
 
@@ -362,24 +349,6 @@ int main_loop(Level* plevel, unsigned int steps) {
                         }
                     }
                 }
-            /*
-            if(event.type==sfEvtKeyPressed && event.key.code==sfKeyUp){
-                jump_character(plevel->pcharacters[0]);
-                valgame=0;
-            }
-            if(event.key.code==sfKeyDown){
-              
-            }
-            if(event.key.code==sfKeyLeft){
-                left_character(plevel->pcharacters[0],2.0);
-                valgame=0;
-            }
-            if(event.key.code==sfKeyRight){
-                right_character(plevel->pcharacters[0],2.0);
-                valgame=0;
-            }
-            }*/
-            //}
         }
     }
     destroy_Button(btnPause);
