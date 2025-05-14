@@ -420,6 +420,9 @@ void left_character(Character* pcharacter, double dt) {
 		//printf("precedent speedx: %f\n", pcharacter->pspeed->x);
 		//printf("left, dx: %f\n", dx);
 		translate(pcharacter->pspeed, (-1)*pcharacter->acc * (float)dt, 0.0);
+		if(pcharacter->pspeed->x <= -CharacterInfos[0][1]){
+			pcharacter->pspeed->x = -CharacterInfos[0][1];
+		}
 		set_id_active(pcharacter->panimation_group, 0);
 
 		//translate(pcharacter->pspeed, dx, 0.0);
@@ -433,6 +436,9 @@ void left_character(Character* pcharacter, double dt) {
 void right_character(Character* pcharacter, double dt) {
 	if(pcharacter!=NULL && pcharacter->pspeed != NULL) {
 		translate(pcharacter->pspeed, pcharacter->acc * (float)dt, 0.0);
+		if(pcharacter->pspeed->x >= -CharacterInfos[0][1]){
+			pcharacter->pspeed->x = CharacterInfos[0][1];
+		}
 		set_id_active(pcharacter->panimation_group, 0);
 	}
 }
@@ -459,6 +465,17 @@ int is_dead(Character* pcharacter) {
 		return test;
 	}
 	return -1;
+}
+
+
+/**
+ * @brief
+ * Stop the character on the X-axis
+ */
+void stop_character(Character* pcharacter){
+	if(pcharacter!=NULL){
+		translate(pcharacter->pcoords, 0, pcharacter->pspeed->y);
+	}
 }
 
 
