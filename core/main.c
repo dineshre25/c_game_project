@@ -53,9 +53,11 @@ int main() {
               break;
 
           case STATE_GAME:
-              state = main_loop(plevel, 0);
-              free_level(plevel);
-              plevel=NULL;
+                state = main_loop(plevel, 0);
+                if (state != STATE_GAME) {
+                    free_level(plevel);
+                    plevel = NULL;
+                }
               break;
 
           default:
