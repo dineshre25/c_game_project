@@ -209,10 +209,13 @@ void iterate(Level* plevel, double dt) {
 
             int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft); //&& ((mask & COLLIDE_LEFT) == COLLIDE_NONE);
             int mv_right=sfKeyboard_isKeyPressed(sfKeyRight); //&& ((mask & COLLIDE_RIGHT) == COLLIDE_NONE);
+            int jump=sfKeyboard_isKeyPressed(sfKeyUp); //&& ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM);
             printf("press left %d\n", sfKeyboard_isKeyPressed(sfKeyLeft));
             printf("press right %d\n", sfKeyboard_isKeyPressed(sfKeyRight));
+            printf("press jump %d\n", sfKeyboard_isKeyPressed(sfKeyUp));
             printf("mv_left %d\n", mv_left);
             printf("mv_right %d\n", mv_right);
+            printf("jump %d\n", jump);
 
             if (mv_left!=0) {
                 printf("go left\n");
@@ -222,10 +225,14 @@ void iterate(Level* plevel, double dt) {
                 printf("go right\n");
                 right_character(plevel->pcharacters[i], dt);
             }
-            if (mv_right==0 && mv_left==0){// Reset the speed to 0
+            if ((mv_right==0 && mv_left==0) || (mv_right!=0 && mv_left!=0)){// Reset the speed to 0
                 printf("speed to 0\n");
                 Point speed={0.0, get_y(plevel->pcharacters[i]->pspeed)};
                 set_speed(plevel->pcharacters[i], speed);
+            }
+            if (jump!=0) {
+                printf("jump\n");
+                jump_character(plevel->pcharacters[i]);
             }
         }
     }
