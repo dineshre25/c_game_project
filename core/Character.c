@@ -468,17 +468,6 @@ int is_dead(Character* pcharacter) {
 }
 
 
-/**
- * @brief
- * Stop the character on the X-axis
- */
-void stop_character(Character* pcharacter){
-	if(pcharacter!=NULL){
-		translate(pcharacter->pcoords, 0, pcharacter->pspeed->y);
-	}
-}
-
-
 
 
 
