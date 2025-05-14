@@ -216,6 +216,7 @@ void iterate(Level* plevel, double dt) {
             printf("mv_left %d\n", mv_left);
             printf("mv_right %d\n", mv_right);
             printf("jump %d\n", jump);
+            printf("Coordonnées : (%d, %d)\n", plevel->pcharacters[i]->phit_box->point->x, plevel->pcharacters[i]->phit_box->point->y);
 
             if (mv_left!=0) {
                 printf("go left\n");
