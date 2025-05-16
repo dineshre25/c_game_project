@@ -127,3 +127,18 @@ void render_map(Map *m, sfRenderWindow* window) {
 	}
 	// Cleanup (destroy sprite and texture to avoid leaks), should be done later at the end
 }
+
+
+/**
+ * @brief
+ * Renders hitbox
+ */
+void render_hitbox(sfRenderWindow* pwindow, Hitbox* hit){
+    sfRectangleShape *box = sfRectangleShape_create();
+    sfRectangleShape_setPosition(box,(sfVector2f){hit->point->x, hit->point->y});
+    sfRectangleShape_setSize(box, (sfVector2f){hit->width, hit->height});
+    sfRectangleShape_setOutlineColor(box, sfGreen);
+    sfRectangleShape_setOutlineThickness(box, 1);
+    sfRenderWindow_drawRectangleShape(pwindow, box, NULL);
+    sfRectangleShape_destroy(box);
+}

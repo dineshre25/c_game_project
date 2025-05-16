@@ -382,4 +382,3 @@ void print_hitbox(Hitbox * hit) {
  printf("\tPoint 3 : (%0.2f, %0.2f)\n", p3_X, p3_Y);
  printf("\tPoint 4 : (%0.2f, %0.2f)\n", p4_X, p4_Y);
 }
-
