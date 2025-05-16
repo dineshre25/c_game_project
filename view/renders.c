@@ -8,13 +8,14 @@
  * @[in]
  * \panimation: animation to be rendered
  * \pwindow: window to be rendered
- * \position: where to be rendered on the screen
+ * \position: where to be rendered on the screen (in pixels)
+ * \ptexture and  \psprite are from the animation group,
  */
 
-void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position, sfTexture* ptexture, sfSprite* psprite) {
+void render_animation(Animation* panimation, sfRenderWindow* pwindow, sfVector2f* position, sfTexture* ptexture, sfSprite* psprite, float factor) {
     if (panimation!=NULL && pwindow!=NULL){
         // Creates Texture and Sprites if NULL
-        int flag=0;
+        int flag=0;// Flag to knwo if the texture and sprite has to be deleted
         if (ptexture==NULL){
             ptexture=create_Texture(panimation->filename);
             psprite=create_Sprite(ptexture);
@@ -34,13 +35,13 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
         set_IntRectangle_To_Sprite(rect_frame, psprite);
         // Set the position of the sprite
 
-
-        set_Position_Sprite(psprite, (sfVector2f){position.x, position.y});
+        // Set pos on window
+        //TODO is it the left_upper corner ?
+        set_Position_Sprite(psprite, (sfVector2f){position->x, position->y});
 
         //Set scale
-        sfSprite_setScale(psprite,(sfVector2f){panimation->scale, panimation->scale});
+        sfSprite_setScale(psprite,(sfVector2f){panimation->scale*factor, panimation->scale*factor});
 		
-
         // Render to the window
         sfRenderWindow_drawSprite(pwindow, psprite, NULL);
 
@@ -57,83 +58,59 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
 
 
 /**
+ * @brief
  * Renders an AnimationGroup at a position in the window
+ * \position (in pixels)
  */
-
-void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position) {
+void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pwindow, sfVector2f* position, float factor) {
     if (panimation_group!=NULL && pwindow!=NULL){
-        render_animation(get_active(panimation_group), pwindow, position, panimation_group->ptexture, panimation_group->psprite);
+        render_animation(get_active(panimation_group), pwindow, position, panimation_group->ptexture, panimation_group->psprite, factor);
     }
 }
 
 /**
- * @brief Renders the character at a position in the window.
+ * @brief
+ * Renders the character at a position in the window.
  * @param[in] : Point \p position to be rendered
  * TODO
  */
 
-void render_characters(Character* pcharacter, sfRenderWindow* pwindow, Point position) {
+/*void render_characters(Character* pcharacter, sfRenderWindow* pwindow, Point position, Map* pm) {
     if (pcharacter!=NULL && pwindow!=NULL){
-        render_animation_group(pcharacter->panimation_group, pwindow, position);
+        render_animation_group(pcharacter->panimation_group, pwindow, position*pm->scale->x+pm->);
     }
-}
-
-/**
- * @brief Renders the character at a position in the window.
- * @param[in] : Point \p position to be rendered
- */
-
-void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point position) {
-    if (pcharacter!=NULL && pwindow!=NULL){
-        render_animation_group(pcharacter->panimation_group, pwindow, position);
-    }
-}
-
-
+}*/
 
 /**
  * @brief
- * Render an animation to the screen.
- * @[in]
- * \panimation: animation to be rendered
- * \p: where to be rendered on the screen
- * \pwindow: window to be rendered
+ * Renders the character at a position in the window.
+ * @param[in] : Point \p position to be rendered
+ * \position : positon on the window (in pixels)
  */
-/*void render_to_window(Animation* panimation, sfVector2f pos, sfRenderWindow* pwindow){
-	if (panimation!=NULL){
-		// Position of the frame selected in the image.
-		sfIntRect rect = {panimation->start_x,
-			panimation->start_y,
-			panimation->start_x+panimation->w,
-			panimation->start_y+panimation->h};
 
-		// Creates a texture
-		sfTexture* texture = sfTexture_createFromFile(panimation->filename, &rect);
+void render_character(Character* pcharacter, sfRenderWindow* pwindow, sfVector2f* position, float factor) {
+    if (pcharacter!=NULL && pwindow!=NULL){
+        render_animation_group(pcharacter->panimation_group, pwindow, position, factor);
+    }
+}
 
-		// Creates a new sprite.
-		sfSprite* sprite = sfSprite_create();
-		sfSprite_setPosition(sprite, pos);		// Move sprite to the desired pos.
-		sfSprite_setTexture(sprite, texture, sfTrue);
 
-        // Render the sprite
-        sfRenderWindow_drawSprite(pwindow, sprite, NULL);
-	}
-}*/
+
 
 /**
  * @brief
  * Renders the map block by block stored in the sprites array in map
  * @param[in] : /Map to be rendered and the window: Map *m, window *p
  */
-void render_map(Map *m, sfRenderWindow* window) {
+void render_map(Map *m, sfRenderWindow* window, float factor) {
 	static sfVector2u last_size = {0, 0}; // Static variable to store the last size
     sfVector2u current_size = sfRenderWindow_getSize(window);
-     if (current_size.x != last_size.x || current_size.y != last_size.y){
+    if (current_size.x != last_size.x || current_size.y != last_size.y){
         set_pixel_scale(m, window);
         last_size.x = current_size.x;
-     	last_size.y = current_size.y;
+        last_size.y = current_size.y;
         update_sprites(m);
-     }
+    }
     // Render the background image            
     int i;
 	for (i=0;i<m->nb_sprites;i++) {
@@ -147,10 +124,10 @@ void render_map(Map *m, sfRenderWindow* window) {
  * @brief
  * Renders hitbox
  */
-void render_hitbox(sfRenderWindow* pwindow, Hitbox* hit){
+void render_hitbox(sfRenderWindow* pwindow, Hitbox* hit, float factor){
     sfRectangleShape *box = sfRectangleShape_create();
-    sfRectangleShape_setPosition(box,(sfVector2f){hit->point->x, hit->point->y});
-    sfRectangleShape_setSize(box, (sfVector2f){hit->width, hit->height});
+    sfRectangleShape_setPosition(box,(sfVector2f){hit->point->x*factor, hit->point->y*factor});
+    sfRectangleShape_setSize(box, (sfVector2f){hit->width*factor, hit->height*factor});
     sfRectangleShape_setOutlineColor(box, sfGreen);
     sfRectangleShape_setOutlineThickness(box, 1);
     sfRenderWindow_drawRectangleShape(pwindow, box, NULL);

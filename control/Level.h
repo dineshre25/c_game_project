@@ -18,6 +18,7 @@
 #include "../core/debug.h"
 //nclude "../core/Game_info.h"
 #include "../core/core_includes.h"
+#include "Camera.h"
 #include "../view/display.h"
 #include "../view/menu.h"
 #include "../view/renders.h"
@@ -40,7 +41,7 @@ typedef struct {
 
     //char* filename_bkgrd;					// Filename to the background image
 
-    Point* pview_center;
+    Camera* pcamera;
 }Level;
 
 

@@ -29,8 +29,6 @@ Level* new_level_default(sfRenderWindow* pwindow) {
 
     plevel->nb_characters = 1;
 
-    plevel->pview_center=init_at_origin();
-
     if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL) {
         printf("new_level_default - character loading failed\n");
         free(plevel->pcharacters[0]);
@@ -58,7 +56,6 @@ Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Characte
     plevel->pmap = pmap;
     plevel->pcharacters = pcharacters;
     plevel->nb_characters = nb_characters;
-    plevel->pview_center=init_at_origin();
 
     return plevel;
 }
@@ -132,7 +129,7 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow) {
 void render_level(Level* plevel) {
 
     // Render the map
-    render_map(plevel->pmap,plevel->pwindow);
+    render_map(plevel->pmap,plevel->pwindow, scale);
 
     // All animations on characters are rendered
     for (int i=0 ; i<plevel->nb_characters ; i++){
