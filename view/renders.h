@@ -15,8 +15,8 @@
 #include "../core/Game_info.h"
 
 // Characters and animations
-void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position);
-void render_animationGroup(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position);
+void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position, sfTexture* ptexture, sfSprite* psprite);
+void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position);
 void render_character(Character* pcharacter, sfRenderWindow* pwindow, Point position);
 void render_characters(Character* pcharacter, sfRenderWindow* pwindow, Point position);
 //void render_to_window(Animation* panimation, sfVector2f pos, sfRenderWindow* pwindow);

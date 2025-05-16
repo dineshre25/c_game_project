@@ -39,8 +39,8 @@ AnimationGroup* new_animation_group(const char* filename, const float data[][7],
     panimation_group->id_active=0;
     panimation_group->dt=0;
 
-    panimation_group->ptexture=NULL;
-    panimation_group->psprite=NULL;
+	panimation_group->ptexture=create_Texture(panimation_group->filename);
+	panimation_group->psprite=create_Sprite(panimation_group->ptexture);
 	
 	return panimation_group;
 }

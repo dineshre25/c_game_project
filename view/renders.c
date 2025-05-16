@@ -11,11 +11,15 @@
  * \position: where to be rendered on the screen
  */
 
-void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position) {
+void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point position, sfTexture* ptexture, sfSprite* psprite) {
     if (panimation!=NULL && pwindow!=NULL){
-        // Creates Texture and Sprite
-        sfTexture* ptexture=create_Texture(panimation->filename);
-        sfSprite* psprite=create_Sprite(ptexture);
+        // Creates Texture and Sprites if NULL
+        int flag=0;
+        if (ptexture==NULL){
+            ptexture=create_Texture(panimation->filename);
+            psprite=create_Sprite(ptexture);
+            flag=1;
+        }
 
         // Choice of the frame in sprite sheet
         sfIntRect *rect_frame=create_IntRectangle(
@@ -39,6 +43,12 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
 
         // Render to the window
         sfRenderWindow_drawSprite(pwindow, psprite, NULL);
+
+        // Free
+        if (flag){
+            destroy_Sprite(psprite);
+            destroy_Texture(ptexture);
+        }
     }else{
         fprintf(stderr, "render_animation: NULL pointer (panimation or pwindow)\n");
     }
@@ -52,7 +62,7 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
 
 void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pwindow, Point position) {
     if (panimation_group!=NULL && pwindow!=NULL){
-        render_animation(get_active(panimation_group), pwindow, position);
+        render_animation(get_active(panimation_group), pwindow, position, panimation_group->ptexture, panimation_group->psprite);
     }
 }
 
