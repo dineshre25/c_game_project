@@ -18,18 +18,6 @@
 #define MAX_LEN_FILENAME 100			// Max length of a filename
 
 
-/***************
- * Scaling info for sprites
- ***************/
-#ifndef SCALE_FACTOR
-#define SCALE_FACTOR
-#include <SFML/Graphics.h>
-static sfVector2f mfactor;
-static sfVector2f mscale;
-static sfVector2f mref;
-#endif
-
-
 
 /******
  * Map

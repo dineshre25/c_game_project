@@ -1,6 +1,6 @@
 
 #include "renders.h"
-
+#include "../core/Game_info.h"
 
 /**
  * @brief
@@ -28,11 +28,14 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, Point posi
                                             );
 
         set_IntRectangle_To_Sprite(rect_frame, psprite);
+        // Set the position of the sprite
+
+
         set_Position_Sprite(psprite, (sfVector2f){position.x, position.y});
 
         //Set scale
         sfSprite_setScale(psprite,(sfVector2f){panimation->scale, panimation->scale});
-		//sfSprite_setScale(psprite, mscale);
+		
 
         // Render to the window
         sfRenderWindow_drawSprite(pwindow, psprite, NULL);

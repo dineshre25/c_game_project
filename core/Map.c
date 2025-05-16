@@ -79,6 +79,10 @@ Map* init_map(const int w, const int h, const char * image){
   m->width =w;
   m->nb_sprites=0;
 
+  m->factor= (sfVector2f){1,1};
+  m->scale= (sfVector2f){1,1};
+  m->ref= (sfVector2f){0,0};
+
   m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
   if(image!=NULL) strcpy(m->background_image, image);
   else{
@@ -139,12 +143,12 @@ void set_pixel_scale(Map *m,sfRenderWindow *window){
     //float w_block_size = (w_y*BLOCK_SIZE)/(float)m->height;
     float factorx = w_x/m->width;
     float factory = w_y/m->height;
-    mfactor.x = factorx;
-	mfactor.y =factory;
-    mscale.x = scle;
-	mscale.y = scle;
-    mref.x = refx;
-    mref.y = 0;
+    m->factor.x = factorx;
+	m->factor.y =factory;
+    m->scale.x = scle;
+	m->scale.y = scle;
+    m->ref.x = refx;
+    m->ref.y = 0;
 }
 
 
@@ -159,8 +163,8 @@ void update_sprites(Map *m) {
     for(j=0; j<m->height/BLOCK_SIZE; j++){
         for(i=0; i<m->width/BLOCK_SIZE; i++){
             if (m->blocks[i][j]!=NULL) {
-              sfSprite_setScale(m->sprites[nb], mscale);
-              sfVector2f position = {(m->blocks[i][j]->p->x)*(mfactor.x)+(mref.x),(m->blocks[i][j]->p->y)*(mfactor.y)+(mref.y)};
+              sfSprite_setScale(m->sprites[nb], m->scale);
+              sfVector2f position = {(m->blocks[i][j]->p->x)*(m->factor.x)+(m->ref.x),(m->blocks[i][j]->p->y)*(m->factor.y)+(m->ref.y)};
               sfSprite_setPosition(m->sprites[nb],position);
               nb++;
             }
@@ -183,8 +187,8 @@ static void generate_sprites(Map *m, sfRenderWindow *window) {
             if (m->blocks[i][j]!=NULL) {
               m->sprites[nb] = sfSprite_create();
               sfSprite_setTexture(m->sprites[nb], m->textures[(int)(m->blocks[i][j]->blocktype)], sfTrue);
-              sfSprite_setScale(m->sprites[nb], mscale);
-              sfVector2f position = {(m->blocks[i][j]->p->x)*(mfactor.x)+(mref.x),(m->blocks[i][j]->p->y)*(mfactor.y)+(mref.y)};
+              sfSprite_setScale(m->sprites[nb], m->scale);
+              sfVector2f position = {(m->blocks[i][j]->p->x)*(m->factor.x)+(m->ref.x),(m->blocks[i][j]->p->y)*(m->factor.y)+(m->ref.y)};
               sfSprite_setPosition(m->sprites[nb],position);
               nb++;
             }

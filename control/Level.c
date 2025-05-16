@@ -25,7 +25,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
 
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
 
-    plevel->pcharacters[0] =new_character(PEASANT, (Point){500,525});
+    plevel->pcharacters[0] =new_character(PEASANT, (Point){2,9});
 
     plevel->nb_characters = 1;
 
@@ -137,8 +137,8 @@ void render_level(Level* plevel) {
     // All animations on characters are rendered
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if (plevel->pcharacters[i]!=NULL && plevel->pcharacters[i]->pcoords!=NULL){
-			Point *p = init_point(plevel->pcharacters[i]->pcoords->x*(mfactor.x)+(mref.x), plevel->pcharacters[i]->pcoords->y*(mfactor.y)+(mref.y));
-            render_character(plevel->pcharacters[i], plevel->pwindow, *(plevel->pcharacters[i]->pcoords)); // Not sure about the pos
+			Point *p = init_point(plevel->pcharacters[i]->pcoords->x*(plevel->pmap->factor.x)+(plevel->pmap->ref.x), plevel->pcharacters[i]->pcoords->y*(plevel->pmap->factor.y)+(plevel->pmap->ref.y));
+            render_character(plevel->pcharacters[i], plevel->pwindow, *p); // Not sure about the pos
             /* -- Affiche la hitbox des character -- */
             render_hitbox(plevel->pwindow, plevel->pcharacters[i]->phit_box);
         }
