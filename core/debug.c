@@ -13,7 +13,7 @@ void printBinary(int n) {
     }
 }
 
-void printBinaryChar(uint8_t n) {
+void printBinaryUChar(uint8_t n) {
     if (n == 0) {
         printf("0");
         return;

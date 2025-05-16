@@ -312,18 +312,18 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2) {
 
     // Weird calculations because not centered
     Point center1={hit1->point->x+hit1->width/2, hit1->point->y-hit1->height/2};
-    printf("\n#########P1: x %f y %f\n", center1.x, center1.y);
+    //printf("\n#########P1: x %f y %f\n", center1.x, center1.y);
     Point center2={hit2->point->x+hit2->width/2, hit2->point->y-hit2->height/2};
-    printf("\n#########P2: x %f y %f\n", center2.x, center2.y);
+    //printf("\n#########P2: x %f y %f\n", center2.x, center2.y);
     float dx=center2.x-center1.x;
     float dy=center2.y-center1.y;
     float dx_min=fabs(hit2->width+hit1->width)/2;
     float dy_min=fabs(hit2->height+hit1->height)/2;
 
-    printf("\n#########Out\n");
+    //printf("\n#########Out\n");
     // Collision if collide x axis if |x2-x1|<=(w1+w2)/2 and collide y axis if |y2-y1|<=(h1+h2)/2
     if (fabs(dx)<=dx_min && fabs(dy)<=dy_min){
-        printf("\n#########In: dx: %f dy: %f\n", dx, dy);
+        //printf("\n#########In: dx: %f dy: %f\n", dx, dy);
 
         float delta_x_left=(hit1->point->x)-(hit2->point->x);
         float delta_x_right=(hit1->point->x+hit1->width)-(hit2->point->x+hit2->width);

@@ -447,9 +447,9 @@ void right_character(Character* pcharacter, double dt) {
  * @brief
  * Add vertical speed to the character
  */
-void jump_character(Character* pcharacter){
+void jump_character(Character* pcharacter, double dt){
 	if (pcharacter!=NULL && pcharacter->pspeed!=NULL){
-		translate(pcharacter->pcoords, 0, pcharacter->jump_speed);
+		translate(pcharacter->pspeed, 0, pcharacter->jump_speed);
 	}
 }
 

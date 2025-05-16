@@ -81,7 +81,7 @@ void lose_life(Character* pcharacter);
 void move_character(Character* pcharacter, double dt);
 void left_character(Character* pcharacter, double dt);
 void right_character(Character* pcharacter, double dt);
-void jump_character(Character* pcharacter);
+void jump_character(Character* pcharacter, double dt);
 
 int is_dead(Character* pcharacter);
 

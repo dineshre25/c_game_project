@@ -139,8 +139,15 @@ void render_level(Level* plevel) {
         if (plevel->pcharacters[i]!=NULL && plevel->pcharacters[i]->pcoords!=NULL){
 			Point *p = init_point(plevel->pcharacters[i]->pcoords->x*(plevel->pmap->factor.x)+(plevel->pmap->ref.x), plevel->pcharacters[i]->pcoords->y*(plevel->pmap->factor.y)+(plevel->pmap->ref.y));
             render_character(plevel->pcharacters[i], plevel->pwindow, *p); // Not sure about the pos
+			//Point *p = init_point(plevel->pcharacters[i]->pcoords->x*(mfactor.x)+(mref.x), plevel->pcharacters[i]->pcoords->y*(mfactor.y)+(mref.y));
+
+            //render_character(plevel->pcharacters[i], plevel->pwindow, *(plevel->pcharacters[i]->pcoords)); // Not sure about the pos
             /* -- Affiche la hitbox des character -- */
             render_hitbox(plevel->pwindow, plevel->pcharacters[i]->phit_box);
+            //printf("####factor %f\n", mfactor.x);
+            //printf("####scale %f\n", mscale.x);
+            //printf("####mref.x %f\n", mref.x);
+            //render_character(plevel->pcharacters[i], plevel->pwindow, *p);
         }
     }
 
@@ -170,6 +177,7 @@ void iterate(Level* plevel, double dt) {
 
 
             //Collisions
+
             // Get the blocks neighbouring the character's position
 
             /* -- À conserver -- */
@@ -190,13 +198,30 @@ void iterate(Level* plevel, double dt) {
                 }
             }
 
+            // Get the blocks neighbouring the character's position and the collisions mask
+            /*int index = 0;
+            Block** pblocks = get_neighbours(plevel->pmap, plevel->pcharacters[i]->phit_box, &index);
+            uint8_t mask;// Contains all the collisions with the neighbouring blocks
+            for (int j=0 ; j<index ; j++){//TODO
+                mask|=find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h);
+            }*/
+
 
             printf("\n######mask:\n");
-            printBinaryChar(mask);
+            printBinaryUChar(mask);
+
+            /*printf("\n######test:\n");
+            printBinaryUChar((uint8_t)4);
             printf("\n");
+            printBinaryUChar((uint8_t)6);
+            printf("\n");
+            printBinaryUChar((uint8_t)5);
+            printf("\n");
+            printBinaryUChar((uint8_t)7);
+            printf("\n");*/
 
             // Apply gravit acc on the character's speed if the character is in the air (nothing under him).
-            if ((mask & COLLIDE_BOTTOM) != 0) {
+            if ((mask & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
                 printf("translate gravit\n");
                 translate(plevel->pcharacters[i]->pspeed, 0, G * dt);
                 if(plevel->pcharacters[i]->pspeed->y > plevel->pcharacters[i]->max_speed){
@@ -206,10 +231,12 @@ void iterate(Level* plevel, double dt) {
                     && distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED) {
                 printf("losing a life\n");
                 lose_life(plevel->pcharacters[i]);
+                Point new_speed={get_x(plevel->pcharacters[i]->pspeed), 0};
+                set_speed(plevel->pcharacters[i], new_speed);
             }
 
             // Manage top collision
-            if((mask & COLLIDE_TOP) == COLLIDE_TOP) {
+            if ((mask & COLLIDE_TOP) == COLLIDE_TOP) {
                 printf("collides with roof\n");
                 plevel->pcharacters[i]->pspeed->y = 0;
                 //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
@@ -249,14 +276,14 @@ void iterate(Level* plevel, double dt) {
                 printf("go right\n");
                 right_character(plevel->pcharacters[i], dt);
             }
-            if ((!mv_right && !mv_left) || (mv_right && mv_left)){// Reset the speed to 0
+            /*if (mv_right==0 && mv_left==0){// Reset the x speed to 0
                 printf("speed to 0\n");
                 Point speed={0.0, get_y(plevel->pcharacters[i]->pspeed)};
                 set_speed(plevel->pcharacters[i], speed);
-            }
+            }*/
             if (jump!=0) {
-                printf("jump\n");
-                jump_character(plevel->pcharacters[i]);
+                printf("jump!\n");
+                jump_character(plevel->pcharacters[i], dt);
             }
         }
     }

@@ -26,8 +26,8 @@
 /**
  * struct Camera
  * @brief
- * Will manage the mainloop, gravity, time, a map of the level and the characters in our game
- * Window is not handled locally but provided to Level
+ * The center of view can be attached to a character
+ * Window is not handled locally but provided to the Camera
  */
 typedef struct {
     unsigned char fps;
@@ -40,6 +40,7 @@ typedef struct {
     //char* filename_bkgrd;					// Filename to the background image
 
     Point* pview_center;
+    float scale;
 } Camera;
 
 
@@ -55,6 +56,11 @@ void set_fps_level(Level* plevel, unsigned char fps);
 sfRenderWindow* get_window_level(Level* plevel);
 void set_window_level(Level* plevel, sfRenderWindow* pwindow);
 
+Point* get_view_center_level(Level* plevel);
+void set_view_center_level(Level* plevel, Point* ppoint);
+
+float get_scale_level(Level* plevel);
+void set_scale_level(Level* plevel, float scale);
 
 // Methods
 

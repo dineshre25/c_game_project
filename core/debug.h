@@ -15,7 +15,7 @@
 
 
 void printBinary(int n);
-void printBinaryChar(uint8_t n);
+void printBinaryUChar(uint8_t n);
 
 
 #endif /* DEBUG_H_ */
