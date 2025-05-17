@@ -349,13 +349,13 @@ void pressButtonMenu(sfRenderWindow *window,Menu *menu, sfSprite *sprite, sfVect
     newvectP.y=vectP.y+scale.y*ysize/2;
   }
   set_Position_Sprite(sprite,newvectP);
-  display_Sprite3(menu->backg->spt,menu->tabCase[0]->spt,menu->btnHome->spt,window,sfBlack);
+  display_cases(menu, window, sfBlack);
   sfSleep(sfMilliseconds(50));
   
   sfVector2f descale=(sfVector2f){1/scale.x,1/scale.y};
   sfSprite_scale(sprite,descale);
   set_Position_Sprite(sprite,vectP);
-  display_Sprite3(menu->backg->spt,menu->tabCase[0]->spt,menu->btnHome->spt,window,sfBlack);
+  display_cases(menu, window, sfBlack);
   sfSleep(sfMilliseconds(50));
 }
 
