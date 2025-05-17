@@ -86,9 +86,13 @@ void render_map_camera(Camera* pcamera, Map* pmap){
 void render_character_camera(Camera* pcamera, Character* pcharacter){
 
     Point* deltap=substract(pcharacter->pcoords, pcamera->pview_center);
-    render_character(pcharacter, pcamera->pwindow, sfVector deltap->x);
+    sfVector2f p = {(pcharacter->pcoords->x)*(pcamera->factor->x)+(pcamera->ref->x), (pcharacter->pcoords->y)*(pcamera->factor->y)+(pcamera->ref->y)};
+
+    render_character(pcharacter, pcamera->pwindow, p, pcamera->scale); // Not sure about the pos
     if (pcamera->fhitbox_visible){
-        render_hitbox(pcamera->pwindow, pcharacter->phit_box);
+        sfVector2f p = {(pcharacter->phit_box->point->x)*(pcamera->factor->x)+(pcamera->ref->x), (pcharacter->phit_box->point->y)*(pcamera->factor->y)+(pcamera->ref->y)};
+
+        render_hitbox(pcharacter->phit_box,pcamera->pwindow, p, pcamera->scale);
     }
 }
 

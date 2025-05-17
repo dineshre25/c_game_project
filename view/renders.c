@@ -38,10 +38,11 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, sfVector2f
 
         // Set pos on window
         //TODO is it the left_upper corner ?
-        set_Position_Sprite(psprite, (sfVector2f){position.x, position.y});
+        set_Position_Sprite(psprite, position);
 
         //Set scale
-        sfSprite_setScale(psprite,(sfVector2f){panimation->scale*factor, panimation->scale*factor});
+        panimation->scale=factor; 
+        sfSprite_setScale(psprite,(sfVector2f){panimation->scale, panimation->scale});
 		
         // Render to the window
         sfRenderWindow_drawSprite(pwindow, psprite, NULL);

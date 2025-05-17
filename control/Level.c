@@ -134,19 +134,19 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow) {
 void render_level(Level* plevel) {
 
     // Render the map
-    render_map(plevel->pmap,plevel->pwindow);
+    render_map(plevel->pmap,plevel->pcamera);
 
     // All animations on characters are rendered
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if (plevel->pcharacters[i]!=NULL && plevel->pcharacters[i]->pcoords!=NULL){
-			Point *p = init_point(plevel->pcharacters[i]->pcoords->x*(plevel->pmap->factor.x)+(plevel->pmap->ref.x), plevel->pcharacters[i]->pcoords->y*(plevel->pmap->factor.y)+(plevel->pmap->ref.y));
-            render_character(plevel->pcharacters[i], plevel->pwindow, *p); // Not sure about the pos
+			sfVector2f p = {(plevel->pcharacters[i]->pcoords->x)*(plevel->pcamera->factor->x)+(plevel->pcamera->ref->x), (plevel->pcharacters[i]->pcoords->y)*(plevel->pcamera->factor->y)+(plevel->pcamera->ref->y)};
+            render_character(plevel->pcharacters[i], plevel->pwindow, p); // Not sure about the pos
             /* -- Affiche la hitbox des character -- */
 
             //printf("####factor %f\n", mfactor.x);
             //printf("####scale %f\n", mscale.x);
             //printf("####mref.x %f\n", mref.x);
-            //render_character(plevel->pcharacters[i], plevel->pwindow, *p);
+            //render_character(plevel->pcharacters[i], plevel->pwindow, p);
         }
     }
 
