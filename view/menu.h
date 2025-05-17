@@ -8,6 +8,8 @@
 #include <SFML/Graphics.h>
 #include "display.h"
 
+#include <SFML/Audio.h>
+
 typedef struct {
   sfTexture *tex;
   sfSprite *spt;

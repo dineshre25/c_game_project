@@ -5,6 +5,7 @@
 #include "display.h"
 #include "menu.h"
 
+
 #define NB_MAX_TAB 10
 
 
@@ -413,7 +414,6 @@ int home_loop(sfRenderWindow *window){
         }
       }
     }
-  
   destroy_Home(home);
 
   return STATE_EXIT;

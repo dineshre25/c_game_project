@@ -333,6 +333,8 @@ int main_loop(Level* plevel, unsigned int steps) {
         while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
 
                 if (event.type == sfEvtClosed || event.key.code==sfKeyEscape) {
+                    destroy_Button(btnPause);
+                    destroy_Backg(bgMap);
                     sfRenderWindow_close(plevel->pwindow);
                     return STATE_EXIT;
                 }
@@ -342,9 +344,12 @@ int main_loop(Level* plevel, unsigned int steps) {
                         int state = menuPause_loop(plevel->pwindow);
                         if(state == STATE_MENU){
                             destroy_Button(btnPause);
+                            destroy_Backg(bgMap);
                             return STATE_MENU;
                         }
                         if(state == STATE_GAME){
+                            destroy_Button(btnPause);
+                            destroy_Backg(bgMap);
                             return STATE_GAME;
                         }
                     }

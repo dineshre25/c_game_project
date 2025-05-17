@@ -34,6 +34,11 @@ int main() {
 
   GameState state = STATE_HOME;
   Level *plevel = NULL;
+  
+  //Init music
+    sfMusic *music=sfMusic_createFromFile("./resources/sounds/Zelda.wav");
+    sfMusic_play(music);
+    sfMusic_setLoop(music, sfTrue);
 
   while (state != STATE_EXIT && sfRenderWindow_isOpen(window)) {
       switch (state) {
@@ -67,6 +72,7 @@ int main() {
   }
 
   free_level(plevel);
+  sfMusic_destroy(music);
   destroy_Window(window);
   return 0;
 }
