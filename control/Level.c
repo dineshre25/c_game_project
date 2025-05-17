@@ -296,7 +296,13 @@ void iterate(Level* plevel, double dt) {
  * If @steps=0 infinite loop
  */
 int main_loop(Level* plevel, unsigned int steps) {
+
+    sfVector2u size_window = get_sizeWindow(plevel->pwindow);
     Button *btnPause = initButton("./resources/others/btn.png", (sfVector2f){265,163}, 207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
+    Case *heart_zero = initCase("./resources/others/heart_zero_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 5});
+    Case *heart_one = initCase("./resources/others/heart_one_47x13png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 5});
+    Case *heart_two = initCase("./resources/others/heart_two_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.5,2.5}, (sfVector2f){size_window.x - 101, 5});
+    Case *heart_all = initCase("./resources/others/heart_all_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 5});
     
     //time_t t1=time(NULL);// First time point
     clock_t t1=clock();
@@ -314,6 +320,22 @@ int main_loop(Level* plevel, unsigned int steps) {
             sfRenderWindow_clear(plevel->pwindow, sfWhite);
             // Render the button
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
+
+            // Render life
+            for(int i = 0; i < plevel->nb_characters; i++){
+                if(plevel->pcharacters[i]->life[0] == 3){
+                    sfRenderWindow_drawSprite(plevel->pwindow, heart_all->spt, NULL);
+                }else if(plevel->pcharacters[i]->life[0] == 2){
+                    sfRenderWindow_drawSprite(plevel->pwindow, heart_two->spt, NULL);
+                }else if(plevel->pcharacters[i]->life[0] == 1){
+                    sfRenderWindow_drawSprite(plevel->pwindow, heart_one->spt, NULL);
+                }else if(plevel->pcharacters[i]->life[0] == 0){
+                    sfRenderWindow_drawSprite(plevel->pwindow, heart_zero->spt, NULL);
+                }else{
+                    printf("main_loop - error when rending life\n");
+                }
+            }
+             
             // Renders the level to the window
             render_level(plevel);
             // Iterate (physics, game logic, ...)
