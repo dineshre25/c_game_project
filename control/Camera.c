@@ -86,6 +86,10 @@ void render_map_camera(Camera* pcamera, Map* pmap){
 void render_character_camera(Camera* pcamera, Character* pcharacter){
 
     Point* deltap=substract(pcharacter->pcoords, pcamera->pview_center);
+    render_character(pcharacter, pcamera->pwindow, sfVector deltap->x);
+    if (pcamera->fhitbox_visible){
+        render_hitbox(pcamera->pwindow, pcharacter->phit_box);
+    }
 }
 
 void render_point_camera(Camera* pcamera, Point* ppoint){

@@ -129,18 +129,18 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow) {
 void render_level(Level* plevel) {
 
     // Render the map
-    render_map(plevel->pmap,plevel->pwindow, scale);
+    render_map(plevel->pmap,plevel->pwindow, plevel->pcamera->scale);
 
     // All animations on characters are rendered
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if (plevel->pcharacters[i]!=NULL && plevel->pcharacters[i]->pcoords!=NULL){
 			Point *p = init_point(plevel->pcharacters[i]->pcoords->x*(plevel->pmap->factor.x)+(plevel->pmap->ref.x), plevel->pcharacters[i]->pcoords->y*(plevel->pmap->factor.y)+(plevel->pmap->ref.y));
-            render_character(plevel->pcharacters[i], plevel->pwindow, *p); // Not sure about the pos
+            render_character_camera(plevel->pcamera, plevel->pcharacters[i]); // Not sure about the pos
 			//Point *p = init_point(plevel->pcharacters[i]->pcoords->x*(mfactor.x)+(mref.x), plevel->pcharacters[i]->pcoords->y*(mfactor.y)+(mref.y));
 
             //render_character(plevel->pcharacters[i], plevel->pwindow, *(plevel->pcharacters[i]->pcoords)); // Not sure about the pos
             /* -- Affiche la hitbox des character -- */
-            render_hitbox(plevel->pwindow, plevel->pcharacters[i]->phit_box);
+
             //printf("####factor %f\n", mfactor.x);
             //printf("####scale %f\n", mscale.x);
             //printf("####mref.x %f\n", mref.x);

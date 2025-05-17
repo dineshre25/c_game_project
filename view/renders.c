@@ -12,7 +12,7 @@
  * \ptexture and  \psprite are from the animation group,
  */
 
-void render_animation(Animation* panimation, sfRenderWindow* pwindow, sfVector2f* position, sfTexture* ptexture, sfSprite* psprite, float factor) {
+void render_animation(Animation* panimation, sfRenderWindow* pwindow, sfVector2f position, sfTexture* ptexture, sfSprite* psprite, float factor) {
     if (panimation!=NULL && pwindow!=NULL){
         // Creates Texture and Sprites if NULL
         int flag=0;// Flag to knwo if the texture and sprite has to be deleted
@@ -62,7 +62,7 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, sfVector2f
  * Renders an AnimationGroup at a position in the window
  * \position (in pixels)
  */
-void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pwindow, sfVector2f* position, float factor) {
+void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pwindow, sfVector2f position, float factor) {
     if (panimation_group!=NULL && pwindow!=NULL){
         render_animation(get_active(panimation_group), pwindow, position, panimation_group->ptexture, panimation_group->psprite, factor);
     }
@@ -88,9 +88,10 @@ void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pw
  * \position : positon on the window (in pixels)
  */
 
-void render_character(Character* pcharacter, sfRenderWindow* pwindow, sfVector2f* position, float factor) {
+void render_character(Character* pcharacter, sfRenderWindow* pwindow, sfVector2f position, float factor) {
     if (pcharacter!=NULL && pwindow!=NULL){
         render_animation_group(pcharacter->panimation_group, pwindow, position, factor);
+        render_hitbox(pcharacter->phit_box, pwindow, position);
     }
 }
 
@@ -103,30 +104,33 @@ void render_character(Character* pcharacter, sfRenderWindow* pwindow, sfVector2f
  * @param[in] : /Map to be rendered and the window: Map *m, window *p
  */
 void render_map(Map *m, sfRenderWindow* window, float factor) {
-	static sfVector2u last_size = {0, 0}; // Static variable to store the last size
-    sfVector2u current_size = sfRenderWindow_getSize(window);
-    if (current_size.x != last_size.x || current_size.y != last_size.y){
-        set_pixel_scale(m, window);
-        last_size.x = current_size.x;
-        last_size.y = current_size.y;
-        update_sprites(m);
+    if (m!=NULL && window!=NULL){
+        static sfVector2u last_size = {0, 0}; // Static variable to store the last size
+        sfVector2u current_size = sfRenderWindow_getSize(window);
+        if (current_size.x != last_size.x || current_size.y != last_size.y){
+            set_pixel_scale(m, window);
+            last_size.x = current_size.x;
+            last_size.y = current_size.y;
+            update_sprites(m);
+        }
+        // Render the background image
+        int i;
+        for (i=0;i<m->nb_sprites;i++) {
+            sfRenderWindow_drawSprite(window, m->sprites[i], NULL);
+        }
+        // Cleanup (destroy sprite and texture to avoid leaks), should be done later at the end
     }
-    // Render the background image            
-    int i;
-	for (i=0;i<m->nb_sprites;i++) {
-		sfRenderWindow_drawSprite(window, m->sprites[i], NULL);
-	}
-	// Cleanup (destroy sprite and texture to avoid leaks), should be done later at the end
 }
 
 
 /**
  * @brief
  * Renders hitbox
+ * \position (in pixels)
  */
-void render_hitbox(sfRenderWindow* pwindow, Hitbox* hit, float factor){
+void render_hitbox(Hitbox* hit, sfRenderWindow* pwindow, sfVector2f position, float factor){
     sfRectangleShape *box = sfRectangleShape_create();
-    sfRectangleShape_setPosition(box,(sfVector2f){hit->point->x*factor, hit->point->y*factor});
+    sfRectangleShape_setPosition(box, position);
     sfRectangleShape_setSize(box, (sfVector2f){hit->width*factor, hit->height*factor});
     sfRectangleShape_setOutlineColor(box, sfGreen);
     sfRectangleShape_setOutlineThickness(box, 1);
