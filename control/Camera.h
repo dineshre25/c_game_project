@@ -10,17 +10,14 @@
 
 
 #include <SFML/Graphics.h>
-#include <time.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 
 #include "../core/debug.h"
 #include "../view/renders.h"
 //nclude "../core/Game_info.h"
 #include "../view/display.h"
-#include "../view/renders.h"
-//#include "../core/Character.h"
+#include "../core/Character.h"
+#include "../core/Map.h"
 
 
 /**

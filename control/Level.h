@@ -16,13 +16,12 @@
 
 
 #include "../core/debug.h"
-//nclude "../core/Game_info.h"
-#include "../core/core_includes.h"
 #include "Camera.h"
+#include "../core/Map.h"
+#include "../core/Character.h"
 #include "../view/display.h"
 #include "../view/menu.h"
-#include "../view/renders.h"
-//#include "../core/Character.h"
+//#include "../view/renders.h"
 
 
 /**
@@ -36,7 +35,7 @@ typedef struct {
     sfRenderWindow* pwindow;
     
     Map* pmap;								// Map of the level
-    Character** pcharacters;           		// Pointer to the characters
+    Character** pcharacters;                // Pointer to the characters
     unsigned int nb_characters;           	// Actual number of characters
 
     //char* filename_bkgrd;					// Filename to the background image
@@ -59,12 +58,6 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow);
 
 
 // Methods
-
-//int collision_character_left(Level * plevel, Character * character);
-//int collision_character_top(Level * plevel, Character * character);
-//int collision_character_right(Level * plevel, Character * character);
-//int collision_character_bottom(Level * plevel, Character * character);
-
 void render_level(Level* plevel);
 void iterate(Level* plevel, double dt); // dt = time
 int main_loop(Level* plevel, unsigned int steps);
