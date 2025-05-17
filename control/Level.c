@@ -29,7 +29,9 @@ Level* new_level_default(sfRenderWindow* pwindow) {
 
     plevel->nb_characters = 1;
 
-    if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL) {
+    plevel->pcamera = new_camera_default(plevel->pwindow);
+
+    if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL || plevel->pcamera == NULL) {
         printf("new_level_default - character loading failed\n");
         free(plevel->pcharacters[0]);
         free(plevel->pcharacters);
@@ -56,6 +58,8 @@ Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Characte
     plevel->pmap = pmap;
     plevel->pcharacters = pcharacters;
     plevel->nb_characters = nb_characters;
+
+    plevel->pcamera = new_camera_default(plevel->pwindow);
 
     return plevel;
 }
