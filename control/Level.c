@@ -297,6 +297,8 @@ void iterate(Level* plevel, double dt) {
  */
 int main_loop(Level* plevel, unsigned int steps) {
     Button *btnPause = initButton("./resources/others/btn.png", (sfVector2f){265,163}, 207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
+    //Background of the map
+    Backg *bgMap=initBackg(plevel->pwindow,"./resources/others/backg.png", (sfVector2f){0,0}, 626, 351);   
     
     //time_t t1=time(NULL);// First time point
     clock_t t1=clock();
@@ -312,6 +314,8 @@ int main_loop(Level* plevel, unsigned int steps) {
 
             // Clear the window
             sfRenderWindow_clear(plevel->pwindow, sfWhite);
+            //Render the background
+            sfRenderWindow_drawSprite(plevel->pwindow, bgMap->spt, NULL);
             // Render the button
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
             // Renders the level to the window
@@ -348,5 +352,6 @@ int main_loop(Level* plevel, unsigned int steps) {
         }
     }
     destroy_Button(btnPause);
+    destroy_Backg(bgMap);
     return STATE_EXIT;    
 }
