@@ -12,7 +12,7 @@ Camera* new_camera_default(sfRenderWindow* pwindow){
     }
 
     pcamera->pwindow=pwindow;
-    pcamera->fps = 24;
+    pcamera->fps = 30;
 
     pcamera->pview_center=init_at_origin();
 
@@ -80,7 +80,7 @@ void set_scale_camera(Camera* pcamera, float scale){
 
 void render_map_camera(Camera* pcamera, Map* pmap){
     Point deltap;
-    render_map(pmap, pcamera->pwindow, pcamera->scale);
+    render_map(pmap, pcamera);
 }
 
 void render_character_camera(Camera* pcamera, Character* pcharacter){

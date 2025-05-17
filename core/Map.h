@@ -15,6 +15,7 @@
 #include "Block.h"
 
 #include <SFML/Graphics.h>
+#include "../control/Camera.h"
 
 
 /**
@@ -30,9 +31,7 @@ typedef struct {
     int width; //nb of blocks in width
     int height; //nb of blocks in height
     int nb_sprites;
-    sfVector2f factor;
-    sfVector2f scale;
-    sfVector2f ref;
+    
 
     // For rendering stores the textures and sprites
     sfTexture **textures;
@@ -48,9 +47,9 @@ void set_map_image(Map*m, const char *image);
 
 Map * load_map(const char * filename, sfRenderWindow *window);
 
-void set_pixel_scale(Map *m,sfRenderWindow *window);
-void update_sprites(Map *m);
-
+void set_pixel_scale(Map *m, Camera *c);
+void update_sprites(Map *m,Camera);
+void generate_Map_sprites(Map *m, Camera *c);
 void print_map(Map *m);
 void free_map(Map *m);
 

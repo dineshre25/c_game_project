@@ -14,14 +14,9 @@
  * General info
  ***************/
 #define G 9.81			// Gravity (m/s²)
-#define MAX_FALL_SPEED 20		// Max fall speed after wich you take damage
+#define MAX_FALL_SPEED 10		// Max fall speed after wich you take damage
 #define MAX_LEN_FILENAME 100			// Max length of a filename
 
-
-
-/******
- * Map
- ******/
 
 /**
  * paths to the maps
@@ -40,7 +35,7 @@ static const char* MapPaths[5]={
  * Block
  ********/
 #define SIZEMAX 100		// C'est la taille pour le nom de l'image dans Map.c ligne32
-#define BLOCK_SIZE 0.5	// Used when rendering
+#define BLOCK_SIZE 0.5	// Used when rendering, actual size of the block in meters
 #define BLOCK_TYPE_SIZE 10
 typedef enum {Void,Stone,Quarts,Sand,Water,Lava,Bush,Start,Finish,Gold} Block_type;
 
@@ -77,7 +72,7 @@ static const float CharacterInfos[5][6]={
 	{3.0, 10.0, -10.0, 5.0, 5.0, 15.0}, 		//KNIGHT
 	{3.0, 10.0, -10.0, 5.0, 5.0, 15.0}, 		//WIZARD
 	{3.0, 10.0, -10.0, 5.0, 5.0, 15.0}, 		//FIREELEMENTAL
-	{3.0, 10.0, -10.0, 5.0, 5.0, 15.0}			//ENT
+	{3.0, 10.0, -10.0, 5.0, 5.0, 15.0}		//ENT
 };
 
 static const char* CharacterAnimationPaths[5]={

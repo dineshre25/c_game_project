@@ -11,6 +11,9 @@
 
 
 
+
+
+
 /**
  * @brief
  * Creates a new map with default characteristics
@@ -79,10 +82,6 @@ Map* init_map(const int w, const int h, const char * image){
   m->width =w;
   m->nb_sprites=0;
 
-  m->factor= (sfVector2f){1,1};
-  m->scale= (sfVector2f){1,1};
-  m->ref= (sfVector2f){0,0};
-
   m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
   if(image!=NULL) strcpy(m->background_image, image);
   else{
@@ -132,23 +131,19 @@ static void generate_texture(Map *m,Block *b) {
  * Sets the pixel scale of the map
  * @param[in] : /Map and window
  */
-void set_pixel_scale(Map *m,sfRenderWindow *window){
-    sfVector2u size = sfRenderWindow_getSize(window);
+void set_pixel_scale(Map *m, Camera *c) {
+    sfVector2u size = sfRenderWindow_getSize(c->pwindow);
     float w_y = size.y;
     float ratio = m->width/(float)m->height;
     float w_x = w_y*ratio;
     float refx=(size.x-w_x)/2;
-    float scle=(w_y*BLOCK_SIZE)/(32*(float)m->height);
-    //sfVector2f scle = { scale, scale };
-    //float w_block_size = (w_y*BLOCK_SIZE)/(float)m->height;
-    float factorx = w_x/m->width;
-    float factory = w_y/m->height;
-    m->factor.x = factorx;
-	m->factor.y =factory;
-    m->scale.x = scle;
-	m->scale.y = scle;
-    m->ref.x = refx;
-    m->ref.y = 0;
+    float scle=(w_y*BLOCK_SIZE)/((float)m->height);
+    
+    c->factor->x = w_x/m->width;
+	c->factor->y = w_y/m->height;
+    c->ref->x = refx;
+    c->ref->y = 0;
+    c->scale = scle;
 }
 
 
@@ -157,14 +152,15 @@ void set_pixel_scale(Map *m,sfRenderWindow *window){
  * Updates the sprites coordinates and scale of the map
  * @param[in] : /Map to be updated
  */
-void update_sprites(Map *m) {
+void update_sprites(Map *m,Camera *c) {
     int i,j;
     int nb=0;
     for(j=0; j<m->height/BLOCK_SIZE; j++){
         for(i=0; i<m->width/BLOCK_SIZE; i++){
             if (m->blocks[i][j]!=NULL) {
-              sfSprite_setScale(m->sprites[nb], m->scale);
-              sfVector2f position = {(m->blocks[i][j]->p->x)*(m->factor.x)+(m->ref.x),(m->blocks[i][j]->p->y)*(m->factor.y)+(m->ref.y)};
+                sfVector2f scle={c->scale/32,c->scale/32};
+                sfSprite_setScale(m->sprites[nb], scle);
+                sfVector2f position = {(m->blocks[i][j]->p->x)*(c->factor->x)+(c->ref->x),(m->blocks[i][j]->p->y)*(c->factor->y)+(c->ref->y)};
               sfSprite_setPosition(m->sprites[nb],position);
               nb++;
             }
@@ -177,18 +173,19 @@ void update_sprites(Map *m) {
  * Generates the sprites for the map
  * @param[in] : /Map and window
  */
-static void generate_sprites(Map *m, sfRenderWindow *window) {
-	set_pixel_scale(m,window);
+void generate_Map_sprites(Map *m, Camera *c) {
+	set_pixel_scale(m,c);
     m->sprites=(sfSprite**)malloc(sizeof(sfSprite*)*m->nb_sprites);
     int i,j;
     int nb=0;
-    for(j=0; j<m->height/BLOCK_SIZE; j++){
-        for(i=0; i<m->width/BLOCK_SIZE; i++){
+    for(i=0; i<m->width/BLOCK_SIZE; i++){
+        for(j=0; j<m->height/BLOCK_SIZE; j++){
             if (m->blocks[i][j]!=NULL) {
               m->sprites[nb] = sfSprite_create();
               sfSprite_setTexture(m->sprites[nb], m->textures[(int)(m->blocks[i][j]->blocktype)], sfTrue);
-              sfSprite_setScale(m->sprites[nb], m->scale);
-              sfVector2f position = {(m->blocks[i][j]->p->x)*(m->factor.x)+(m->ref.x),(m->blocks[i][j]->p->y)*(m->factor.y)+(m->ref.y)};
+              sfVector2f scle={c->scale/32,c->scale/32};
+              sfSprite_setScale(m->sprites[nb], scle);
+              sfVector2f position = {(m->blocks[i][j]->p->x)*(c->factor->x)+(c->ref->x),(m->blocks[i][j]->p->y)*(c->factor->y)+(c->ref->y)};
               sfSprite_setPosition(m->sprites[nb],position);
               nb++;
             }
@@ -196,6 +193,9 @@ static void generate_sprites(Map *m, sfRenderWindow *window) {
     }
 
 }
+
+
+
 
 
 
@@ -247,7 +247,6 @@ Map* load_map(const char * filename, sfRenderWindow *window){
         }
     }
     fclose(f);
-    generate_sprites(m, window);
 
     return m;
 }
@@ -285,8 +284,8 @@ void free_map(Map *m){
   int x=m->width/BLOCK_SIZE;
   int y=m->height/BLOCK_SIZE;
   int i,j;
-  for(j=0; j<y; j++){
-    for(i=0; i<x; i++){
+  for(i=0; i<x; i++){
+    for(j=0; j<y; j++){
       free(m->blocks[i][j]);
     }
   }
