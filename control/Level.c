@@ -69,7 +69,7 @@ Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Characte
  * Free the memory allocated by the Level
  */
 void free_level(Level * plevel) {
-    if(plevel == NULL) return;
+    if (plevel == NULL) return;
     //if (plevel->filename_bkgrd != NULL) free(plevel->filename_bkgrd);
 
     if (plevel->pcharacters != NULL) {
@@ -82,7 +82,7 @@ void free_level(Level * plevel) {
     }
 
     if(plevel->pmap != NULL) free(plevel->pmap);
-    //destroy_Window(plevel->pwindow);
+    free_camera(plevel->pcamera);
     free(plevel);
 }
 
