@@ -93,7 +93,7 @@ void render_animation_group(AnimationGroup* panimation_group, sfVector2f positio
 void render_character(Character* pcharacter,sfVector2f position, sfRenderWindow* pwindow, float scale) {
     if (pcharacter!=NULL && pwindow!=NULL){
         render_animation_group(pcharacter->panimation_group, position, pwindow, scale);
-        render_hitbox(pcharacter->phit_box, pwindow, position, scale);
+        //render_hitbox(pcharacter->phit_box, pwindow, position, factor);
     }
 }
 
@@ -147,16 +147,18 @@ void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale
 /**
  * @brief
  * Renders hitbox
- * \position (in pixels)
+ * \position position (uppper left corner) of the sprite (in pixels)
  */
-void render_hitbox(Hitbox* hit, sfRenderWindow* pwindow,sfVector2f position , float scale) {
-    sfRectangleShape *box = sfRectangleShape_create();
-    sfRectangleShape_setPosition(box, position);
-    sfRectangleShape_setSize(box, (sfVector2f){hit->width*scale, hit->height*scale});
-    sfRectangleShape_setOutlineColor(box, sfGreen);
-    sfRectangleShape_setOutlineThickness(box, 2);
-    sfRectangleShape_setFillColor(box, sfColor_fromRGBA(255, 0, 0,0) );
-    sfRenderWindow_drawRectangleShape(pwindow, box, NULL);
+void render_hitbox(Hitbox* hit, sfRenderWindow* pwindow, sfVector2f position, float factor){
+    if (hit!=NULL && pwindow!=NULL){
+        sfRectangleShape *box = sfRectangleShape_create();
 
-    sfRectangleShape_destroy(box);
+        sfRectangleShape_setPosition(box, position);// upper left corner
+        sfRectangleShape_setSize(box, (sfVector2f){hit->width*factor, hit->height*factor});
+        sfRectangleShape_setOutlineColor(box, sfGreen);
+        sfRectangleShape_setOutlineThickness(box, 1);
+        sfRenderWindow_drawRectangleShape(pwindow, box, NULL);
+
+        sfRectangleShape_destroy(box);
+    }
 }

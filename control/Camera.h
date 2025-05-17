@@ -34,7 +34,6 @@ typedef struct {
 
     Point* pview_center;//top left corner of the camera frame
     float scale; //scale of the camera in pixel/meter
-    
 
     int fhitbox_visible;// Flag if the hitbox are visible
 } Camera;
@@ -65,6 +64,7 @@ void set_ref_camera(Camera* pcamera, sfVector2f* ref);
 
 void render_map_camera(Camera* pcamera, Map* pmap);
 void render_character_camera(Camera* pcamera, Character* pcharacter);
+void render_hitbox_camera(Camera* pcamera, Hitbox* phitbox);
 void render_point_camera(Camera* pcamera, Point* ppoint);
 
 
