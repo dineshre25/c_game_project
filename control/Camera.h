@@ -34,6 +34,7 @@ typedef struct {
 
     Point* pview_center;//
     float scale;
+    sfVector2f *factor;
     sfVector2f* ref;
 
     int fhitbox_visible;// Flag if the hitbox are visible
