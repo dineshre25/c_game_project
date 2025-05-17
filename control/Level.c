@@ -18,10 +18,11 @@ Level* new_level_default(sfRenderWindow* pwindow) {
         fprintf(stderr, "new_level_defaut - malloc failure\n");
         return NULL;
     }
-    
+    plevel->pcamera = new_camera_default(plevel->pwindow);
     plevel->pwindow=pwindow;
     plevel->fps = 30;
     plevel->pmap = load_map(MapPaths[0]);
+
     generate_Map_sprites(plevel->pmap, plevel->pcamera);
 
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
@@ -29,8 +30,6 @@ Level* new_level_default(sfRenderWindow* pwindow) {
     plevel->pcharacters[0] =new_character(PEASANT, (Point){2,8});
 
     plevel->nb_characters = 1;
-
-    plevel->pcamera = new_camera_default(plevel->pwindow);
 
     if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL || plevel->pcamera == NULL) {
         printf("new_level_default - character loading failed\n");
@@ -140,7 +139,7 @@ void render_level(Level* plevel) {
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if (plevel->pcharacters[i]!=NULL && plevel->pcharacters[i]->pcoords!=NULL){
 			sfVector2f p = {(plevel->pcharacters[i]->pcoords->x)*(plevel->pcamera->factor->x)+(plevel->pcamera->ref->x), (plevel->pcharacters[i]->pcoords->y)*(plevel->pcamera->factor->y)+(plevel->pcamera->ref->y)};
-            render_character(plevel->pcharacters[i], plevel->pwindow, p); // Not sure about the pos
+            render_character(plevel->pcharacters[i], plevel->pwindow, p,plevel->pcamera->scale); // Not sure about the pos
             /* -- Affiche la hitbox des character -- */
 
             //printf("####factor %f\n", mfactor.x);
