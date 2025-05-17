@@ -84,6 +84,30 @@ MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu){
 }
 
 /**
+* @brief Initialize the menu Win at the end of the game
+*
+* @param backg Background of the menu Win
+* @param btnPlay Button to replay the level
+* @param btnMenu Button to come back in the menu 
+*
+* @return MenuWin initialized or NULL if the malloc fails
+*/
+MenuWin *initMenuWin(Button *backg, Button *btnPlay, Button *btnMenu){
+  MenuWin *menuW=(MenuWin*)malloc(sizeof(MenuWin));
+  if(menuW==NULL){
+    printf("Could not allocted memory for menu Win\n");
+    return NULL;
+  }
+  
+  
+  menuW->backg=backg;
+  menuW->btnPlay=btnPlay;
+  menuW->btnMenu=btnMenu;
+
+  return menuW;
+}
+
+/**
 * @brief Initialize the background
 *
 * @param window Window where the background would be displayed in fullscreen
@@ -225,6 +249,18 @@ void destroy_MenuPause(MenuPause *menuP){
   destroy_Button(menuP->btnPlay);
   destroy_Button(menuP->btnMenu);
   free(menuP);
+}
+
+/**
+* @brief Free the allocated memory of the  menu Win
+*
+* @param menuW MenuWin with an allocated memory
+*/
+void destroy_MenuWin(MenuWin *menuW){
+  destroy_Button(menuW->backg);
+  destroy_Button(menuW->btnPlay);
+  destroy_Button(menuW->btnMenu);
+  free(menuW);
 }
 
 /**
@@ -535,3 +571,51 @@ void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color){
     sfRenderWindow_drawSprite(window,menu->btnHome->spt,NULL);
     sfRenderWindow_display(window);
 }
+
+int menuWin_loop(sfRenderWindow *window){
+ //Init btns backg and menuP
+  Button *bgMenu=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){4,3}, (sfVector2f){50,15});
+  Button *btnPlay=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){90,455});
+  Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){703,455});
+  
+  //Background of the map
+  Backg *bgMap=initBackg(window,"./resources/others/backg.png", (sfVector2f){0,0}, 626, 351); 
+  
+  MenuWin *menuW=initMenuWin(bgMenu, btnPlay, btnMenu);
+  
+  //Draw the MenuWin to keep the game in the background
+  sfRenderWindow_clear(window, sfWhite);
+  sfRenderWindow_drawSprite(window, bgMap->spt, NULL);
+  sfRenderWindow_drawSprite(window,menuW->backg->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuW->btnPlay->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuW->btnMenu->spt,NULL);
+  sfRenderWindow_display(window);
+  
+   while(sfRenderWindow_isOpen(window)){
+      sfEvent event;
+      while(sfRenderWindow_pollEvent(window, &event)){
+        if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+          destroy_Backg(bgMap);
+          destroy_MenuWin(menuW);
+          sfRenderWindow_close(window);
+          return STATE_EXIT;
+        }
+        if(event.mouseButton.button==sfMouseLeft){
+          if(inHitbox_Sprite(menuW->btnPlay->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            destroy_Backg(bgMap);
+            destroy_MenuWin(menuW);
+            return STATE_GAME;
+          }
+          if(inHitbox_Sprite(menuW->btnMenu->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            destroy_Backg(bgMap);
+            destroy_MenuWin(menuW);
+            return STATE_MENU;
+          }
+        }
+      }
+    }
+  destroy_Backg(bgMap);
+  destroy_MenuWin(menuW);
+  return STATE_EXIT;
+}
+
