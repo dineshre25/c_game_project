@@ -297,6 +297,9 @@ void free_map(Map *m){
   free(m->background_image);
   destroy_TabSprite(m->sprites, m->nb_sprites);
   destroy_TabTexture(m->textures, m->nb_sprites);
+  //free(m->factor);
+  //free(m->scale);
+  //free(m->ref);
   free(m);
 }
 

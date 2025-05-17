@@ -14,10 +14,17 @@ Camera* new_camera_default(sfRenderWindow* pwindow){
         return NULL;
     }
 
-    pcamera->pwindow=pwindow;
     pcamera->fps = 24;
+    pcamera->pwindow=pwindow;
 
     pcamera->pview_center=init_at_origin();
+
+    pcamera->scale = 10;
+    pcamera->ref = (sfVector2f*)malloc(sizeof(sfVector2f));
+    pcamera->ref->x=50;
+    pcamera->ref->y=0;
+
+    pcamera->fhitbox_visible=0;
 
     return pcamera;
 }
@@ -30,16 +37,24 @@ Camera* new_camera(sfRenderWindow* pwindow, unsigned char fps){
         return NULL;
     }
 
-    pcamera->pwindow=pwindow;
     pcamera->fps = fps;
+    pcamera->pwindow=pwindow;
 
     pcamera->pview_center=init_at_origin();
+
+    pcamera->scale = 10;
+    pcamera->ref = (sfVector2f*)malloc(sizeof(sfVector2f));
+    pcamera->ref->x=50;
+    pcamera->ref->y=0;
+
+    pcamera->fhitbox_visible=0;
 
     return pcamera;
 }
 
 void free_camera(Camera* pcamera){
     free_point(pcamera->pview_center);
+    free(pcamera->ref);
     free(pcamera);
 }
 
