@@ -10,6 +10,10 @@ LDLIBS		:= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system -lcm
 DOCREP		:= doc
 BLDREP		:= build
 
+SOURCES		:=
+OBJECTS		:= core/debug.o view/display.o control/Camera.o view/renders.o core/Point.o core/Block.o core/Map.o core/Hitbox.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o view/functions_utils.o
+HEADERS		:=
+
 # Are declared as PHONY the following:
 .PHONY: all clean
 
@@ -46,17 +50,17 @@ create_build_dir:
 
 
 # Linking
-main: core/main.o core/debug.o view/display.o view/renders.o core/Point.o core/Block.o core/Map.o core/Hitbox.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o
+main: core/main.o $(OBJECTS)
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
 
 
 # Linking example
-main_example: core/main_example.o core/debug.o view/display.o view/renders.o core/Point.o core/Block.o core/Map.o core/Hitbox.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o
+main_example: core/main_example.o $(OBJECTS)
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
 
 
 # Linking test
-main_test: test/main.test.o core/debug.o core/Point.o core/Animation.o core/AnimationGroup.o core/Hitbox.o core/Character.o core/Block.o core/Map.o control/Level.o view/display.o view/renders.o view/menu.o
+main_test: test/main.test.o $(OBJECTS)
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
 
 # Compilation
@@ -67,6 +71,7 @@ main_test: test/main.test.o core/debug.o core/Point.o core/Animation.o core/Anim
 
 
 # Cleaning options
+
 DFILES := $(shell find core test view control -name '*.d')
 OFILES := $(shell find core test view control -name '*.o')
 

@@ -149,13 +149,13 @@ void render_level(Level* plevel) {
     }
 
     /* -- Affiche les hitbox des blocks -- */
-    for (int j=0 ; j < (plevel->pmap->height/BLOCK_SIZE); j++){
+    /*for (int j=0 ; j < (plevel->pmap->height/BLOCK_SIZE); j++){
         for (int k=0; k < (plevel->pmap->width/BLOCK_SIZE) ; k++){
             if(plevel->pmap->blocks[j][k] != NULL){
-                render_hitbox(plevel->pwindow,plevel->pmap->blocks[j][k]->h);
+                render_hitbox(plevel->pmap->blocks[j][k]->h, plevel->pwindow);
             }
         }
-    }
+    }*/
 
     sfRenderWindow_display(plevel->pwindow);
 }

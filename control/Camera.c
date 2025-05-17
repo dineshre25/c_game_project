@@ -1,3 +1,6 @@
+/*
+ * Camera.c
+ */
 
 
 #include "Camera.h"
@@ -76,19 +79,25 @@ void set_scale_camera(Camera* pcamera, float scale){
 }
 
 
-// Methods
+/*
+ * Methods
+ */
 
+/*
+ * TODO
+ */
 void render_map_camera(Camera* pcamera, Map* pmap){
     Point deltap;
     render_map(pmap, pcamera->pwindow, pcamera->scale);
 }
 
 void render_character_camera(Camera* pcamera, Character* pcharacter){
-
     Point* deltap=substract(pcharacter->pcoords, pcamera->pview_center);
-    render_character(pcharacter, pcamera->pwindow, sfVector deltap->x);
+    scale_point(deltap, pcamera->scale);
+    render_character(pcharacter, pcamera->pwindow, to_sfVector2f(*deltap), pcamera->scale);
+
     if (pcamera->fhitbox_visible){
-        render_hitbox(pcamera->pwindow, pcharacter->phit_box);
+        render_hitbox(pcharacter->phit_box, pcamera->pwindow, to_sfVector2f(*deltap), pcamera->scale);
     }
 }
 

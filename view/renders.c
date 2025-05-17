@@ -37,7 +37,7 @@ void render_animation(Animation* panimation, sfRenderWindow* pwindow, sfVector2f
 
         // Set pos on window
         //TODO is it the left_upper corner ?
-        set_Position_Sprite(psprite, (sfVector2f){position->x, position->y});
+        set_Position_Sprite(psprite, (sfVector2f){position.x, position.y});
 
         //Set scale
         sfSprite_setScale(psprite,(sfVector2f){panimation->scale*factor, panimation->scale*factor});
@@ -91,7 +91,7 @@ void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pw
 void render_character(Character* pcharacter, sfRenderWindow* pwindow, sfVector2f position, float factor) {
     if (pcharacter!=NULL && pwindow!=NULL){
         render_animation_group(pcharacter->panimation_group, pwindow, position, factor);
-        render_hitbox(pcharacter->phit_box, pwindow, position);
+        render_hitbox(pcharacter->phit_box, pwindow, position, factor);
     }
 }
 
