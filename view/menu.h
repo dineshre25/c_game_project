@@ -70,6 +70,7 @@ Home *initHome(Backg *backg, Button *btnStart, Button *btnExit);
 Menu *initMenu(Backg *backg, Button *btnHome);
 MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu);
 MenuWin *initMenuWin(Button *backg, Button *btnPlay, Button *btnMenu);
+MenuLose *initMenuLose(Button *backg, Button *btnTryAgain, Button *btnMenu);
 Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int width, int height);
 Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow);
 Case *initCase(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow);
@@ -78,6 +79,7 @@ void destroy_Home(Home *home);
 void destroy_Menu(Menu *menu);
 void destroy_MenuPause(MenuPause *menuP);
 void destroy_MenuWin(MenuWin *menuW);
+void destroy_MenuLose(MenuLose *menuL);
 void destroy_Backg(Backg *bg);
 void destroy_Button(Button *btn);
 void destroy_Case(Case *c);
@@ -91,6 +93,7 @@ int home_loop(sfRenderWindow *window);
 int menu_loop(sfRenderWindow *window);
 int menuPause_loop(sfRenderWindow *window);
 int menuWin_loop(sfRenderWindow *window);
+int menuLose_loop(sfRenderWindow *window);
 
 void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color);
 

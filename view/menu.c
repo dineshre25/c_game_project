@@ -108,6 +108,30 @@ MenuWin *initMenuWin(Button *backg, Button *btnPlay, Button *btnMenu){
 }
 
 /**
+* @brief Initialize the menu Lose at the end of the game
+*
+* @param backg Background of the menu Lose
+* @param btnPlay Button to retry the level
+* @param btnMenu Button to come back in the menu 
+*
+* @return MenuLose initialized or NULL if the malloc fails
+*/
+MenuLose *initMenuLose(Button *backg, Button *btnTryAgain, Button *btnMenu){
+  MenuLose *menuL=(MenuLose*)malloc(sizeof(MenuLose));
+  if(menuL==NULL){
+    printf("Could not allocted memory for menu Lose\n");
+    return NULL;
+  }
+  
+  
+  menuL->backg=backg;
+  menuL->btnTryAgain=btnTryAgain;
+  menuL->btnMenu=btnMenu;
+
+  return menuL;
+}
+
+/**
 * @brief Initialize the background
 *
 * @param window Window where the background would be displayed in fullscreen
@@ -257,10 +281,22 @@ void destroy_MenuPause(MenuPause *menuP){
 * @param menuW MenuWin with an allocated memory
 */
 void destroy_MenuWin(MenuWin *menuW){
-  destroy_Button(menuW->backg);
+  destroy_Backg(menuW->backg);
   destroy_Button(menuW->btnPlay);
   destroy_Button(menuW->btnMenu);
   free(menuW);
+}
+
+/**
+* @brief Free the allocated memory of the  menu Lose
+*
+* @param menuL MenuLose with an allocated memory
+*/
+void destroy_MenuLose(MenuLose *menuL){
+  destroy_Backg(menuL->backg);
+  destroy_Button(menuL->btnTryAgain);
+  destroy_Button(menuL->btnMenu);
+  free(menuL);
 }
 
 /**
@@ -573,15 +609,33 @@ void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color){
 }
 
 int menuWin_loop(sfRenderWindow *window){
- //Init btns backg and menuP
+ //Init btns backg and menuW
   Button *bgMenu=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){4,3}, (sfVector2f){50,15});
   Button *btnPlay=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){90,455});
   Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){703,455});
   
+  MenuWin *menuW=initMenuWin(bgMenu, btnPlay, btnMenu);
+  
   //Background of the map
   Backg *bgMap=initBackg(window,"./resources/others/backg.png", (sfVector2f){0,0}, 626, 351); 
   
-  MenuWin *menuW=initMenuWin(bgMenu, btnPlay, btnMenu);
+  //Init font
+  sfFont *fontTitle=sfFont_createFromFile("./resources/fonts/BagelFatOne.ttf");
+  //Init texte
+  sfText *title=sfText_create();
+  sfText_setFont(title,fontTitle);
+  sfText_setString(title,"CONGRATULATION !");
+  sfText_scale(title,(sfVector2f){2.5,2.5});
+  sfText_setPosition(title,(sfVector2f){120,55});
+  
+  //Init subText
+  sfText *subtitle=sfText_create();
+  sfText_setFont(subtitle,fontTitle);
+  sfText_setString(subtitle,"You win the level");
+  sfText_scale(subtitle,(sfVector2f){2,2});
+  sfText_setPosition(subtitle,(sfVector2f){260,150});
+  
+  
   
   //Draw the MenuWin to keep the game in the background
   sfRenderWindow_clear(window, sfWhite);
@@ -589,6 +643,10 @@ int menuWin_loop(sfRenderWindow *window){
   sfRenderWindow_drawSprite(window,menuW->backg->spt,NULL);
   sfRenderWindow_drawSprite(window,menuW->btnPlay->spt,NULL);
   sfRenderWindow_drawSprite(window,menuW->btnMenu->spt,NULL);
+  //Render the texte
+  sfRenderWindow_drawText(window,title,NULL);
+  sfRenderWindow_drawText(window,subtitle,NULL);
+  
   sfRenderWindow_display(window);
   
    while(sfRenderWindow_isOpen(window)){
@@ -596,6 +654,9 @@ int menuWin_loop(sfRenderWindow *window){
       while(sfRenderWindow_pollEvent(window, &event)){
         if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
           destroy_Backg(bgMap);
+          sfFont_destroy(fontTitle);
+          sfText_destroy(title);
+          sfText_destroy(subtitle);
           destroy_MenuWin(menuW);
           sfRenderWindow_close(window);
           return STATE_EXIT;
@@ -603,11 +664,18 @@ int menuWin_loop(sfRenderWindow *window){
         if(event.mouseButton.button==sfMouseLeft){
           if(inHitbox_Sprite(menuW->btnPlay->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             destroy_Backg(bgMap);
+            sfFont_destroy(fontTitle);
+            sfText_destroy(title);
+            sfText_destroy(subtitle);
             destroy_MenuWin(menuW);
             return STATE_GAME;
           }
           if(inHitbox_Sprite(menuW->btnMenu->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             destroy_Backg(bgMap);
+            sfFont_destroy(fontTitle);
+            sfFont_destroy(fontTitle);
+            sfText_destroy(title);
+            sfText_destroy(subtitle); 
             destroy_MenuWin(menuW);
             return STATE_MENU;
           }
@@ -615,7 +683,94 @@ int menuWin_loop(sfRenderWindow *window){
       }
     }
   destroy_Backg(bgMap);
+  sfFont_destroy(fontTitle);
+  sfText_destroy(title);
+  sfText_destroy(subtitle);
   destroy_MenuWin(menuW);
   return STATE_EXIT;
 }
+
+
+int menuLose_loop(sfRenderWindow *window){
+ //Init btns backg and menuL
+  Button *bgMenu=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){4,3}, (sfVector2f){50,15});
+  Button *btnTryAgain=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){90,455});
+  Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){703,455});
+  
+  MenuLose *menuL=initMenuWin(bgMenu, btnTryAgain, btnMenu);
+  
+  //Background of the map
+  Backg *bgMap=initBackg(window,"./resources/others/backg.png", (sfVector2f){0,0}, 626, 351); 
+  
+  //Init font
+  sfFont *fontTitle=sfFont_createFromFile("./resources/fonts/Creepster.ttf");
+  //Init texte
+  sfText *title=sfText_create();
+  sfText_setFont(title,fontTitle);
+  sfText_setString(title,"LOSER !!!");
+  sfText_scale(title,(sfVector2f){2.5,2.5});
+  sfText_setPosition(title,(sfVector2f){400,55});
+  sfText_setColor(title,sfRed);
+  
+  //Init subText
+  sfText *subtitle=sfText_create();
+  sfText_setFont(subtitle,fontTitle);
+  sfText_setString(subtitle,"You are dead...");
+  sfText_scale(subtitle,(sfVector2f){2,2});
+  sfText_setPosition(subtitle,(sfVector2f){350,150});
+  sfText_setColor(subtitle,sfRed);
+  
+  //Draw the MenuLose to keep the game in the background
+  sfRenderWindow_clear(window, sfWhite);
+  sfRenderWindow_drawSprite(window, bgMap->spt, NULL);
+  sfRenderWindow_drawSprite(window,menuL->backg->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuL->btnTryAgain->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuL->btnMenu->spt,NULL);
+  //Render the texte
+  sfRenderWindow_drawText(window,title,NULL);
+  sfRenderWindow_drawText(window,subtitle,NULL);
+  
+  sfRenderWindow_display(window);
+  
+   while(sfRenderWindow_isOpen(window)){
+      sfEvent event;
+      while(sfRenderWindow_pollEvent(window, &event)){
+        if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+          destroy_Backg(bgMap);
+          sfFont_destroy(fontTitle);
+          sfText_destroy(title);
+          sfText_destroy(subtitle);
+          destroy_MenuLose(menuL);
+          sfRenderWindow_close(window);
+          return STATE_EXIT;
+        }
+        if(event.mouseButton.button==sfMouseLeft){
+          if(inHitbox_Sprite(menuL->btnTryAgain->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            destroy_Backg(bgMap);
+            sfFont_destroy(fontTitle);
+            sfText_destroy(title);
+            sfText_destroy(subtitle);
+            destroy_MenuLose(menuL);
+            return STATE_GAME;
+          }
+          if(inHitbox_Sprite(menuL->btnMenu->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            destroy_Backg(bgMap);
+            sfFont_destroy(fontTitle);
+            sfFont_destroy(fontTitle);
+            sfText_destroy(title);
+            sfText_destroy(subtitle); 
+            destroy_MenuLose(menuL);
+            return STATE_MENU;
+          }
+        }
+      }
+    }
+  destroy_Backg(bgMap);
+  sfFont_destroy(fontTitle);
+  sfText_destroy(title);
+  sfText_destroy(subtitle);
+  destroy_MenuLose(menuL);
+  return STATE_EXIT;
+}
+
 
