@@ -39,7 +39,6 @@ Camera* new_camera(sfRenderWindow* pwindow, unsigned char fps){
 }
 
 void free_camera(Camera* pcamera){
-    destroy_Window(pcamera->pwindow);
     free_point(pcamera->pview_center);
     free(pcamera);
 }
