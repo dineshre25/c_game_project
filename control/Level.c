@@ -304,7 +304,6 @@ int main_loop(Level* plevel, unsigned int steps) {
     clock_t t1=clock();
     unsigned int i=0;
     while (i<=steps && sfRenderWindow_isOpen(plevel->pwindow)){
-
         clock_t t2=clock();
         double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
         

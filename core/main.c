@@ -36,7 +36,8 @@ int main() {
   Level *plevel = NULL;
   
   //Init music
-    sfMusic *music=sfMusic_createFromFile("./resources/sounds/Zelda.wav");
+    sfMusic *music=sfMusic_createFromFile("./resources/sounds/Zelda.ogg");
+    sfMusic_setVolume(music,15.0);
     sfMusic_play(music);
     sfMusic_setLoop(music, sfTrue);
 
