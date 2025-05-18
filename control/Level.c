@@ -19,6 +19,8 @@ Level* new_level_default(sfRenderWindow* pwindow) {
         return NULL;
     }
     plevel->pcamera = new_camera_default(plevel->pwindow);
+    plevel->pcamera->pview_center->x=0;
+    plevel->pcamera->pview_center->y=5;
     plevel->pwindow=pwindow;
     plevel->fps = 30;
     plevel->pmap = load_map(MapPaths[0]);
@@ -27,7 +29,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
 
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
 
-    plevel->pcharacters[0] =new_character(PEASANT, (Point){2,8});
+    plevel->pcharacters[0] =new_character(PEASANT, (Point){8,8});
 
     plevel->nb_characters = 1;
 
@@ -60,6 +62,8 @@ Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Characte
     plevel->nb_characters = nb_characters;
 
     plevel->pcamera = new_camera_default(plevel->pwindow);
+    plevel->pcamera->pview_center->x=0;
+    plevel->pcamera->pview_center->y=5;
     
 
     return plevel;

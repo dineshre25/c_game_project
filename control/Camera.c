@@ -15,7 +15,7 @@ Camera* new_camera_default(sfRenderWindow* pwindow){
     pcamera->fps = 30;
 
     pcamera->pview_center=init_at_origin();
-    pcamera->scale=200;
+    pcamera->scale=100;
 
     pcamera->fhitbox_visible=1;// 1 for testing
 
@@ -34,7 +34,7 @@ Camera* new_camera(sfRenderWindow* pwindow, unsigned char fps){
     pcamera->fps = fps;
 
     pcamera->pview_center=init_at_origin();
-    pcamera->scale = 200
+    pcamera->scale = 100;
     ;
     pcamera->fhitbox_visible=1;// 1 for testing
 
