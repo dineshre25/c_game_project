@@ -34,7 +34,7 @@ int main() {
     //Map* pmap=init_map()
     Map* pmap = load_map(MapPaths[0]);
     Camera* pcamera = new_camera_default(window);
-    pcamera->scale = 500 / 10.0;
+    pcamera->scale = 1000 / 10.0;
     pcamera->pview_center->x = 0;
     pcamera->pview_center->y = 5;
     while(sfRenderWindow_isOpen(window)) {

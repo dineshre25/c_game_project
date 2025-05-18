@@ -138,18 +138,12 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow) {
 void render_level(Level* plevel) {
 
     // Render the map
-    render_map_camera(plevel->pcamera, plevel->pmap);
+    //render_map_camera(plevel->pcamera, plevel->pmap);
 
     // All animations on characters are rendered
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if (plevel->pcharacters[i]!=NULL && plevel->pcharacters[i]->pcoords!=NULL){
             render_character_camera(plevel->pcamera,plevel->pcharacters[i]);
-            /* -- Affiche la hitbox des character -- */
-
-            //printf("####factor %f\n", mfactor.x);
-            //printf("####scale %f\n", mscale.x);
-            //printf("####mref.x %f\n", mref.x);
-            //render_character(plevel->pcharacters[i], plevel->pwindow, p);
         }
     }
 
@@ -161,7 +155,9 @@ void render_level(Level* plevel) {
             }
         }
     }*/
-    render_animation(plevel->pcharacters[0]->panimation_group->panimations[0],
+
+    // Tests
+    /*render_animation(plevel->pcharacters[0]->panimation_group->panimations[0],
                      (sfVector2f){0, 0},
                      plevel->pwindow,
                      2,
@@ -178,7 +174,7 @@ void render_level(Level* plevel) {
 
     sfRectangleShape_destroy(box);
 
-    sfRenderWindow_display(plevel->pwindow);
+    sfRenderWindow_display(plevel->pwindow);*/
 }
 
 /**
