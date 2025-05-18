@@ -13,7 +13,7 @@
  * \ptexture and  \psprite are from the animation group,
  */
 
-void render_animation(Animation* panimation, sfVector2f position, sfTexture* ptexture, sfSprite* psprite, sfRenderWindow* pwindow, float scale) {
+void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow* pwindow, float scale, sfTexture* ptexture, sfSprite* psprite) {
     if (panimation!=NULL && pwindow!=NULL){
         // Creates Texture and Sprites if NULL
         int flag=0;// Flag to knwo if the texture and sprite has to be deleted
@@ -42,7 +42,7 @@ void render_animation(Animation* panimation, sfVector2f position, sfTexture* pte
 
         //Set scale
 
-        sfSprite_setScale(psprite,(sfVector2f){panimation->scale, panimation->scale});
+        sfSprite_setScale(psprite,(sfVector2f){panimation->scale * scale, panimation->scale * scale});
 
         // Render to the window
         sfRenderWindow_drawSprite(pwindow, psprite, NULL);
@@ -98,7 +98,7 @@ void render_animation(Animation* panimation, sfVector2f position, sfTexture* pte
  */
 void render_animation_group(AnimationGroup* panimation_group, sfVector2f position, sfRenderWindow* pwindow, float scale) {  
     if (panimation_group!=NULL && pwindow!=NULL){
-        render_animation(get_active(panimation_group), position, panimation_group->ptexture, panimation_group->psprite, pwindow, scale);
+        render_animation(get_active(panimation_group), position, pwindow, scale, panimation_group->ptexture, panimation_group->psprite);
     }
 }
 

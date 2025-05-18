@@ -16,7 +16,7 @@
 
 
 // Characters and animations
-void render_animation(Animation* panimation, sfVector2f position, sfTexture* ptexture, sfSprite* psprite, sfRenderWindow* pwindow, float scale);
+void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow* pwindow, float scale, sfTexture* ptexture, sfSprite* psprite);
 void render_animation_group(AnimationGroup* panimation_group, sfVector2f position, sfRenderWindow* pwindow, float scale);
 //void render_characters(Character* pcharacter, sfRenderWindow* pwindow, Point position);
 void render_character(Character* pcharacter,sfVector2f position, sfRenderWindow* pwindow, float scale);

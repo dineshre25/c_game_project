@@ -158,11 +158,11 @@ void render_level(Level* plevel) {
         }
     }*/
     render_animation(plevel->pcharacters[0]->panimation_group->panimations[0],
-                     plevel->pwindow,
                      (sfVector2f){0, 0},
+                     plevel->pwindow,
+                     2,
                      plevel->pcharacters[0]->panimation_group->ptexture,
-                     plevel->pcharacters[0]->panimation_group->psprite,
-                     2);
+                     plevel->pcharacters[0]->panimation_group->psprite);
 
     sfRectangleShape *box = sfRectangleShape_create();
 
