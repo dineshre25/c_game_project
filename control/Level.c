@@ -18,20 +18,18 @@ Level* new_level_default(sfRenderWindow* pwindow) {
         fprintf(stderr, "new_level_defaut - malloc failure\n");
         return NULL;
     }
+    // Window
+    plevel->pwindow=pwindow;
+    // Map
+    plevel->pmap = load_map(MapPaths[0]);
+    // Characters
+    plevel->pcharacters = (Character**)malloc(sizeof(Character*));
+    plevel->pcharacters[0] = new_character(PEASANT, (Point){8,8});
+    plevel->nb_characters = 1;
+    // Camera
     plevel->pcamera = new_camera_default(plevel->pwindow);
     plevel->pcamera->pview_center->x=0;
     plevel->pcamera->pview_center->y=5;
-    plevel->pwindow=pwindow;
-    plevel->fps = 30;
-    plevel->pmap = load_map(MapPaths[0]);
-
-
-
-    plevel->pcharacters = (Character**)malloc(sizeof(Character*));
-
-    plevel->pcharacters[0] =new_character(PEASANT, (Point){8,8});
-
-    plevel->nb_characters = 1;
 
     if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL || plevel->pcamera == NULL) {
         printf("new_level_default - character loading failed\n");
@@ -49,15 +47,18 @@ Level* new_level_default(sfRenderWindow* pwindow) {
  * @brief
  * Create a new Level from a Map, and a list of characters
  */
-Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Character** pcharacters,
-    unsigned int nb_characters/*, char* filename_bkgrd*/) {
+/*Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Character** pcharacters,
+    unsigned int nb_characters) {
     Level * plevel = (Level*)malloc(sizeof(Level));
     if(plevel == NULL) {
         fprintf(stderr, "new_level - malloc failure\n");
         return NULL;
     }
-    plevel->fps = fps;
+    // Window
+    plevel->pwindow=pwindow;
+    // Map
     plevel->pmap = pmap;
+    // Character
     plevel->pcharacters = pcharacters;
     plevel->nb_characters = nb_characters;
 
@@ -67,7 +68,7 @@ Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Characte
     
 
     return plevel;
-}
+}*/
 
 /**
  * @brief
@@ -86,7 +87,7 @@ void free_level(Level * plevel) {
         free(plevel->pcharacters); // Puis libère le tableau de pointeurs
     }
 
-    if(plevel->pmap != NULL) free(plevel->pmap);
+    free_map(plevel->pmap);
     free_camera(plevel->pcamera);
     free(plevel);
 }
@@ -100,17 +101,17 @@ void free_level(Level * plevel) {
  * @brief
  * Returns the actual fps at wich the level is rendered.
  */
-unsigned char get_fps(Level* plevel) {
+/*unsigned char get_fps(Level* plevel) {
 	return plevel->fps;
-}
+}*/
 
 /**
  * @brief
  * Sets the fps at wich the level is rendered.
  */
-void set_fps(Level* plevel, unsigned char fps) {
+/*void set_fps(Level* plevel, unsigned char fps) {
 	plevel->fps=fps;
-}
+}*/
 
 /**
  * @brief
@@ -321,7 +322,7 @@ int main_loop(Level* plevel, unsigned int steps) {
         
         sfEvent event;
 
-        if ((double)1./dt<=(double)plevel->fps){
+        if ((double)1./dt<=(double)plevel->pcamera->fps){
 
             // Clear the window
             sfRenderWindow_clear(plevel->pwindow, sfBlack);
@@ -332,7 +333,7 @@ int main_loop(Level* plevel, unsigned int steps) {
             // Iterate (physics, game logic, ...)
             iterate(plevel, dt);
 
-            printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps);
+            printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->pcamera->fps);
             t1=t2;
             if (steps!=0){//If steps is not null (if steps=0 infinite loop)
                 i++;

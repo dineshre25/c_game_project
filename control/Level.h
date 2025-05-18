@@ -31,27 +31,23 @@
  * Window is not handled locally but provided to Level
  */
 typedef struct {
-    unsigned char fps;
     sfRenderWindow* pwindow;
     
     Map* pmap;								// Map of the level
     Character** pcharacters;                // Pointer to the characters
     unsigned int nb_characters;           	// Actual number of characters
-
-    //char* filename_bkgrd;					// Filename to the background image
-
     Camera* pcamera;
 }Level;
 
 
 //Constructors/Destructors
 Level* new_level_default(sfRenderWindow* pwindow);
-Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Character** pcharacters, unsigned int nb_characters);
+//Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Character** pcharacters, unsigned int nb_characters);
 void free_level(Level* plevel);
 
 // Getters/Setters
-unsigned char get_fps_level(Level* plevel);
-void set_fps_level(Level* plevel, unsigned char fps);
+//unsigned char get_fps_level(Level* plevel);
+//void set_fps_level(Level* plevel, unsigned char fps);
 
 sfRenderWindow* get_window_level(Level* plevel);
 void set_window_level(Level* plevel, sfRenderWindow* pwindow);

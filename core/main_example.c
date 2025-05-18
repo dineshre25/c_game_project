@@ -36,7 +36,7 @@ int main() {
     Map* pmap = load_map(MapPaths[0]);
     // Creating character
     Character* pcharacter = new_character_default();
-    pcharacter->pcoords->x=1;
+    pcharacter->pcoords->x=2;
     pcharacter->pcoords->y=2;
     //Creating camera
     Camera* pcamera = new_camera_default(window);
@@ -66,6 +66,11 @@ int main() {
             render_character_camera(pcamera, pcharacter);
             //render_character(pcharacter, (sfVector2f){0, 0}, window, 1);
             sfRenderWindow_display(window);
+
+
+            // Logic
+
+
         }
         //i++;
     }

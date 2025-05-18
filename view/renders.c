@@ -14,15 +14,7 @@
  */
 
 void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow* pwindow, float scale, sfTexture* ptexture, sfSprite* psprite) {
-    if (panimation!=NULL && pwindow!=NULL){
-        // Creates Texture and Sprites if NULL
-        int flag=0;// Flag to knwo if the texture and sprite has to be deleted
-        if (ptexture==NULL){
-            ptexture=create_Texture(panimation->filename);
-            psprite=create_Sprite(ptexture);
-            flag=1;
-        }
-
+    if (panimation!=NULL && pwindow!=NULL && ptexture!=NULL && psprite!=NULL){
         // Choice of the frame in sprite sheet
         sfIntRect *rect_frame=create_IntRectangle(
                                             (sfVector2f){
@@ -42,7 +34,7 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
 
         //Set scale
 
-        sfSprite_setScale(psprite,(sfVector2f){panimation->scale * scale, panimation->scale * scale});
+        sfSprite_setScale(psprite,(sfVector2f){scale / panimation->w, scale / panimation->h});
 
         // Render to the window
         sfRenderWindow_drawSprite(pwindow, psprite, NULL);
@@ -64,16 +56,8 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
         sfRectangleShape_destroy(box);
 */
 
-
-
-
-        // Free
-        if (flag){
-            destroy_Sprite(psprite);
-            destroy_Texture(ptexture);
-        }
     }else{
-        fprintf(stderr, "render_animation: NULL pointer (panimation or pwindow)\n");
+        fprintf(stderr, "render_animation: NULL pointer (panimation or pwindow or ptexture or psprite)\n");
     }
 }
 

@@ -18,7 +18,7 @@ HEADERS		:=
 .PHONY: all clean
 
 
-all: create_build_dir main_example main
+all: create_build_dir main_example main_example2 main
 
 
 # Activates Debug
@@ -58,6 +58,9 @@ main: core/main.o $(OBJECTS)
 main_example: core/main_example.o $(OBJECTS)
 	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
+# Linking example2
+main_example2: core/main_example2.o $(OBJECTS)
+	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
 # Linking test
 main_test: test/main.test.o $(OBJECTS)

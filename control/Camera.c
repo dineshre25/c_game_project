@@ -4,9 +4,10 @@
 
 
 Camera* new_camera_default(sfRenderWindow* pwindow){
+    if (pwindow==NULL) return NULL;
 
     Camera* pcamera = (Camera*)malloc(sizeof(Camera));
-    if(pcamera == NULL) {
+    if (pcamera == NULL) {
         fprintf(stderr, "new_level_defaut - malloc failure\n");
         return NULL;
     }
@@ -42,7 +43,6 @@ Camera* new_camera(sfRenderWindow* pwindow, unsigned char fps){
 }
 
 void free_camera(Camera* pcamera){
-    destroy_Window(pcamera->pwindow);
     free_point(pcamera->pview_center);
     free(pcamera);
 }
