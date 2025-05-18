@@ -60,7 +60,7 @@ Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Characte
     plevel->nb_characters = nb_characters;
 
     plevel->pcamera = new_camera_default(plevel->pwindow);
-    generate_Map_sprites(plevel->pmap, plevel->pcamera);
+    
 
     return plevel;
 }
