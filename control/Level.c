@@ -134,12 +134,12 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow) {
 void render_level(Level* plevel) {
 
     // Render the map
-    render_map_camera(plevel->pmap,plevel->pcamera);
+    render_map_camera(plevel->pcamera, plevel->pmap);
 
     // All animations on characters are rendered
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if (plevel->pcharacters[i]!=NULL && plevel->pcharacters[i]->pcoords!=NULL){
-            render_character_camera(plevel->pcharacters[i], plevel->pcamera);
+            render_character_camera(plevel->pcamera,plevel->pcharacters[i]);
             /* -- Affiche la hitbox des character -- */
 
             //printf("####factor %f\n", mfactor.x);
@@ -308,7 +308,7 @@ int main_loop(Level* plevel, unsigned int steps) {
         if ((double)1./dt<=(double)plevel->fps){
 
             // Clear the window
-            sfRenderWindow_clear(plevel->pwindow, sfWhite);
+            sfRenderWindow_clear(plevel->pwindow, sfBlack);
             // Render the button
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
             // Renders the level to the window

@@ -111,6 +111,7 @@ void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale
     // Check if the window size has changed
     // If so, update the pixel scale and sprites
     // This is a simple way to check for window resize
+    /*
 	static Point last_point = {0, 0}; // Static variable to store the last size
     static float last_scale = 0; // Static variable to store the last scale
    
@@ -121,11 +122,19 @@ void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale
         last_point.y = current_point.y;
         update_sprites(m, pview_center, scale);
      }
+    */
     // Render the background image
+    //update_sprites(m, pview_center, scale);
     int i,j;
     for(i=0; i<m->width/BLOCK_SIZE; i++){
         for(j=0; j<m->height/BLOCK_SIZE; j++){
             if (m->blocks[i][j]!=NULL) {
+                sfVector2f position = {((m->blocks[i][j]->p->x)-(pview_center->x))*(scale),
+                                      ((m->blocks[i][j]->p->y)-(pview_center->y))*(scale)};
+                sfSprite_setPosition(m->blocks[i][j]->sprite,position);
+                float sprite_scale=(BLOCK_SIZE*scale)/((float)32);
+                sfVector2f scale={sprite_scale,sprite_scale};
+                sfSprite_setScale(m->blocks[i][j]->sprite, scale);
               sfRenderWindow_drawSprite(pwindow, m->blocks[i][j]->sprite, NULL);
             }
         }

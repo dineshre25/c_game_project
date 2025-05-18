@@ -124,8 +124,9 @@ void set_map_image(Map *m,const char *image){
  */
 static void generate_texture(Map *m,Block *b) {
     int x=(int)b->blocktype;
+    m->textures[x] = sfTexture_createFromFile(get_image_path(b),NULL);
     if (m->textures[x]!=NULL ) {
-        m->textures[x] = sfTexture_createFromFile(get_image_path(b),NULL);
+
     }
 }
 
@@ -245,12 +246,13 @@ void print_map(Map *m){
  * @param[in] : /Map to be freed
  */
 void free_map(Map *m){
+  if(m==NULL) return;
   int x=m->width/BLOCK_SIZE;
   int y=m->height/BLOCK_SIZE;
   int i,j;
   for(i=0; i<x; i++){
     for(j=0; j<y; j++){
-      free(m->blocks[i][j]);
+      free_block(m->blocks[i][j]);
     }
   }
   for(i=0; i<x; i++){

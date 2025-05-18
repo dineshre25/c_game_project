@@ -29,17 +29,45 @@
 int main() {
     printf("Hello\n");
 
-    sfRenderWindow *window = create_Window("V.1",1000,600);
+    sfRenderWindow *window = create_Window("V.1",1000,500);
 
     //Map* pmap=init_map()
-    Level* plevel=new_level_default(window);
+    Map* pmap = load_map(MapPaths[0]);
+    Camera* pcamera = new_camera_default(window);
+    pcamera->scale = 1000 / 10.0;
+    pcamera->pview_center->x = 0;
+    pcamera->pview_center->y = 5;
+    while(sfRenderWindow_isOpen(window)) {
+        sfEvent event;
+        while(sfRenderWindow_pollEvent(window, &event)) {
+            if(event.type == sfEvtClosed || event.key.code == sfKeyEscape) {
+                sfRenderWindow_close(window);
+            }
+            static sfVector2f last_size={0,0};
+            sfVector2u ref = sfRenderWindow_getSize(window);
+
+            if(last_size.x != ref.x || last_size.y != ref.y || 1) {
+                last_size.x = ref.x;
+                last_size.y = ref.y;
+                pcamera->scale = last_size.x / 10.0;
+                printf("x : %f y: %f scale: %f\n", last_size.x, last_size.y, pcamera->scale);
+
+            }
+            //pcamera->pview_center->x = ;
+            //pcamera->pview_center->y = 5;
+            sfRenderWindow_clear(window, sfBlack);
+            render_map_camera(pcamera, pmap);
+            sfRenderWindow_display(window);
+        }
+    }
+
 
     //main_loop(plevel, 0);
     
     //print_map(plevel->pmap);
   
     //Free des pointeurs
-    free_level(plevel);
+    free_map(pmap);
     //free_map(pmap);
     destroy_Window(window);
     
