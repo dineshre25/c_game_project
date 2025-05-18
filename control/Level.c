@@ -28,8 +28,9 @@ Level* new_level_default(sfRenderWindow* pwindow) {
     plevel->nb_characters = 1;
     // Camera
     plevel->pcamera = new_camera_default(plevel->pwindow);
+    plevel->pcamera->scale=50;
     plevel->pcamera->pview_center->x=0;
-    plevel->pcamera->pview_center->y=8;
+    plevel->pcamera->pview_center->y=5;
 
     if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL || plevel->pcamera == NULL) {
         printf("new_level_default - character loading failed\n");
@@ -327,13 +328,13 @@ int main_loop(Level* plevel, unsigned int steps) {
             // Clear the window
             sfRenderWindow_clear(plevel->pwindow, sfBlack);
 
-            // Render the button
-            sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
-
             // Renders the level to the window
             render_level(plevel);
             // Iterate (physics, game logic, ...)
             iterate(plevel, dt);
+
+            // Render the button
+            sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
 
             // Actualise the window
             sfRenderWindow_display(plevel->pwindow);
