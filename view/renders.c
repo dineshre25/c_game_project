@@ -167,7 +167,7 @@ void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale
                 sfVector2f scle={sprite_scale,sprite_scale};
                 sfSprite_setScale(m->blocks[i][j]->sprite, scle);
                 sfRenderWindow_drawSprite(pwindow, m->blocks[i][j]->sprite, NULL);
-                render_hitbox(m->blocks[i][j]->h, pwindow, position, scale);
+                render_hitbox(m->blocks[i][j]->h, position, pwindow, scale);
             }
         }
     }
@@ -180,7 +180,7 @@ void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale
  * Renders hitbox
  * \position position (uppper left corner) of the sprite (in pixels)
  */
-void render_hitbox(Hitbox* hit, sfRenderWindow* pwindow, sfVector2f position, float factor){
+void render_hitbox(Hitbox* hit, sfVector2f position, sfRenderWindow* pwindow, float factor){
     if (hit!=NULL && pwindow!=NULL){
         sfRectangleShape *box = sfRectangleShape_create();
 

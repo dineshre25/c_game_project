@@ -33,7 +33,7 @@ typedef struct {
     //char* filename_bkgrd;					// Filename to the background image
 
     Point* pview_center;//top left corner of the camera frame
-    float scale; //scale of the camera in pixel/meter
+    float scale; //scale of the camera in pixels/meter
 
     int fhitbox_visible;// Flag if the hitbox are visible
 } Camera;

@@ -17,7 +17,7 @@ Camera* new_camera_default(sfRenderWindow* pwindow){
     pcamera->pview_center=init_at_origin();
     pcamera->scale=100;
 
-    pcamera->fhitbox_visible=1;// 1 for testing
+    pcamera->fhitbox_visible=0;// 1 for testing
 
     return pcamera;
 }
@@ -36,7 +36,7 @@ Camera* new_camera(sfRenderWindow* pwindow, unsigned char fps){
     pcamera->pview_center=init_at_origin();
     pcamera->scale = 100;
     ;
-    pcamera->fhitbox_visible=1;// 1 for testing
+    pcamera->fhitbox_visible=0;// 1 for testing
 
     return pcamera;
 }
@@ -94,19 +94,19 @@ void render_character_camera(Camera* pcamera, Character* pcharacter){
 
     render_character(pcharacter, position, pcamera->pwindow, pcamera->scale); 
     if (pcamera->fhitbox_visible){
-        render_hitbox(pcharacter->phit_box, pcamera->pwindow, position, pcamera->scale);
+        render_hitbox(pcharacter->phit_box, position, pcamera->pwindow, pcamera->scale /** get_active(pcharacter->panimation_group)->scale*/);
     }
 }
 
 /***
  * Not used
  */
-void render_hitbox_camera(Camera* pcamera, Hitbox* phitbox){
+/*void render_hitbox_camera(Camera* pcamera, Hitbox* phitbox){
     Point* deltap=substract(phitbox->point, pcamera->pview_center);
     scale_point(deltap, pcamera->scale);
 
     render_hitbox(phitbox, pcamera->pwindow, to_sfVector2f(*deltap), pcamera->scale);
-}
+}*/
 
 void render_point_camera(Camera* pcamera, Point* ppoint){
     ;
