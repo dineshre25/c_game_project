@@ -260,7 +260,7 @@ void free_map(Map *m){
   }
   free(m->blocks);
   free(m->background_image);
-  destroy_TabTexture(m->textures, m->nb_blocks);
+  destroy_TabTexture(m->textures, BLOCK_TYPE_SIZE);
   free(m);
 }
 
