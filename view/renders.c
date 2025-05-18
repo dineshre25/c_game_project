@@ -32,7 +32,7 @@ void render_animation(Animation* panimation, sfVector2f position, sfTexture* pte
                                             get_width(panimation),
                                             get_height(panimation)
                                             );
-//;
+
         set_IntRectangle_To_Sprite(rect_frame, psprite);
         // Set the position of the sprite
 
