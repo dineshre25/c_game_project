@@ -255,9 +255,9 @@ void free_map(Map *m){
       free_block(m->blocks[i][j]);
     }
   }
-  for(i=0; i<x; i++){
+  /*for(i=0; i<x; i++){
     free(m->blocks[i]);
-  }
+  }*/
   free(m->blocks);
   free(m->background_image);
   destroy_TabTexture(m->textures, BLOCK_TYPE_SIZE);
