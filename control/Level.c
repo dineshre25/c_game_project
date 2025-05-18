@@ -21,7 +21,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
     plevel->pcamera = new_camera_default(plevel->pwindow);
     plevel->pwindow=pwindow;
     plevel->fps = 30;
-    plevel->pmap = load_map(MapPaths[0], plevel->pcamera);
+    plevel->pmap = load_map(MapPaths[0]);
 
 
 
@@ -134,12 +134,12 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow) {
 void render_level(Level* plevel) {
 
     // Render the map
-    render_map(plevel->pmap,plevel->pcamera);
+    render_map_camera(plevel->pmap,plevel->pcamera);
 
     // All animations on characters are rendered
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if (plevel->pcharacters[i]!=NULL && plevel->pcharacters[i]->pcoords!=NULL){
-            render_character(plevel->pcharacters[i], plevel->pcamera); // Not sure about the pos
+            render_character_camera(plevel->pcharacters[i], plevel->pcamera);
             /* -- Affiche la hitbox des character -- */
 
             //printf("####factor %f\n", mfactor.x);

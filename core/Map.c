@@ -137,15 +137,15 @@ static void generate_texture(Map *m,Block *b) {
  * Updates the sprites coordinates and scale of the map
  * @param[in] : /Map to be updated
  */
-void update_sprites(Map *m,Camera *c) {
+void update_sprites(Map *m, Point *pview_center, float scale) {
     int i,j;
     for(i=0; i<m->width/BLOCK_SIZE; i++){
         for(j=0; j<m->height/BLOCK_SIZE; j++){
             if (m->blocks[i][j]!=NULL) {
-                sfVector2f position = {((m->blocks[i][j]->p->x)-(c->pview_center->x))*(c->scale),
-                                      ((m->blocks[i][j]->p->y)-(c->pview_center->y))*(c->scale)};
+                sfVector2f position = {((m->blocks[i][j]->p->x)-(pview_center->x))*(scale),
+                                      ((m->blocks[i][j]->p->y)-(pview_center->y))*(scale)};
                 sfSprite_setPosition(m->blocks[i][j]->sprite,position);
-                float sprite_scale=(BLOCK_SIZE*c->scale)/((float)32);
+                float sprite_scale=(BLOCK_SIZE*scale)/((float)32);
                 sfVector2f scale={sprite_scale,sprite_scale};
                 sfSprite_setScale(m->blocks[i][j]->sprite, scale);
             }
@@ -166,7 +166,7 @@ void update_sprites(Map *m,Camera *c) {
  * @param[in] : /Window and map file path
  * @return : /Address of the Map : Map
  */
-Map* load_map(const char * filename, Camera *c){
+Map* load_map(const char * filename){
 
     FILE *f=fopen(filename,"r");
 
@@ -206,12 +206,6 @@ Map* load_map(const char * filename, Camera *c){
                 generate_texture(m, m->blocks[i][j]);
                 m->blocks[i][j]->sprite = sfSprite_create();
                 sfSprite_setTexture(m->blocks[i][j]->sprite, m->textures[(int)(m->blocks[i][j]->blocktype)], sfTrue);
-                sfVector2f position = {((m->blocks[i][j]->p->x)-(c->pview_center->x))*(c->scale),
-                                      ((m->blocks[i][j]->p->y)-(c->pview_center->y))*(c->scale)};
-                sfSprite_setPosition(m->blocks[i][j]->sprite,position);
-                float sprite_scale=(BLOCK_SIZE*c->scale)/((float)32);
-                sfVector2f scale={sprite_scale,sprite_scale};
-                sfSprite_setScale(m->blocks[i][j]->sprite, scale);
             }
         }
     }

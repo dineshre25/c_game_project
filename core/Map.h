@@ -15,7 +15,7 @@
 #include "Block.h"
 
 #include <SFML/Graphics.h>
-#include "../control/Camera.h"
+
 
 
 /**
@@ -45,10 +45,10 @@ void set_map_image(Map*m, const char *image);
 
 //void generate_texture(Map *m,Block* b);
 
-Map * load_map(const char * filename, Camera *c);
+Map * load_map(const char * filename);
 
 
-void update_sprites(Map *m,Camera *c); //used in render_map
+void update_sprites(Map *m, Point *pview_center, float scale); //used in render_map
 
 void print_map(Map *m);
 void free_map(Map *m);

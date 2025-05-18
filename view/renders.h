@@ -13,14 +13,14 @@
 #include "../view/functions_utils.h"
 #include "../core/Map.h"
 #include "../core/Game_info.h"
-#include "../control/Camera.h"
+
 
 // Characters and animations
-void render_animation(Animation* panimation,sfVector2f position, sfTexture* ptexture, sfSprite* psprite, Camera* pcamera);
-void render_animation_group(AnimationGroup* panimation_group, sfVector2f position, Camera *pcamera);
+void render_animation(Animation* panimation, sfVector2f position, sfTexture* ptexture, sfSprite* psprite, sfRenderWindow* pwindow, float scale);
+void render_animation_group(AnimationGroup* panimation_group, sfVector2f position, sfRenderWindow* pwindow, float scale);
 //void render_characters(Character* pcharacter, sfRenderWindow* pwindow, Point position);
-void render_character(Character* pcharacter, Camera *pcamera);
-void render_map(Map *m,Camera *c) ;
-void render_hitbox(Hitbox* hit, Camera *pcamera);
+void render_character(Character* pcharacter,sfVector2f position, sfRenderWindow* pwindow, float scale);
+void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale);
+void render_hitbox(Hitbox* hit, sfRenderWindow* pwindow,sfVector2f position , float scale);
 
 #endif /* RENDERS_H_ */

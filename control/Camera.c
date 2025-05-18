@@ -15,6 +15,7 @@ Camera* new_camera_default(sfRenderWindow* pwindow){
     pcamera->fps = 30;
 
     pcamera->pview_center=init_at_origin();
+    pcamera->scale=200;
 
     return pcamera;
 }
@@ -79,20 +80,20 @@ void set_scale_camera(Camera* pcamera, float scale){
 // Methods
 
 void render_map_camera(Camera* pcamera, Map* pmap){
-    Point deltap;
-    render_map(pmap, pcamera);
+    render_map(pmap, pcamera->pwindow, pcamera->pview_center, pcamera->scale);
 }
 
 void render_character_camera(Camera* pcamera, Character* pcharacter){
 
-    Point* deltap=substract(pcharacter->pcoords, pcamera->pview_center);
-    sfVector2f p = {(pcharacter->pcoords->x)*(pcamera->factor->x)+(pcamera->ref->x), (pcharacter->pcoords->y)*(pcamera->factor->y)+(pcamera->ref->y)};
+    
+    sfVector2f position = {((pcharacter->pcoords->x)-(pcamera->pview_center->x))*(pcamera->scale),
+                        ((pcharacter->pcoords->y)-(pcamera->pview_center->y))*(pcamera->scale)};
 
-    render_character(pcharacter, pcamera->pwindow, p, pcamera->scale); // Not sure about the pos
+    render_character(pcharacter, position, pcamera->pwindow, pcamera->scale); 
     if (pcamera->fhitbox_visible){
-        sfVector2f p = {(pcharacter->phit_box->point->x)*(pcamera->factor->x)+(pcamera->ref->x), (pcharacter->phit_box->point->y)*(pcamera->factor->y)+(pcamera->ref->y)};
-
-        render_hitbox(pcharacter->phit_box,pcamera->pwindow, p, pcamera->scale);
+        sfVector2f position = {((pcharacter->phit_box->point->x)-(pcamera->pview_center->x))*(pcamera->scale),
+                            ((pcharacter->phit_box->point->y)-(pcamera->pview_center->y))*(pcamera->scale)};
+        render_hitbox(pcharacter->phit_box, pcamera->pwindow, position, pcamera->scale);
     }
 }
 
