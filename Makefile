@@ -5,7 +5,7 @@
 
 CC		:= gcc
 CFLAGS		:= -Wall -Wextra -MMD
-LDFLAGS		:= #-L/usr/local/lib
+LDFLAGS		:= -L/usr/local/lib -L/usr/lib
 LDLIBS		:= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system -lcmocka
 DOCREP		:= doc
 BLDREP		:= build
@@ -51,21 +51,21 @@ create_build_dir:
 
 # Linking
 main: core/main.o $(OBJECTS)
-	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
+	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
 
 # Linking example
 main_example: core/main_example.o $(OBJECTS)
-	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
+	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
 
 # Linking test
 main_test: test/main.test.o $(OBJECTS)
-	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
+	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
 # Compilation
 %.o: %.c
-	$(CC) $(CFLAGS) -c $^ -o $@ 
+	$(CC) $(CFLAGS) -c $< -o $@
 
 
 

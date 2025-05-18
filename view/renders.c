@@ -9,12 +9,11 @@
  * @[in]
  * \panimation: animation to be rendered
  * \pwindow: window to be rendered
- * \position: where to be rendered on the screen (in pixels)
+ * \position: where to be rendered on the screen (in pixels, upper left corner of the sprite)
  * \ptexture and  \psprite are from the animation group,
  */
 
 void render_animation(Animation* panimation, sfVector2f position, sfTexture* ptexture, sfSprite* psprite, sfRenderWindow* pwindow, float scale) {
-    
     if (panimation!=NULL && pwindow!=NULL){
         // Creates Texture and Sprites if NULL
         int flag=0;// Flag to knwo if the texture and sprite has to be deleted
@@ -33,7 +32,7 @@ void render_animation(Animation* panimation, sfVector2f position, sfTexture* pte
                                             get_width(panimation),
                                             get_height(panimation)
                                             );
-
+//;
         set_IntRectangle_To_Sprite(rect_frame, psprite);
         // Set the position of the sprite
 
@@ -47,6 +46,38 @@ void render_animation(Animation* panimation, sfVector2f position, sfTexture* pte
 
         // Render to the window
         sfRenderWindow_drawSprite(pwindow, psprite, NULL);
+
+
+
+
+
+        // Render a point at the same position
+
+        /*if (hit!=NULL && pwindow!=NULL){
+            sfRectangleShape *box = sfRectangleShape_create();
+
+            sfRectangleShape_setPosition(box, position);// upper left corner
+            sfRectangleShape_setSize(box, (sfVector2f){hit->width*factor, hit->height*factor});
+            sfRectangleShape_setOutlineColor(box, sfGreen);
+            sfRectangleShape_setOutlineThickness(box, 1);
+            sfRenderWindow_drawRectangleShape(pwindow, box, NULL);
+
+            sfRectangleShape_destroy(box);
+        }
+        */
+
+        sfRectangleShape *box = sfRectangleShape_create();
+
+        sfRectangleShape_setPosition(box, (sfVector2f){position.x-10, position.y-10});// upper left corner
+        sfRectangleShape_setSize(box, (sfVector2f){20, 20});
+
+        sfRenderWindow_drawRectangleShape(pwindow, box, NULL);
+
+        sfRectangleShape_destroy(box);
+
+
+
+
 
         // Free
         if (flag){

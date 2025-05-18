@@ -157,6 +157,22 @@ void render_level(Level* plevel) {
             }
         }
     }*/
+    render_animation(plevel->pcharacters[0]->panimation_group->panimations[0],
+                     plevel->pwindow,
+                     (sfVector2f){0, 0},
+                     plevel->pcharacters[0]->panimation_group->ptexture,
+                     plevel->pcharacters[0]->panimation_group->psprite,
+                     2);
+
+    sfRectangleShape *box = sfRectangleShape_create();
+
+    sfRectangleShape_setPosition(box, (sfVector2f){100,100});// upper left corner
+    sfRectangleShape_setSize(box, (sfVector2f){100, 100});
+    sfRectangleShape_setOutlineColor(box, sfGreen);
+    sfRectangleShape_setOutlineThickness(box, 1);
+    sfRenderWindow_drawRectangleShape(plevel->pwindow, box, NULL);
+
+    sfRectangleShape_destroy(box);
 
     sfRenderWindow_display(plevel->pwindow);
 }

@@ -60,6 +60,7 @@ void set_scale_camera(Camera* pcamera, float scale);
 float get_ref_camera(Camera* pcamera);
 void set_ref_camera(Camera* pcamera, sfVector2f* ref);
 
+
 // Methods
 
 void render_map_camera(Camera* pcamera, Map* pmap);

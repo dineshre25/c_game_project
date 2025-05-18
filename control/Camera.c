@@ -94,12 +94,21 @@ void render_character_camera(Camera* pcamera, Character* pcharacter){
 
     render_character(pcharacter, position, pcamera->pwindow, pcamera->scale); 
     if (pcamera->fhitbox_visible){
+<<<<<<< HEAD
         /*sfVector2f position = {((pcharacter->phit_box->point->x)-(pcamera->pview_center->x))*(pcamera->scale),
                             ((pcharacter->phit_box->point->y)-(pcamera->pview_center->y))*(pcamera->scale)};*/
         render_hitbox(pcharacter->phit_box, pcamera->pwindow, position, pcamera->scale);
+=======
+        render_hitbox(pcharacter->phit_box,
+                      pcamera->pwindow,
+                      to_sfVector2f(*deltap), pcamera->scale * get_active(pcharacter->panimation_group)->scale);
+>>>>>>> fa7cc88 (Better makefile)
     }
 }
 
+/***
+ * Not used
+ */
 void render_hitbox_camera(Camera* pcamera, Hitbox* phitbox){
     Point* deltap=substract(phitbox->point, pcamera->pview_center);
     scale_point(deltap, pcamera->scale);
