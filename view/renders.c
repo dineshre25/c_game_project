@@ -133,9 +133,10 @@ void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale
                                       ((m->blocks[i][j]->p->y)-(pview_center->y))*(scale)};
                 sfSprite_setPosition(m->blocks[i][j]->sprite,position);
                 float sprite_scale=(BLOCK_SIZE*scale)/((float)32);
-                sfVector2f scale={sprite_scale,sprite_scale};
-                sfSprite_setScale(m->blocks[i][j]->sprite, scale);
+                sfVector2f scle={sprite_scale,sprite_scale};
+                sfSprite_setScale(m->blocks[i][j]->sprite, scle);
               sfRenderWindow_drawSprite(pwindow, m->blocks[i][j]->sprite, NULL);
+                 render_hitbox(m->blocks[i][j]->h, pwindow, position, scale);
             }
         }
     }
@@ -153,7 +154,9 @@ void render_hitbox(Hitbox* hit, sfRenderWindow* pwindow,sfVector2f position , fl
     sfRectangleShape_setPosition(box, position);
     sfRectangleShape_setSize(box, (sfVector2f){hit->width*scale, hit->height*scale});
     sfRectangleShape_setOutlineColor(box, sfGreen);
-    sfRectangleShape_setOutlineThickness(box, 1);
+    sfRectangleShape_setOutlineThickness(box, 2);
+    sfRectangleShape_setFillColor(box, sfColor_fromRGBA(255, 0, 0,0) );
     sfRenderWindow_drawRectangleShape(pwindow, box, NULL);
+
     sfRectangleShape_destroy(box);
 }
