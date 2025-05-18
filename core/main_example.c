@@ -49,7 +49,7 @@ int main() {
             if(last_size.x != ref.x || last_size.y != ref.y || 1) {
                 last_size.x = ref.x;
                 last_size.y = ref.y;
-                pcamera->scale = last_size.x / 10.0;
+                //pcamera->scale = last_size.x / 20.0;
                 printf("x : %f y: %f scale: %f\n", last_size.x, last_size.y, pcamera->scale);
 
             }
