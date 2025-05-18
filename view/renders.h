@@ -15,11 +15,11 @@
 #include "../core/Game_info.h"
 
 // Characters and animations
-void render_animation(Animation* panimation, sfRenderWindow* pwindow, sfVector2f position, sfTexture* ptexture, sfSprite* psprite, float factor);
-void render_animation_group(AnimationGroup* panimation_group, sfRenderWindow* pwindow, sfVector2f position, float factor);
+void render_animation(Animation* panimation,sfVector2f position, sfTexture* ptexture, sfSprite* psprite, Camera* pcamera);
+void render_animation_group(AnimationGroup* panimation_group, sfVector2f position, Camera *pcamera);
 //void render_characters(Character* pcharacter, sfRenderWindow* pwindow, Point position);
-void render_character(Character* pcharacter, sfRenderWindow* pwindow, sfVector2f position, float factor);
-void render_map(Map *m , sfRenderWindow* window, float factor);
-void render_hitbox(Hitbox* hit, sfRenderWindow* pwindow, sfVector2f position, float factor);
+void render_character(Character* pcharacter, Camera *pcamera);
+void render_map(Map *m,Camera *c) ;
+void render_hitbox(Hitbox* hit, Camera *pcamera);
 
 #endif /* RENDERS_H_ */

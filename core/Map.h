@@ -21,21 +21,22 @@
 /**
 * struct Map
 * @brief:
-* Used to descibe a block
+* Used to descibe a Map
+* it contains a matrix of blocks, dimensions of the map in meters, number of blocks
+* and the background image and the textures that are reused for the blocks
 * intergrated in a map
 *it can be animated of not, depends on if the Animation pointer in NULL or not
 */
 typedef struct {
-    Block *** blocks;
+    Block *** blocks; // 2D block matrix
     char *background_image;
-    int width; //nb of blocks in width
+    int width; // width in meters
+    int height; // height in meters
     int height; //nb of blocks in height
-    int nb_sprites;
+    int nb_blocks; //nb of blocks in the map
     
-
     // For rendering stores the textures and sprites
     sfTexture **textures;
-    sfSprite **sprites;
 }Map;
 
 
@@ -45,11 +46,11 @@ void set_map_image(Map*m, const char *image);
 
 //void generate_texture(Map *m,Block* b);
 
-Map * load_map(const char * filename, sfRenderWindow *window);
+Map * load_map(const char * filename, Camera *c);
 
-void set_pixel_scale(Map *m, Camera *c);
-void update_sprites(Map *m,Camera);
-void generate_Map_sprites(Map *m, Camera *c);
+
+void update_sprites(Map *m,Camera *c); //used in render_map
+
 void print_map(Map *m);
 void free_map(Map *m);
 
