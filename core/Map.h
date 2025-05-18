@@ -32,7 +32,6 @@ typedef struct {
     char *background_image;
     int width; // width in meters
     int height; // height in meters
-    int height; //nb of blocks in height
     int nb_blocks; //nb of blocks in the map
     
     // For rendering stores the textures and sprites

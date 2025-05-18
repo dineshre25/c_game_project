@@ -13,6 +13,7 @@
 #include "../view/functions_utils.h"
 #include "../core/Map.h"
 #include "../core/Game_info.h"
+#include "../control/Camera.h"
 
 // Characters and animations
 void render_animation(Animation* panimation,sfVector2f position, sfTexture* ptexture, sfSprite* psprite, Camera* pcamera);
