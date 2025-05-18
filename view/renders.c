@@ -188,6 +188,7 @@ void render_hitbox(Hitbox* hit, sfRenderWindow* pwindow, sfVector2f position, fl
         sfRectangleShape_setSize(box, (sfVector2f){hit->width*factor, hit->height*factor});
         sfRectangleShape_setOutlineColor(box, sfGreen);
         sfRectangleShape_setOutlineThickness(box, 1);
+        sfRectangleShage_setFillColor(box, sfColor_fromRGBA(255, 0, 0,0));
         sfRenderWindow_drawRectangleShape(pwindow, box, NULL);
 
         sfRectangleShape_destroy(box);
