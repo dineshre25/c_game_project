@@ -53,20 +53,8 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
 
         // Render a point at the same position
 
-        /*if (hit!=NULL && pwindow!=NULL){
-            sfRectangleShape *box = sfRectangleShape_create();
 
-            sfRectangleShape_setPosition(box, position);// upper left corner
-            sfRectangleShape_setSize(box, (sfVector2f){hit->width*factor, hit->height*factor});
-            sfRectangleShape_setOutlineColor(box, sfGreen);
-            sfRectangleShape_setOutlineThickness(box, 1);
-            sfRenderWindow_drawRectangleShape(pwindow, box, NULL);
-
-            sfRectangleShape_destroy(box);
-        }
-        */
-
-        sfRectangleShape *box = sfRectangleShape_create();
+        /*sfRectangleShape *box = sfRectangleShape_create();
 
         sfRectangleShape_setPosition(box, (sfVector2f){position.x-10, position.y-10});// upper left corner
         sfRectangleShape_setSize(box, (sfVector2f){20, 20});
@@ -74,7 +62,7 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
         sfRenderWindow_drawRectangleShape(pwindow, box, NULL);
 
         sfRectangleShape_destroy(box);
-
+*/
 
 
 
@@ -123,7 +111,7 @@ void render_animation_group(AnimationGroup* panimation_group, sfVector2f positio
  */
 void render_character(Character* pcharacter,sfVector2f position, sfRenderWindow* pwindow, float scale) {
     if (pcharacter!=NULL && pwindow!=NULL){
-        render_animation_group(pcharacter->panimation_group, position, pwindow, scale);
+        render_animation_group(pcharacter->panimation_group, position, pwindow, scale * pcharacter->phit_box->height);
         //render_hitbox(pcharacter->phit_box, pwindow, position, factor);
     }
 }

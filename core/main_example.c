@@ -35,19 +35,18 @@ int main() {
     // Creating map
     Map* pmap = load_map(MapPaths[0]);
     // Creating character
-    //Character* pcharacter = new_character_default();
-    //pcharacter->pcoords->x=0;
-    //pcharacter->pcoords->x=2;
+    Character* pcharacter = new_character_default();
+    pcharacter->pcoords->x=1;
+    pcharacter->pcoords->y=2;
     //Creating camera
     Camera* pcamera = new_camera_default(window);
     pcamera->scale = 1000 / 10.0;
     pcamera->pview_center->x = 0;
-    pcamera->pview_center->y = 5;
-    int i=0;
+    pcamera->pview_center->y = 0;
     while(sfRenderWindow_isOpen(window)) {
         sfEvent event;
         while(sfRenderWindow_pollEvent(window, &event)) {
-            if(event.type == sfEvtClosed || event.key.code == sfKeyEscape  || i>10) {
+            if(event.type == sfEvtClosed || event.key.code == sfKeyEscape) {
                 sfRenderWindow_close(window);
             }
             static sfVector2f last_size={0,0};
@@ -64,11 +63,9 @@ int main() {
             //pcamera->pview_center->y = 5;
             sfRenderWindow_clear(window, sfBlack);
             render_map_camera(pcamera, pmap);
-            //render_character_camera(pcamera, pcharacter);
+            render_character_camera(pcamera, pcharacter);
             //render_character(pcharacter, (sfVector2f){0, 0}, window, 1);
             sfRenderWindow_display(window);
-            i++;
-            printf("%d\n", i);
         }
         //i++;
     }
