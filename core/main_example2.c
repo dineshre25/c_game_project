@@ -38,6 +38,41 @@ int main() {
     Level* plevel=new_level_default(window);
 
     //main_loop(plevel, 0);
+    //iterate(plevel, 1);
+
+
+
+
+    clock_t t1=clock();
+    unsigned int i=0;
+    while (i<=0 && sfRenderWindow_isOpen(plevel->pwindow)){
+
+        clock_t t2=clock();
+        double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
+
+        sfEvent event;
+
+        if ((double)1./dt<=(double)plevel->pcamera->fps){
+
+            // Clear the window
+            sfRenderWindow_clear(plevel->pwindow, sfBlack);
+
+            // Renders the level to the window
+            render_level(plevel);
+            // Iterate (physics, game logic, ...)
+            iterate(plevel, dt);
+
+            // Actualise the window
+            sfRenderWindow_display(plevel->pwindow);
+
+            // Friendly print
+            printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->pcamera->fps);
+            t1=t2;
+        }
+    }
+
+
+
 
     
     //print_map(plevel->pmap);
@@ -55,4 +90,4 @@ int main() {
 }
 
 
-#endif /* MAIN_EXAMPLE_C2_ */
+#endif /* MAIN_EXAMPLE2_C_ */

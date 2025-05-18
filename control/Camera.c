@@ -85,10 +85,14 @@ void set_scale_camera(Camera* pcamera, float scale){
 // Methods
 
 void render_map_camera(Camera* pcamera, Map* pmap){
+    printf("render_map_camera\n");
     render_map(pmap, pcamera->pwindow, pcamera->pview_center, pcamera->scale);
 }
 
 void render_character_camera(Camera* pcamera, Character* pcharacter){
+    printf("render_character_camera\n");
+    printf("(%f, %f)\n", pcamera->pview_center->x, pcamera->pview_center->y);
+    printf("(%f, %f)\n", pcharacter->pcoords->x, pcharacter->pcoords->y);
     sfVector2f position = {((pcharacter->pcoords->x)-(pcamera->pview_center->x))*(pcamera->scale),
                         ((pcharacter->pcoords->y)-(pcamera->pview_center->y))*(pcamera->scale)};
 

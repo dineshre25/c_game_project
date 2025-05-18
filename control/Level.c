@@ -29,7 +29,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
     // Camera
     plevel->pcamera = new_camera_default(plevel->pwindow);
     plevel->pcamera->pview_center->x=0;
-    plevel->pcamera->pview_center->y=5;
+    plevel->pcamera->pview_center->y=8;
 
     if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL || plevel->pcamera == NULL) {
         printf("new_level_default - character loading failed\n");
@@ -138,13 +138,15 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow) {
  */
 void render_level(Level* plevel) {
 
+    printf("render_level\n");
     // Render the map
-    //render_map_camera(plevel->pcamera, plevel->pmap);
+    render_map_camera(plevel->pcamera, plevel->pmap);
 
     // All animations on characters are rendered
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if (plevel->pcharacters[i]!=NULL && plevel->pcharacters[i]->pcoords!=NULL){
-            render_character_camera(plevel->pcamera,plevel->pcharacters[i]);
+            printf("Rendering a character !\n");
+            render_character_camera(plevel->pcamera, plevel->pcharacters[i]);
         }
     }
 
@@ -173,9 +175,7 @@ void render_level(Level* plevel) {
     sfRectangleShape_setOutlineThickness(box, 1);
     sfRenderWindow_drawRectangleShape(plevel->pwindow, box, NULL);
 
-    sfRectangleShape_destroy(box);
-
-    sfRenderWindow_display(plevel->pwindow);*/
+    sfRectangleShape_destroy(box);*/
 }
 
 /**
@@ -326,13 +326,19 @@ int main_loop(Level* plevel, unsigned int steps) {
 
             // Clear the window
             sfRenderWindow_clear(plevel->pwindow, sfBlack);
+
             // Render the button
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
+
             // Renders the level to the window
             render_level(plevel);
             // Iterate (physics, game logic, ...)
             iterate(plevel, dt);
 
+            // Actualise the window
+            sfRenderWindow_display(plevel->pwindow);
+
+            // Friendly print
             printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->pcamera->fps);
             t1=t2;
             if (steps!=0){//If steps is not null (if steps=0 infinite loop)
