@@ -619,21 +619,11 @@ int menuWin_loop(sfRenderWindow *window){
   //Background of the map
   Backg *bgMap=initBackg(window,"./resources/others/backg.png", (sfVector2f){0,0}, 626, 351); 
   
-  //Init font
-  sfFont *fontTitle=sfFont_createFromFile("./resources/fonts/BagelFatOne.ttf");
-  //Init texte
-  sfText *title=sfText_create();
-  sfText_setFont(title,fontTitle);
-  sfText_setString(title,"CONGRATULATION !");
-  sfText_scale(title,(sfVector2f){2.5,2.5});
-  sfText_setPosition(title,(sfVector2f){120,55});
+  //Init Title
+  sfText *title=create_Text("./resources/fonts/BagelFatOne.ttf", "CONGRATULATION !", (sfVector2f){2.5,2.5}, (sfVector2f){120,55}, sfWhite);
   
   //Init subText
-  sfText *subtitle=sfText_create();
-  sfText_setFont(subtitle,fontTitle);
-  sfText_setString(subtitle,"You win the level");
-  sfText_scale(subtitle,(sfVector2f){2,2});
-  sfText_setPosition(subtitle,(sfVector2f){260,150});
+  sfText *subtitle=create_Text("./resources/fonts/BagelFatOne.ttf", "You win the level", (sfVector2f){2,2}, (sfVector2f){260,150}, sfWhite);
   
   
   
@@ -654,9 +644,8 @@ int menuWin_loop(sfRenderWindow *window){
       while(sfRenderWindow_pollEvent(window, &event)){
         if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
           destroy_Backg(bgMap);
-          sfFont_destroy(fontTitle);
-          sfText_destroy(title);
-          sfText_destroy(subtitle);
+          destroy_Text(title);
+          destroy_Text(subtitle);
           destroy_MenuWin(menuW);
           sfRenderWindow_close(window);
           return STATE_EXIT;
@@ -664,18 +653,15 @@ int menuWin_loop(sfRenderWindow *window){
         if(event.mouseButton.button==sfMouseLeft){
           if(inHitbox_Sprite(menuW->btnPlay->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             destroy_Backg(bgMap);
-            sfFont_destroy(fontTitle);
-            sfText_destroy(title);
-            sfText_destroy(subtitle);
+            destroy_Text(title);
+            destroy_Text(subtitle);
             destroy_MenuWin(menuW);
             return STATE_GAME;
           }
           if(inHitbox_Sprite(menuW->btnMenu->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             destroy_Backg(bgMap);
-            sfFont_destroy(fontTitle);
-            sfFont_destroy(fontTitle);
-            sfText_destroy(title);
-            sfText_destroy(subtitle); 
+            destroy_Text(title);
+            destroy_Text(subtitle);
             destroy_MenuWin(menuW);
             return STATE_MENU;
           }
@@ -683,9 +669,8 @@ int menuWin_loop(sfRenderWindow *window){
       }
     }
   destroy_Backg(bgMap);
-  sfFont_destroy(fontTitle);
-  sfText_destroy(title);
-  sfText_destroy(subtitle);
+  destroy_Text(title);
+  destroy_Text(subtitle);
   destroy_MenuWin(menuW);
   return STATE_EXIT;
 }
@@ -702,23 +687,11 @@ int menuLose_loop(sfRenderWindow *window){
   //Background of the map
   Backg *bgMap=initBackg(window,"./resources/others/backg.png", (sfVector2f){0,0}, 626, 351); 
   
-  //Init font
-  sfFont *fontTitle=sfFont_createFromFile("./resources/fonts/Creepster.ttf");
-  //Init texte
-  sfText *title=sfText_create();
-  sfText_setFont(title,fontTitle);
-  sfText_setString(title,"LOSER !!!");
-  sfText_scale(title,(sfVector2f){2.5,2.5});
-  sfText_setPosition(title,(sfVector2f){400,55});
-  sfText_setColor(title,sfRed);
-  
-  //Init subText
-  sfText *subtitle=sfText_create();
-  sfText_setFont(subtitle,fontTitle);
-  sfText_setString(subtitle,"You are dead...");
-  sfText_scale(subtitle,(sfVector2f){2,2});
-  sfText_setPosition(subtitle,(sfVector2f){350,150});
-  sfText_setColor(subtitle,sfRed);
+  //Init Title
+  sfText *title=create_Text("./resources/fonts/Creepster.ttf", "LOSER !!!", (sfVector2f){2.5,2.5}, (sfVector2f){400,55}, sfRed);
+
+  //Init Subtitle
+  sfText *subtitle=create_Text("./resources/fonts/Creepster.ttf", "You are dead...", (sfVector2f){2,2}, (sfVector2f){350,150}, sfRed);
   
   //Draw the MenuLose to keep the game in the background
   sfRenderWindow_clear(window, sfWhite);
@@ -726,6 +699,7 @@ int menuLose_loop(sfRenderWindow *window){
   sfRenderWindow_drawSprite(window,menuL->backg->spt,NULL);
   sfRenderWindow_drawSprite(window,menuL->btnTryAgain->spt,NULL);
   sfRenderWindow_drawSprite(window,menuL->btnMenu->spt,NULL);
+  
   //Render the texte
   sfRenderWindow_drawText(window,title,NULL);
   sfRenderWindow_drawText(window,subtitle,NULL);
@@ -737,9 +711,8 @@ int menuLose_loop(sfRenderWindow *window){
       while(sfRenderWindow_pollEvent(window, &event)){
         if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
           destroy_Backg(bgMap);
-          sfFont_destroy(fontTitle);
-          sfText_destroy(title);
-          sfText_destroy(subtitle);
+          destroy_Text(title);
+          destroy_Text(subtitle);
           destroy_MenuLose(menuL);
           sfRenderWindow_close(window);
           return STATE_EXIT;
@@ -747,18 +720,15 @@ int menuLose_loop(sfRenderWindow *window){
         if(event.mouseButton.button==sfMouseLeft){
           if(inHitbox_Sprite(menuL->btnTryAgain->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             destroy_Backg(bgMap);
-            sfFont_destroy(fontTitle);
-            sfText_destroy(title);
-            sfText_destroy(subtitle);
+            destroy_Text(title);
+            destroy_Text(subtitle);
             destroy_MenuLose(menuL);
             return STATE_GAME;
           }
           if(inHitbox_Sprite(menuL->btnMenu->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             destroy_Backg(bgMap);
-            sfFont_destroy(fontTitle);
-            sfFont_destroy(fontTitle);
-            sfText_destroy(title);
-            sfText_destroy(subtitle); 
+            destroy_Text(title);
+            destroy_Text(subtitle);
             destroy_MenuLose(menuL);
             return STATE_MENU;
           }
@@ -766,9 +736,8 @@ int menuLose_loop(sfRenderWindow *window){
       }
     }
   destroy_Backg(bgMap);
-  sfFont_destroy(fontTitle);
-  sfText_destroy(title);
-  sfText_destroy(subtitle);
+  destroy_Text(title);
+  destroy_Text(subtitle);
   destroy_MenuLose(menuL);
   return STATE_EXIT;
 }

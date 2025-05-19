@@ -682,3 +682,26 @@ void destroy_TabR(sfIntRect **tab, int nbTab){
   }
 }
 
+sfText *create_Text(char *pathFont, char *content, sfVector2f scale, sfVector2f position, sfColor color){
+
+  //Init font
+  sfFont *font=sfFont_createFromFile(pathFont);
+  
+  //Init texte
+  sfText *text=sfText_create();
+  sfText_setFont(text,font);
+  sfText_setString(text,content);
+  sfText_scale(text,scale);
+  sfText_setPosition(text,position);
+  sfText_setColor(text,color);
+  
+  return text;
+}
+
+
+void destroy_Text(sfText *text){
+  sfFont_destroy(sfText_getFont(text));
+  sfText_destroy(text);
+}
+
+

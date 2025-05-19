@@ -64,6 +64,10 @@ void normal_Sprite(sfSprite *sprite);
 void test_hitbox(sfRenderWindow *window, sfSprite *sprite);// USELESS  Why ???
 void test_positionBackg(sfRenderWindow *window, sfSprite *sprite);
 
+//Texture
+sfText *create_Text(char *pathFont, char *content, sfVector2f scale, sfVector2f position, sfColor color);
+void destroy_Text(sfText *text);
+
 
 
 #endif /* DISPLAY_H_ */
