@@ -5,16 +5,20 @@
 
 CC		:= gcc
 CFLAGS		:= -Wall -Wextra -MMD
-LDFLAGS		:= #-L/usr/local/lib
+LDFLAGS		:= -L/usr/local/lib -L/usr/lib
 LDLIBS		:= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system -lcmocka
 DOCREP		:= doc
 BLDREP		:= build
+
+SOURCES		:=
+OBJECTS		:= core/debug.o view/display.o control/Camera.o view/renders.o core/Point.o core/Block.o core/Map.o core/Hitbox.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o view/functions_utils.o
+HEADERS		:=
 
 # Are declared as PHONY the following:
 .PHONY: all clean
 
 
-all: create_build_dir main_example main
+all: create_build_dir main_example main_example2 main
 
 
 # Activates Debug
@@ -46,27 +50,31 @@ create_build_dir:
 
 
 # Linking
-main: core/main.o core/debug.o view/display.o view/renders.o core/Point.o core/Block.o core/Map.o core/Hitbox.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o
-	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
+main: core/main.o $(OBJECTS)
+	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
 
 # Linking example
-main_example: core/main_example.o core/debug.o view/display.o view/renders.o core/Point.o core/Block.o core/Map.o core/Hitbox.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o
-	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
+main_example: core/main_example.o $(OBJECTS)
+	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
+# Linking example2
+main_example2: core/main_example2.o $(OBJECTS)
+	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
 # Linking test
-main_test: test/main.test.o core/debug.o core/Point.o core/Animation.o core/AnimationGroup.o core/Hitbox.o core/Character.o core/Block.o core/Map.o control/Level.o view/display.o view/renders.o view/menu.o
-	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o build/$@
+main_test: test/main.test.o $(OBJECTS)
+	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
 # Compilation
 %.o: %.c
-	$(CC) $(CFLAGS) -c $^ -o $@ 
+	$(CC) $(CFLAGS) -c $< -o $@
 
 
 
 
 # Cleaning options
+
 DFILES := $(shell find core test view control -name '*.d')
 OFILES := $(shell find core test view control -name '*.o')
 

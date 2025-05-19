@@ -29,7 +29,7 @@ typedef struct {
 	CharacterType type;					// Class type of the character
     unsigned char life[2];				// In order: Actual nb of lives, Max nb of lives (typically 3)
 
-    Point* pcoords;						// Where the character is currently at.
+    Point* pcoords;						// Where the character is currently at (top left corner)
     Point* pspeed;						// Vector to the speed the character currently has. Speed in game unit per second (keeps increasing while the button is pressedtill max speed is reached)
     
     float max_speed;					// Maximum speed when running (game-unit/s)
