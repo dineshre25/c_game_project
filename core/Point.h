@@ -56,4 +56,8 @@ void translate(Point *p, const float x, const float y);
 void scale_point(Point *p, const float a);
 
 
+Point* add(Point *p1, Point* p2);
+
+Point* substract(Point *p1, Point* p2);
+
 #endif //POINT_H_

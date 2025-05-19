@@ -13,8 +13,7 @@
 #include "Point.h"
 #include "Animation.h"
 #include "Hitbox.h"
-
-
+#include <SFML/Graphics.h>
 
 /**
 * struct Block
@@ -28,6 +27,7 @@ typedef struct{
   Point *p;
   Animation * anim;
   Hitbox *h;
+  sfSprite *sprite;
 }Block;
 
 Block * init_block(Block_type bt);

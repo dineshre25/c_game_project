@@ -247,3 +247,20 @@ void scale_point(Point *p, const float a) {
 }
 
 
+Point* add(Point *p1, Point* p2){
+    if (p1 == NULL || p2 == NULL) {
+        printf("add - null pointer\n");
+        return NULL;
+    }
+    return init_point(p1->x+p2->x, p1->y+p2->y);
+}
+
+Point* substract(Point *p1, Point* p2){
+    if (p1 == NULL || p2 == NULL) {
+        printf("substract - null pointer\n");
+        return NULL;
+    }
+    return init_point(p1->x-p2->x, p1->y-p2->y);
+}
+
+

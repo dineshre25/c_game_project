@@ -10,69 +10,64 @@
 
 
 #include <SFML/Graphics.h>
-#include <time.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 
 #include "../core/debug.h"
-//nclude "../core/Game_info.h"
-#include "../core/core_includes.h"
-#include "../view/display.h"
 #include "../view/renders.h"
-//#include "../core/Character.h"
+//nclude "../core/Game_info.h"
+#include "../view/display.h"
+#include "../core/Character.h"
+#include "../core/Map.h"
 
 
 /**
  * struct Camera
  * @brief
- * The center of view can be attached to a character
+ * The center of view can be attached to a character (not local)
  * Window is not handled locally but provided to the Camera
  */
 typedef struct {
     unsigned char fps;
     sfRenderWindow* pwindow;
 
-    Map* pmap;								// Map of the level
-    Character** pcharacters;           		// Pointer to the characters
-    unsigned int nb_characters;           	// Actual number of characters
-
     //char* filename_bkgrd;					// Filename to the background image
 
-    Point* pview_center;
-    float scale;
+    Point* pview_center;//top left corner of the camera frame
+    float scale; //scale of the camera in pixels/meter
+
+    int fhitbox_visible;// Flag if the hitbox are visible
 } Camera;
 
 
 //Constructors/Destructors
-Level* new_level_default(sfRenderWindow* pwindow);
-Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Character** pcharacters, unsigned int nb_characters);
-void free_level(Level* plevel);
+Camera* new_camera_default(sfRenderWindow* pwindow);
+Camera* new_camera(sfRenderWindow* pwindow, unsigned char fps);
+void free_camera(Camera* pcamera);
 
 // Getters/Setters
-unsigned char get_fps_level(Level* plevel);
-void set_fps_level(Level* plevel, unsigned char fps);
+unsigned char get_fps_camera(Camera* pcamera);
+void set_fps_camera(Camera* pcamera, unsigned char fps);
 
-sfRenderWindow* get_window_level(Level* plevel);
-void set_window_level(Level* plevel, sfRenderWindow* pwindow);
+sfRenderWindow* get_window_camera(Camera* pcamera);
+void set_window_camera(Camera* pcamera, sfRenderWindow* pwindow);
 
-Point* get_view_center_level(Level* plevel);
-void set_view_center_level(Level* plevel, Point* ppoint);
+Point* get_view_center_level(Camera* pcamera);
+void set_view_center_level(Camera* pcamera, Point* ppoint);
 
-float get_scale_level(Level* plevel);
-void set_scale_level(Level* plevel, float scale);
+float get_scale_camera(Camera* pcamera);
+void set_scale_camera(Camera* pcamera, float scale);
+
+float get_ref_camera(Camera* pcamera);
+void set_ref_camera(Camera* pcamera, sfVector2f* ref);
+
 
 // Methods
 
-//int collision_character_left(Level * plevel, Character * character);
-//int collision_character_top(Level * plevel, Character * character);
-//int collision_character_right(Level * plevel, Character * character);
-//int collision_character_bottom(Level * plevel, Character * character);
-
-void render_map(Map* pmap);
-void render_character(Character* pcharacter);
-void render_point(Point* ppoint);
+void render_map_camera(Camera* pcamera, Map* pmap);
+void render_character_camera(Camera* pcamera, Character* pcharacter);
+void render_hitbox_camera(Camera* pcamera, Hitbox* phitbox);
+void render_point_camera(Camera* pcamera, Point* ppoint);
 
 
 
-#endif /* LEVEL_H_ */
+#endif /* CAMERA_H_ */

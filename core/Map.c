@@ -11,6 +11,9 @@
 
 
 
+
+
+
 /**
  * @brief
  * Creates a new map with default characteristics
@@ -27,7 +30,7 @@ Map* init_map_default(){
 
     m->height = 10;
     m->width = 10;
-    m->nb_sprites = 0;
+    m->nb_blocks = 0;
 
     m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
     strcpy(m->background_image, MapPaths[0]);
@@ -77,11 +80,7 @@ Map* init_map(const int w, const int h, const char * image){
 
   m->height = h;
   m->width =w;
-  m->nb_sprites=0;
-
-  m->factor= (sfVector2f){1,1};
-  m->scale= (sfVector2f){1,1};
-  m->ref= (sfVector2f){0,0};
+  m->nb_blocks=0;   
 
   m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
   if(image!=NULL) strcpy(m->background_image, image);
@@ -117,39 +116,21 @@ void set_map_image(Map *m,const char *image){
     strcpy(m->background_image, image);
 }
 
+/**
+ * @brief
+ * Generates a new texture for the block/sprite
+ * @param[in] : /block type, x and y coordinates
+ * @return : /Address of the Block : Block
+ */
 static void generate_texture(Map *m,Block *b) {
-    int x=b->blocktype;
+    int x=(int)b->blocktype;
     m->textures[x] = sfTexture_createFromFile(get_image_path(b),NULL);
-
     if (m->textures[x]!=NULL ) {
-        ;// TODO
+
     }
 }
 
 
-/**
- * @brief
- * Sets the pixel scale of the map
- * @param[in] : /Map and window
- */
-void set_pixel_scale(Map *m,sfRenderWindow *window){
-    sfVector2u size = sfRenderWindow_getSize(window);
-    float w_y = size.y;
-    float ratio = m->width/(float)m->height;
-    float w_x = w_y*ratio;
-    float refx=(size.x-w_x)/2;
-    float scle=(w_y*BLOCK_SIZE)/(32*(float)m->height);
-    //sfVector2f scle = { scale, scale };
-    //float w_block_size = (w_y*BLOCK_SIZE)/(float)m->height;
-    float factorx = w_x/m->width;
-    float factory = w_y/m->height;
-    m->factor.x = factorx;
-	m->factor.y =factory;
-    m->scale.x = scle;
-	m->scale.y = scle;
-    m->ref.x = refx;
-    m->ref.y = 0;
-}
 
 
 /**
@@ -157,45 +138,26 @@ void set_pixel_scale(Map *m,sfRenderWindow *window){
  * Updates the sprites coordinates and scale of the map
  * @param[in] : /Map to be updated
  */
-void update_sprites(Map *m) {
+void update_sprites(Map *m, Point *pview_center, float scale) {
     int i,j;
-    int nb=0;
-    for(j=0; j<m->height/BLOCK_SIZE; j++){
-        for(i=0; i<m->width/BLOCK_SIZE; i++){
+    for(i=0; i<m->width/BLOCK_SIZE; i++){
+        for(j=0; j<m->height/BLOCK_SIZE; j++){
             if (m->blocks[i][j]!=NULL) {
-              sfSprite_setScale(m->sprites[nb], m->scale);
-              sfVector2f position = {(m->blocks[i][j]->p->x)*(m->factor.x)+(m->ref.x),(m->blocks[i][j]->p->y)*(m->factor.y)+(m->ref.y)};
-              sfSprite_setPosition(m->sprites[nb],position);
-              nb++;
+                sfVector2f position = {((m->blocks[i][j]->p->x)-(pview_center->x))*(scale),
+                                      ((m->blocks[i][j]->p->y)-(pview_center->y))*(scale)};
+                sfSprite_setPosition(m->blocks[i][j]->sprite,position);
+                float sprite_scale=(BLOCK_SIZE*scale)/((float)32);
+                sfVector2f scale={sprite_scale,sprite_scale};
+                sfSprite_setScale(m->blocks[i][j]->sprite, scale);
             }
         }
     }
 }
 
-/**
- * @brief
- * Generates the sprites for the map
- * @param[in] : /Map and window
- */
-static void generate_sprites(Map *m, sfRenderWindow *window) {
-	set_pixel_scale(m,window);
-    m->sprites=(sfSprite**)malloc(sizeof(sfSprite*)*m->nb_sprites);
-    int i,j;
-    int nb=0;
-    for(j=0; j<m->height/BLOCK_SIZE; j++){
-        for(i=0; i<m->width/BLOCK_SIZE; i++){
-            if (m->blocks[i][j]!=NULL) {
-              m->sprites[nb] = sfSprite_create();
-              sfSprite_setTexture(m->sprites[nb], m->textures[(int)(m->blocks[i][j]->blocktype)], sfTrue);
-              sfSprite_setScale(m->sprites[nb], m->scale);
-              sfVector2f position = {(m->blocks[i][j]->p->x)*(m->factor.x)+(m->ref.x),(m->blocks[i][j]->p->y)*(m->factor.y)+(m->ref.y)};
-              sfSprite_setPosition(m->sprites[nb],position);
-              nb++;
-            }
-        }
-    }
 
-}
+
+
+
 
 
 
@@ -205,7 +167,7 @@ static void generate_sprites(Map *m, sfRenderWindow *window) {
  * @param[in] : /Window and map file path
  * @return : /Address of the Map : Map
  */
-Map* load_map(const char * filename, sfRenderWindow *window){
+Map* load_map(const char * filename){
 
     FILE *f=fopen(filename,"r");
 
@@ -233,7 +195,7 @@ Map* load_map(const char * filename, sfRenderWindow *window){
     int x=w/BLOCK_SIZE;
     int y=h/BLOCK_SIZE;
     int i,j;
-    m->nb_sprites=0;
+    m->nb_blocks=0;
 
     for(j=0; j<y; j++){
         for(i=0; i<x; i++){
@@ -241,13 +203,15 @@ Map* load_map(const char * filename, sfRenderWindow *window){
             fscanf(f,"%d",&temp);
             if (temp!=0) {
                 m->blocks[i][j]=generate_block(temp,i,j);
-                m->nb_sprites++;
+                m->nb_blocks++;
                 generate_texture(m, m->blocks[i][j]);
+                m->blocks[i][j]->sprite = sfSprite_create();
+                sfSprite_setTexture(m->blocks[i][j]->sprite, m->textures[(int)(m->blocks[i][j]->blocktype)], sfTrue);
             }
         }
     }
     fclose(f);
-    generate_sprites(m, window);
+    
 
     return m;
 }
@@ -282,12 +246,13 @@ void print_map(Map *m){
  * @param[in] : /Map to be freed
  */
 void free_map(Map *m){
+  if(m==NULL) return;
   int x=m->width/BLOCK_SIZE;
   int y=m->height/BLOCK_SIZE;
   int i,j;
-  for(j=0; j<y; j++){
-    for(i=0; i<x; i++){
-      free(m->blocks[i][j]);
+  for(i=0; i<x; i++){
+    for(j=0; j<y; j++){
+      free_block(m->blocks[i][j]);
     }
   }
   for(i=0; i<x; i++){
@@ -295,8 +260,7 @@ void free_map(Map *m){
   }
   free(m->blocks);
   free(m->background_image);
-  destroy_TabSprite(m->sprites, m->nb_sprites);
-  destroy_TabTexture(m->textures, m->nb_sprites);
+  destroy_TabTexture(m->textures, BLOCK_TYPE_SIZE);
   free(m);
 }
 

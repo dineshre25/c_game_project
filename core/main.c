@@ -23,7 +23,7 @@
 #include "../control/Level.h"
 
 
-/*
+
 /**
  * Main (launch our game).
  */

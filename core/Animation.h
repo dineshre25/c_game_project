@@ -25,7 +25,7 @@
 */
 typedef struct{
     //Files
-    char filename[MAX_LEN_FILENAME];	// Name of the file were to find the image.
+    char filename[MAX_LEN_FILENAME];    // Name of the file were to find the image.
     unsigned int w, h;					// Width and height of one frame in pixels
     unsigned int start_x, start_y;		// Positon of the top left corner of the first frame
     float scale;						// Scale of the images when rendered.
@@ -37,9 +37,6 @@ typedef struct{
     // Time
     double dt;							// Time duration since the first frame of the animation (Maybe useless)
     double duration;					// Duration of the animation in seconds
-
-    // The texture
-    sfTexture* ptexture;
 }Animation;
 
 

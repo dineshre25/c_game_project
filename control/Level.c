@@ -18,20 +18,21 @@ Level* new_level_default(sfRenderWindow* pwindow) {
         fprintf(stderr, "new_level_defaut - malloc failure\n");
         return NULL;
     }
-    
+    // Window
     plevel->pwindow=pwindow;
-    plevel->fps = 24;
-    plevel->pmap = load_map(MapPaths[0], plevel->pwindow);
-
+    // Map
+    plevel->pmap = load_map(MapPaths[0]);
+    // Characters
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
-
-    plevel->pcharacters[0] =new_character(PEASANT, (Point){2,9});
-
+    plevel->pcharacters[0] = new_character(PEASANT, (Point){8,8});
     plevel->nb_characters = 1;
+    // Camera
+    plevel->pcamera = new_camera_default(plevel->pwindow);
+    plevel->pcamera->scale=50;
+    plevel->pcamera->pview_center->x=0;
+    plevel->pcamera->pview_center->y=5;
 
-    plevel->pview_center=init_at_origin();
-
-    if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL) {
+    if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL || plevel->pcamera == NULL) {
         printf("new_level_default - character loading failed\n");
         free(plevel->pcharacters[0]);
         free(plevel->pcharacters);
@@ -47,28 +48,35 @@ Level* new_level_default(sfRenderWindow* pwindow) {
  * @brief
  * Create a new Level from a Map, and a list of characters
  */
-Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Character** pcharacters,
-    unsigned int nb_characters/*, char* filename_bkgrd*/) {
+/*Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Character** pcharacters,
+    unsigned int nb_characters) {
     Level * plevel = (Level*)malloc(sizeof(Level));
     if(plevel == NULL) {
         fprintf(stderr, "new_level - malloc failure\n");
         return NULL;
     }
-    plevel->fps = fps;
+    // Window
+    plevel->pwindow=pwindow;
+    // Map
     plevel->pmap = pmap;
+    // Character
     plevel->pcharacters = pcharacters;
     plevel->nb_characters = nb_characters;
-    plevel->pview_center=init_at_origin();
+
+    plevel->pcamera = new_camera_default(plevel->pwindow);
+    plevel->pcamera->pview_center->x=0;
+    plevel->pcamera->pview_center->y=5;
+
 
     return plevel;
-}
+}*/
 
 /**
  * @brief
  * Free the memory allocated by the Level
  */
 void free_level(Level * plevel) {
-    if(plevel == NULL) return;
+    if (plevel == NULL) return;
     //if (plevel->filename_bkgrd != NULL) free(plevel->filename_bkgrd);
 
     if (plevel->pcharacters != NULL) {
@@ -80,8 +88,8 @@ void free_level(Level * plevel) {
         free(plevel->pcharacters); // Puis libère le tableau de pointeurs
     }
 
-    if(plevel->pmap != NULL) free(plevel->pmap);
-    //destroy_Window(plevel->pwindow);
+    free_map(plevel->pmap);
+    free_camera(plevel->pcamera);
     free(plevel);
 }
 
@@ -94,17 +102,17 @@ void free_level(Level * plevel) {
  * @brief
  * Returns the actual fps at wich the level is rendered.
  */
-unsigned char get_fps(Level* plevel) {
+/*unsigned char get_fps(Level* plevel) {
 	return plevel->fps;
-}
+}*/
 
 /**
  * @brief
  * Sets the fps at wich the level is rendered.
  */
-void set_fps(Level* plevel, unsigned char fps) {
+/*void set_fps(Level* plevel, unsigned char fps) {
 	plevel->fps=fps;
-}
+}*/
 
 /**
  * @brief
@@ -131,36 +139,44 @@ void set_window_level(Level* plevel, sfRenderWindow* pwindow) {
  */
 void render_level(Level* plevel) {
 
+    printf("render_level\n");
     // Render the map
-    render_map(plevel->pmap,plevel->pwindow);
+    render_map_camera(plevel->pcamera, plevel->pmap);
 
     // All animations on characters are rendered
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if (plevel->pcharacters[i]!=NULL && plevel->pcharacters[i]->pcoords!=NULL){
-			Point *p = init_point(plevel->pcharacters[i]->pcoords->x*(plevel->pmap->factor.x)+(plevel->pmap->ref.x), plevel->pcharacters[i]->pcoords->y*(plevel->pmap->factor.y)+(plevel->pmap->ref.y));
-            render_character(plevel->pcharacters[i], plevel->pwindow, *p); // Not sure about the pos
-			//Point *p = init_point(plevel->pcharacters[i]->pcoords->x*(mfactor.x)+(mref.x), plevel->pcharacters[i]->pcoords->y*(mfactor.y)+(mref.y));
-
-            //render_character(plevel->pcharacters[i], plevel->pwindow, *(plevel->pcharacters[i]->pcoords)); // Not sure about the pos
-            /* -- Affiche la hitbox des character -- */
-            render_hitbox(plevel->pwindow, plevel->pcharacters[i]->phit_box);
-            //printf("####factor %f\n", mfactor.x);
-            //printf("####scale %f\n", mscale.x);
-            //printf("####mref.x %f\n", mref.x);
-            //render_character(plevel->pcharacters[i], plevel->pwindow, *p);
+            printf("Rendering a character !\n");
+            render_character_camera(plevel->pcamera, plevel->pcharacters[i]);
         }
     }
 
     /* -- Affiche les hitbox des blocks -- */
-    for (int j=0 ; j < (plevel->pmap->height/BLOCK_SIZE); j++){
+    /*for (int j=0 ; j < (plevel->pmap->height/BLOCK_SIZE); j++){
         for (int k=0; k < (plevel->pmap->width/BLOCK_SIZE) ; k++){
             if(plevel->pmap->blocks[j][k] != NULL){
-                render_hitbox(plevel->pwindow,plevel->pmap->blocks[j][k]->h);
+                render_hitbox(plevel->pmap->blocks[j][k]->h, plevel->pwindow);
             }
         }
-    }
+    }*/
 
-    sfRenderWindow_display(plevel->pwindow);
+    // Tests
+    /*render_animation(plevel->pcharacters[0]->panimation_group->panimations[0],
+                     (sfVector2f){0, 0},
+                     plevel->pwindow,
+                     2,
+                     plevel->pcharacters[0]->panimation_group->ptexture,
+                     plevel->pcharacters[0]->panimation_group->psprite);
+
+    sfRectangleShape *box = sfRectangleShape_create();
+
+    sfRectangleShape_setPosition(box, (sfVector2f){100,100});// upper left corner
+    sfRectangleShape_setSize(box, (sfVector2f){100, 100});
+    sfRectangleShape_setOutlineColor(box, sfGreen);
+    sfRectangleShape_setOutlineThickness(box, 1);
+    sfRenderWindow_drawRectangleShape(plevel->pwindow, box, NULL);
+
+    sfRectangleShape_destroy(box);*/
 }
 
 /**
@@ -177,7 +193,6 @@ void iterate(Level* plevel, double dt) {
 
 
             //Collisions
-
             // Get the blocks neighbouring the character's position
 
             /* -- À conserver -- */
@@ -296,16 +311,15 @@ void iterate(Level* plevel, double dt) {
  * If @steps=0 infinite loop
  */
 int main_loop(Level* plevel, unsigned int steps) {
-
-    sfVector2u size_window = get_sizeWindow(plevel->pwindow);
+	sfVector2u size_window = get_sizeWindow(plevel->pwindow);
     Button *btnPause = initButton("./resources/others/btn.png", (sfVector2f){265,163}, 207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
     //Background of the map
-    Backg *bgMap=initBackg(plevel->pwindow,"./resources/others/backg.png", (sfVector2f){0,0}, 626, 351);   
+    Backg *bgMap=initBackg(plevel->pwindow,"./resources/others/backg.png", (sfVector2f){0,0}, 626, 351);
     Case *heart_zero = initCase("./resources/others/heart_zero_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 5});
     Case *heart_one = initCase("./resources/others/heart_one_47x13png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 5});
     Case *heart_two = initCase("./resources/others/heart_two_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.5,2.5}, (sfVector2f){size_window.x - 101, 5});
     Case *heart_all = initCase("./resources/others/heart_all_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 5});
-    
+
     //time_t t1=time(NULL);// First time point
     clock_t t1=clock();
     unsigned int i=0;
@@ -316,7 +330,7 @@ int main_loop(Level* plevel, unsigned int steps) {
         
         sfEvent event;
 
-        if ((double)1./dt<=(double)plevel->fps){
+        if ((double)1./dt<=(double)plevel->pcamera->fps){
 
             // Clear the window
             sfRenderWindow_clear(plevel->pwindow, sfWhite);
@@ -339,13 +353,22 @@ int main_loop(Level* plevel, unsigned int steps) {
                     printf("main_loop - error when rending life\n");
                 }
             }
-             
+
+            sfRenderWindow_clear(plevel->pwindow, sfBlack);
+
             // Renders the level to the window
             render_level(plevel);
             // Iterate (physics, game logic, ...)
             iterate(plevel, dt);
 
-            printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps);
+            // Render the button
+            sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
+
+            // Actualise the window
+            sfRenderWindow_display(plevel->pwindow);
+
+            // Friendly print
+            printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->pcamera->fps);
             t1=t2;
             if (steps!=0){//If steps is not null (if steps=0 infinite loop)
                 i++;
@@ -375,5 +398,5 @@ int main_loop(Level* plevel, unsigned int steps) {
     }
     destroy_Button(btnPause);
     destroy_Backg(bgMap);
-    return STATE_EXIT;    
+    return STATE_EXIT;
 }
