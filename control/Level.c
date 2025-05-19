@@ -377,13 +377,13 @@ int main_loop(Level* plevel, unsigned int steps) {
             
         while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
 
-                if (event.type == sfEvtClosed || event.key.code==sfKeyEscape) {
+                if (event.type == sfEvtClosed) {
                     sfRenderWindow_close(plevel->pwindow);
                     return STATE_EXIT;
                 }
 
                 if (event.mouseButton.button==sfMouseLeft){
-                    if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})) {
+                    if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})){
                         int state = menuPause_loop(plevel->pwindow);
                         if(state == STATE_MENU){
                             destroy_Button(btnPause);

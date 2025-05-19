@@ -68,7 +68,7 @@ Menu *initMenu(Backg *backg, Button *btnHome){
 *
 * @return MenuPause initialized or NULL if the malloc fails
 */
-MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu){
+MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu, Button *btnExit){
   MenuPause *menuP=(MenuPause*)malloc(sizeof(MenuPause));
   if(menuP==NULL){
     printf("Could not allocted memory for menu Pause\n");
@@ -79,6 +79,7 @@ MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu){
   menuP->backg=backg;
   menuP->btnPlay=btnPlay;
   menuP->btnMenu=btnMenu;
+  menuP->btnExit=btnExit;
 
   return menuP;
 }
@@ -272,6 +273,7 @@ void destroy_MenuPause(MenuPause *menuP){
   destroy_Button(menuP->backg);
   destroy_Button(menuP->btnPlay);
   destroy_Button(menuP->btnMenu);
+  destroy_Button(menuP->btnExit);
   free(menuP);
 }
 
@@ -431,6 +433,51 @@ void pressButtonMenu(sfRenderWindow *window,Menu *menu, sfSprite *sprite, sfVect
   sfSleep(sfMilliseconds(50));
 }
 
+/**
+* @brief Displayed the press animation for MenuPause button
+*
+* @param window Window where the button is displayed
+* @param menuP MenuPause of the level
+* @param sprite Sprite of the button which is displayed
+* @param scale Coefficient to resize the button during the animation
+*/
+void pressButtonMenuPause(sfRenderWindow *window, MenuPause *menuP, sfSprite *sprite, sfVector2f scale){
+  sfVector2f vectP=sfSprite_getPosition(sprite);
+  sfVector2f newvectP;
+
+  int xsize=get_sizeIntRect(sprite).x*sfSprite_getScale(sprite).x;
+  int ysize=get_sizeIntRect(sprite).y*sfSprite_getScale(sprite).y;
+  sfSprite_scale(sprite,scale);
+
+  if(scale.x>=1){
+    newvectP.x=vectP.x-(scale.x-1)*xsize/2;
+    newvectP.y=vectP.y-(scale.y-1)*ysize/2;
+  }else{
+    newvectP.x=vectP.x+scale.x*xsize/2;
+    newvectP.y=vectP.y+scale.y*ysize/2;
+  }
+  set_Position_Sprite(sprite,newvectP);
+  sfRenderWindow_clear(window, sfBlack);
+  sfRenderWindow_drawSprite(window,menuP->backg->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuP->btnPlay->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuP->btnMenu->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuP->btnExit->spt,NULL);
+  sfRenderWindow_display(window);
+  sfSleep(sfMilliseconds(50));
+  
+  sfVector2f descale=(sfVector2f){1/scale.x,1/scale.y};
+  sfSprite_scale(sprite,descale);
+  set_Position_Sprite(sprite,vectP);
+  sfRenderWindow_clear(window, sfBlack);
+  sfRenderWindow_drawSprite(window,menuP->backg->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuP->btnPlay->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuP->btnMenu->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuP->btnExit->spt,NULL);
+  sfRenderWindow_display(window);
+  sfSleep(sfMilliseconds(50));
+}
+
+
 
 /**
 * @brief Loop of the home of the video game
@@ -555,23 +602,29 @@ int menu_loop(sfRenderWindow *window){
 int menuPause_loop(sfRenderWindow *window){
   //Init btns backg and menuP
   Button *bgMenuPause=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){2,2.5}, (sfVector2f){276,65});
-  Button *btnPlay=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){398,170});
-  Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){402,365});
+  Button *btnPlay=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){403,131});
+  Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){408,261});
+  Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){265,369},207,91, (sfVector2f){1,1}, (sfVector2f){408,389});
   
-  MenuPause *menuP=initMenuPause(bgMenuPause, btnPlay, btnMenu);
+  MenuPause *menuP=initMenuPause(bgMenuPause, btnPlay, btnMenu, btnExit);
   
   //Draw the MenuPause to keep the game in the background
   sfRenderWindow_drawSprite(window,menuP->backg->spt,NULL);
   sfRenderWindow_drawSprite(window,menuP->btnPlay->spt,NULL);
   sfRenderWindow_drawSprite(window,menuP->btnMenu->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuP->btnExit->spt,NULL);
   sfRenderWindow_display(window);
   
    while(sfRenderWindow_isOpen(window)){
       sfEvent event;
       while(sfRenderWindow_pollEvent(window, &event)){
-        if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+        if(event.type==sfEvtClosed){
           sfRenderWindow_close(window);
           return STATE_EXIT;
+        }
+        if(event.key.code==sfKeyEscape){
+            destroy_MenuPause(menuP);
+            return STATE_GAME;
         }
         if(event.mouseButton.button==sfMouseLeft){
           if(inHitbox_Sprite(menuP->btnPlay->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
@@ -581,6 +634,10 @@ int menuPause_loop(sfRenderWindow *window){
           if(inHitbox_Sprite(menuP->btnMenu->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             destroy_MenuPause(menuP);
             return STATE_MENU;
+          }
+          if(inHitbox_Sprite(menuP->btnExit->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            sfRenderWindow_close(window);
+            return STATE_EXIT;
           }
         }
       }

@@ -42,6 +42,7 @@ typedef struct {
   Button *backg;
   Button *btnMenu;
   Button *btnPlay;
+  Button *btnExit;
 }MenuPause;
 
 typedef struct {
@@ -67,7 +68,7 @@ typedef enum {
 
 Home *initHome(Backg *backg, Button *btnStart, Button *btnExit);
 Menu *initMenu(Backg *backg, Button *btnHome);
-MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu);
+MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu, Button *btnExit);
 MenuWin *initMenuWin(Button *backg, Button *btnPlay, Button *btnMenu);
 MenuLose *initMenuLose(Button *backg, Button *btnTryAgain, Button *btnMenu);
 Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int width, int height);
@@ -87,6 +88,7 @@ void destroy_TabCase(Menu *menu);
 void add_TabCase(Menu *menu, Case *newcase);
 void pressButtonHome(sfRenderWindow *window,Home *home, sfSprite *sprite, sfVector2f scale);
 void pressButtonMenu(sfRenderWindow *window,Menu *menu, sfSprite *sprite, sfVector2f scale);
+void pressButtonMenuPause(sfRenderWindow *window, MenuPause *menuP, sfSprite *sprite, sfVector2f scale);
 
 int home_loop(sfRenderWindow *window);
 int menu_loop(sfRenderWindow *window);
