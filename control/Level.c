@@ -24,7 +24,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
     plevel->pmap = load_map(MapPaths[0]);
     // Characters
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
-    plevel->pcharacters[0] = new_character(PEASANT, (Point){8,8});
+    plevel->pcharacters[0] = new_character(PEASANT, (Point){8,7});
     plevel->nb_characters = 1;
     // Camera
     plevel->pcamera = new_camera_default(plevel->pwindow);
@@ -251,11 +251,13 @@ void iterate(Level* plevel, double dt) {
             }
 
             // Manage top collision
+            /*
             if ((mask & COLLIDE_TOP) == COLLIDE_TOP) {
                 printf("collides with roof\n");
                 plevel->pcharacters[i]->pspeed->y = 0;
                 //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
             }
+            */
 
 
             // Manage keyboard input

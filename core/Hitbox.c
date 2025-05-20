@@ -199,7 +199,7 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
         else if (dx>0 && dy<0) return 4;// Collision Right-Bottom for hit1
     }
     return 0;
-}*/
+}
 
 int collision_left(Hitbox * hit_mobil, Hitbox * hit_fixed){
  int cond1 = 0;
@@ -272,6 +272,23 @@ int collision(Hitbox * hit_mobil, Hitbox * hit_fixed) {
  return(collision_left(hit_mobil, hit_fixed) || collision_top(hit_mobil, hit_fixed) ||
   collision_right(hit_mobil, hit_fixed) || collision_bottom(hit_mobil, hit_fixed));
 }
+*/
+
+int collision(Hitbox* h1, Hitbox* h2) {
+ if (h1 == NULL || h2 == NULL) {
+  printf("collision - at least one hitbox is null\n");
+  return -1;
+ }
+
+ if (h2->point->x > h1->point->x + h1->width     // h2 est strictement à droite
+  || h2->point->x + h2->width < h1->point->x     // h2 est strictement à gauche
+  || h2->point->y > h1->point->y + h1->height    // h2 est strictement en dessous
+  || h2->point->y + h2->height < h1->point->y)   // h2 est strictement au-dessus
+ {
+  return 0; // Pas de collision
+ }
+ return 1; // Collision détectée, même si c’est juste un contact bord à bor
+}
 
 /**
  * @brief
@@ -306,9 +323,9 @@ int collision(Hitbox * hit_mobil, Hitbox * hit_fixed) {
  * The flags defines in the header (COLLIDE_TOP, COLLIDE_RIGHT, COLLIDE_BOTTOM, COLLIDE_LEFT)
  * can be chained using the or operator | to check for the desired output.
  */
-#define MARGIN 0.1  // marge en pixels pour éviter les collisions imprécises
+#define MARGIN 1  // marge en pixels pour éviter les collisions imprécises
 
-uint8_t find_collision(Hitbox* hit1, Hitbox* hit2) {
+uint8_t find_collision2(Hitbox* hit1, Hitbox* hit2) {
  if (hit1 == NULL || hit2 == NULL) {
   return 0;
  }
@@ -327,18 +344,60 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2) {
   float delta_x_left = (hit1->point->x) - (hit2->point->x + hit2->width);
   float delta_x_right = (hit1->point->x + hit1->width) - (hit2->point->x);
 
-  if (delta_x_left >= -MARGIN) answ |= 1 << 3; // Collision Left
-  if (delta_x_right <= MARGIN) answ |= 1 << 1; // Collision Right
+  if (delta_x_left >= 0 && collision(hit1, hit2)) answ |= 1 << 3; // Collision Left
+  if (delta_x_right <= 0 && collision(hit1, hit2)) answ |= 1 << 1; // Collision Right
 
   float delta_y_top = (hit1->point->y) - (hit2->point->y + hit2->height);
   float delta_y_bottom = (hit1->point->y + hit1->height) - (hit2->point->y);
 
-  if (delta_y_bottom <= MARGIN) answ |= 1 << 2; // Collision Bottom
-  if (delta_y_top >= -MARGIN) answ |= 1 << 0; // Collision Top
+  if (delta_y_bottom <= 0 && collision(hit1, hit2)) answ |= 1 << 2; // Collision Bottom
+  if (delta_y_top >= 0 && collision(hit1, hit2)) answ |= 1 << 0; // Collision Top
  }
 
  return answ;
 }
+
+
+uint8_t find_collision(Hitbox* hit1, Hitbox* hit2) {
+ if (hit1 == NULL || hit2 == NULL) {
+  return 0;
+ }
+
+ // Calcul des centres
+ float cx1 = hit1->point->x + hit1->width / 2.0f;
+ float cy1 = hit1->point->y + hit1->height / 2.0f;
+ float cx2 = hit2->point->x + hit2->width / 2.0f;
+ float cy2 = hit2->point->y + hit2->height / 2.0f;
+
+ float dx = cx2 - cx1;
+ float dy = cy2 - cy1;
+ float overlap_x = (hit1->width + hit2->width) / 2.0f - fabs(dx);
+ float overlap_y = (hit1->height + hit2->height) / 2.0f - fabs(dy);
+
+ uint8_t result = 0;
+
+ if (overlap_x > 0 && overlap_y > 0) {
+  // Collision détectée
+  if (overlap_x < overlap_y) {
+   // Collision principalement horizontale
+   if (dx > 0) {
+    result |= 1 << 1; // Right
+   } else {
+    result |= 1 << 3; // Left
+   }
+  } else {
+   // Collision principalement verticale
+   if (dy > 0) {
+    result |= 1 << 2; // Bottom
+   } else {
+    result |= 1 << 0; // Top
+   }
+  }
+ }
+
+ return result;
+}
+
 
 
 
@@ -397,36 +456,67 @@ void draw_hitbox(sfRenderWindow* window, Hitbox* hb, sfColor color, float scale)
 /*
 // MAIN
 
+#define STEP 0.1f
+
 int main() {
-    Point* p1 = init_point(0.0, 2.0);
-    Point* p2 = init_point(1.05, 0.95);
-    Point* p3 = init_point(0.0, 1.0);
+    Point* p1 = init_point(0.0, 5.0);
+    Point* p2 = init_point(1.0, 1.0);
+    Point* p3 = init_point(0.0, 0.0);
+    Point* p4 = init_point(0.0, 1.0);
+    Point* p5 = init_point(4.0, 1.0);
 
     Hitbox* h1 = init_hitbox(p1, 5.0, 1.0);
     Hitbox* h2 = init_hitbox(p2, 1.0, 1.0);
-    Hitbox* h3 = init_hitbox(p3, 1.0, 1.0);
+    Hitbox* h3 = init_hitbox(p3, 5.0, 1.0);
+    Hitbox* h4 = init_hitbox(p4, 1.0, 3.0);
+    Hitbox* h5 = init_hitbox(p5, 1.0, 3.0);
 
-    uint8_t mask = 0;
-    mask |= find_collision(h2, h1);
-    mask |= find_collision(h2, h3);
-    print_hitbox(h1);
-    print_hitbox(h2);
-    print_hitbox(h3);
-    printf("mask : %u \n",mask);
-
-    // Fenêtre CSFML
     sfVideoMode mode = {800, 600, 32};
     sfRenderWindow* window = sfRenderWindow_create(mode, "Hitbox Viewer", sfResize | sfClose, NULL);
 
-    float scale = 100.0f; // pour agrandir l'affichage
+    float scale = 100.0f; // facteur de zoom pour affichage
 
     while (sfRenderWindow_isOpen(window)) {
         sfEvent event;
         while (sfRenderWindow_pollEvent(window, &event)) {
-            if (event.type == sfEvtClosed)
+            if (event.type == sfEvtClosed) {
                 sfRenderWindow_close(window);
+            }
+
+            // Déplacement clavier à l'appui (appui unique)
+            if (event.type == sfEvtKeyPressed) {
+                switch (event.key.code) {
+                    case sfKeyW:
+                    case sfKeyZ:  // pour clavier AZERTY
+                        h2->point->y -= STEP;
+                        break;
+                    case sfKeyS:
+                        h2->point->y += STEP;
+                        break;
+                    case sfKeyA:
+                    case sfKeyQ:  // pour clavier AZERTY
+                        h2->point->x -= STEP;
+                        break;
+                    case sfKeyD:
+                        h2->point->x += STEP;
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
 
+        // Recalcul des collisions
+        uint8_t mask = 0;
+        mask |= find_collision(h2, h1);
+        mask |= find_collision(h2, h3);
+        mask |= find_collision(h2, h4);
+        mask |= find_collision(h2, h5);
+
+        // Affichage console (optionnel)
+        printf("mask : %u | pos: (%.2f, %.2f)\n", mask, h2->point->x, h2->point->y);
+
+        // Affichage graphique
         sfRenderWindow_clear(window, sfBlack);
 
         // Axe horizontal
@@ -443,16 +533,17 @@ int main() {
         draw_hitbox(window, h1, sfBlue, scale);
         draw_hitbox(window, h2, mask != 0 ? sfRed : sfGreen, scale);
         draw_hitbox(window, h3, sfBlue, scale);
-
+        draw_hitbox(window, h4, sfBlue, scale);
+        draw_hitbox(window, h5, sfBlue, scale);
 
         sfRenderWindow_display(window);
     }
 
     // Libération mémoire
-    free(p1); free(p2);
-    free(h1); free(h2);
+    free(p1); free(p2); free(p3);
+    free(h1); free(h2); free(h3);
     sfRenderWindow_destroy(window);
+
     return 0;
 }
-
 */
