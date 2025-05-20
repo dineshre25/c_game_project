@@ -209,6 +209,7 @@ void iterate(Level* plevel, double dt) {
                 for (int k=0; k < (plevel->pmap->width/BLOCK_SIZE) ; k++){
                     if(plevel->pmap->blocks[j][k] != NULL){
                         mask|=find_collision(plevel->pcharacters[i]->phit_box, plevel->pmap->blocks[j][k]->h);
+                        //mask|=find_collision(plevel->pmap->blocks[j][k]->h, plevel->pcharacters[i]->phit_box);
                     }
                 }
             }
@@ -248,6 +249,8 @@ void iterate(Level* plevel, double dt) {
                 lose_life(plevel->pcharacters[i]);
                 Point new_speed={get_x(plevel->pcharacters[i]->pspeed), 0};
                 set_speed(plevel->pcharacters[i], new_speed);
+            }else if((mask & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
+                translate(plevel->pcharacters[i]->pspeed, plevel->pcharacters[i]->pspeed->x, 0);
             }
 
             // Manage top collision
