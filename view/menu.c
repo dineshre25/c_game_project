@@ -622,7 +622,7 @@ int menuPause_loop(sfRenderWindow *window){
           sfRenderWindow_close(window);
           return STATE_EXIT;
         }
-        if(event.key.code==sfKeyEscape){
+        if(event.key.code==sfKeyEscape && event.type == sfEvtKeyReleased){
             destroy_MenuPause(menuP);
             return STATE_GAME;
         }

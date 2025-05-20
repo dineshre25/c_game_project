@@ -412,7 +412,7 @@ int main_loop(Level* plevel, unsigned int steps) {
                     return STATE_EXIT;
                 }
 
-                if (event.mouseButton.button==sfMouseLeft){
+                if (event.mouseButton.button==sfMouseLeft || (event.key.code==sfKeyEscape && event.type == sfEvtKeyReleased)){
                     if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})){
                         double dtlate=clock();
                         int state = menuPause_loop(plevel->pwindow);
