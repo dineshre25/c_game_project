@@ -97,7 +97,7 @@ void render_character_camera(Camera* pcamera, Character* pcharacter){
                         ((pcharacter->pcoords->y)-(pcamera->pview_center->y))*(pcamera->scale)};
 
     render_character(pcharacter, position, pcamera->pwindow, pcamera->scale); 
-    if (pcamera->fhitbox_visible){
+    if (pcamera->fhitbox_visible | 1){
         render_hitbox(pcharacter->phit_box, position, pcamera->pwindow, pcamera->scale /** get_active(pcharacter->panimation_group)->scale*/);
     }
 }
