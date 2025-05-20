@@ -21,12 +21,32 @@
 #include "../view/display.h"
 #include "../view/menu.h"
 #include "../control/Level.h"
+#include <pthread.h>
 
 
 /*
 /**
  * Main (launch our game).
  */
+
+void* play_music_thread() {
+    sfMusic* music = sfMusic_createFromFile("./resources/sounds/ROD.ogg");
+    if (!music) {
+        fprintf(stderr, "Error loading music\n");
+        return NULL;
+    }
+	sfMusic_setVolume(music,15.0);
+    sfMusic_setLoop(music, sfTrue);
+    sfMusic_play(music);
+
+    // Keep the thread alive while the music is playing
+    while (sfMusic_getStatus(music) == sfPlaying) {
+        sfSleep((sfTime){.microseconds = 100000}); // Sleep 0.1 sec
+    }
+
+    sfMusic_destroy(music);
+    return NULL;
+}
 
 int main() {
   sfRenderWindow *window = create_Window("V.1", 1000, 600);
@@ -36,10 +56,12 @@ int main() {
   Level *plevel = NULL;
   
   //Init music
-    sfMusic *music=sfMusic_createFromFile("./resources/sounds/Megalovania.wav");
+    sfMusic *music=sfMusic_createFromFile("./resources/sounds/ROD.ogg");
     sfMusic_setVolume(music,15.0);
     sfMusic_play(music);
     sfMusic_setLoop(music, sfTrue);
+
+
 
   while (state != STATE_EXIT && sfRenderWindow_isOpen(window)) {
       switch (state) {
