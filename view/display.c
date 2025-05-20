@@ -704,4 +704,18 @@ void destroy_Text(sfText *text){
   sfText_destroy(text);
 }
 
+sfText *chronoText(double chrono){
+  double ch=chrono/1000000;
+  int partieEnt=(int)ch;
+  int partieDec=(int)((ch-partieEnt)*100);
+  char ent[10];
+  char dec[10];
+  sprintf(ent,"%d",partieEnt);
+  sprintf(dec,"%d",partieDec);
+  strcat(ent,":");
+  strcat(ent,dec);
+  sfText *chronometre=create_Text("./resources/fonts/chrono.ttf", ent, (sfVector2f){1,1}, (sfVector2f){900,10}, sfWhite);
+  return chronometre;
+}
+
 

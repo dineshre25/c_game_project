@@ -323,6 +323,11 @@ int main_loop(Level* plevel, unsigned int steps) {
     //time_t t1=time(NULL);// First time point
     clock_t t1=clock();
     unsigned int i=0;
+    
+    //tRef va prendre pour valeur la clock lorsque le niveau démarre, "key" va pemettre à ce que tRef ne change qu'une seule fois
+    clock_t tRef;
+    int key=0;
+    
     while (i<=steps && sfRenderWindow_isOpen(plevel->pwindow)){
 
         clock_t t2=clock();
@@ -363,10 +368,26 @@ int main_loop(Level* plevel, unsigned int steps) {
 
             // Render the button
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
-
+            
+            //Render Chrono
+            if(key!=0){
+              double chrono=(double)(clock()-tRef);
+              sfText *chronoScore=chronoText(chrono);
+            sfRenderWindow_drawText(plevel->pwindow,chronoScore,NULL);
+            destroy_Text(chronoScore);
+            }
+          
+            
             // Actualise the window
             sfRenderWindow_display(plevel->pwindow);
-
+            
+            
+            //Start of chrono level
+            if(key==0){
+              tRef=clock();
+              key=1;
+            }
+            
             // Friendly print
             printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->pcamera->fps);
             t1=t2;
@@ -378,6 +399,8 @@ int main_loop(Level* plevel, unsigned int steps) {
         while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
 
                 if (event.type == sfEvtClosed) {
+                            destroy_Button(btnPause);
+                            destroy_Backg(bgMap);
                     sfRenderWindow_close(plevel->pwindow);
                     return STATE_EXIT;
                 }
@@ -387,9 +410,12 @@ int main_loop(Level* plevel, unsigned int steps) {
                         int state = menuPause_loop(plevel->pwindow);
                         if(state == STATE_MENU){
                             destroy_Button(btnPause);
+                            destroy_Backg(bgMap);
                             return STATE_MENU;
                         }
                         if(state == STATE_GAME){
+                            destroy_Button(btnPause);
+                            destroy_Backg(bgMap);
                             return STATE_GAME;
                         }
                     }

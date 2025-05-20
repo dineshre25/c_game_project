@@ -8,6 +8,7 @@
 #include <SFML/Graphics.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <math.h>
 
 //#include "menu.h"
@@ -67,6 +68,7 @@ void test_positionBackg(sfRenderWindow *window, sfSprite *sprite);
 //Texture
 sfText *create_Text(char *pathFont, char *content, sfVector2f scale, sfVector2f position, sfColor color);
 void destroy_Text(sfText *text);
+sfText *chronoText(double chrono);
 
 
 
