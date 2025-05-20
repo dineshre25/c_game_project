@@ -333,6 +333,7 @@ int main_loop(Level* plevel, unsigned int steps) {
     clock_t tRef;
     int key=0;
     double chrono;
+    double late=0;
     
     while (i<=steps && sfRenderWindow_isOpen(plevel->pwindow)){
 
@@ -377,7 +378,7 @@ int main_loop(Level* plevel, unsigned int steps) {
             
             //Render Chrono
             if(key!=0){
-              chrono=(double)(clock()-tRef);
+              chrono=(double)(clock()-tRef-late);
               sfText *chronoScore=chronoText(chrono,(sfVector2f){1,1}, (sfVector2f){900,10},sfWhite);
             sfRenderWindow_drawText(plevel->pwindow,chronoScore,NULL);
             destroy_Text(chronoScore);
@@ -413,25 +414,25 @@ int main_loop(Level* plevel, unsigned int steps) {
 
                 if (event.mouseButton.button==sfMouseLeft){
                     if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+                        double dtlate=clock();
                         int state = menuPause_loop(plevel->pwindow);
                         if(state == STATE_MENU){
                             destroy_Button(btnPause);
                             destroy_Backg(bgMap);
                             return STATE_MENU;
                         }
+                        late+=clock()-dtlate;
                         if(state == STATE_GAME){
-                            destroy_Button(btnPause);
-                            destroy_Backg(bgMap);
-                            return STATE_GAME;
+                            break;
                         }
                     }
                 }
                 //Seulement pour tester les loops de fin de level
-                if(event.key.code==sfKeyEscape){
+                /*if(event.key.code==sfKeyEscape){
                   menuWin_loop(plevel->pwindow,chrono);
                   menuLose_loop(plevel->pwindow,chrono);
                   return STATE_EXIT;
-                }
+                }*/
         }
     }
     destroy_Button(btnPause);
