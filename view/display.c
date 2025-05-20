@@ -704,7 +704,7 @@ sfText *create_Text(char *pathFont, char *content, sfVector2f scale, sfVector2f 
   sfText_setString(text,content);
   sfText_scale(text,scale);
   sfText_setPosition(text,position);
-  sfText_setColor(text,color);
+  sfText_setFillColor(text,color);
   
   return text;
 }

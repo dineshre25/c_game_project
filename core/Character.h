@@ -14,6 +14,7 @@
 #include "Point.h"
 #include "Hitbox.h"
 #include "AnimationGroup.h"
+#include "Map.h"
 
 // Macros
 #define LIFE life[0]
@@ -75,7 +76,7 @@ AnimationGroup* get_animation_group(Character* pcharacter);
 
 
 // Methods
-void add_dt_character(Character* pcharacter, double dt);
+uint8_t add_dt_character(Character* pcharacter, double dt, Map* pmap);
 void load_type_character(Character* pcharacter, CharacterType type);    // TODO: Changes the whole character
 void lose_life(Character* pcharacter);
 void move_character(Character* pcharacter, double dt);

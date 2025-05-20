@@ -368,16 +368,70 @@ AnimationGroup* get_animation_group(Character* pcharacter){
  * @brief
  * Move the character given its speed
  */
-void add_dt_character(Character* pcharacter, double dt){
-	if(pcharacter == NULL) {
-		fprintf(stderr, "add_dt_character - NULL character pointer\n");
-		return;
-	}
-	// Move the character's coords
-	move_character(pcharacter, dt);
-	// Add dt to the animation
-	add_dt_animation_group(pcharacter->panimation_group, dt);
+uint8_t add_dt_character(Character* pcharacter, double dt, Map* pmap) {
+    if (!pcharacter || !pmap) {
+        fprintf(stderr, "add_dt_character - NULL pointer\n");
+        return 0;
+    }
+
+    float dx = pcharacter->pspeed->x * dt;
+    float dy = pcharacter->pspeed->y * dt;
+
+    int nb_neighbours = 0;
+    Block** pblocks = get_neighbours(pmap, pcharacter->phit_box, &nb_neighbours);
+    if (!pblocks) {
+        fprintf(stderr, "add_dt_character - get_neighbours failed\n");
+        return 0;
+    }
+
+    uint8_t collision_mask = 0;
+    uint8_t temp_mask = 0;
+
+    // Déplacement horizontal (X)
+    if (dx != 0) {
+        pcharacter->phit_box->point->x += dx;
+
+        temp_mask = 0;
+        for (int i = 0; i < nb_neighbours; i++) {
+            if (pblocks[i] != NULL) {
+                temp_mask |= find_collision(pcharacter->phit_box, pblocks[i]);
+            }
+        }
+
+        if ((temp_mask & COLLIDE_LEFT) || (temp_mask & COLLIDE_RIGHT)) {
+            pcharacter->phit_box->point->x -= dx;
+            pcharacter->pspeed->x = 0;
+            collision_mask |= temp_mask & (COLLIDE_LEFT | COLLIDE_RIGHT);
+        }
+    }
+
+    // Déplacement vertical (Y)
+    if (dy != 0) {
+        pcharacter->phit_box->point->y += dy;
+
+        temp_mask = 0;
+        for (int i = 0; i < nb_neighbours; i++) {
+            if (pblocks[i] != NULL) {
+                temp_mask |= find_collision(pcharacter->phit_box, pblocks[i]);
+            }
+        }
+
+        if ((temp_mask & COLLIDE_TOP) || (temp_mask & COLLIDE_BOTTOM)) {
+            pcharacter->phit_box->point->y -= dy;
+            pcharacter->pspeed->y = 0;
+            collision_mask |= temp_mask & (COLLIDE_TOP | COLLIDE_BOTTOM);
+        }
+    }
+
+    free(pblocks);
+
+    add_dt_animation_group(pcharacter->panimation_group, dt);
+
+    return collision_mask;
 }
+
+
+
 
 /**
  * @brief
