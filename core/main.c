@@ -28,23 +28,17 @@
 /**
  * Main (launch our game).
  */
-
-void* play_music_thread() {
-    sfMusic* music = sfMusic_createFromFile("./resources/sounds/ROD.ogg");
-    if (!music) {
-        fprintf(stderr, "Error loading music\n");
-        return NULL;
-    }
-	sfMusic_setVolume(music,15.0);
+void* music_thread(void* arg) {
+    sfMusic* music = (sfMusic*)arg;
+	sfMusic_setVolume(music,20.0);
     sfMusic_setLoop(music, sfTrue);
     sfMusic_play(music);
 
-    // Keep the thread alive while the music is playing
-    while (sfMusic_getStatus(music) == sfPlaying) {
+    // Thread exits when music is stopped externally
+    while (sfMusic_getStatus(music) == sfPlaying || sfMusic_getStatus(music) == sfPaused) {
         sfSleep((sfTime){.microseconds = 100000}); // Sleep 0.1 sec
     }
 
-    sfMusic_destroy(music);
     return NULL;
 }
 
@@ -56,10 +50,15 @@ int main() {
   Level *plevel = NULL;
   
   //Init music
+
     sfMusic *music=sfMusic_createFromFile("./resources/sounds/ROD.ogg");
-    sfMusic_setVolume(music,15.0);
-    sfMusic_play(music);
-    sfMusic_setLoop(music, sfTrue);
+
+	// Launch music in a separate thread
+	pthread_t thread_m;
+	if (pthread_create(&thread_m, NULL, music_thread, (void*)music) != 0) {
+        fprintf(stderr, "Failed to create music thread\n");
+    	pthread_join(thread_m, NULL);
+    }
 
 
 
@@ -96,6 +95,8 @@ int main() {
 
   free_level(plevel);
   sfMusic_destroy(music);
+  pthread_join(thread_m, NULL);
+
   destroy_Window(window);
   return 0;
 }
