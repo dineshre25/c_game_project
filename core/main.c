@@ -88,20 +88,16 @@ int main() {
   Level *plevel = NULL;
   
   //Init music
-	sfMusic *music=sfMusic_createFromFile("./resources/sounds/ROD.ogg");
+	sfMusic *music=create_music("./resources/sounds/ROD.ogg");
+
+	sfMusic_setVolume(music,20.0);
+    sfMusic_setLoop(music, sfTrue);
+    sfMusic_play(music);
 
 
-
-	pthread_t thread;
-
-    pthread_create(&thread, NULL, music_thread, (void*)music);
 
     // Set affinity: bind thread to core 1
-    cpu_set_t cpuset;
-    CPU_ZERO(&cpuset);
-    CPU_SET(1, &cpuset); // Core 1 (starts from 0)
 
-    pthread_setaffinity_np(thread, sizeof(cpu_set_t), &cpuset);
 
 
 
@@ -139,7 +135,7 @@ int main() {
 
   free_level(plevel);
   sfMusic_destroy(music);
-	pthread_join(thread, NULL);
+
 
   destroy_Window(window);
   return 0;
