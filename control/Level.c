@@ -324,9 +324,10 @@ int main_loop(Level* plevel, unsigned int steps) {
     clock_t t1=clock();
     unsigned int i=0;
     
-    //tRef va prendre pour valeur la clock lorsque le niveau démarre, "key" va pemettre à ce que tRef ne change qu'une seule fois
+    //tRef va prendre pour valeur la clock lorsque le niveau démarre, "key" va pemettre à ce que tRef ne change qu'une seule fois. "chrono" sera le delta start-end.
     clock_t tRef;
     int key=0;
+    double chrono;
     
     while (i<=steps && sfRenderWindow_isOpen(plevel->pwindow)){
 
@@ -371,8 +372,8 @@ int main_loop(Level* plevel, unsigned int steps) {
             
             //Render Chrono
             if(key!=0){
-              double chrono=(double)(clock()-tRef);
-              sfText *chronoScore=chronoText(chrono);
+              chrono=(double)(clock()-tRef);
+              sfText *chronoScore=chronoText(chrono,(sfVector2f){1,1}, (sfVector2f){900,10},sfWhite);
             sfRenderWindow_drawText(plevel->pwindow,chronoScore,NULL);
             destroy_Text(chronoScore);
             }
@@ -419,6 +420,12 @@ int main_loop(Level* plevel, unsigned int steps) {
                             return STATE_GAME;
                         }
                     }
+                }
+                //Seulement pour tester les loops de fin de level
+                if(event.key.code==sfKeyEscape){
+                  menuWin_loop(plevel->pwindow,chrono);
+                  menuLose_loop(plevel->pwindow,chrono);
+                  return STATE_EXIT;
                 }
         }
     }

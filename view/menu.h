@@ -93,8 +93,8 @@ void pressButtonMenuPause(sfRenderWindow *window, MenuPause *menuP, sfSprite *sp
 int home_loop(sfRenderWindow *window);
 int menu_loop(sfRenderWindow *window);
 int menuPause_loop(sfRenderWindow *window);
-int menuWin_loop(sfRenderWindow *window);
-int menuLose_loop(sfRenderWindow *window);
+int menuWin_loop(sfRenderWindow *window, double chrono);
+int menuLose_loop(sfRenderWindow *window, double chrono);
 
 void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color);
 

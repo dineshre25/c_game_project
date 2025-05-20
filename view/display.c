@@ -682,6 +682,17 @@ void destroy_TabR(sfIntRect **tab, int nbTab){
   }
 }
 
+/**
+* @brief Create a text with a font
+*
+* @param pathFont Name of the image (.png)
+* @param content String for text which will be displayed
+* @param scale Scale of the text
+* @param position Position of the text in the window
+* @param color Color of the text
+*
+* @return Text created
+*/
 sfText *create_Text(char *pathFont, char *content, sfVector2f scale, sfVector2f position, sfColor color){
 
   //Init font
@@ -698,13 +709,27 @@ sfText *create_Text(char *pathFont, char *content, sfVector2f scale, sfVector2f 
   return text;
 }
 
-
+/**
+* @brief Free the allocated memory of the text
+*
+* @param text Text with an allocated memory
+*/
 void destroy_Text(sfText *text){
   sfFont_destroy(sfText_getFont(text));
   sfText_destroy(text);
 }
 
-sfText *chronoText(double chrono){
+/**
+* @brief Create a text from a chronometre
+*
+* @param chrono Chrono of the level in microseconds
+* @param scale Scale of the text
+* @param position Position of the text in the window
+* @param color Color of the text
+*
+* @return Text created
+*/
+sfText *chronoText(double chrono, sfVector2f scale, sfVector2f position, sfColor color){
   double ch=chrono/1000000;
   int partieEnt=(int)ch;
   int partieDec=(int)((ch-partieEnt)*100);
@@ -714,7 +739,7 @@ sfText *chronoText(double chrono){
   sprintf(dec,"%d",partieDec);
   strcat(ent,":");
   strcat(ent,dec);
-  sfText *chronometre=create_Text("./resources/fonts/chrono.ttf", ent, (sfVector2f){1,1}, (sfVector2f){900,10}, sfWhite);
+  sfText *chronometre=create_Text("./resources/fonts/chrono.ttf", ent, scale,position, color);
   return chronometre;
 }
 

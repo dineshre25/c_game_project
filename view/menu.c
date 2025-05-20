@@ -665,11 +665,11 @@ void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color){
     sfRenderWindow_display(window);
 }
 
-int menuWin_loop(sfRenderWindow *window){
+int menuWin_loop(sfRenderWindow *window, double chrono){
  //Init btns backg and menuW
   Button *bgMenu=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){4,3}, (sfVector2f){50,15});
   Button *btnPlay=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){90,455});
-  Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){703,455});
+  Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){693,455});
   
   MenuWin *menuW=initMenuWin(bgMenu, btnPlay, btnMenu);
   
@@ -682,7 +682,9 @@ int menuWin_loop(sfRenderWindow *window){
   //Init subText
   sfText *subtitle=create_Text("./resources/fonts/BagelFatOne.ttf", "You win the level", (sfVector2f){2,2}, (sfVector2f){260,150}, sfWhite);
   
-  
+  //Init chronoText
+  sfText *yourChrono=create_Text("./resources/fonts/chrono.ttf", "Your chrono is : ", (sfVector2f){1.5,1.5}, (sfVector2f){245,270}, sfMagenta);
+  sfText *chronoScore=chronoText(chrono, (sfVector2f){1.5,1.5}, (sfVector2f){580,270}, sfMagenta);
   
   //Draw the MenuWin to keep the game in the background
   sfRenderWindow_clear(window, sfWhite);
@@ -693,16 +695,20 @@ int menuWin_loop(sfRenderWindow *window){
   //Render the texte
   sfRenderWindow_drawText(window,title,NULL);
   sfRenderWindow_drawText(window,subtitle,NULL);
+  sfRenderWindow_drawText(window,yourChrono,NULL);
+  sfRenderWindow_drawText(window,chronoScore,NULL);
   
   sfRenderWindow_display(window);
   
    while(sfRenderWindow_isOpen(window)){
       sfEvent event;
       while(sfRenderWindow_pollEvent(window, &event)){
-        if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+        if(event.type==sfEvtClosed){
           destroy_Backg(bgMap);
           destroy_Text(title);
           destroy_Text(subtitle);
+          destroy_Text(chronoScore);
+          destroy_Text(yourChrono);
           destroy_MenuWin(menuW);
           sfRenderWindow_close(window);
           return STATE_EXIT;
@@ -712,6 +718,8 @@ int menuWin_loop(sfRenderWindow *window){
             destroy_Backg(bgMap);
             destroy_Text(title);
             destroy_Text(subtitle);
+            destroy_Text(chronoScore);
+            destroy_Text(yourChrono);
             destroy_MenuWin(menuW);
             return STATE_GAME;
           }
@@ -719,6 +727,8 @@ int menuWin_loop(sfRenderWindow *window){
             destroy_Backg(bgMap);
             destroy_Text(title);
             destroy_Text(subtitle);
+            destroy_Text(chronoScore);
+            destroy_Text(yourChrono);
             destroy_MenuWin(menuW);
             return STATE_MENU;
           }
@@ -728,12 +738,14 @@ int menuWin_loop(sfRenderWindow *window){
   destroy_Backg(bgMap);
   destroy_Text(title);
   destroy_Text(subtitle);
+  destroy_Text(chronoScore);
+  destroy_Text(yourChrono);
   destroy_MenuWin(menuW);
   return STATE_EXIT;
 }
 
 
-int menuLose_loop(sfRenderWindow *window){
+int menuLose_loop(sfRenderWindow *window, double chrono){
  //Init btns backg and menuL
   Button *bgMenu=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){4,3}, (sfVector2f){50,15});
   Button *btnTryAgain=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){90,455});
@@ -750,6 +762,10 @@ int menuLose_loop(sfRenderWindow *window){
   //Init Subtitle
   sfText *subtitle=create_Text("./resources/fonts/Creepster.ttf", "You are dead...", (sfVector2f){2,2}, (sfVector2f){350,150}, sfRed);
   
+  //Init chronoText
+  sfText *yourChrono=create_Text("./resources/fonts/chrono.ttf", "Your chrono was only : ", (sfVector2f){1.5,1.5}, (sfVector2f){180,270}, sfGreen);
+  sfText *chronoScore=chronoText(chrono, (sfVector2f){1.5,1.5}, (sfVector2f){650,270}, sfGreen);
+  
   //Draw the MenuLose to keep the game in the background
   sfRenderWindow_clear(window, sfWhite);
   sfRenderWindow_drawSprite(window, bgMap->spt, NULL);
@@ -760,16 +776,20 @@ int menuLose_loop(sfRenderWindow *window){
   //Render the texte
   sfRenderWindow_drawText(window,title,NULL);
   sfRenderWindow_drawText(window,subtitle,NULL);
+  sfRenderWindow_drawText(window,yourChrono,NULL);
+  sfRenderWindow_drawText(window,chronoScore,NULL);
   
   sfRenderWindow_display(window);
   
    while(sfRenderWindow_isOpen(window)){
       sfEvent event;
       while(sfRenderWindow_pollEvent(window, &event)){
-        if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+        if(event.type==sfEvtClosed){
           destroy_Backg(bgMap);
           destroy_Text(title);
           destroy_Text(subtitle);
+          destroy_Text(chronoScore);
+          destroy_Text(yourChrono);
           destroy_MenuLose(menuL);
           sfRenderWindow_close(window);
           return STATE_EXIT;
@@ -779,6 +799,8 @@ int menuLose_loop(sfRenderWindow *window){
             destroy_Backg(bgMap);
             destroy_Text(title);
             destroy_Text(subtitle);
+            destroy_Text(chronoScore);
+            destroy_Text(yourChrono);
             destroy_MenuLose(menuL);
             return STATE_GAME;
           }
@@ -786,6 +808,8 @@ int menuLose_loop(sfRenderWindow *window){
             destroy_Backg(bgMap);
             destroy_Text(title);
             destroy_Text(subtitle);
+            destroy_Text(chronoScore);
+            destroy_Text(yourChrono);
             destroy_MenuLose(menuL);
             return STATE_MENU;
           }
@@ -795,6 +819,8 @@ int menuLose_loop(sfRenderWindow *window){
   destroy_Backg(bgMap);
   destroy_Text(title);
   destroy_Text(subtitle);
+  destroy_Text(chronoScore);
+  destroy_Text(yourChrono);
   destroy_MenuLose(menuL);
   return STATE_EXIT;
 }
