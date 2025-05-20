@@ -40,7 +40,7 @@ int main() {
     pcharacter->pcoords->y=2;
     //Creating camera
     Camera* pcamera = new_camera_default(window);
-    pcamera->scale = 1000 / 10.0;
+    pcamera->scale = 1000 / 20.0;
     pcamera->pview_center->x = 0;
     pcamera->pview_center->y = 0;
     while(sfRenderWindow_isOpen(window)) {
