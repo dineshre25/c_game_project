@@ -4,6 +4,10 @@
 
 #include "Hitbox.h"
 
+#include <stdbool.h>
+#include <SFML/Graphics.h>
+
+
 #define COLLISION_TOLERANCE 0.1
 
 
@@ -302,46 +306,39 @@ int collision(Hitbox * hit_mobil, Hitbox * hit_fixed) {
  * The flags defines in the header (COLLIDE_TOP, COLLIDE_RIGHT, COLLIDE_BOTTOM, COLLIDE_LEFT)
  * can be chained using the or operator | to check for the desired output.
  */
+#define MARGIN 0.1  // marge en pixels pour éviter les collisions imprécises
+
 uint8_t find_collision(Hitbox* hit1, Hitbox* hit2) {
-    // Security
-    if (hit1==NULL || hit2==NULL){
-        return 0;
-    }
+ if (hit1 == NULL || hit2 == NULL) {
+  return 0;
+ }
 
-    uint8_t answ=0;
+ uint8_t answ = 0;
 
-    // Weird calculations because not centered
-    Point center1={hit1->point->x+hit1->width/2, hit1->point->y-hit1->height/2};
-    //printf("\n#########P1: x %f y %f\n", center1.x, center1.y);
-    Point center2={hit2->point->x+hit2->width/2, hit2->point->y-hit2->height/2};
-    //printf("\n#########P2: x %f y %f\n", center2.x, center2.y);
-    float dx=center2.x-center1.x;
-    float dy=center2.y-center1.y;
-    float dx_min=fabs(hit2->width+hit1->width)/2;
-    float dy_min=fabs(hit2->height+hit1->height)/2;
+ // Calcul des centres
+ Point center1 = {hit1->point->x + hit1->width / 2, hit1->point->y + hit1->height / 2};
+ Point center2 = {hit2->point->x + hit2->width / 2, hit2->point->y + hit2->height / 2};
+ float dx = center2.x - center1.x;
+ float dy = center2.y - center1.y;
+ float dx_min = fabs(hit2->width + hit1->width) / 2;
+ float dy_min = fabs(hit2->height + hit1->height) / 2;
 
-    //printf("\n#########Out\n");
-    // Collision if collide x axis if |x2-x1|<=(w1+w2)/2 and collide y axis if |y2-y1|<=(h1+h2)/2
-    if (fabs(dx)<=dx_min && fabs(dy)<=dy_min){
-        //printf("\n#########In: dx: %f dy: %f\n", dx, dy);
+ if (fabs(dx) <= dx_min && fabs(dy) <= dy_min) {
+  float delta_x_left = (hit1->point->x) - (hit2->point->x + hit2->width);
+  float delta_x_right = (hit1->point->x + hit1->width) - (hit2->point->x);
 
-        float delta_x_left=(hit1->point->x)-(hit2->point->x);
-        float delta_x_right=(hit1->point->x+hit1->width)-(hit2->point->x+hit2->width);
+  if (delta_x_left >= -MARGIN) answ |= 1 << 3; // Collision Left
+  if (delta_x_right <= MARGIN) answ |= 1 << 1; // Collision Right
 
-        if (delta_x_left>=0) answ|= 1<<3;// Collision Left for hit1
-        if (delta_x_right<=0) answ|= 1<<1;// Collision Right for hit1
+  float delta_y_top = (hit1->point->y) - (hit2->point->y + hit2->height);
+  float delta_y_bottom = (hit1->point->y + hit1->height) - (hit2->point->y);
 
-        float delta_y_top=(hit1->point->y)-(hit2->point->y);
-        float delta_y_bottom=(hit1->point->y-hit1->height)-(hit2->point->y-hit2->height);
-        if (delta_y_bottom>=0) answ|= 1<<2;// Collision Bottom for hit1
-        if (delta_y_top<=0) answ|= 1<<0;// Collision Top for hit1
-    }
+  if (delta_y_bottom <= MARGIN) answ |= 1 << 2; // Collision Bottom
+  if (delta_y_top >= -MARGIN) answ |= 1 << 0; // Collision Top
+ }
 
-    return answ;
+ return answ;
 }
-
-
-
 
 
 
@@ -382,3 +379,80 @@ void print_hitbox(Hitbox * hit) {
  printf("\tPoint 3 : (%0.2f, %0.2f)\n", p3_X, p3_Y);
  printf("\tPoint 4 : (%0.2f, %0.2f)\n", p4_X, p4_Y);
 }
+
+
+void draw_hitbox(sfRenderWindow* window, Hitbox* hb, sfColor color, float scale) {
+    sfRectangleShape* rect = sfRectangleShape_create();
+    sfVector2f pos = {hb->point->x * scale, hb->point->y * scale};
+    sfVector2f size = {hb->width * scale, hb->height * scale};
+
+    sfRectangleShape_setPosition(rect, pos);
+    sfRectangleShape_setSize(rect, size);
+    sfRectangleShape_setFillColor(rect, color);
+    sfRenderWindow_drawRectangleShape(window, rect, NULL);
+    sfRectangleShape_destroy(rect);
+}
+
+
+/*
+// MAIN
+
+int main() {
+    Point* p1 = init_point(0.0, 2.0);
+    Point* p2 = init_point(1.05, 0.95);
+    Point* p3 = init_point(0.0, 1.0);
+
+    Hitbox* h1 = init_hitbox(p1, 5.0, 1.0);
+    Hitbox* h2 = init_hitbox(p2, 1.0, 1.0);
+    Hitbox* h3 = init_hitbox(p3, 1.0, 1.0);
+
+    uint8_t mask = 0;
+    mask |= find_collision(h2, h1);
+    mask |= find_collision(h2, h3);
+    print_hitbox(h1);
+    print_hitbox(h2);
+    print_hitbox(h3);
+    printf("mask : %u \n",mask);
+
+    // Fenêtre CSFML
+    sfVideoMode mode = {800, 600, 32};
+    sfRenderWindow* window = sfRenderWindow_create(mode, "Hitbox Viewer", sfResize | sfClose, NULL);
+
+    float scale = 100.0f; // pour agrandir l'affichage
+
+    while (sfRenderWindow_isOpen(window)) {
+        sfEvent event;
+        while (sfRenderWindow_pollEvent(window, &event)) {
+            if (event.type == sfEvtClosed)
+                sfRenderWindow_close(window);
+        }
+
+        sfRenderWindow_clear(window, sfBlack);
+
+        // Axe horizontal
+        sfRectangleShape* axis = sfRectangleShape_create();
+        sfVector2f axis_pos = {0, 0};
+        sfVector2f axis_size = {800, 2};
+        sfRectangleShape_setPosition(axis, axis_pos);
+        sfRectangleShape_setSize(axis, axis_size);
+        sfRectangleShape_setFillColor(axis, sfWhite);
+        sfRenderWindow_drawRectangleShape(window, axis, NULL);
+        sfRectangleShape_destroy(axis);
+
+        // Dessin des hitbox
+        draw_hitbox(window, h1, sfBlue, scale);
+        draw_hitbox(window, h2, mask != 0 ? sfRed : sfGreen, scale);
+        draw_hitbox(window, h3, sfBlue, scale);
+
+
+        sfRenderWindow_display(window);
+    }
+
+    // Libération mémoire
+    free(p1); free(p2);
+    free(h1); free(h2);
+    sfRenderWindow_destroy(window);
+    return 0;
+}
+
+*/
