@@ -10,6 +10,7 @@
 
 #define MAIN_C_
 
+#define _GNU_SOURCE
 #include <stdio.h>
 #include <stdlib.h>
 #include <SFML/Graphics.h>
@@ -22,12 +23,14 @@
 #include "../view/menu.h"
 #include "../control/Level.h"
 #include <pthread.h>
+#include <sched.h>
 
 
 /*
 /**
  * Main (launch our game).
  */
+
 void* music_thread(void* arg) {
     sfMusic* music = (sfMusic*)arg;
 	sfMusic_setVolume(music,20.0);
@@ -42,6 +45,41 @@ void* music_thread(void* arg) {
     return NULL;
 }
 
+
+sfMusic *create_music(char *filename) {
+	FILE* file = fopen(filename, "rb");
+    if (!file) {
+        perror("Failed to open file");
+
+    }
+
+    // Step 2: Get the file size
+    fseek(file, 0, SEEK_END);
+    size_t fileSize = ftell(file);
+    rewind(file); // Go back to start
+
+    // Step 3: Allocate memory and read file into it
+    void* buffer = malloc(fileSize);
+    if (!buffer) {
+        fclose(file);
+        fprintf(stderr, "Memory allocation failed\n");
+
+    }
+
+    fread(buffer, 1, fileSize, file);
+    fclose(file);
+
+    // Step 4: Create music from memory
+    sfMusic* music = sfMusic_createFromMemory(buffer, fileSize);
+    if (!music) {
+        fprintf(stderr, "Failed to create music from memory\n");
+        free(buffer); // Important: free memory if creation failed
+
+    }
+	return music;
+}
+
+
 int main() {
   sfRenderWindow *window = create_Window("V.1", 1000, 600);
   if (!window) return EXIT_FAILURE;
@@ -50,15 +88,21 @@ int main() {
   Level *plevel = NULL;
   
   //Init music
+	sfMusic *music=sfMusic_createFromFile("./resources/sounds/ROD.ogg");
 
-    sfMusic *music=sfMusic_createFromFile("./resources/sounds/ROD.ogg");
 
-	// Launch music in a separate thread
-	pthread_t thread_m;
-	if (pthread_create(&thread_m, NULL, music_thread, (void*)music) != 0) {
-        fprintf(stderr, "Failed to create music thread\n");
-    	pthread_join(thread_m, NULL);
-    }
+
+	pthread_t thread;
+
+    pthread_create(&thread, NULL, music_thread, (void*)music);
+
+    // Set affinity: bind thread to core 1
+    cpu_set_t cpuset;
+    CPU_ZERO(&cpuset);
+    CPU_SET(1, &cpuset); // Core 1 (starts from 0)
+
+    pthread_setaffinity_np(thread, sizeof(cpu_set_t), &cpuset);
+
 
 
 
@@ -95,7 +139,7 @@ int main() {
 
   free_level(plevel);
   sfMusic_destroy(music);
-  pthread_join(thread_m, NULL);
+	pthread_join(thread, NULL);
 
   destroy_Window(window);
   return 0;
