@@ -731,15 +731,22 @@ void destroy_Text(sfText *text){
 */
 sfText *chronoText(double chrono, sfVector2f scale, sfVector2f position, sfColor color){
   double ch=chrono/1000000;
-  int partieEnt=(int)ch;
-  int partieDec=(int)((ch-partieEnt)*100);
-  char ent[10];
-  char dec[10];
-  sprintf(ent,"%d",partieEnt);
-  sprintf(dec,"%d",partieDec);
-  strcat(ent,":");
-  strcat(ent,dec);
-  sfText *chronometre=create_Text("./resources/fonts/chrono.ttf", ent, scale,position, color);
+  int partieSec=((int)ch)%60;
+  int partieMin=(int)(ch/60);
+  char sec[3];
+  char min[10];
+  sprintf(sec,"%d",partieSec);
+  sprintf(min,"%d",partieMin);
+
+  if(((int)ch)>=60){
+    sprintf(min,"%d",partieMin);
+  }else{
+    strcpy(min,"00");
+  }
+  strcat(min,":");
+  strcat(min,sec);
+  sfText *chronometre=create_Text("./resources/fonts/chrono.ttf", min, scale,position, color);
+
   return chronometre;
 }
 
