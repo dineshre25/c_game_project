@@ -17,14 +17,14 @@
 
 /*
  * Notre axe y est inversé (vers le haut) par rapport à celui de la fenetre (vers le bas)
- * Il faut donc inverser top et bottom
+ * Il faut donc inverser top et bottom ? TODO (work in progress)
  */
 #define COLLIDE_NONE 0
-//#define COLLIDE_TOP 1
-#define COLLIDE_TOP 4
+#define COLLIDE_TOP 1
+//#define COLLIDE_TOP 4
 #define COLLIDE_RIGHT 2
-//#define COLLIDE_BOTTOM 4
-#define COLLIDE_BOTTOM 1
+#define COLLIDE_BOTTOM 4
+//#define COLLIDE_BOTTOM 1
 #define COLLIDE_LEFT 8
 
 /**

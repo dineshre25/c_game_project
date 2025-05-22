@@ -183,15 +183,15 @@ void render_map_camera(Camera* pcamera, Map* pmap){
  * @param[in] : /camera and character to be rendered
  */
 void render_character_camera(Camera* pcamera, Character* pcharacter){
-    printf("render_character_camera\n");
-    printf("(%f, %f)\n", pcamera->pview_center->x, pcamera->pview_center->y);
-    printf("(%f, %f)\n", pcharacter->pcoords->x, pcharacter->pcoords->y);
+    //printf("render_character_camera\n");
+    //printf("(%f, %f)\n", pcamera->pview_center->x, pcamera->pview_center->y);
+    //printf("(%f, %f)\n", pcharacter->pcoords->x, pcharacter->pcoords->y);
     sfVector2f position = {((pcharacter->pcoords->x)-(pcamera->pview_center->x))*(pcamera->scale) +pcamera->ref.x,
                         ((pcharacter->pcoords->y)-(pcamera->pview_center->y))*(pcamera->scale) + pcamera->ref.y};
 
     render_character(pcharacter, position, pcamera->pwindow, pcamera->scale); 
     if (pcamera->fhitbox_visible | 1){
-        render_hitbox(pcharacter->phit_box, position, pcamera->pwindow, pcamera->scale /** get_active(pcharacter->panimation_group)->scale*/);
+        render_hitbox(pcharacter->phit_box, position, pcamera->pwindow, pcamera->scale);
     }
 }
 

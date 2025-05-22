@@ -24,7 +24,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
     plevel->pmap = load_map(MapPaths[0]);
     // Characters
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
-    plevel->pcharacters[0] = new_character(PEASANT, (Point){11,7});
+    plevel->pcharacters[0] = new_character(PEASANT, (Point){8,8});
     plevel->nb_characters = 1;
     // Camera
     plevel->pcamera = new_camera_default(plevel->pwindow);
@@ -239,6 +239,10 @@ void iterate(Level* plevel, double dt) {
             printf("\n");*/
 
             // Apply gravit acc on the character's speed if the character is in the air (nothing under him).
+
+            printf("\n######mask-cbottom:\n");
+            printBinaryUChar(mask & COLLIDE_BOTTOM);
+            printf("\n");
             if ((mask & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
                 printf("translate gravit\n");
                 translate(plevel->pcharacters[i]->pspeed, 0, G * dt);

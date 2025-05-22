@@ -32,7 +32,7 @@ typedef struct {
 
     //char* filename_bkgrd;					// Filename to the background image
 
-    Point* pview_center;//top left corner of the camera frame
+    Point* pview_center;//center of the camera's screen frame
     float scale; //scale of the camera in pixels/meter
     sfVector2f ref; //reference point for the camera
 

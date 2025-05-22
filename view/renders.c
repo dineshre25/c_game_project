@@ -45,7 +45,17 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
     set_Position_Sprite(psprite, position);
 
     //Set scale
-    sfSprite_setScale(psprite,(sfVector2f){scale / panimation->w, scale / panimation->h});
+    sfSprite_setScale(psprite,
+                      (sfVector2f){
+                            scale / (panimation->w),
+                            scale / (panimation->h)
+                    });
+    // TODO
+    /*sfSprite_setScale(psprite,
+                      (sfVector2f){
+                            scale / (panimation->w-panimation->marginx1-panimation->marginx2),
+                            scale / (panimation->h-panimation->marginy1-panimation->marginy2)
+                    });*/
 
     // Render to the window
     sfRenderWindow_drawSprite(pwindow, psprite, NULL);
