@@ -25,7 +25,9 @@
 #define COLLIDE_RIGHT (uint8_t)0x2
 #define COLLIDE_BOTTOM (uint8_t)0x4
 //#define COLLIDE_BOTTOM 1
-#define COLLIDE_LEFT (uint8_t)8
+#define COLLIDE_LEFT (uint8_t)0x8
+
+#define COLLISION_TOLERANCE 0.1
 
 /**
  * @struct Hitbox

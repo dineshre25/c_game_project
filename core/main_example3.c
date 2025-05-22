@@ -53,7 +53,7 @@ int main() {
 
         sfEvent event;
 
-        if ((double)1./dt<=24){
+        if ((double)1./dt<=64.){
 
             // Clear the window
             sfRenderWindow_clear(window, sfBlack);
@@ -66,8 +66,17 @@ int main() {
 
 
             /*tests*/
-            uint8_t mask=find_collision3(phitbox1, phitbox2);
-            if ((mask & COLLIDE_LEFT)==COLLIDE_LEFT){
+            printf("COLLIDE_BOTTOM\n");
+            printBinary(COLLIDE_BOTTOM);
+            printf("\nCOLLIDE_BOTTOM\n");
+            printBinaryUChar(COLLIDE_BOTTOM);
+
+
+            uint8_t mask=find_collision(phitbox1, phitbox2);
+            //int cond=((mask & COLLIDE_RIGHT)==COLLIDE_RIGHT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
+            //int cond=((mask & COLLIDE_LEFT)==COLLIDE_LEFT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
+            int cond=((mask & COLLIDE_UP)==COLLIDE_UP);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
+            if (cond){
 
                 // Render a point
                 sfRectangleShape *box = sfRectangleShape_create();
@@ -79,11 +88,11 @@ int main() {
 
                 sfRectangleShape_destroy(box);
             }
-
             /*tests*/
 
-            printf("COLLIDE_BOTTOM\n");
-            printBinaryUChar(COLLIDE_BOTTOM);
+
+
+
 
             // Actualise the window
             sfRenderWindow_display(window);

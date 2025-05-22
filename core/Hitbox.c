@@ -8,7 +8,6 @@
 #include <SFML/Graphics.h>
 
 
-#define COLLISION_TOLERANCE 0.1
 
 
 
