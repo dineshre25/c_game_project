@@ -14,13 +14,24 @@
  * Creates a new instance of Animation given
  * (in order) :
  * the width and heigth of a single frame, the 
- * start_x, start_y, the scale, the nb of 
- * sprites and duration of the animation.
- * Ex: ={16, 16, 0, 0, 1, 4, 1} creates an animation
+ * start_x, start_y, offsetx1, offsetx2, offsety1,
+ * offsety2, the scale, the nb of sprites and
+ * duration of the animation.
+ * Ex: ={16, 16, 0, 0, 0, 0, 0, 0, 1, 4, 1} creates an animation
  * with 4 frames of size 16x16px, starting at (0, 0)
- * in the image sourced, scaled 1, lasting 1 second.
+ * with no offsets in the image sourced, scaled 1, lasting 1 second.
+ *
+ * Offsets:
+ * ###################
+ * #       y1        #
+ * #    ########     #
+ * #    #      #     #
+ * # x1 #      # x2  #
+ * #    ########     #
+ * #     y2          #
+ * ###################
  */
-Animation* new_animation(const char* filename, const float data[7]){
+Animation* new_animation(const char* filename, const float data[11]){
 	Animation* panimation=(Animation*) malloc(sizeof(Animation));
 
 	memcpy(panimation->filename, filename, MAX_LEN_FILENAME);
@@ -29,13 +40,17 @@ Animation* new_animation(const char* filename, const float data[7]){
 	panimation->h=(unsigned int)data[1];
 	panimation->start_x=(unsigned int)data[2];
 	panimation->start_y=(unsigned int)data[3];
-	panimation->scale=data[4];
-	panimation->nb_sprites=(unsigned char)data[5];
+	panimation->offsetx1=(unsigned int)data[4];
+	panimation->offsetx2=(unsigned int)data[5];
+	panimation->offsety1=(unsigned int)data[6];
+	panimation->offsety2=(unsigned int)data[7];
+	panimation->scale=data[8];
+	panimation->nb_sprites=(unsigned char)data[9];
 	panimation->id=0;
 	
 	// Time
 	panimation->dt=0;
-	panimation->duration=data[6];
+	panimation->duration=data[10];
 	
 	return panimation;
 }
