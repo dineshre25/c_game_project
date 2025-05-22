@@ -29,7 +29,7 @@
  */
 
 int main() {
-  sfRenderWindow *window = create_Window("V.1", 1000, 600);
+  sfRenderWindow *window = create_Window("V.1", 1000, 500);
   if (!window) return EXIT_FAILURE;
 
   GameState state = STATE_HOME;

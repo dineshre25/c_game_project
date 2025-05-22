@@ -13,16 +13,19 @@ Camera* new_camera_default(sfRenderWindow* pwindow){
     }
 
     pcamera->pwindow=pwindow;
-    pcamera->fps = 30;
+    pcamera->fps = 60;
 
     pcamera->pview_center=init_at_origin();
-    pcamera->scale=100;
+    pcamera->scale= 100;
 
     pcamera->fhitbox_visible=0;// 1 for testing
 
+    pcamera->ref.x=0;
+    pcamera->ref.y=0;
+    /*
     pcamera->ref.x=(sfRenderWindow_getSize(pwindow).x)/2;
     pcamera->ref.y=(sfRenderWindow_getSize(pwindow).y)/2;
-
+    */
     return pcamera;
 }
 

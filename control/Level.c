@@ -30,7 +30,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
     plevel->pcamera = new_camera_default(plevel->pwindow);
     plevel->pcamera->scale=50;
     plevel->pcamera->pview_center->x=0;
-    plevel->pcamera->pview_center->y=5;
+    plevel->pcamera->pview_center->y=0;
 
     if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL || plevel->pcamera == NULL) {
         printf("new_level_default - character loading failed\n");
@@ -376,7 +376,7 @@ int main_loop(Level* plevel, unsigned int steps) {
             Point p;
             p.x=plevel->pcharacters[0]->pcoords->x+(plevel->pcharacters[0]->phit_box->width/2);
             p.y=plevel->pcharacters[0]->pcoords->y+(plevel->pcharacters[0]->phit_box->height/2);
-            update_camera(plevel->pcamera, p);
+            //update_camera(plevel->pcamera, p);
 
             // Renders the level to the window
             render_level(plevel);
