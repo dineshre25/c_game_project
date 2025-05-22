@@ -20,6 +20,9 @@ Camera* new_camera_default(sfRenderWindow* pwindow){
 
     pcamera->fhitbox_visible=0;// 1 for testing
 
+    pcamera->ref.x=(sfRenderWindow_getSize(pwindow).x)/2;
+    pcamera->ref.y=(sfRenderWindow_getSize(pwindow).y)/2;
+
     return pcamera;
 }
 
@@ -36,8 +39,10 @@ Camera* new_camera(sfRenderWindow* pwindow, unsigned char fps){
 
     pcamera->pview_center=init_at_origin();
     pcamera->scale = 100;
-    ;
     pcamera->fhitbox_visible=0;// 1 for testing
+
+    pcamera->ref.x=(sfRenderWindow_getSize(pwindow).x)/2;
+    pcamera->ref.y=(sfRenderWindow_getSize(pwindow).y)/2;
 
     return pcamera;
 }
@@ -84,17 +89,28 @@ void set_scale_camera(Camera* pcamera, float scale){
 
 // Methods
 
+void update_camera(Camera* pcamera, Point character_position){
+    //update the camera position according to the character's position
+    pcamera->pview_center->x=character_position.x;
+    pcamera->pview_center->y=character_position.y;
+
+    //update the reference to the center the camera
+    pcamera->ref.x=(sfRenderWindow_getSize(pcamera->pwindow).x)/2;
+    pcamera->ref.y=(sfRenderWindow_getSize(pcamera->pwindow).y)/2;
+}
+
+
 void render_map_camera(Camera* pcamera, Map* pmap){
     printf("render_map_camera\n");
-    render_map(pmap, pcamera->pwindow, pcamera->pview_center, pcamera->scale);
+    render_map(pmap, pcamera->pwindow, pcamera->pview_center, pcamera->scale,pcamera->ref);
 }
 
 void render_character_camera(Camera* pcamera, Character* pcharacter){
     printf("render_character_camera\n");
     printf("(%f, %f)\n", pcamera->pview_center->x, pcamera->pview_center->y);
     printf("(%f, %f)\n", pcharacter->pcoords->x, pcharacter->pcoords->y);
-    sfVector2f position = {((pcharacter->pcoords->x)-(pcamera->pview_center->x))*(pcamera->scale),
-                        ((pcharacter->pcoords->y)-(pcamera->pview_center->y))*(pcamera->scale)};
+    sfVector2f position = {((pcharacter->pcoords->x)-(pcamera->pview_center->x))*(pcamera->scale) +pcamera->ref.x,
+                        ((pcharacter->pcoords->y)-(pcamera->pview_center->y))*(pcamera->scale) + pcamera->ref.y};
 
     render_character(pcharacter, position, pcamera->pwindow, pcamera->scale); 
     if (pcamera->fhitbox_visible | 1){

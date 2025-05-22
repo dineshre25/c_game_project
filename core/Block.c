@@ -74,7 +74,7 @@ static void generate_hitbox(Block *b){
     b->h=NULL;
     return;
   }else if(b->blocktype==Finish) {
-    b->h = init_hitbox(b->p,BLOCK_SIZE*2,BLOCK_SIZE*2);
+    b->h = init_hitbox(b->p,BLOCK_SIZE*2,BLOCK_SIZE*3);
   }else{
     b->h = init_hitbox(b->p,BLOCK_SIZE,BLOCK_SIZE);
   }

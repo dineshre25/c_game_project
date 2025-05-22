@@ -115,7 +115,7 @@ void render_character(Character* pcharacter, sfVector2f position, sfRenderWindow
  * Renders the map block by block stored in the sprites array in map
  * @param[in] : /Map to be rendered and the window: Map *m, window *p
  */
-void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale) {
+void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale, sfVector2f ref) {
     printf("render_map_camera\n");
     if (m == NULL || pwindow == NULL || pview_center == NULL) {
         printf("render_map : NULL pointer (map or pwindow or pview_center)\n");
@@ -143,12 +143,11 @@ void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale
     for(i=0; i<m->width/BLOCK_SIZE; i++){
         for(j=0; j<m->height/BLOCK_SIZE; j++){
             if (m->blocks[i][j]!=NULL) {
-                sfVector2f position = {((m->blocks[i][j]->p->x)-(pview_center->x))*(scale),
-                                      ((m->blocks[i][j]->p->y)-(pview_center->y))*(scale)};
+                sfVector2f position = {((m->blocks[i][j]->p->x)-(pview_center->x))*(scale) + ref.x,
+                                       ((m->blocks[i][j]->p->y)-(pview_center->y))*(scale) + ref.y};
                 sfSprite_setPosition(m->blocks[i][j]->sprite,position);
                 float sprite_scale=(BLOCK_SIZE*scale)/((float)32);
-                sfVector2f scle={sprite_scale,sprite_scale};
-                sfSprite_setScale(m->blocks[i][j]->sprite, scle);
+                sfSprite_setScale(m->blocks[i][j]->sprite, (sfVector2f){sprite_scale,sprite_scale});
                 sfRenderWindow_drawSprite(pwindow, m->blocks[i][j]->sprite, NULL);
                 render_hitbox(m->blocks[i][j]->h, position, pwindow, scale);
             }
@@ -162,12 +161,12 @@ void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale
  * Renders hitbox
  * \position position (uppper left corner) of the sprite (in pixels)
  */
-void render_hitbox(Hitbox* hit, sfVector2f position, sfRenderWindow* pwindow, float factor){
+void render_hitbox(Hitbox* hit, sfVector2f position, sfRenderWindow* pwindow, float scale) {
     if (hit!=NULL && pwindow!=NULL){
         sfRectangleShape *box = sfRectangleShape_create();
 
         sfRectangleShape_setPosition(box, position);// upper left corner
-        sfRectangleShape_setSize(box, (sfVector2f){hit->width*factor, hit->height*factor});
+        sfRectangleShape_setSize(box, (sfVector2f){hit->width*scale, hit->height*scale});
         sfRectangleShape_setOutlineColor(box, sfGreen);
         sfRectangleShape_setOutlineThickness(box, 1);
         sfRectangleShape_setFillColor(box, sfColor_fromRGBA(255, 0, 0,0));
