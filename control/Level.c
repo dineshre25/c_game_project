@@ -284,9 +284,9 @@ void iterate(Level* plevel, double dt) {
 
 
             // Keyboard input management
-            int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft);// && ((mask & COLLIDE_LEFT) == COLLIDE_NONE);
-            int mv_right=sfKeyboard_isKeyPressed(sfKeyRight);// && ((mask & COLLIDE_RIGHT) == COLLIDE_NONE);
-            int jump=sfKeyboard_isKeyPressed(sfKeyUp);// && ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM);
+            int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft)&& ((mask & COLLIDE_LEFT) == COLLIDE_NONE);
+            int mv_right=sfKeyboard_isKeyPressed(sfKeyRight)&& ((mask & COLLIDE_RIGHT) == COLLIDE_NONE);
+            int jump=sfKeyboard_isKeyPressed(sfKeyUp)&& ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM);
             // printf("press left %d\n", sfKeyboard_isKeyPressed(sfKeyLeft));
             // printf("press right %d\n", sfKeyboard_isKeyPressed(sfKeyRight));
             // printf("press jump %d\n", sfKeyboard_isKeyPressed(sfKeyUp));
