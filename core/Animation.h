@@ -28,6 +28,7 @@ typedef struct{
     char filename[MAX_LEN_FILENAME];    // Name of the file were to find the image.
     unsigned int w, h;					// Width and height of one frame in pixels
     unsigned int start_x, start_y;		// Positon of the top left corner of the first frame
+    unsigned int offsetx1, offsetx2, offsety1, offsety2;		// Offsets on the selected frame
     float scale;						// Scale of the images when rendered.
 
     //Sprites
@@ -41,7 +42,7 @@ typedef struct{
 
 
 // Constructors/Destructors
-Animation* new_animation(const char* filename, const float data[7]);
+Animation* new_animation(const char* filename, const float data[11]);
 void free_animation(Animation* panimation);
 Animation* copy_animation(Animation* panimation);
 
