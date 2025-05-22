@@ -13,8 +13,10 @@
 /***************
  * General info
  ***************/
+// Physics
 #define G 9.81			// Gravity (m/s²)
-#define MAX_FALL_SPEED 10		// Max fall speed after wich you take damage
+#define MAX_FALL_SPEED 0.1 		// Max fall speed after wich you take damage
+// Files
 #define MAX_LEN_FILENAME 100			// Max length of a filename
 
 
@@ -97,8 +99,8 @@ static const char* CharacterAnimationPaths[5]={
  */
 static const float CharacterAnimationGroupInfos[5][2][11]={
 	{										//man2-sprite_sheet
-		{16, 16, 1, 2, 1, 0, 0, 7, 7, 0, 0},
-		{16, 16, 1, 8, 1, 0, 0, 7, 7, 0, 0}
+		{16, 16, 1, 2, 1, 0, 0, 4, 4, 0, 0},
+		{16, 16, 1, 8, 1, 0, 0, 4, 4, 0, 0}
 	},
 	{
 		{16, 16, 1, 2, 1, 0, 0, 7, 7, 0, 0},

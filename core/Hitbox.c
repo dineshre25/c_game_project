@@ -88,11 +88,11 @@ Point * get_point_hitbox(Hitbox * hitbox) {
  * @return The width of the hitbox, or 999 if the hitbox is NULL.
  */
 float get_width_hitbox(Hitbox * hitbox) {
-      if(hitbox == NULL) {
-            printf("get_width_hitbox - null hitbox\n");
-            return FLT_MAX;
-      }
-      return hitbox->width;
+    if(hitbox == NULL) {
+        printf("get_width_hitbox - null hitbox\n");
+        return FLT_MAX;
+    }
+    return hitbox->width;
 }
 
 /**
@@ -102,11 +102,11 @@ float get_width_hitbox(Hitbox * hitbox) {
  * @return The heigth of the hitbox, or 999 if the hitbox is NULL.
  */
 float get_heigth_hitbox(Hitbox * hitbox) {
- if(hitbox == NULL) {
-  printf("get_heigth_hitbox - null hitbox\n");
-  return FLT_MAX;
- }
- return hitbox->height;
+    if(hitbox == NULL) {
+        printf("get_heigth_hitbox - null hitbox\n");
+        return FLT_MAX;
+    }
+    return hitbox->height;
 }
 
 /**
@@ -358,45 +358,78 @@ uint8_t find_collision2(Hitbox* hit1, Hitbox* hit2) {
 }
 
 
+/**
+ * @brief
+ * Directions left, right, .. are given In referencde of hit1.
+ * Returns an array of 4 chars coded on 4 bits (0 if no collision, 1 is collison):
+ *    (    a     b     c     d      )_2
+ *        2^3   2^2   2^1   2^0
+ *    2^0 is top ; 2^1 is right ; 2^2 is bottom ; 2^3 is left
+ * Powers of 2:
+ *    ***0***
+ *    3     1
+ *    ***2***
+ * Exemples:
+ *    0000 means no collision
+ *    0100 means collison on the bottom
+ *    0110 means collison on the right-bottom
+ * The returned code is :
+ *    0: no collision
+ *    1: collision_top
+ *    2: collision_right
+ *    3:
+ *    4: collision_bottom
+ *    5:
+ *    6:
+ *    7:
+ *    8: collision_left
+ *    9:
+ *    10:
+ *    11:
+ *    12:
+ *    13:
+ * The flags defines in the header (COLLIDE_TOP, COLLIDE_RIGHT, COLLIDE_BOTTOM, COLLIDE_LEFT)
+ * can be chained using the or operator | to check for the desired output.
+ */
 uint8_t find_collision(Hitbox* hit1, Hitbox* hit2) {
- if (hit1 == NULL || hit2 == NULL) {
-  return 0;
- }
+    // Security
+    if (hit1==NULL || hit2==NULL){
+        return 0;
+    }
 
- // Calcul des centres
- float cx1 = hit1->point->x + hit1->width / 2.0f;
- float cy1 = hit1->point->y + hit1->height / 2.0f;
- float cx2 = hit2->point->x + hit2->width / 2.0f;
- float cy2 = hit2->point->y + hit2->height / 2.0f;
+    uint8_t answ=0;
 
- float dx = cx2 - cx1;
- float dy = cy2 - cy1;
- float overlap_x = (hit1->width + hit2->width) / 2.0f - fabs(dx);
- float overlap_y = (hit1->height + hit2->height) / 2.0f - fabs(dy);
+    // Weird calculations because not centered
+    Point center1={hit1->point->x+hit1->width/2, hit1->point->y-hit1->height/2};
+    //printf("\n#########P1: x %f y %f\n", center1.x, center1.y);
+    Point center2={hit2->point->x+hit2->width/2, hit2->point->y-hit2->height/2};
+    //printf("\n#########P2: x %f y %f\n", center2.x, center2.y);
+    float dx=center2.x-center1.x;
+    float dy=center2.y-center1.y;
+    float dx_min=fabs(hit2->width+hit1->width)/2;
+    float dy_min=fabs(hit2->height+hit1->height)/2;
 
- uint8_t result = 0;
+    //printf("\n#########Out\n");
+    // Collision if collide x axis if |x2-x1|<=(w1+w2)/2 and collide y axis if |y2-y1|<=(h1+h2)/2
+    if (fabs(dx)<=dx_min && fabs(dy)<=dy_min){
+        //printf("\n#########In: dx: %f dy: %f\n", dx, dy);
 
- if (overlap_x > 0 && overlap_y > 0) {
-  // Collision détectée
-  if (overlap_x < overlap_y) {
-   // Collision principalement horizontale
-   if (dx > 0) {
-    result |= 1 << 1; // Right
-   } else {
-    result |= 1 << 3; // Left
-   }
-  } else {
-   // Collision principalement verticale
-   if (dy > 0) {
-    result |= 1 << 2; // Bottom
-   } else {
-    result |= 1 << 0; // Top
-   }
-  }
- }
+        float delta_x_left=(hit1->point->x)-(hit2->point->x);
+        float delta_x_right=(hit1->point->x+hit1->width)-(hit2->point->x+hit2->width);
 
- return result;
+        if (delta_x_left>=0) answ|= 1<<3;// Collision Left for hit1
+        if (delta_x_right<=0) answ|= 1<<1;// Collision Right for hit1
+
+        float delta_y_top=(hit1->point->y)-(hit2->point->y);
+        float delta_y_bottom=(hit1->point->y-hit1->height)-(hit2->point->y-hit2->height);
+        if (delta_y_bottom>=0) answ|= 1<<2;// Collision Bottom for hit1
+        if (delta_y_top<=0) answ|= 1<<0;// Collision Top for hit1
+    }
+
+    return answ;
 }
+
+
 
 
 

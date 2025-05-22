@@ -30,7 +30,8 @@ AnimationGroup* new_animation_group(const char* filename, const float data[][11]
 	unsigned int y=0;
 	for (unsigned char i=0 ; i<nb_animations ; i++){
 		y+=data[i][6];		// Adding the y-offset
-		float data_an[11]={data[i][0], data[i][1], data[i][5], (float)y, data[i][2], data[i][3], data[i][4], data[i][5], data[i][6], data[i][7], data[i][8]};
+		// {width, heigth, scale, nb_sprites, duration, start_x, start_y, marginx1, marginx2, marginy1, marginy2}
+		float data_an[11]={data[i][0], data[i][1], data[i][2], data[i][3], data[i][4], data[i][5], (float)y, data[i][7], data[i][8], data[i][9], data[i][10]};
 		panimations[i]=new_animation(filename, data_an);
 		y+=data[i][1];		// Adding the image height for the next animation
 	}
@@ -128,10 +129,11 @@ unsigned char get_id_active(AnimationGroup* panimation_group){
  * Changes the id of the active animation (between 0 and nb_animations).
  */
 void set_id_active(AnimationGroup* panimation_group, unsigned char id_active){
-	printf("nb anims: %d\n", panimation_group->nb_animations);
-	printf("id active: %d\n", panimation_group->id_active);
+	//printf("nb anims: %d\n", panimation_group->nb_animations);
+	//printf("id active: %d\n", panimation_group->id_active);
 	if (panimation_group!=NULL){
 		if (id_active<panimation_group->nb_animations){
+			panimation_group->id_active=id_active;
 			panimation_group->id_active=id_active;
 		}else{
 			panimation_group->id_active=panimation_group->nb_animations;

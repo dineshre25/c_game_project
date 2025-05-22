@@ -23,13 +23,20 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
     // Choice of the frame in sprite sheet
     sfIntRect *rect_frame=create_IntRectangle(
                                         (sfVector2f){
-                                            get_start_x(panimation) + panimation->w * floor(panimation->dt/panimation->duration*panimation->nb_sprites),
-                                            get_start_y(panimation) + panimation->h
+                                            get_start_x(panimation) + panimation->marginx1 + panimation->w * floor(panimation->dt/panimation->duration*panimation->nb_sprites),
+                                            get_start_y(panimation) + panimation->marginy1 + panimation->h
                                         },
-                                        get_width(panimation),
-                                        get_height(panimation)
+                                        get_width(panimation) - panimation->marginx2,
+                                        get_height(panimation) - panimation->marginy2
                                         );
-
+    printf("#######render_animation\n");
+    printf("######get_start_x %d\n", get_start_x(panimation));
+    printf("######w %d\n", get_width(panimation));
+    printf("######marginx1 %d\n", panimation->marginx1);
+    printf("######dt %f\n", get_dt_animation(panimation));
+    printf("######duration %f\n", get_duration(panimation));
+    printf("######nb_sprites %f\n", get_duration(panimation));
+    printf("######x1 %f\n", get_start_x(panimation) + panimation->marginx1 + panimation->w * floor(panimation->dt/panimation->duration*panimation->nb_sprites));
     set_IntRectangle_To_Sprite(rect_frame, psprite);
     // Set the position of the sprite
 
@@ -38,7 +45,6 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
     set_Position_Sprite(psprite, position);
 
     //Set scale
-
     sfSprite_setScale(psprite,(sfVector2f){scale / panimation->w, scale / panimation->h});
 
     // Render to the window

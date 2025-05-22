@@ -13,11 +13,8 @@
  * @brief
  * Creates a new instance of Animation given
  * (in order) :
- * the width and heigth of a single frame, the 
- * start_x, start_y, marginx1, marginx2, marginy1,
- * marginy2, the scale, the nb of sprites and
- * duration of the animation.
- * Ex: ={16, 16, 0, 0, 0, 0, 0, 0, 1, 4, 1} creates an animation
+ * {width, heigth, scale, nb_sprites, duration, start_x, start_y, marginx1, marginx2, marginy1, marginy2}
+ * Ex: ={16, 16, 1, 4, 1, 0, 0, 0, 0, 0, 0} creates an animation
  * with 4 frames of size 16x16px, starting at (0, 0)
  * with no offsets in the image sourced, scaled 1, lasting 1 second.
  */
@@ -28,19 +25,18 @@ Animation* new_animation(const char* filename, const float data[11]){
 	//panimation->filename=filename;
 	panimation->w=(unsigned int)data[0];
 	panimation->h=(unsigned int)data[1];
-	panimation->start_x=(unsigned int)data[2];
-	panimation->start_y=(unsigned int)data[3];
-	panimation->marginx1=(unsigned int)data[4];
-	panimation->marginx2=(unsigned int)data[5];
-	panimation->marginy1=(unsigned int)data[6];
-	panimation->marginy2=(unsigned int)data[7];
-	panimation->scale=data[8];
-	panimation->nb_sprites=(unsigned char)data[9];
+	panimation->scale=data[2];
+	panimation->nb_sprites=(unsigned char)data[3];
 	panimation->id=0;
-	
 	// Time
+	panimation->duration=data[4];
 	panimation->dt=0;
-	panimation->duration=data[10];
+	panimation->start_x=(unsigned int)data[5];
+	panimation->start_y=(unsigned int)data[6];
+	panimation->marginx1=(unsigned int)data[7];
+	panimation->marginx2=(unsigned int)data[8];
+	panimation->marginy1=(unsigned int)data[9];
+	panimation->marginy2=(unsigned int)data[10];
 	
 	return panimation;
 }
@@ -56,6 +52,7 @@ void free_animation(Animation* panimation){
 /**
  * @brief
  * Creates a copy from another Animation
+ * TODO
  */
 Animation* copy_animation(Animation* panimation){
 	float info[7]={panimation->w, panimation->h, panimation->start_x, panimation->start_y, panimation->scale, panimation->nb_sprites, panimation->duration};
