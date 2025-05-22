@@ -306,7 +306,7 @@ void iterate(Level* plevel, double dt) {
                 printf("speedx to 0\n");
                 Point speed={0.0, get_y(plevel->pcharacters[i]->pspeed)};
                 set_speed(plevel->pcharacters[i], speed);
-                set_id_active(plevel->pcharacters[i]->panimation_group, 1);// TODO 0
+                set_id_active(plevel->pcharacters[i]->panimation_group, 0);// TODO 0
             }
             if (jump!=0 && ((mask & COLLIDE_TOP) != COLLIDE_TOP)) {
                 printf("jump!\n");

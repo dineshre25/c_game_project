@@ -39,7 +39,7 @@ int main() {
     Hitbox* phitbox1=init_hitbox(p1, 100, 100);
     // Hitbox2
     Point* p2=init_point(100, 100);
-    Hitbox* phitbox2=init_hitbox(p2, 100, 100);
+    Hitbox* phitbox2=init_hitbox(p2, 70, 70);
 
 
 
