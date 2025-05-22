@@ -40,7 +40,7 @@ typedef struct{
 
 
 // Constructors/Destructors
-AnimationGroup* new_animation_group(const char* filename, const float data[][7], unsigned char nb_animations);
+AnimationGroup* new_animation_group(const char* filename, const float data[][11], unsigned char nb_animations);
 //AnimationGroup* copy_animation_group(AnimationGroup* panimation_group);
 void free_animation_group(AnimationGroup* panimation_group);
 

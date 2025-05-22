@@ -22,13 +22,23 @@
 * @brief
 * Link to a file. Cycles through the corresponding 
 * sprites in the image given the passage of time
+ *
+ * Margins:
+ * ###################
+ * #     y1 |        #
+ * #    ########     #
+ * #--->#      #<----#
+ * # x1 #      # x2  #
+ * #    ########     #
+ * #     y2 |        #
+ * ###################
 */
 typedef struct{
     //Files
     char filename[MAX_LEN_FILENAME];    // Name of the file were to find the image.
     unsigned int w, h;					// Width and height of one frame in pixels
     unsigned int start_x, start_y;		// Positon of the top left corner of the first frame
-    unsigned int offsetx1, offsetx2, offsety1, offsety2;		// Offsets on the selected frame
+    unsigned int marginx1, marginx2, marginy1, marginy2;		// Offsets on the selected frame
     float scale;						// Scale of the images when rendered.
 
     //Sprites
@@ -57,6 +67,7 @@ unsigned int get_start_x(Animation* panimation);
 void set_start_x(Animation* panimation, unsigned int start_x);
 unsigned int get_start_y(Animation* panimation);
 void set_start_y(Animation* panimation, unsigned int start_y);
+// TODO getters for margins
 float get_scale(Animation* panimation);
 void set_scale(Animation* panimation, float scale);
 unsigned char get_nb_sprites(Animation* panimation);

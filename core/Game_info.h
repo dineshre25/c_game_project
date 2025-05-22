@@ -88,33 +88,33 @@ static const char* CharacterAnimationPaths[5]={
  * Infos on the animation sheets (TODO: move this to a separate folder/file)
  * {
  * 		{
- * 			{w, h, scale, nb_sprites, duration, offsetx, offsety},//First anim (idle)
- * 			{w, h, scale, nb_sprites, duration, offsetx, offsety},//Second anim (walk)
+ * 			{w, h, scale, nb_sprites, duration, offsetx, offsety, marginx1, marginx2, marginy1, marginy2},//First anim (idle)
+ * 			{w, h, scale, nb_sprites, duration, offsetx, offsety, marginx1, marginx2, marginy1, marginy2},//Second anim (walk)
  * 			...
  * 		}
  * 		...
  * }
  */
-static const float CharacterAnimationGroupInfos[5][2][7]={
+static const float CharacterAnimationGroupInfos[5][2][11]={
 	{										//man2-sprite_sheet
-		{16, 16, 1, 2, 1, 0, 0},
-		{16, 16, 1, 8, 1, 0, 0}
+		{16, 16, 1, 2, 1, 0, 0, 7, 7, 0, 0},
+		{16, 16, 1, 8, 1, 0, 0, 7, 7, 0, 0}
 	},
 	{
-		{16, 16, 1, 2, 1, 0, 0},
-		{16, 16, 1, 8, 1, 0, 0}
+		{16, 16, 1, 2, 1, 0, 0, 7, 7, 0, 0},
+		{16, 16, 1, 8, 1, 0, 0, 7, 7, 0, 0}
 	},
 	{
-		{16, 16, 1, 2, 1, 0, 0},
-		{16, 16, 1, 8, 1, 0, 0}
+		{16, 16, 1, 2, 1, 0, 0, 7, 7, 0, 0},
+		{16, 16, 1, 8, 1, 0, 0, 7, 7, 0, 0}
 	},
 	{
-		{16, 16, 1, 2, 1, 0, 0},
-		{16, 16, 1, 8, 1, 0, 0}
+		{16, 16, 1, 2, 1, 0, 0, 7, 7, 0, 0},
+		{16, 16, 1, 8, 1, 0, 0, 7, 7, 0, 0}
 	},
 	{
-		{16, 16, 1, 2, 1, 0, 0},
-		{16, 16, 1, 8, 1, 0, 0}
+		{16, 16, 1, 2, 1, 0, 0, 7, 7, 0, 0},
+		{16, 16, 1, 8, 1, 0, 0, 7, 7, 0, 0}
 	}
 };
 

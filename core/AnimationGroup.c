@@ -10,17 +10,18 @@
  * @brief
  * Allocates a new AnimationGroup with the info provided.
  * {
- * 		{w, h, scale, nb_sprites, duration, offsetx, offsety},
+ * 		{w, h, scale, nb_sprites, duration, offsetx, offsety, marginx1, marginx2, marginy1, marginy2},
  * 		...
  * }
- * offsetx is an offset in reference to the left border of the image
+ * offsetx is an offset in reference to the left border of the spritesheet
  * offsety is an offset in reference to the precedent line
  * 
  * Exemple: {
- * 		{16, 16, 1, 4, 1, 0, 0}
- * } is a single animation AnimationGroup with no offset
+ * 		{16, 16, 1, 4, 1, 0, 0, 7, 7, 0, 0}
+ * } is a single animation AnimationGroup with no offset (starting in the upper left corner) and margins
+ * of 7px on both sides along the x axis and no margins along y axis
  */
-AnimationGroup* new_animation_group(const char* filename, const float data[][7], unsigned char nb_animations){
+AnimationGroup* new_animation_group(const char* filename, const float data[][11], unsigned char nb_animations){
 	AnimationGroup* panimation_group=(AnimationGroup*)malloc(sizeof(AnimationGroup));
 	
 	memcpy(panimation_group->filename, filename, MAX_LEN_FILENAME);
@@ -29,7 +30,7 @@ AnimationGroup* new_animation_group(const char* filename, const float data[][7],
 	unsigned int y=0;
 	for (unsigned char i=0 ; i<nb_animations ; i++){
 		y+=data[i][6];		// Adding the y-offset
-		float data_an[7]={data[i][0], data[i][1], data[i][5], (float)y, data[i][2], data[i][3], data[i][4]};
+		float data_an[11]={data[i][0], data[i][1], data[i][5], (float)y, data[i][2], data[i][3], data[i][4], data[i][5], data[i][6], data[i][7], data[i][8]};
 		panimations[i]=new_animation(filename, data_an);
 		y+=data[i][1];		// Adding the image height for the next animation
 	}
