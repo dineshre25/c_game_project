@@ -19,13 +19,13 @@
  * Notre axe y est inversé (vers le haut) par rapport à celui de la fenetre (vers le bas)
  * Il faut donc inverser top et bottom ? TODO (work in progress)
  */
-#define COLLIDE_NONE 0
-#define COLLIDE_TOP 1
+#define COLLIDE_NONE (uint8_t)0x0
+#define COLLIDE_TOP (uint8_t)0x1
 //#define COLLIDE_TOP 4
-#define COLLIDE_RIGHT 2
-#define COLLIDE_BOTTOM 4
+#define COLLIDE_RIGHT (uint8_t)0x2
+#define COLLIDE_BOTTOM (uint8_t)0x4
 //#define COLLIDE_BOTTOM 1
-#define COLLIDE_LEFT 8
+#define COLLIDE_LEFT (uint8_t)8
 
 /**
  * @struct Hitbox

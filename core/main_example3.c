@@ -39,7 +39,7 @@ int main() {
     Hitbox* phitbox1=init_hitbox(p1, 100, 100);
     // Hitbox2
     Point* p2=init_point(100, 100);
-    Hitbox* phitbox2=init_hitbox(p2, 70, 70);
+    Hitbox* phitbox2=init_hitbox(p2, 100, 100);
 
 
 
@@ -66,7 +66,8 @@ int main() {
 
 
             /*tests*/
-            if (find_collision(phitbox1, phitbox2) & COLLIDE_LEFT==COLLIDE_LEFT){
+            uint8_t mask=find_collision3(phitbox1, phitbox2);
+            if ((mask & COLLIDE_LEFT)==COLLIDE_LEFT){
 
                 // Render a point
                 sfRectangleShape *box = sfRectangleShape_create();
@@ -81,12 +82,14 @@ int main() {
 
             /*tests*/
 
+            printf("COLLIDE_BOTTOM\n");
+            printBinaryUChar(COLLIDE_BOTTOM);
 
             // Actualise the window
             sfRenderWindow_display(window);
 
             // Friendly print
-            printf("FPS %lf / %lf\n", (double)1./dt, 24.);
+            //printf("FPS %lf / %lf\n", (double)1./dt, 24.);
             t1=t2;
 
 
