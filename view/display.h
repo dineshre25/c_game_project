@@ -6,6 +6,7 @@
 #define DISPLAY_H_
 
 #include <SFML/Graphics.h>
+#include <SFML/Audio.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

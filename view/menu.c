@@ -702,6 +702,11 @@ int menuWin_loop(sfRenderWindow *window, double chrono){
   sfText *yourChrono=create_Text("./resources/fonts/chrono.ttf", "Your chrono is : ", (sfVector2f){1.5,1.5}, (sfVector2f){285,270}, sfMagenta);
   sfText *chronoScore=chronoText(chrono, (sfVector2f){1.5,1.5}, (sfVector2f){620,270}, sfMagenta);
   
+  //Init sound
+  sfSound *soundSniper=sfSound_create();
+  sfSoundBuffer *bufSniper=sfSoundBuffer_createFromFile("./resources/sounds/sniper.wav");
+  sfSound_setBuffer(soundSniper,bufSniper);
+  
   //Draw the MenuWin to keep the game in the background
   sfRenderWindow_drawRectangleShape(window,shapeTrans,NULL);
   sfRenderWindow_drawSprite(window,menuW->backg->spt,NULL);
@@ -709,13 +714,23 @@ int menuWin_loop(sfRenderWindow *window, double chrono){
   sfRenderWindow_drawSprite(window,menuW->btnMenu->spt,NULL);
   //Render the texte
   sfRenderWindow_drawText(window,title,NULL);
+  sfRenderWindow_display(window);
+  sfSleep(sfMilliseconds(1500));
   sfRenderWindow_drawText(window,subtitle,NULL);
+  sfRenderWindow_display(window);
+  sfSound_play(soundSniper);
+  sfSleep(sfMilliseconds(1000));
   sfRenderWindow_drawText(window,yourChrono,NULL);
   sfRenderWindow_drawText(window,chronoScore,NULL);
+  sfRenderWindow_display(window);
+  sfSound_play(soundSniper);
+  sfSleep(sfMilliseconds(1000));
   
   sfRenderWindow_display(window);
   
   sfRectangleShape_destroy(shapeTrans);
+  sfSoundBuffer_destroy(bufSniper);
+  sfSound_destroy(soundSniper);
   
    while(sfRenderWindow_isOpen(window)){
       sfEvent event;
