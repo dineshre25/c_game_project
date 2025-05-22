@@ -132,12 +132,13 @@ void set_id_active(AnimationGroup* panimation_group, unsigned char id_active){
 	//printf("nb anims: %d\n", panimation_group->nb_animations);
 	//printf("id active: %d\n", panimation_group->id_active);
 	if (panimation_group!=NULL){
-		if (id_active<panimation_group->nb_animations){
-			panimation_group->id_active=id_active;
-			panimation_group->id_active=id_active;
-		}else{
-			panimation_group->id_active=panimation_group->nb_animations;
+		if (id_active>=panimation_group->nb_animations){// Remet dans l'interval
+			panimation_group->id_active=panimation_group->nb_animations-1;
 		}
+		if (id_active!=panimation_group->id_active){// Reset dt of the last active animation to 0
+			get_active(panimation_group)->dt=0;
+		}
+		panimation_group->id_active=id_active;
 	}
 }
 

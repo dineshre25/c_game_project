@@ -35,7 +35,7 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
     printf("######marginx1 %d\n", panimation->marginx1);
     printf("######dt %f\n", get_dt_animation(panimation));
     printf("######duration %f\n", get_duration(panimation));
-    printf("######nb_sprites %f\n", get_duration(panimation));
+    printf("######nb_sprites %d\n", get_nb_sprites(panimation));
     printf("######x1 %f\n", get_start_x(panimation) + panimation->marginx1 + panimation->w * floor(panimation->dt/panimation->duration*panimation->nb_sprites));
     set_IntRectangle_To_Sprite(rect_frame, psprite);
     // Set the position of the sprite

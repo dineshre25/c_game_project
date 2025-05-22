@@ -70,7 +70,7 @@ typedef enum {PEASANT, KNIGHT, WIZARD, FIREELEMENTAL, ENT} CharacterType;
  * And the hitbox {w, h}
  */
 static const float CharacterInfos[5][6]={
-	{3.0, 20.0, -1.0, 5.0, 1.0, 2.0}, 		//PEASANT
+	{3.0, 20.0, -1.0, 5.0, 0.75, 1.5}, 		//PEASANT
 	{3.0, 10.0, -1.0, 5.0, 1.0, 2.0}, 		//KNIGHT
 	{3.0, 10.0, -1.0, 5.0, 1.0, 2.0}, 		//WIZARD
 	{3.0, 10.0, -1.0, 5.0, 1.0, 2.0}, 		//FIREELEMENTAL

@@ -416,16 +416,12 @@ void move_character(Character* pcharacter, double dt) {
  */
 void left_character(Character* pcharacter, double dt) {
 	if (pcharacter!=NULL && pcharacter->pspeed != NULL) {
-		//float dx=(float)((-1)*(float)pcharacter->acc * (float)dt);
-		//printf("precedent speedx: %f\n", pcharacter->pspeed->x);
-		//printf("left, dx: %f\n", dx);
+		// Add acc to the speed
 		translate(pcharacter->pspeed, (-1)*pcharacter->acc * (float)dt, 0.0);
-		if(pcharacter->pspeed->x <= -CharacterInfos[0][1]){
+		if (pcharacter->pspeed->x <= -CharacterInfos[0][1]){
 			pcharacter->pspeed->x = -CharacterInfos[0][1];
 		}
-		set_id_active(pcharacter->panimation_group, 1);
-
-		//translate(pcharacter->pspeed, dx, 0.0);
+		set_id_active(pcharacter->panimation_group, 0);
 	}
 }
 
@@ -434,12 +430,12 @@ void left_character(Character* pcharacter, double dt) {
  * Moves the character to the right
  */
 void right_character(Character* pcharacter, double dt) {
-	if(pcharacter!=NULL && pcharacter->pspeed != NULL) {
+	if (pcharacter!=NULL && pcharacter->pspeed != NULL) {
 		translate(pcharacter->pspeed, pcharacter->acc * (float)dt, 0.0);
 		if(pcharacter->pspeed->x >= CharacterInfos[0][1]){
 			pcharacter->pspeed->x = CharacterInfos[0][1];
 		}
-		set_id_active(pcharacter->panimation_group, 1);
+		set_id_active(pcharacter->panimation_group, 0);
 	}
 }
 

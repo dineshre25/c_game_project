@@ -30,7 +30,7 @@ typedef struct{
     char filename[MAX_LEN_FILENAME];								// Name of the file where to find the image.
     Animation** panimations;
     unsigned char nb_animations;
-    unsigned char id_active;
+    unsigned char id_active;            // Between 0 and nb_animations-1
     // Time
     double dt;
 
