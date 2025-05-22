@@ -25,10 +25,10 @@
  */
 static const char* MapPaths[5]={
 	"./resources/levels/map1.txt",
-	"./resources/levels/maps1.csv",
-	"./resources/levels/maps1.csv",
-	"./resources/levels/maps1.csv",
-	"./resources/levels/maps1.csv",
+	"./resources/levels/map2.txt",
+	"./resources/levels/map3.txt",
+	"./resources/levels/map4.txt",
+	"./resources/levels/map5.txt",
 };
 
 

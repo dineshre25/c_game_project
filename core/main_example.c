@@ -30,17 +30,17 @@ int main() {
     printf("Hello\n");
 
     // Creating window
-    sfRenderWindow *window = create_Window("V.1",1000,500);
+    sfRenderWindow *window = create_Window("V.1",1000,800);
 
     // Creating map
-    Map* pmap = load_map(MapPaths[0]);
+    Map* pmap = load_map(MapPaths[1]);
     // Creating character
     Character* pcharacter = new_character_default();
     pcharacter->pcoords->x=2;
     pcharacter->pcoords->y=2;
     //Creating camera
     Camera* pcamera = new_camera_default(window);
-    pcamera->scale = 1000 / 20.0;
+    pcamera->scale = 1000 / 50.0;
     pcamera->pview_center->x = 0;
     pcamera->pview_center->y = 0;
     while(sfRenderWindow_isOpen(window)) {
