@@ -33,7 +33,8 @@ typedef struct {
     int width; // width in meters
     int height; // height in meters
     int nb_blocks; //nb of blocks in the map
-    
+
+	Point *start_point; //start point of the map
     // For rendering stores the textures and sprites
     sfTexture **textures;
 }Map;

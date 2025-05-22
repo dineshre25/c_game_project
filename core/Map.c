@@ -10,60 +10,6 @@
 #include <string.h>
 
 
-
-
-
-
-/**
- * @brief
- * Creates a new map with default characteristics
- * @param[in] : none
- * @return : Pointer to a new Map
- */
-Map* init_map_default(){
-    Map* m=(Map*)malloc(sizeof(Map));
-
-    if(m==NULL){
-        printf("%s","Problème d'allocation de la map");
-        return NULL;
-    }
-
-    m->height = 10;
-    m->width = 10;
-    m->nb_blocks = 0;
-
-    m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
-    strcpy(m->background_image, MapPaths[0]);
-
-    int math=40/BLOCK_SIZE;
-    int matw=40/BLOCK_SIZE;
-
-    m->blocks=(Block ***)(malloc(sizeof(Block*)*matw));
-    if(m->blocks==NULL){
-        printf("%s","Problème d'allocation des blocs");
-        return NULL;
-    }
-    int i,j;
-    for (i=0 ; i<matw ; i++){
-        m->blocks[i]=(Block**)(calloc(sizeof(Block*), math));
-       // m->blocks[i]=(Block**)(malloc(sizeof(Block*)*math));
-        //for(j=0 ; j<math ; j++){
-        //    m->blocks[i][j]=NULL;
-        //}
-    }
-    m->textures = (sfTexture**)calloc(sizeof(sfTexture*), BLOCK_TYPE_SIZE);
-    if(m->textures == NULL){
-        printf("%s","Problème d'allocation des textures");
-        return NULL;
-    }
-
-    //for (i=0 ; i<BLOCK_TYPE_SIZE ; i++) {
-    //    m->textures[i]=NULL;
-    //}
-
-    return m;
-}
-
 /**
  * @brief
  * Creates a new map
@@ -71,16 +17,17 @@ Map* init_map_default(){
  * @return : /Address of the Map : Map
  */
 Map* init_map(const int w, const int h, const char * image){
-  Map *m=(Map*)malloc(sizeof(Map));
+	Map *m=(Map*)malloc(sizeof(Map));
 
-  if(m==NULL){
-      printf("%s","Problème d'allocation de la map");
-      return NULL;
-  }
+  	if(m==NULL){
+		printf("%s","Problème d'allocation de la map");
+      	return NULL;
+  	}
 
   m->height = h;
   m->width =w;
-  m->nb_blocks=0;   
+  m->nb_blocks=0;
+  m->start_point=init_point(0,0);
 
   m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
   if(image!=NULL) strcpy(m->background_image, image);
@@ -103,6 +50,8 @@ Map* init_map(const int w, const int h, const char * image){
   for (i=0;i<BLOCK_TYPE_SIZE;i++) {
       m->textures[i]=NULL;
   }
+
+
   return m;
 }
 
@@ -207,6 +156,9 @@ Map* load_map(const char * filename){
                 generate_texture(m, m->blocks[i][j]);
                 m->blocks[i][j]->sprite = sfSprite_create();
                 sfSprite_setTexture(m->blocks[i][j]->sprite, m->textures[(int)(m->blocks[i][j]->blocktype)], sfTrue);
+                if(m->blocks[i][j]->blocktype==Start) {
+                  set_to(m->start_point, m->blocks[i][j]->p->x, m->blocks[i][j]->p->y);
+                }
             }
         }
     }
