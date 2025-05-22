@@ -430,7 +430,41 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2) {
 }
 
 
+uint8_t find_collision3(Hitbox* hit1, Hitbox* hit2) {
+    if (!hit1 || !hit2) return 0;
 
+    // Centre des hitbox (en supposant que point.x, point.y est en haut-gauche)
+    float x1_center = hit1->point->x + hit1->width / 2.0f;
+    float y1_center = hit1->point->y + hit1->height / 2.0f;
+    float x2_center = hit2->point->x + hit2->width / 2.0f;
+    float y2_center = hit2->point->y + hit2->height / 2.0f;
+
+    float dx = x2_center - x1_center;
+    float dy = y2_center - y1_center;
+
+    float combined_half_widths = (hit1->width + hit2->width) / 2.0f;
+    float combined_half_heights = (hit1->height + hit2->height) / 2.0f;
+
+    uint8_t result = 0;
+
+    if (fabs(dx) < combined_half_widths && fabs(dy) < combined_half_heights) {
+        // Collision confirmée
+        float overlapX = combined_half_widths - fabs(dx);
+        float overlapY = combined_half_heights - fabs(dy);
+
+        if (overlapX < overlapY) {
+            // Collision horizontale
+            if (dx > 0) result |= COLLIDE_LEFT;  // hit1 touche hit2 par la gauche
+            else        result |= COLLIDE_RIGHT; // hit1 touche hit2 par la droite
+        } else {
+            // Collision verticale
+            if (dy > 0) result |= COLLIDE_TOP;    // hit1 touche hit2 par le haut
+            else        result |= COLLIDE_BOTTOM; // hit1 touche hit2 par le bas
+        }
+    }
+
+    return result;
+}
 
 
 
