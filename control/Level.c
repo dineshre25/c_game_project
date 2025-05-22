@@ -205,9 +205,9 @@ void iterate(Level* plevel, double dt) {
             /* -- À conserver -- */
 
             uint8_t mask = 0;// Contains all the collisions with the neighbouring blocks
-            for (int j=0 ; j < (plevel->pmap->height/BLOCK_SIZE); j++){
-                for (int k=0; k < (plevel->pmap->width/BLOCK_SIZE) ; k++){
-                    if(plevel->pmap->blocks[j][k] != NULL){
+            for (int j=0 ; j < (plevel->pmap->width/BLOCK_SIZE); j++){
+                for (int k=0; k < (plevel->pmap->height/BLOCK_SIZE) ; k++){
+                    if(plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL){
                         mask|=find_collision(plevel->pcharacters[i]->phit_box, plevel->pmap->blocks[j][k]->h);
                         //mask|=find_collision(plevel->pmap->blocks[j][k]->h, plevel->pcharacters[i]->phit_box);
                     }
@@ -337,15 +337,15 @@ int main_loop(Level* plevel, unsigned int steps) {
     
     while (i<=steps && sfRenderWindow_isOpen(plevel->pwindow)){
 
-        clock_t t2=clock();
-        double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
+        
         
         sfEvent event;
 
-        if ((double)1./dt<=(double)plevel->pcamera->fps){
+        if ((1.0/dt)<=((double)plevel->pcamera->fps)){
 
             // Clear the window
-            sfRenderWindow_clear(plevel->pwindow, sfWhite);
+            //sfRenderWindow_clear(plevel->pwindow, sfWhite);
+            sfRenderWindow_clear(plevel->pwindow, sfBlack);
             //Render the background
             sfRenderWindow_drawSprite(plevel->pwindow, bgMap->spt, NULL);
             // Render the button
@@ -366,12 +366,16 @@ int main_loop(Level* plevel, unsigned int steps) {
                 }
             }
 
-            sfRenderWindow_clear(plevel->pwindow, sfBlack);
+            clock_t t2=clock();
+            double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
+
+
+            iterate(plevel, dt);
 
             // Renders the level to the window
             render_level(plevel);
             // Iterate (physics, game logic, ...)
-            iterate(plevel, dt);
+            
 
             // Render the button
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
@@ -397,7 +401,7 @@ int main_loop(Level* plevel, unsigned int steps) {
             
             // Friendly print
             printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->pcamera->fps);
-            t1=t2;
+            t1=clock();
             if (steps!=0){//If steps is not null (if steps=0 infinite loop)
                 i++;
             }
