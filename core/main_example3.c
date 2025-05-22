@@ -35,7 +35,7 @@ int main() {
 
     // Camera
     // Hitbox1
-    Point* p1=init_at_origin();
+    Point* p1=init_point(200, 200);
     Hitbox* phitbox1=init_hitbox(p1, 100, 100);
     // Hitbox2
     Point* p2=init_point(100, 100);
@@ -52,6 +52,11 @@ int main() {
         double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
 
         sfEvent event;
+        while(sfRenderWindow_pollEvent(window, &event)) {
+            if(event.type == sfEvtClosed || event.key.code == sfKeyEscape) {
+                sfRenderWindow_close(window);
+            }
+        }
 
         if ((double)1./dt<=64.){
 
@@ -72,10 +77,10 @@ int main() {
             printBinaryUChar(COLLIDE_BOTTOM);
 
 
-            uint8_t mask=find_collision(phitbox1, phitbox2);
+            uint8_t mask=find_collision3(phitbox1, phitbox2);
             //int cond=((mask & COLLIDE_RIGHT)==COLLIDE_RIGHT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
             //int cond=((mask & COLLIDE_LEFT)==COLLIDE_LEFT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
-            int cond=((mask & COLLIDE_UP)==COLLIDE_UP);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
+            int cond=((mask & COLLIDE_TOP)==COLLIDE_TOP);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
             if (cond){
 
                 // Render a point
