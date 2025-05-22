@@ -35,7 +35,7 @@ int main() {
 
     // Camera
     // Hitbox1
-    Point* p1=init_at_origin();
+    Point* p1=init_point(200, 200);
     Hitbox* phitbox1=init_hitbox(p1, 100, 100);
     // Hitbox2
     Point* p2=init_point(100, 100);
@@ -52,6 +52,11 @@ int main() {
         double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
 
         sfEvent event;
+        while(sfRenderWindow_pollEvent(window, &event)) {
+            if(event.type == sfEvtClosed || event.key.code == sfKeyEscape) {
+                sfRenderWindow_close(window);
+            }
+        }
 
         if ((double)1./dt<=64.){
 
@@ -75,18 +80,64 @@ int main() {
             uint8_t mask=find_collision(phitbox1, phitbox2);
             //int cond=((mask & COLLIDE_RIGHT)==COLLIDE_RIGHT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
             //int cond=((mask & COLLIDE_LEFT)==COLLIDE_LEFT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
-            int cond=((mask & COLLIDE_UP)==COLLIDE_UP);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
+            int cond=((mask & COLLIDE_TOP)==COLLIDE_TOP);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
             if (cond){
 
                 // Render a point
                 sfRectangleShape *box = sfRectangleShape_create();
 
-                sfRectangleShape_setPosition(box, (sfVector2f){500, 40});// upper left corner
+                sfRectangleShape_setPosition(box, (sfVector2f){480, 40});// upper left corner
                 sfRectangleShape_setSize(box, (sfVector2f){20, 20});
+                sfRectangleShape_setFillColor(box, sfColor_fromRGB(255, 0, 0));
 
                 sfRenderWindow_drawRectangleShape(window, box, NULL);
 
                 sfRectangleShape_destroy(box);
+            }
+
+            int condb=((mask & COLLIDE_BOTTOM)==COLLIDE_BOTTOM);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
+            if (condb){
+
+                // Render a point
+                sfRectangleShape *boxb = sfRectangleShape_create();
+
+                sfRectangleShape_setPosition(boxb, (sfVector2f){500, 40});// upper left corner
+                sfRectangleShape_setSize(boxb, (sfVector2f){20, 20});
+                sfRectangleShape_setFillColor(boxb, sfColor_fromRGB(255, 0, 255));
+
+                sfRenderWindow_drawRectangleShape(window, boxb, NULL);
+
+                sfRectangleShape_destroy(boxb);
+            }
+
+            int condl=((mask & COLLIDE_LEFT)==COLLIDE_LEFT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
+            if (condl  ){
+
+                // Render a point
+                sfRectangleShape *boxl = sfRectangleShape_create();
+
+                sfRectangleShape_setPosition(boxl, (sfVector2f){480, 60});// upper left corner
+                sfRectangleShape_setSize(boxl, (sfVector2f){20, 20});
+                sfRectangleShape_setFillColor(boxl, sfColor_fromRGB(0, 255, 0));
+
+                sfRenderWindow_drawRectangleShape(window, boxl, NULL);
+
+                sfRectangleShape_destroy(boxl);
+            }
+
+            int condr=((mask & COLLIDE_RIGHT)==COLLIDE_RIGHT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
+            if (condr  ){
+
+                // Render a point
+                sfRectangleShape *boxr = sfRectangleShape_create();
+
+                sfRectangleShape_setPosition(boxr, (sfVector2f){500, 60});// upper left corner
+                sfRectangleShape_setSize(boxr, (sfVector2f){20, 20});
+                sfRectangleShape_setFillColor(boxr, sfColor_fromRGB(255, 255, 0));
+
+                sfRenderWindow_drawRectangleShape(window, boxr, NULL);
+
+                sfRectangleShape_destroy(boxr);
             }
             /*tests*/
 
