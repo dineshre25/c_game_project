@@ -373,6 +373,11 @@ void add_dt_character(Character* pcharacter, double dt){
 		fprintf(stderr, "add_dt_character - NULL character pointer\n");
 		return;
 	}
+
+	// Constrain to max fall speed
+	if (pcharacter->pspeed->y > MAX_FALL_SPEED){// Set to max fall speed
+		pcharacter->pspeed->y= MAX_FALL_SPEED;
+	}
 	// Move the character's coords
 	move_character(pcharacter, dt);
 	// Add dt to the animation
@@ -418,9 +423,9 @@ void left_character(Character* pcharacter, double dt) {
 	if (pcharacter!=NULL && pcharacter->pspeed != NULL) {
 		// Add acc to the speed
 		translate(pcharacter->pspeed, (-1)*pcharacter->acc * (float)dt, 0.0);
-		if (pcharacter->pspeed->x <= -CharacterInfos[0][1]){
+		/*if (pcharacter->pspeed->x <= -CharacterInfos[0][1]){
 			pcharacter->pspeed->x = -CharacterInfos[0][1];
-		}
+		}*/
 		set_id_active(pcharacter->panimation_group, 0);
 	}
 }
@@ -432,9 +437,9 @@ void left_character(Character* pcharacter, double dt) {
 void right_character(Character* pcharacter, double dt) {
 	if (pcharacter!=NULL && pcharacter->pspeed != NULL) {
 		translate(pcharacter->pspeed, pcharacter->acc * (float)dt, 0.0);
-		if(pcharacter->pspeed->x >= CharacterInfos[0][1]){
+		/*if(pcharacter->pspeed->x >= CharacterInfos[0][1]){
 			pcharacter->pspeed->x = CharacterInfos[0][1];
-		}
+		}*/
 		set_id_active(pcharacter->panimation_group, 0);
 	}
 }
