@@ -2,7 +2,12 @@
 
 #include "Camera.h"
 
-
+/**
+ * @brief
+ * Creates a new camera as default
+ * @param[in] : /Window and fps
+ * @return : /Address of the Camera : Camera
+ */
 Camera* new_camera_default(sfRenderWindow* pwindow){
     if (pwindow==NULL) return NULL;
 
@@ -29,6 +34,12 @@ Camera* new_camera_default(sfRenderWindow* pwindow){
     return pcamera;
 }
 
+/**
+ * @brief
+ * Creates a new camera
+ * @param[in] : /Window and fps
+ * @return : /Address of the Camera : Camera
+ */
 Camera* new_camera(sfRenderWindow* pwindow, unsigned char fps){
 
     Camera* pcamera = (Camera*)malloc(sizeof(Camera));
@@ -50,41 +61,89 @@ Camera* new_camera(sfRenderWindow* pwindow, unsigned char fps){
     return pcamera;
 }
 
+/**
+ * @brief
+ * Frees the memory allocated by the Camera
+ */
 void free_camera(Camera* pcamera){
     free_point(pcamera->pview_center);
     free(pcamera);
 }
 
 // Getters/Setters
+
+/**
+ * @brief
+ * Returns the fps of the camera
+ * @param[in] : /Camera
+ * @return : /fps of the camera
+ */
 unsigned char get_fps_camera(Camera* pcamera){
     return pcamera->fps;
 }
 
+/**
+ * @brief
+ * Sets the fps of the camera
+ * @param[in] : /Camera and fps to be set
+ */
 void set_fps_camera(Camera* pcamera, unsigned char fps){
     pcamera->fps=fps;
 }
 
-
+/**
+ * @brief
+ * Returns the window of the camera
+ * @param[in] : /Camera
+ * @return : /window of the camera
+ */
 sfRenderWindow* get_window_camera(Camera* pcamera){
     return pcamera->pwindow;
 }
 
+/**
+ * @brief
+ * Sets the window of the camera
+ * @param[in] : /Camera and window to be set
+ */
 void set_window_camera(Camera* pcamera, sfRenderWindow* pwindow){
     pcamera->pwindow=pwindow;
 }
 
+/**
+ * @brief
+ * Returns the view center of the camera
+ * @param[in] : /Camera
+ * @return : /view center of the camera
+ */
 Point* get_view_center_level(Camera* pcamera){
     return pcamera->pview_center;
 }
 
+/**
+ * @brief
+ * Sets the view center of the camera
+ * @param[in] : /Camera and point to be set as view center
+ */
 void set_view_center_level(Camera* pcamera, Point* ppoint){
     pcamera->pview_center=ppoint;
 }
 
+/**
+ * @brief
+ * Returns the scale of the camera
+ * @param[in] : /Camera
+ * @return : /scale of the camera
+ */
 float get_scale_camera(Camera* pcamera){
     return pcamera->scale;
 }
 
+/**
+ * @brief
+ * Sets the scale of the camera
+ * @param[in] : /Camera and scale
+ */
 void set_scale_camera(Camera* pcamera, float scale){
     pcamera->scale=scale;
 }
@@ -92,6 +151,11 @@ void set_scale_camera(Camera* pcamera, float scale){
 
 // Methods
 
+/**
+ * @brief
+ * Updates the camera position according to the character's position
+ * @param[in] : /Camera and character position
+ */
 void update_camera(Camera* pcamera, Point character_position){
     //update the camera position according to the character's position
     pcamera->pview_center->x=character_position.x;
@@ -103,11 +167,21 @@ void update_camera(Camera* pcamera, Point character_position){
 }
 
 
+/**
+ * @brief
+ * Renders the map and characters of the level.
+ * @param[in] : /camera and map to be rendered
+ */
 void render_map_camera(Camera* pcamera, Map* pmap){
     printf("render_map_camera\n");
     render_map(pmap, pcamera->pwindow, pcamera->pview_center, pcamera->scale,pcamera->ref);
 }
 
+/**
+ * @brief
+ * Renders the character of the level.
+ * @param[in] : /camera and character to be rendered
+ */
 void render_character_camera(Camera* pcamera, Character* pcharacter){
     printf("render_character_camera\n");
     printf("(%f, %f)\n", pcamera->pview_center->x, pcamera->pview_center->y);
