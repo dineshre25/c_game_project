@@ -27,7 +27,8 @@ Map* init_map(const int w, const int h, const char * image){
   m->height = h;
   m->width =w;
   m->nb_blocks=0;
-  m->start_point=init_point(0,0);
+  m->start = NULL;
+  m->finish = NULL;
 
   m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
   if(image!=NULL) strcpy(m->background_image, image);
@@ -157,7 +158,10 @@ Map* load_map(const char * filename){
                 m->blocks[i][j]->sprite = sfSprite_create();
                 sfSprite_setTexture(m->blocks[i][j]->sprite, m->textures[(int)(m->blocks[i][j]->blocktype)], sfTrue);
                 if(m->blocks[i][j]->blocktype==Start) {
-                  set_to(m->start_point, m->blocks[i][j]->p->x, m->blocks[i][j]->p->y);
+                   m->start = m->blocks[i][j];
+                }
+                if(m->blocks[i][j]->blocktype==Finish) {
+                   m->finish = m->blocks[i][j];
                 }
             }
         }
