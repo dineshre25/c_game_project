@@ -182,6 +182,7 @@ void render_level(Level* plevel) {
 /**
  * @brief
  * Computes one simple step.
+ * L'axe des y est croissant vers le bas.
  */
 void iterate(Level* plevel, double dt) {
     for (int i=0 ; i<plevel->nb_characters ; i++){
@@ -192,7 +193,7 @@ void iterate(Level* plevel, double dt) {
             printf("plevel->pmap->width = %d \n", plevel->pmap->width);
 
 
-            //Collisions
+            // Collisions management
             // Get the blocks neighbouring the character's position
 
             /* -- À conserver -- */
@@ -207,7 +208,7 @@ void iterate(Level* plevel, double dt) {
             uint8_t mask = 0;// Contains all the collisions with the neighbouring blocks
             for (int j=0 ; j < (plevel->pmap->width/BLOCK_SIZE); j++){
                 for (int k=0; k < (plevel->pmap->height/BLOCK_SIZE) ; k++){
-                    if(plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL){
+                    if (plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL){
                         mask|=find_collision(plevel->pcharacters[i]->phit_box, plevel->pmap->blocks[j][k]->h);
                         //mask|=find_collision(plevel->pmap->blocks[j][k]->h, plevel->pcharacters[i]->phit_box);
                     }
@@ -240,41 +241,30 @@ void iterate(Level* plevel, double dt) {
             if ((mask & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
                 printf("translate gravit\n");
                 translate(plevel->pcharacters[i]->pspeed, 0, G * dt);
-                if(plevel->pcharacters[i]->pspeed->y > plevel->pcharacters[i]->max_speed){
+                if (plevel->pcharacters[i]->pspeed->y > plevel->pcharacters[i]->max_speed){
                     translate(plevel->pcharacters[i]->pspeed, 0, plevel->pcharacters[i]->max_speed);
                 }
-            }else if ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM// If hit the grounfd at more than the speed limit for Fall damage (TODO: move cst to character)
-                    && distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED) {
-                printf("losing a life\n");
-                lose_life(plevel->pcharacters[i]);
-                Point new_speed={get_x(plevel->pcharacters[i]->pspeed), 0};
+            }else if ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM){// If collide with the ground, set speedy to 0.
+                Point new_speed={get_x(plevel->pcharacters[i]->pspeed), -0.1};
                 set_speed(plevel->pcharacters[i], new_speed);
-            }else if((mask & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
+                if (distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED){// If hit the ground at more than the speed limit for Fall damage (TODO: move cst to character)
+                    printf("losing a life\n");
+                    lose_life(plevel->pcharacters[i]);
+                }
+            }/*else if ((mask & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
                 translate(plevel->pcharacters[i]->pspeed, plevel->pcharacters[i]->pspeed->x, 0);
-            }
+            }*/
 
             // Manage top collision
-            /*
             if ((mask & COLLIDE_TOP) == COLLIDE_TOP) {
                 printf("collides with roof\n");
-                plevel->pcharacters[i]->pspeed->y = 0;
+                plevel->pcharacters[i]->pspeed->y = 0.1;
                 //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
             }
-            */
 
 
-            // Manage keyboard input
 
 
-            int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft) && ((mask & COLLIDE_LEFT) == COLLIDE_NONE);
-            int mv_right=sfKeyboard_isKeyPressed(sfKeyRight) && ((mask & COLLIDE_RIGHT) == COLLIDE_NONE);
-            int jump=sfKeyboard_isKeyPressed(sfKeyUp); //&& ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM);
-            // printf("press left %d\n", sfKeyboard_isKeyPressed(sfKeyLeft));
-            // printf("press right %d\n", sfKeyboard_isKeyPressed(sfKeyRight));
-            // printf("press jump %d\n", sfKeyboard_isKeyPressed(sfKeyUp));
-            // printf("mv_left %d\n", mv_left);
-            // printf("mv_right %d\n", mv_right);
-            // printf("jump %d\n", jump);
 
             /* -- Tests -- */
             printf("Coordonnées : (%0.2f, %0.2f)\n", plevel->pcharacters[i]->phit_box->point->x, plevel->pcharacters[i]->phit_box->point->y);
@@ -286,7 +276,18 @@ void iterate(Level* plevel, double dt) {
                     }
                 }
             }
-            /* -- Tests -- */
+
+
+            // Keyboard input management
+            int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft) && ((mask & COLLIDE_LEFT) == COLLIDE_NONE);
+            int mv_right=sfKeyboard_isKeyPressed(sfKeyRight) && ((mask & COLLIDE_RIGHT) == COLLIDE_NONE);
+            int jump=sfKeyboard_isKeyPressed(sfKeyUp) && ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM);
+            // printf("press left %d\n", sfKeyboard_isKeyPressed(sfKeyLeft));
+            // printf("press right %d\n", sfKeyboard_isKeyPressed(sfKeyRight));
+            // printf("press jump %d\n", sfKeyboard_isKeyPressed(sfKeyUp));
+            // printf("mv_left %d\n", mv_left);
+            // printf("mv_right %d\n", mv_right);
+            // printf("jump %d\n", jump);
 
             if (mv_left && !mv_right) {
                 printf("go left\n");
@@ -296,11 +297,11 @@ void iterate(Level* plevel, double dt) {
                 printf("go right\n");
                 right_character(plevel->pcharacters[i], dt);
             }
-            /*if (mv_right==0 && mv_left==0){// Reset the x speed to 0
+            if (mv_right==0 && mv_left==0){// Reset the x speed to 0 if no keyboard input
                 printf("speed to 0\n");
                 Point speed={0.0, get_y(plevel->pcharacters[i]->pspeed)};
                 set_speed(plevel->pcharacters[i], speed);
-            }*/
+            }
             if (jump!=0) {
                 printf("jump!\n");
                 jump_character(plevel->pcharacters[i], dt);
