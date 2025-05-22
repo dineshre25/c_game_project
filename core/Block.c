@@ -70,7 +70,15 @@ static void generate_animation(Block *b){
  * @param[in] : Block *b
  */
 static void generate_hitbox(Block *b){
-  if(b->p!=NULL) b->h = init_hitbox(b->p,BLOCK_SIZE,BLOCK_SIZE);
+  if(b->blocktype== Start) {
+    b->h=NULL;
+    return;
+  }else if(b->blocktype==Finish) {
+    b->h = init_hitbox(b->p,BLOCK_SIZE*2,BLOCK_SIZE*2);
+  }else{
+    b->h = init_hitbox(b->p,BLOCK_SIZE,BLOCK_SIZE);
+  }
+ 
 }
 
 static void generate_point_from_matrix(Block *b, const int i, const int j){
