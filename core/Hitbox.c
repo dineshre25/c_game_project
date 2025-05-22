@@ -421,8 +421,9 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2) {
         if (delta_x_left>=0) answ|= 1<<3;// Collision Left for hit1
         if (delta_x_right<=0) answ|= 1<<1;// Collision Right for hit1
 
-        float delta_y_top=(hit1->point->y + hit1->height)-(hit2->point->y);
-        float delta_y_bottom=(hit2->point->y + hit2->height)-(hit1->point->y);
+        float delta_y_top=(hit1->point->y)-(hit2->point->y);
+        float delta_y_bottom=(hit1->point->y+hit1->height)-(hit2->point->y+hit2->height);
+
         if (delta_y_bottom>=0) answ|= 1<<2;// Collision Bottom for hit1
         if (delta_y_top<=0) answ|= 1<<0;// Collision Top for hit1
     }
