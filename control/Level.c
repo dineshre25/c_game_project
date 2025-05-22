@@ -24,7 +24,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
     plevel->pmap = load_map(MapPaths[0]);
     // Characters
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
-    plevel->pcharacters[0] = new_character(PEASANT, (Point){8,7});
+    plevel->pcharacters[0] = new_character(PEASANT, (Point){11,7});
     plevel->nb_characters = 1;
     // Camera
     plevel->pcamera = new_camera_default(plevel->pwindow);
@@ -226,6 +226,7 @@ void iterate(Level* plevel, double dt) {
 
             printf("\n######mask:\n");
             printBinaryUChar(mask);
+            printf("\n######active group:%d\n", plevel->pcharacters[i]->panimation_group->id_active);
 
             /*printf("\n######test:\n");
             printBinaryUChar((uint8_t)4);
@@ -241,17 +242,14 @@ void iterate(Level* plevel, double dt) {
             if ((mask & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
                 printf("translate gravit\n");
                 translate(plevel->pcharacters[i]->pspeed, 0, G * dt);
-                if (plevel->pcharacters[i]->pspeed->y > plevel->pcharacters[i]->max_speed){
-                    translate(plevel->pcharacters[i]->pspeed, 0, plevel->pcharacters[i]->max_speed);
-                }
-            }else if ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM){// If collide with the ground, set speedy to 0.
+            }/*else if ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM){// If collide with the ground, set speedy to 0.
                 Point new_speed={get_x(plevel->pcharacters[i]->pspeed), -0.1};
                 set_speed(plevel->pcharacters[i], new_speed);
                 if (distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED){// If hit the ground at more than the speed limit for Fall damage (TODO: move cst to character)
                     printf("losing a life\n");
                     lose_life(plevel->pcharacters[i]);
                 }
-            }/*else if ((mask & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
+            }*//*else if ((mask & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
                 translate(plevel->pcharacters[i]->pspeed, plevel->pcharacters[i]->pspeed->x, 0);
             }*/
 
@@ -262,7 +260,10 @@ void iterate(Level* plevel, double dt) {
                 //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
             }
 
-
+            // Constrain to max fall speed
+            if (plevel->pcharacters[i]->pspeed->y > MAX_FALL_SPEED){// Set to max fall speed
+                set_to(plevel->pcharacters[i]->pspeed, 0, MAX_FALL_SPEED);
+            }
 
 
 
@@ -279,9 +280,9 @@ void iterate(Level* plevel, double dt) {
 
 
             // Keyboard input management
-            int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft) && ((mask & COLLIDE_LEFT) == COLLIDE_NONE);
-            int mv_right=sfKeyboard_isKeyPressed(sfKeyRight) && ((mask & COLLIDE_RIGHT) == COLLIDE_NONE);
-            int jump=sfKeyboard_isKeyPressed(sfKeyUp) && ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM);
+            int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft);// && ((mask & COLLIDE_LEFT) == COLLIDE_NONE);
+            int mv_right=sfKeyboard_isKeyPressed(sfKeyRight);// && ((mask & COLLIDE_RIGHT) == COLLIDE_NONE);
+            int jump=sfKeyboard_isKeyPressed(sfKeyUp);// && ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM);
             // printf("press left %d\n", sfKeyboard_isKeyPressed(sfKeyLeft));
             // printf("press right %d\n", sfKeyboard_isKeyPressed(sfKeyRight));
             // printf("press jump %d\n", sfKeyboard_isKeyPressed(sfKeyUp));
@@ -301,8 +302,9 @@ void iterate(Level* plevel, double dt) {
                 printf("speed to 0\n");
                 Point speed={0.0, get_y(plevel->pcharacters[i]->pspeed)};
                 set_speed(plevel->pcharacters[i], speed);
+                set_id_active(plevel->pcharacters[i]->panimation_group, 0);
             }
-            if (jump!=0) {
+            if (jump!=0 && ((mask & COLLIDE_TOP) != COLLIDE_TOP)) {
                 printf("jump!\n");
                 jump_character(plevel->pcharacters[i], dt);
             }
@@ -400,7 +402,7 @@ int main_loop(Level* plevel, unsigned int steps) {
             
             
             //Start of chrono level
-            if(key==0){
+            if (key==0){
               tRef=clock();
               key=1;
             }
