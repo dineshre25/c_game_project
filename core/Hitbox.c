@@ -116,12 +116,12 @@ float get_heigth_hitbox(Hitbox * hitbox) {
  * @param p
  */
 void set_point_hitbox(Hitbox * hitbox, Point * p) {
- if(hitbox == NULL) {
-  printf("set_point_hitbox - null hitbox\n");
-  return;
- }
- hitbox->point->x = p->x;
- hitbox->point->y = p->y;
+    if (hitbox == NULL) {
+        printf("set_point_hitbox - null hitbox\n");
+        return;
+    }
+    hitbox->point->x = p->x;
+    hitbox->point->y = p->y;
 }
 
 /**
@@ -131,11 +131,11 @@ void set_point_hitbox(Hitbox * hitbox, Point * p) {
  * @param width
  */
 void set_width_hitbox(Hitbox * hitbox, float width) {
- if(hitbox == NULL) {
-  printf("set_width_hitbox - null hitbox\n");
-  return;
- }
- hitbox->width = width;
+    if (hitbox == NULL) {
+        printf("set_width_hitbox - null hitbox\n");
+        return;
+    }
+    hitbox->width = width;
 }
 
 /**
@@ -145,11 +145,11 @@ void set_width_hitbox(Hitbox * hitbox, float width) {
  * @param heigth
  */
 void set_heigth_hitbox(Hitbox * hitbox, float heigth) {
- if(hitbox == NULL) {
-  printf("set_width_hitbox - null hitbox\n");
-  return;
- }
- hitbox->height = heigth;
+    if (hitbox == NULL) {
+        printf("set_width_hitbox - null hitbox\n");
+        return;
+    }
+    hitbox->height = heigth;
 }
 
 
@@ -162,13 +162,13 @@ void set_heigth_hitbox(Hitbox * hitbox, float heigth) {
  * @param dst Pointer to the destination hitbox.
  */
 void copy_hitbox(Hitbox * src, Hitbox * dst) {
- if(src == NULL || dst == NULL) {
-  printf("copy_hitbox - at least one hitbox is null\n");
-  return;
- }
- copy_point(src->point, dst->point);
- dst->width = src->width;
- dst->height = src->height;
+    if (src == NULL || dst == NULL) {
+        printf("copy_hitbox - at least one hitbox is null\n");
+        return;
+    }
+    copy_point(src->point, dst->point);
+    dst->width = src->width;
+    dst->height = src->height;
 }
 
 /**

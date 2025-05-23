@@ -205,12 +205,27 @@ void iterate(Level* plevel, double dt) {
             // }
             /* -- À conserver -- */
 
-            uint8_t mask = 0;// Contains all the collisions with the neighbouring blocks
+            // Register for collision
+            uint8_t register_c = get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box);// Contains all the collisions with the neighbouring blocks
+            //uint8_t register_c = 0;// Contains all the collisions with the neighbouring blocks
+            /*for (int j=0 ; j < (plevel->pmap->width/BLOCK_SIZE); j++){
+                for (int k=0; k < (plevel->pmap->height/BLOCK_SIZE) ; k++){
+                    if (plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL){
+                        register_c |= find_collision(plevel->pcharacters[i]->phit_box, plevel->pmap->blocks[j][k]->h);
+                        //mask|=find_collision(plevel->pmap->blocks[j][k]->h, plevel->pcharacters[i]->phit_box);
+                    }
+                }
+            }*/
+
+            // Register for keyboard direction
+            uint8_t register_k = 0;// Contains all the collisions with the neighbouring blocks
+            Hitbox* hitbox_k=init_hitbox(init_at_origin(), 1, 1);
+            copy_hitbox(plevel->pcharacters[i]->phit_box, hitbox_k);
+            hitbox_k->height*=5/7;       // Height of 5/7 compared to the character's height'
             for (int j=0 ; j < (plevel->pmap->width/BLOCK_SIZE); j++){
                 for (int k=0; k < (plevel->pmap->height/BLOCK_SIZE) ; k++){
                     if (plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL){
-                        mask |= find_collision(plevel->pcharacters[i]->phit_box, plevel->pmap->blocks[j][k]->h);
-                        //mask|=find_collision(plevel->pmap->blocks[j][k]->h, plevel->pcharacters[i]->phit_box);
+                        register_c |= find_collision(hitbox_k, plevel->pmap->blocks[j][k]->h);
                     }
                 }
             }
@@ -224,8 +239,8 @@ void iterate(Level* plevel, double dt) {
             }*/
 
 
-            printf("\n######mask:\n");
-            printBinaryUChar(mask);
+            printf("\n######register_c:\n");
+            printBinaryUChar(register_c);
             printf("\n######active group:%d\n", plevel->pcharacters[i]->panimation_group->id_active);
 
             /*printf("\n######test:\n");
@@ -239,29 +254,37 @@ void iterate(Level* plevel, double dt) {
             printf("\n");*/
 
             // Manage top collision
-            if ((mask & COLLIDE_TOP) == COLLIDE_TOP) {
+            if ((register_c & COLLIDE_TOP) == COLLIDE_TOP) {
                 printf("collides with roof\n");
-                //plevel->pcharacters[i]->pspeed->y = 0.1;
+                plevel->pcharacters[i]->pspeed->y = 0;// Mirror speed
                 //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
+                // Recenter out of the block
+                while ((get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box) & COLLIDE_TOP)==COLLIDE_TOP){
+                    plevel->pcharacters[i]->pcoords->y+=0.01;
+                }
             }
 
             // Manage bottom collision
             printf("\n######mask-cbottom:\n");
-            printBinaryUChar(mask & COLLIDE_BOTTOM);
+            printBinaryUChar(register_c & COLLIDE_BOTTOM);
             printf("\n");
             // Apply gravit acc on the character's speed if the character is in the air (nothing under him).
-            if ((mask & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
+            if ((register_c & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
                 printf("translate gravit\n");
                 translate(plevel->pcharacters[i]->pspeed, 0, G * dt);
             }
-            if ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM){// If collide with the ground, set speedy to 0.
+            if ((register_c & COLLIDE_BOTTOM) == COLLIDE_BOTTOM){// If collide with the ground, set speedy to 0.
                 // If hit the ground at more than the speed limit for Fall damage (TODO: move cst to character)
                 if (distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED){
                     printf("losing a life\n");
                     lose_life(plevel->pcharacters[i]);
                 }
 
-                plevel->pcharacters[i]->pspeed->y=-0.1;
+                // Recenter out of the block (autojump)
+                while ((get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box) & COLLIDE_BOTTOM)==COLLIDE_BOTTOM){
+                    plevel->pcharacters[i]->pcoords->y-=0.01;
+                }
+                //plevel->pcharacters[i]->pspeed->y=-0.1;
             }
 
 
@@ -279,9 +302,9 @@ void iterate(Level* plevel, double dt) {
 
 
             // Keyboard input management
-            int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft) && ((mask & COLLIDE_LEFT) != COLLIDE_LEFT);
+            int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft) && ((register_k & COLLIDE_LEFT) != COLLIDE_LEFT);
             int mv_right=sfKeyboard_isKeyPressed(sfKeyRight);// && ((mask & COLLIDE_RIGHT) != COLLIDE_RIGHT);
-            int jump=sfKeyboard_isKeyPressed(sfKeyUp) && ((mask & COLLIDE_BOTTOM) == COLLIDE_BOTTOM);
+            int jump=sfKeyboard_isKeyPressed(sfKeyUp) && ((register_c & COLLIDE_BOTTOM) == COLLIDE_BOTTOM) && ((register_c & COLLIDE_TOP) != COLLIDE_TOP);
             // printf("press left %d\n", sfKeyboard_isKeyPressed(sfKeyLeft));
             // printf("press right %d\n", sfKeyboard_isKeyPressed(sfKeyRight));
             // printf("press jump %d\n", sfKeyboard_isKeyPressed(sfKeyUp));
@@ -303,7 +326,7 @@ void iterate(Level* plevel, double dt) {
                 set_speed(plevel->pcharacters[i], speed);
                 set_id_active(plevel->pcharacters[i]->panimation_group, 0);// TODO 0
             }
-            if (jump!=0 && ((mask & COLLIDE_TOP) != COLLIDE_TOP)) {
+            if (jump!=0) {
                 printf("jump!\n");
                 jump_character(plevel->pcharacters[i], dt);
             }

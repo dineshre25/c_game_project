@@ -262,3 +262,22 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
   return neighbors;
 }
 
+/**
+ * @brief
+ * Parcours tt la map pour trouver les collisons avec la uint8_t get_collisions(Map* m, Hitbox* hit)
+ * TODO: use the get_neibours func
+ */
+uint8_t get_collisions(Map* pmap, Hitbox* phitbox) {
+    uint8_t register_=0;// Contains all the collisions with the neighbouring blocks
+    for (int j=0 ; j < (pmap->width/BLOCK_SIZE); j++){
+        for (int k=0; k < (pmap->height/BLOCK_SIZE) ; k++){
+            if (pmap->blocks[j][k] != NULL && pmap->blocks[j][k]->h != NULL){
+                register_ |= find_collision(phitbox, pmap->blocks[j][k]->h);
+            }
+        }
+    }
+    return register_;
+}
+
+
+
