@@ -11,7 +11,7 @@
  * @return tab with all possible positions of coins
  */
 Position_coin* find_coin_positions(Map* map, int* out_count) {
-    Position_coin* positions = malloc(sizeof(Position_coin) * map->nb_sprites);
+    Position_coin* positions = malloc(sizeof(Position_coin) * map->nb_blocks);
     if(positions == NULL){
         printf("find_coin_positions - error malloc nul\n");
         return NULL;
