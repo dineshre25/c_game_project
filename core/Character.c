@@ -41,6 +41,8 @@ Character* new_character_default() {
 								CharacterAnimationGroupInfos[newCharacter->type], 
 								2
 								);
+
+	newCharacter->pcoin = 0;
 	
 	return newCharacter;
 }
@@ -75,6 +77,8 @@ Character * new_character(CharacterType type, Point coords) {
 								CharacterAnimationGroupInfos[newCharacter->type], 
 								2
 								);
+
+	newCharacter->pcoin = 0;
 	
 	return newCharacter;
 }
@@ -116,6 +120,8 @@ Character* copy_character(const Character* pcharacter) {
 									CharacterAnimationGroupInfos[newCharacter->type], 
 									2
 									);
+
+		newCharacter->pcoin = pcharacter->pcoin;
 		
 		return newCharacter;
 	}else {
@@ -352,6 +358,20 @@ AnimationGroup* get_animation_group(Character* pcharacter){
 	return NULL;
 }
 
+
+void set_coin_character(Character* pcharacter, int pcoin) {
+	if (pcharacter!=NULL){
+		pcharacter->pcoin = pcoin;
+	}
+	return;
+}
+
+int get_coin_character(Character* pcharacter) {
+	if (pcharacter!=NULL){
+		return pcharacter->pcoin;
+	}
+	return NULL;
+}
 
 
 

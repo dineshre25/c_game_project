@@ -41,6 +41,8 @@ typedef struct {
     sfTexture* ptexture;                // Pointer to the texture
     sfSprite* psprite;                  // Poiter to the sprite
     AnimationGroup* panimation_group;	// Sprite-sheet
+
+    int pcoin;                          // Nb coin
 }Character;
 
 

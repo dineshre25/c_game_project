@@ -85,7 +85,7 @@ void collect_coin(Character* pcharacter){
         printf("collect_coin - pointer nul\n");
         return;
     }
-    pcharacter->pcoins++;
+    pcharacter->pcoin++;
 }
 
 
