@@ -9,6 +9,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "Coin.h"
+
 
 /**
  * @brief
@@ -166,6 +168,24 @@ Map* load_map(const char * filename){
             }
         }
     }
+    int nb_coin = 5;
+    Position_coin* pposition = spawn_coins(m, &nb_coin);
+
+    for (int i = 0; i < nb_coin; i++) {
+        int x = pposition[i].i;
+        int y = pposition[i].j;
+
+        // Par sécurité
+        if (m->blocks[x][y] == NULL) {
+            m->blocks[x][y] = generate_block(Gold, x, y);
+            generate_texture(m, m->blocks[x][y]);
+            m->blocks[x][y]->sprite = sfSprite_create();
+            sfSprite_setTexture(m->blocks[x][y]->sprite,
+                                m->textures[(int)m->blocks[x][y]->blocktype], sfTrue);
+            m->nb_blocks++;
+        }
+    }
+    free(pposition);
     fclose(f);
     
 
