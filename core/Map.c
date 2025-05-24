@@ -237,8 +237,8 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
 
   int i1 = hit->point->x / BLOCK_SIZE;
   int j1 = hit->point->y / BLOCK_SIZE;
-  int i2 = (hit->point->x + hit->width  - 1) / BLOCK_SIZE;
-  int j2 = (hit->point->y + hit->height - 1) / BLOCK_SIZE;
+  int i2 = (hit->point->x + hit->width - BLOCK_SIZE) / BLOCK_SIZE;
+  int j2 = (hit->point->y + hit->height - BLOCK_SIZE) / BLOCK_SIZE;
 
   int nb_cols = m->width / BLOCK_SIZE;
   int nb_rows = m->height / BLOCK_SIZE;
@@ -248,17 +248,22 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
   if (i2 >= nb_cols) i2 = nb_cols - 1;
   if (j2 >= nb_rows) j2 = nb_rows - 1;
 
+    printf("$$$$$$$$$$$$$ i1= %d, i2= %d\n", i1, i2);
+
   int malloc_size = (i2 - i1 + 1) * (j2 - j1 + 1);
   Block** neighbors = malloc(malloc_size * sizeof(Block*));
 
   int count = 0;
   for (int j = j1; j <= j2; j++) {
       for (int i = i1; i <= i2; i++) {
-          neighbors[count++] = m->blocks[j][i]; // [j][i] = [y][x]
+          if(m->blocks[j][i] != NULL && m->blocks[j][i]->h != NULL) {
+              neighbors[count++] = m->blocks[j][i]; // [j][i] = [y][x]
+          }
       }
   }
 
   *nb_neighbours = count;
+    printf("$$$$$$$$$$$$$$$$$$$$$$$$%d\n", count);
   return neighbors;
 }
 
@@ -271,11 +276,22 @@ uint8_t get_collisions(Map* pmap, Hitbox* phitbox) {
     uint8_t register_=0;// Contains all the collisions with the neighbouring blocks
     for (int j=0 ; j < (pmap->width/BLOCK_SIZE); j++){
         for (int k=0; k < (pmap->height/BLOCK_SIZE) ; k++){
-            if (pmap->blocks[j][k] != NULL && pmap->blocks[j][k]->h != NULL){
+            if (pmap->blocks[j][k] != NULL && pmap->blocks[j][k]->h != NULL && pmap->blocks[j][k]->blocktype != Gold){
                 register_ |= find_collision(phitbox, pmap->blocks[j][k]->h);
             }
         }
     }
+    return register_;
+}
+
+uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox) {
+    uint8_t register_ = 0;
+    int nb_neighbours = 0;
+    Block** pblock = get_neighbours(pmap, phitbox, &nb_neighbours);
+    for(int i = 0; i < nb_neighbours; i++) {
+        register_ |= find_collision(phitbox, pblock[i]->h);
+    }
+    free(pblock);
     return register_;
 }
 

@@ -58,6 +58,7 @@ void free_map(Map *m);
 
 Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours);
 uint8_t get_collisions(Map* pamp, Hitbox* phitbox);
+uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox);
 
 
 

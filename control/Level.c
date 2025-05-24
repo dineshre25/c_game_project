@@ -224,7 +224,7 @@ void iterate(Level* plevel, double dt) {
             hitbox_k->height*=5/7;       // Height of 5/7 compared to the character's height'
             for (int j=0 ; j < (plevel->pmap->width/BLOCK_SIZE); j++){
                 for (int k=0; k < (plevel->pmap->height/BLOCK_SIZE) ; k++){
-                    if (plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL){
+                    if (plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL && plevel->pmap->blocks[j][k]->blocktype != Gold){
                         register_c |= find_collision(hitbox_k, plevel->pmap->blocks[j][k]->h);
                     }
                 }
@@ -345,10 +345,10 @@ int main_loop(Level* plevel, unsigned int steps) {
     Button *btnPause = initButton("./resources/others/btn.png", (sfVector2f){265,163}, 207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
     //Background of the map
     Backg *bgMap=initBackg(plevel->pwindow,"./resources/others/backg.png", (sfVector2f){0,0}, 626, 351);
-    Case *heart_zero = initCase("./resources/others/heart_zero_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 5});
-    Case *heart_one = initCase("./resources/others/heart_one_47x13png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 5});
-    Case *heart_two = initCase("./resources/others/heart_two_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.5,2.5}, (sfVector2f){size_window.x - 101, 5});
-    Case *heart_all = initCase("./resources/others/heart_all_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 5});
+    Case *heart_zero = initCase("./resources/others/heart_zero_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 50});
+    Case *heart_one = initCase("./resources/others/heart_one_47x13png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 50});
+    Case *heart_two = initCase("./resources/others/heart_two_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.5,2.5}, (sfVector2f){size_window.x - 101, 50});
+    Case *heart_all = initCase("./resources/others/heart_all_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 50});
 
     //time_t t1=time(NULL);// First time point
     clock_t t1=clock();
@@ -377,21 +377,6 @@ int main_loop(Level* plevel, unsigned int steps) {
             // Render the button
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
 
-            // Render life
-            for(int i = 0; i < plevel->nb_characters; i++){
-                if(plevel->pcharacters[i]->life[0] == 3){
-                    sfRenderWindow_drawSprite(plevel->pwindow, heart_all->spt, NULL);
-                }else if(plevel->pcharacters[i]->life[0] == 2){
-                    sfRenderWindow_drawSprite(plevel->pwindow, heart_two->spt, NULL);
-                }else if(plevel->pcharacters[i]->life[0] == 1){
-                    sfRenderWindow_drawSprite(plevel->pwindow, heart_one->spt, NULL);
-                }else if(plevel->pcharacters[i]->life[0] == 0){
-                    sfRenderWindow_drawSprite(plevel->pwindow, heart_zero->spt, NULL);
-                }else{
-                    printf("main_loop - error when rending life\n");
-                }
-            }
-
             
 
 
@@ -413,10 +398,25 @@ int main_loop(Level* plevel, unsigned int steps) {
             //Render Chrono
             if(key!=0){
               chrono=(double)(clock()-tRef-late);
-              sfText *chronoScore=chronoText(chrono,(sfVector2f){1,1}, (sfVector2f){900,10},sfWhite);
+              sfText *chronoScore=chronoText(chrono,(sfVector2f){1,1}, (sfVector2f){size_window.x - 101,10},sfWhite);
             sfRenderWindow_drawText(plevel->pwindow,chronoScore,NULL);
             destroy_Text(chronoScore);
             }
+
+            // Render life
+            //for(int k = 0; k < plevel->nb_characters; k++){
+                if(plevel->pcharacters[0]->life[0] == 3){
+                    sfRenderWindow_drawSprite(plevel->pwindow, heart_all->spt, NULL);
+                }else if(plevel->pcharacters[0]->life[0] == 2){
+                    sfRenderWindow_drawSprite(plevel->pwindow, heart_two->spt, NULL);
+                }else if(plevel->pcharacters[0]->life[0] == 1){
+                    sfRenderWindow_drawSprite(plevel->pwindow, heart_one->spt, NULL);
+                }else if(plevel->pcharacters[0]->life[0] == 0){
+                    sfRenderWindow_drawSprite(plevel->pwindow, heart_zero->spt, NULL);
+                }else{
+                    printf("main_loop - error when rending life\n");
+                }
+            //}
           
             
             // Actualise the window
