@@ -77,7 +77,7 @@ int main() {
             printBinaryUChar(COLLIDE_BOTTOM);
 
 
-            uint8_t mask=find_collision(phitbox1, phitbox2);
+            uint8_t mask=find_collision3(phitbox1, phitbox2);
             //int cond=((mask & COLLIDE_RIGHT)==COLLIDE_RIGHT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
             //int cond=((mask & COLLIDE_LEFT)==COLLIDE_LEFT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
             int cond=((mask & COLLIDE_TOP)==COLLIDE_TOP);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);

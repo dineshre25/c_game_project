@@ -18,7 +18,7 @@ Camera* new_camera_default(sfRenderWindow* pwindow){
     }
 
     pcamera->pwindow=pwindow;
-    pcamera->fps = 60;
+    pcamera->fps = 20;
 
     pcamera->pview_center=init_at_origin();
     pcamera->scale= 100;

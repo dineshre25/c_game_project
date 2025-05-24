@@ -436,32 +436,39 @@ uint8_t find_collision3(Hitbox* hit1, Hitbox* hit2) {
     if (!hit1 || !hit2) return 0;
 
     // Centre des hitbox (en supposant que point.x, point.y est en haut-gauche)
-    float x1_center = hit1->point->x + hit1->width / 2.0f;
-    float y1_center = hit1->point->y + hit1->height / 2.0f;
-    float x2_center = hit2->point->x + hit2->width / 2.0f;
-    float y2_center = hit2->point->y + hit2->height / 2.0f;
+    float x1 = hit1->point->x + hit1->width / 2.0f;
+    float y1 = hit1->point->y + hit1->height / 2.0f;
+    float x2 = hit2->point->x + hit2->width / 2.0f;
+    float y2 = hit2->point->y + hit2->height / 2.0f;
 
-    float dx = x2_center - x1_center;
-    float dy = y2_center - y1_center;
+    float dx = x1 - x2;
+    float dy = y1 - y2;
 
-    float combined_half_widths = (hit1->width + hit2->width) / 2.0f;
-    float combined_half_heights = (hit1->height + hit2->height) / 2.0f;
+    float w = (hit1->width + hit2->width) / 2.0f;
+    float h = (hit1->height + hit2->height) / 2.0f;
 
     uint8_t result = 0;
 
-    if (fabs(dx) < combined_half_widths && fabs(dy) < combined_half_heights) {
+    if (fabs(dx) <= w && fabs(dy) <= h) {
         // Collision confirmée
-        float overlapX = combined_half_widths - fabs(dx);
-        float overlapY = combined_half_heights - fabs(dy);
+       
 
-        if (overlapX < overlapY) {
+        if (dy <= h  && dy >= 0) {
             // Collision horizontale
-            if (dx > 0) result |= COLLIDE_LEFT;  // hit1 touche hit2 par la gauche
-            else        result |= COLLIDE_RIGHT; // hit1 touche hit2 par la droite
-        } else {
+            result |= COLLIDE_TOP;  // hit1 touche hit2 par le haut
+
+        }
+        if( (y2-y1) <= h  && (y2-y1) >= 0) {
+            // Collision horizontale
+            result |= COLLIDE_BOTTOM;  // hit1 touche hit2 par le bas
+        }
+        if(dx <= w  && (dx) >= 0) {
             // Collision verticale
-            if (dy > 0) result |= COLLIDE_TOP;    // hit1 touche hit2 par le haut
-            else        result |= COLLIDE_BOTTOM; // hit1 touche hit2 par le bas
+            result |= COLLIDE_LEFT;  // hit1 touche hit2 par la gauche
+        }
+        if((x2-x1) <= w && (x2-x1) >= 0) {
+            // Collision verticale
+            result |= COLLIDE_RIGHT;  // hit1 touche hit2 par la droite
         }
     }
 
