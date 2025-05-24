@@ -80,13 +80,35 @@ Position_coin* spawn_coins(Map *map, unsigned char *nb_coin) {
 }
 
 
-void collect_coin(Character* pcharacter){
+void collect_coin(Map* pmap, Character* pcharacter, int i, int j){
     if(pcharacter == NULL){
         printf("collect_coin - pointer nul\n");
         return;
     }
-    pcharacter->pcoin++;
+
+    if (pmap->blocks[i][j] == NULL) {
+        // Pas de bloc à collecter ici
+        return;
+    }
+
+    pcharacter->pcoin++;  // incrémente le compteur de pièces
+
+    sfSprite_destroy(pmap->blocks[i][j]->sprite);
+    free(pmap->blocks[i][j]->h);  // aussi libérer la hitbox !
+    free(pmap->blocks[i][j]);      // libérer le bloc lui-même
+
+    pmap->blocks[i][j] = NULL;     // supprimer la référence au bloc
 }
+
+int find_collisions_coin(Block* pblock, Character* pcharacter) {
+    int collision = 0; // Pas de collision au départ
+    if (pblock != NULL && pblock->h != NULL && pblock->blocktype == Gold && find_collision(pcharacter->phit_box, pblock->h)) {
+        collision = 1;  // Affecte 1 si collision avec une pièce
+    }
+    return collision;
+}
+
+
 
 
 

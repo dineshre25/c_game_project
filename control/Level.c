@@ -6,6 +6,8 @@
 
 #include "Level.h"
 
+#include "../core/Coin.h"
+
 // Constructors / Destructors
 
 /**
@@ -227,8 +229,13 @@ void iterate(Level* plevel, double dt) {
                     if (plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL && plevel->pmap->blocks[j][k]->blocktype != Gold){
                         register_c |= find_collision(hitbox_k, plevel->pmap->blocks[j][k]->h);
                     }
+                    if(find_collisions_coin(plevel->pmap->blocks[j][k], plevel->pcharacters[i])) {
+                        collect_coin(plevel->pmap, plevel->pcharacters[i], j, k);
+                    }
                 }
             }
+
+
 
             // Get the blocks neighbouring the character's position and the collisions mask
             /*int index = 0;
