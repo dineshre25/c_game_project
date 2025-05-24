@@ -168,7 +168,7 @@ Map* load_map(const char * filename){
             }
         }
     }
-    int nb_coin = 5;
+    int nb_coin = NB_COIN;
     Position_coin* pposition = spawn_coins(m, &nb_coin);
 
     for (int i = 0; i < nb_coin; i++) {

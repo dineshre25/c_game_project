@@ -410,6 +410,14 @@ int main_loop(Level* plevel, unsigned int steps) {
             destroy_Text(chronoScore);
             }
 
+            // Render coin's character
+            char buffer[16];
+            sprintf(buffer, "%d", plevel->pcharacters[0]->pcoin);
+
+            sfText *nb_coin = create_Text("./resources/fonts/chrono.ttf", buffer, (sfVector2f){1,1}, (sfVector2f){size_window.x - 101, 70}, sfWhite);
+            sfRenderWindow_drawText(plevel->pwindow, nb_coin, NULL);
+            destroy_Text(nb_coin);
+
             // Render life
             //for(int k = 0; k < plevel->nb_characters; k++){
                 if(plevel->pcharacters[0]->life[0] == 3){
