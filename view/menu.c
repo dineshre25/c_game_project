@@ -715,16 +715,17 @@ int menuWin_loop(sfRenderWindow *window, double chrono){
   //Render the texte
   sfRenderWindow_drawText(window,title,NULL);
   sfRenderWindow_display(window);
-  sfSleep(sfMilliseconds(1500));
+  sfSound_play(soundSniper);
+  sfSleep(sfMilliseconds(2000));
   sfRenderWindow_drawText(window,subtitle,NULL);
   sfRenderWindow_display(window);
   sfSound_play(soundSniper);
-  sfSleep(sfMilliseconds(1000));
+  sfSleep(sfMilliseconds(1500));
   sfRenderWindow_drawText(window,yourChrono,NULL);
   sfRenderWindow_drawText(window,chronoScore,NULL);
   sfRenderWindow_display(window);
   sfSound_play(soundSniper);
-  sfSleep(sfMilliseconds(1000));
+  sfSleep(sfMilliseconds(1500));
   
   sfRenderWindow_display(window);
   
