@@ -477,11 +477,11 @@ int main_loop(Level* plevel, unsigned int steps) {
                     }
                 }
                 //Seulement pour tester les loops de fin de level
-                /*if(event.key.code==sfKeyEscape){
+                if(event.key.code==sfKeyW){
                   menuWin_loop(plevel->pwindow,chrono);
                   menuLose_loop(plevel->pwindow,chrono);
                   return STATE_EXIT;
-                }*/
+                }
         }
     }
     destroy_Button(btnPause);

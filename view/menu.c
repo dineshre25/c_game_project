@@ -608,12 +608,22 @@ int menuPause_loop(sfRenderWindow *window){
   
   MenuPause *menuP=initMenuPause(bgMenuPause, btnPlay, btnMenu, btnExit);
   
+  //Init dark and transparante background
+  sfRectangleShape *shapeTrans = sfRectangleShape_create();
+  sfRectangleShape_setSize(shapeTrans,(sfVector2f){(float)get_sizeWindow(window).x,(float)get_sizeWindow(window).y});
+  sfRectangleShape_setPosition(shapeTrans,(sfVector2f){0,0});
+  sfRectangleShape_setFillColor(shapeTrans, sfColor_fromRGBA(0,0,0,150));
+  
+  
   //Draw the MenuPause to keep the game in the background
+  sfRenderWindow_drawRectangleShape(window,shapeTrans,NULL);
   sfRenderWindow_drawSprite(window,menuP->backg->spt,NULL);
   sfRenderWindow_drawSprite(window,menuP->btnPlay->spt,NULL);
   sfRenderWindow_drawSprite(window,menuP->btnMenu->spt,NULL);
   sfRenderWindow_drawSprite(window,menuP->btnExit->spt,NULL);
   sfRenderWindow_display(window);
+  
+  sfRectangleShape_destroy(shapeTrans);
   
    while(sfRenderWindow_isOpen(window)){
       sfEvent event;
@@ -676,6 +686,12 @@ int menuWin_loop(sfRenderWindow *window, double chrono){
   //Background of the map
   Backg *bgMap=initBackg(window,"./resources/others/backg.png", (sfVector2f){0,0}, 626, 351); 
   
+  //Init dark and transparante background
+  sfRectangleShape *shapeTrans = sfRectangleShape_create();
+  sfRectangleShape_setSize(shapeTrans,(sfVector2f){(float)get_sizeWindow(window).x,(float)get_sizeWindow(window).y});
+  sfRectangleShape_setPosition(shapeTrans,(sfVector2f){0,0});
+  sfRectangleShape_setFillColor(shapeTrans, sfColor_fromRGBA(0,0,0,150));
+  
   //Init Title
   sfText *title=create_Text("./resources/fonts/BagelFatOne.ttf", "CONGRATULATION !", (sfVector2f){2.5,2.5}, (sfVector2f){120,55}, sfWhite);
   
@@ -683,22 +699,39 @@ int menuWin_loop(sfRenderWindow *window, double chrono){
   sfText *subtitle=create_Text("./resources/fonts/BagelFatOne.ttf", "You win the level", (sfVector2f){2,2}, (sfVector2f){260,150}, sfWhite);
   
   //Init chronoText
-  sfText *yourChrono=create_Text("./resources/fonts/chrono.ttf", "Your chrono is : ", (sfVector2f){1.5,1.5}, (sfVector2f){245,270}, sfMagenta);
-  sfText *chronoScore=chronoText(chrono, (sfVector2f){1.5,1.5}, (sfVector2f){580,270}, sfMagenta);
+  sfText *yourChrono=create_Text("./resources/fonts/chrono.ttf", "Your chrono is : ", (sfVector2f){1.5,1.5}, (sfVector2f){285,270}, sfMagenta);
+  sfText *chronoScore=chronoText(chrono, (sfVector2f){1.5,1.5}, (sfVector2f){620,270}, sfMagenta);
+  
+  //Init sound
+  sfSound *soundSniper=sfSound_create();
+  sfSoundBuffer *bufSniper=sfSoundBuffer_createFromFile("./resources/sounds/sniper.wav");
+  sfSound_setBuffer(soundSniper,bufSniper);
   
   //Draw the MenuWin to keep the game in the background
-  sfRenderWindow_clear(window, sfWhite);
-  sfRenderWindow_drawSprite(window, bgMap->spt, NULL);
+  sfRenderWindow_drawRectangleShape(window,shapeTrans,NULL);
   sfRenderWindow_drawSprite(window,menuW->backg->spt,NULL);
   sfRenderWindow_drawSprite(window,menuW->btnPlay->spt,NULL);
   sfRenderWindow_drawSprite(window,menuW->btnMenu->spt,NULL);
   //Render the texte
   sfRenderWindow_drawText(window,title,NULL);
+  sfRenderWindow_display(window);
+  sfSound_play(soundSniper);
+  sfSleep(sfMilliseconds(2000));
   sfRenderWindow_drawText(window,subtitle,NULL);
+  sfRenderWindow_display(window);
+  sfSound_play(soundSniper);
+  sfSleep(sfMilliseconds(1500));
   sfRenderWindow_drawText(window,yourChrono,NULL);
   sfRenderWindow_drawText(window,chronoScore,NULL);
+  sfRenderWindow_display(window);
+  sfSound_play(soundSniper);
+  sfSleep(sfMilliseconds(1500));
   
   sfRenderWindow_display(window);
+  
+  sfRectangleShape_destroy(shapeTrans);
+  sfSoundBuffer_destroy(bufSniper);
+  sfSound_destroy(soundSniper);
   
    while(sfRenderWindow_isOpen(window)){
       sfEvent event;
@@ -756,6 +789,12 @@ int menuLose_loop(sfRenderWindow *window, double chrono){
   //Background of the map
   Backg *bgMap=initBackg(window,"./resources/others/backg.png", (sfVector2f){0,0}, 626, 351); 
   
+  //Init dark and transparante background
+  sfRectangleShape *shapeTrans = sfRectangleShape_create();
+  sfRectangleShape_setSize(shapeTrans,(sfVector2f){(float)get_sizeWindow(window).x,(float)get_sizeWindow(window).y});
+  sfRectangleShape_setPosition(shapeTrans,(sfVector2f){0,0});
+  sfRectangleShape_setFillColor(shapeTrans, sfColor_fromRGBA(0,0,0,150));
+  
   //Init Title
   sfText *title=create_Text("./resources/fonts/Creepster.ttf", "LOSER !!!", (sfVector2f){2.5,2.5}, (sfVector2f){400,55}, sfRed);
 
@@ -763,12 +802,11 @@ int menuLose_loop(sfRenderWindow *window, double chrono){
   sfText *subtitle=create_Text("./resources/fonts/Creepster.ttf", "You are dead...", (sfVector2f){2,2}, (sfVector2f){350,150}, sfRed);
   
   //Init chronoText
-  sfText *yourChrono=create_Text("./resources/fonts/chrono.ttf", "Your chrono was only : ", (sfVector2f){1.5,1.5}, (sfVector2f){180,270}, sfGreen);
-  sfText *chronoScore=chronoText(chrono, (sfVector2f){1.5,1.5}, (sfVector2f){650,270}, sfGreen);
+  sfText *yourChrono=create_Text("./resources/fonts/chrono.ttf", "Your chrono was only : ", (sfVector2f){1.5,1.5}, (sfVector2f){220,270}, sfGreen);
+  sfText *chronoScore=chronoText(chrono, (sfVector2f){1.5,1.5}, (sfVector2f){690,270}, sfGreen);
   
   //Draw the MenuLose to keep the game in the background
-  sfRenderWindow_clear(window, sfWhite);
-  sfRenderWindow_drawSprite(window, bgMap->spt, NULL);
+  sfRenderWindow_drawRectangleShape(window,shapeTrans,NULL);
   sfRenderWindow_drawSprite(window,menuL->backg->spt,NULL);
   sfRenderWindow_drawSprite(window,menuL->btnTryAgain->spt,NULL);
   sfRenderWindow_drawSprite(window,menuL->btnMenu->spt,NULL);
@@ -780,6 +818,8 @@ int menuLose_loop(sfRenderWindow *window, double chrono){
   sfRenderWindow_drawText(window,chronoScore,NULL);
   
   sfRenderWindow_display(window);
+  
+  sfRectangleShape_destroy(shapeTrans);
   
    while(sfRenderWindow_isOpen(window)){
       sfEvent event;
