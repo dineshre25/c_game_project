@@ -376,9 +376,9 @@ void print_hitbox(Hitbox * hit) {
  float p4_Y = hit->point->y + hit->height;
 
  //Affichage de la hitbox
- printf("Hitbox :\n");
+ /*printf("Hitbox :\n");
  printf("\tPoint 1 : (%0.2f, %0.2f)\n", p1_X, p1_Y);
  printf("\tPoint 2 : (%0.2f, %0.2f)\n", p2_X, p2_Y);
  printf("\tPoint 3 : (%0.2f, %0.2f)\n", p3_X, p3_Y);
- printf("\tPoint 4 : (%0.2f, %0.2f)\n", p4_X, p4_Y);
+ printf("\tPoint 4 : (%0.2f, %0.2f)\n", p4_X, p4_Y);*/
 }

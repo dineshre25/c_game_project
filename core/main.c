@@ -88,7 +88,7 @@ int main() {
   Level *plevel = NULL;
   
   //Init music
-	sfMusic *music=create_music("./resources/sounds/ROD.ogg");
+	sfMusic *music=create_music("./resources/music/ROD.ogg");
 
 	sfMusic_setVolume(music,20.0);
     sfMusic_setLoop(music, sfTrue);

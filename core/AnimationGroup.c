@@ -127,8 +127,8 @@ unsigned char get_id_active(AnimationGroup* panimation_group){
  * Changes the id of the active animation (between 0 and nb_animations).
  */
 void set_id_active(AnimationGroup* panimation_group, unsigned char id_active){
-	printf("nb anims: %d\n", panimation_group->nb_animations);
-	printf("id active: %d\n", panimation_group->id_active);
+	//printf("nb anims: %d\n", panimation_group->nb_animations);
+	//printf("id active: %d\n", panimation_group->id_active);
 	if (panimation_group!=NULL){
 		if (id_active<panimation_group->nb_animations){
 			panimation_group->id_active=id_active;
@@ -160,7 +160,7 @@ double get_dt_animation_group(AnimationGroup* panimation_group){
  */
 void add_dt_animation_group(AnimationGroup* panimation_group, double dt){
 	if (panimation_group!=NULL){
-		printf("add_dt_animation_group\n");
+		//printf("add_dt_animation_group\n");
 		add_dt_animation(panimation_group->panimations[panimation_group->id_active], dt);
 	}else{
 		printf("panimation_group is NULL\n");

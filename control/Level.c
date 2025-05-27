@@ -173,7 +173,7 @@ void iterate(Level* plevel, double dt) {
             // All characters are updated
             add_dt_character(plevel->pcharacters[i], dt);
 
-            printf("plevel->pmap->width = %d \n", plevel->pmap->width);
+            //printf("plevel->pmap->width = %d \n", plevel->pmap->width);
 
 
             //Collisions
@@ -207,8 +207,8 @@ void iterate(Level* plevel, double dt) {
             }*/
 
 
-            printf("\n######mask:\n");
-            printBinaryUChar(mask);
+            //printf("\n######mask:\n");
+            //printBinaryUChar(mask);
 
             /*printf("\n######test:\n");
             printBinaryUChar((uint8_t)4);
@@ -222,7 +222,7 @@ void iterate(Level* plevel, double dt) {
 
             // Apply gravit acc on the character's speed if the character is in the air (nothing under him).
             if ((mask & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
-                printf("translate gravit\n");
+                //printf("translate gravit\n");
                 translate(plevel->pcharacters[i]->pspeed, 0, G * dt);
                 if(plevel->pcharacters[i]->pspeed->y > plevel->pcharacters[i]->max_speed){
                     translate(plevel->pcharacters[i]->pspeed, 0, plevel->pcharacters[i]->max_speed);
@@ -237,7 +237,7 @@ void iterate(Level* plevel, double dt) {
 
             // Manage top collision
             if ((mask & COLLIDE_TOP) == COLLIDE_TOP) {
-                printf("collides with roof\n");
+                //printf("collides with roof\n");
                 plevel->pcharacters[i]->pspeed->y = 0;
                 //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
             }
@@ -257,7 +257,7 @@ void iterate(Level* plevel, double dt) {
             // printf("jump %d\n", jump);
 
             /* -- Tests -- */
-            printf("Coordonnées : (%0.2f, %0.2f)\n", plevel->pcharacters[i]->phit_box->point->x, plevel->pcharacters[i]->phit_box->point->y);
+            //printf("Coordonnées : (%0.2f, %0.2f)\n", plevel->pcharacters[i]->phit_box->point->x, plevel->pcharacters[i]->phit_box->point->y);
             for (int j=0 ; j < (plevel->pmap->height/BLOCK_SIZE); j++){
                 for (int k=0; k < (plevel->pmap->width/BLOCK_SIZE) ; k++){
                     if(plevel->pmap->blocks[j][k] != NULL){
@@ -269,11 +269,11 @@ void iterate(Level* plevel, double dt) {
             /* -- Tests -- */
 
             if (mv_left && !mv_right) {
-                printf("go left\n");
+                //printf("go left\n");
                 left_character(plevel->pcharacters[i], dt);
             }
             if (mv_right && !mv_left) {
-                printf("go right\n");
+                //printf("go right\n");
                 right_character(plevel->pcharacters[i], dt);
             }
             /*if (mv_right==0 && mv_left==0){// Reset the x speed to 0
@@ -282,7 +282,7 @@ void iterate(Level* plevel, double dt) {
                 set_speed(plevel->pcharacters[i], speed);
             }*/
             if (jump!=0) {
-                printf("jump!\n");
+                //printf("jump!\n");
                 jump_character(plevel->pcharacters[i], dt);
             }
         }
@@ -322,7 +322,7 @@ int main_loop(Level* plevel, unsigned int steps) {
             // Iterate (physics, game logic, ...)
             iterate(plevel, dt);
 
-            printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps);
+            //printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->fps);
             t1=t2;
             if (steps!=0){//If steps is not null (if steps=0 infinite loop)
                 i++;
