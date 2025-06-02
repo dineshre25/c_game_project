@@ -47,6 +47,7 @@ void destroy_TabSprite(sfSprite **sprite, int nb_Sprite);
 
 sfVector2f get_sizeSprite(const sfSprite * sprite);
 void center_Sprite(sfRenderWindow *window, sfSprite *sprite);
+void center_SpritesScale(sfRenderWindow *window, sfSprite *sprite, sfVector2f offset);
 void set_Position_Sprite(sfSprite *sprite, sfVector2f vector); 
 void move_Position_Sprite(sfSprite *sprite, sfVector2f vector);
 int inHitbox_Sprite(sfSprite * sprite, sfVector2f vect);

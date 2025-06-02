@@ -489,8 +489,8 @@ void pressButtonMenuPause(sfRenderWindow *window, MenuPause *menuP, sfSprite *sp
 int home_loop(sfRenderWindow *window){
   //Init btns backg and home
   Backg *bgHome=initBackg(window,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
-  Button *btnStart=initButton("./resources/others/btn.png",(sfVector2f){265,61},207,91, (sfVector2f){1,1}, (sfVector2f){398,150});
-  Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){265,369},207,91, (sfVector2f){1,1}, (sfVector2f){398,270});
+  Button *btnStart=initButton("./resources/others/btn.png",(sfVector2f){265,61},207,91, (sfVector2f){1,1}, (sfVector2f){398,120});
+  Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){265,369},207,91, (sfVector2f){1,1}, (sfVector2f){398,240});
 
   Home *home = initHome(bgHome, btnStart, btnExit);
   
@@ -601,10 +601,13 @@ int menu_loop(sfRenderWindow *window){
 */
 int menuPause_loop(sfRenderWindow *window){
   //Init btns backg and menuP
-  Button *bgMenuPause=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){2,2.5}, (sfVector2f){276,65});
-  Button *btnPlay=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){403,131});
-  Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){408,261});
-  Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){265,369},207,91, (sfVector2f){1,1}, (sfVector2f){408,389});
+  Button *bgMenuPause=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){1,1}, (sfVector2f){0,0}); //2,2.5 276,65
+  center_SpritesScale(window, bgMenuPause->spt, (sfVector2f){200,30});
+  sfVector2f v= get_Position_Sprite(bgMenuPause->spt);
+  printf("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAx : %f y : %f\n",v.x,v.y);
+  Button *btnPlay=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){403,91});
+  Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){408,211});
+  Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){265,369},207,91, (sfVector2f){1,1}, (sfVector2f){408,339});
   
   MenuPause *menuP=initMenuPause(bgMenuPause, btnPlay, btnMenu, btnExit);
   

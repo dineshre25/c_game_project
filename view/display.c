@@ -276,19 +276,43 @@ sfVector2f get_sizeSprite(const sfSprite * sprite){
 * @param window Window whose the size is token like references
 * @param sprite Sprite whose the position will be set on the center
 */
-void center_Sprite(sfRenderWindow *window, sfSprite *sprite){ // Pas sur du bon fonctionement (negatif)
-        sfVector2f vectScale= sfSprite_getScale(sprite);
-	if(vectScale.x==0 && vectScale.y==0){
-	  float x = (get_sizeWindow(window).x/2)-get_sizeSprite(sprite).x/2;
-	  float y = (get_sizeWindow(window).y/2)-get_sizeSprite(sprite).y/2;
+void center_Sprite(sfRenderWindow *window, sfSprite *sprite){
+  sfVector2f vectScale= sfSprite_getScale(sprite);
+  if(has_IntRect(sprite)==1){
+	  float x = ((get_sizeWindow(window).x)/2)-(((get_sizeIntRect(sprite).x)/2)*vectScale.x);
+	  float y = ((get_sizeWindow(window).y)/2)-(((get_sizeIntRect(sprite).y)/2)*vectScale.y);
 	  set_Position_Sprite(sprite, (sfVector2f){x,y});
-	}else{
-	  float x = (get_sizeWindow(window).x/2)-(get_sizeSprite(sprite).x/2)*vectScale.x;
-	  float y = (get_sizeWindow(window).y/2)-(get_sizeSprite(sprite).y/2)*vectScale.y;
-	  set_Position_Sprite(sprite, (sfVector2f){x,y});
-	}
+  }else{
+    float x = ((get_sizeWindow(window).x)/2)-(((get_sizeSprite(sprite).x)/2)*vectScale.x);
+    float y = ((get_sizeWindow(window).y)/2)-(((get_sizeSprite(sprite).y)/2)*vectScale.y);
+    set_Position_Sprite(sprite, (sfVector2f){x,y});
+  }
 }
 
+
+
+void center_SpritesScale(sfRenderWindow *window, sfSprite *sprite, sfVector2f offset){
+  sfVector2f newScale;
+  sfVector2f vectScale=sfSprite_getScale(sprite);
+  printf("vectscalex : %f y : %f\n",vectScale.x,vectScale.y);
+  sfVector2u vectWind=get_sizeWindow(window);
+  printf("size window : %u y : %u\n",vectWind.x,vectWind.y);
+  if(has_IntRect(sprite)==1){
+    sfVector2u vectRect=get_sizeIntRect(sprite);
+    printf("size rect : %u y : %u\n",vectRect.x,vectRect.y);
+    newScale.x=(float)((vectWind.x-2*offset.x)/(vectRect.x*vectScale.x));
+    newScale.y=(float)((vectWind.y-2*offset.y)/(vectRect.y*vectScale.y));
+    printf("new scale : %f y : %f\n",newScale.x,newScale.y);
+    sfSprite_scale(sprite,newScale);
+  }else{
+    sfVector2f vectSpt=get_sizeSprite(sprite);
+    
+    newScale.x=(float)((vectWind.x-2*offset.x)/(vectSpt.x*vectScale.x));
+    newScale.y=(float)((vectWind.y-2*offset.y)/(vectSpt.y*vectScale.y));
+    sfSprite_scale(sprite,newScale);
+  }
+  center_Sprite(window, sprite);
+}
 
 /**
 * @brief Set the position of the sprite without display it
