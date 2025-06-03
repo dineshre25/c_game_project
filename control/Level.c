@@ -475,7 +475,7 @@ int main_loop(Level* plevel, unsigned int steps) {
                // printf("AAAAAAAAAAAAAAAA Position sprite : %f %f \n",get_sizeSprite(plevel->pcharacters[0]->psprite).x,get_sizeSprite(plevel->pcharacters[0]->psprite).y );
                 //printf("AAAAAAAAAAAAAAAA coordo : %f %f \n",get_sizeSprite(plevel->pcharacters[0]->psprite).x,get_sizeSprite(plevel->pcharacters[0]->psprite).y);
                 //if(inHitbox_Sprite(plevel->pmap->finish->sprite, (sfVector2f){plevel->pcharacters[0]->pcoords->x, plevel->pcharacters[0]->pcoords->x})){
-                 if(find_collision(plevel->pmap->finish->h,plevel->pcharacters[0]->phit_box, NULL)!=0){
+                 if((find_collision(plevel->pmap->finish->h,plevel->pcharacters[0]->phit_box, NULL)!=0) || event.key.code==sfKeyX){
                 //if (event.key.code==sfKeyX){
                     destroy_Button(btnPause);
                     destroy_Backg(bgMap);

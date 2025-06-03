@@ -58,10 +58,8 @@ int main() {
 
           case STATE_GAME:
                 state = main_loop(plevel, 0);
-                if (state != STATE_GAME) {
-                    free_level(plevel);
-                    plevel = NULL;
-                }
+                free_level(plevel);
+                plevel = new_level_default(window);
               break;
 
           default:
