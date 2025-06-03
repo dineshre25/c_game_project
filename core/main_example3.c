@@ -58,7 +58,7 @@ int main() {
             }
         }
 
-        if ((double)1./dt<=64.){
+        if ((double)1./dt<=64){
 
             // Clear the window
             sfRenderWindow_clear(window, sfBlack);
@@ -78,14 +78,13 @@ int main() {
 
 
             float deltas[4];
-            uint8_t mask=find_collision3(phitbox1, phitbox2, deltas);
-            printf("\ndeltas: delta_y_top %f, delta_x_right %f, delta_y_bottom %f, delta_x_left %f\n", deltas[0], deltas[1], deltas[2], deltas[3]);
-            /*
-            deltas[0]=delta_y_top;
-            deltas[1]=delta_x_right;
-            deltas[2]=delta_y_bottom;
-            deltas[3]=delta_x_left;
-            */
+            //uint8_t mask=find_collision3(phitbox1, phitbox2, deltas);
+            //printf("\ndeltas: delta_y_top %f, delta_x_right %f, delta_y_bottom %f, delta_x_left %f\n", deltas[0], deltas[1], deltas[2], deltas[3]);
+
+            uint8_t mask=find_collision(phitbox1, phitbox2, deltas);
+            printf("\ndeltas: dy_top %f, dx_right %f, dy_bottom %f, dx_left %f\n", deltas[0], deltas[1], deltas[2], deltas[3]);
+            resolve_collision_to_closer(phitbox2, deltas, mask, 1);
+
 
 
 

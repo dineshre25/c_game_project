@@ -294,7 +294,13 @@ uint8_t get_collisions(Map* pmap, Hitbox* phitbox) {
     for (int j=0 ; j < (pmap->width/BLOCK_SIZE); j++){
         for (int k=0; k < (pmap->height/BLOCK_SIZE) ; k++){
             if (pmap->blocks[j][k] != NULL && pmap->blocks[j][k]->h != NULL && pmap->blocks[j][k]->blocktype != Gold) {
-                register_ |= find_collision(phitbox, pmap->blocks[j][k]->h, NULL);
+
+                float deltas[4];
+                uint8_t mask=find_collision(phitbox, pmap->blocks[j][k]->h, deltas);
+                resolve_collision_to_closer(phitbox, deltas, mask, -1);
+
+
+                register_ |= mask;
             }
         }
     }

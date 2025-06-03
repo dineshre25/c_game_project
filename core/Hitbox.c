@@ -211,24 +211,28 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
  * The flags are defined in the header (COLLIDE_TOP, COLLIDE_RIGHT, COLLIDE_BOTTOM, COLLIDE_LEFT)
  * can be chained using the or operator | to check for the desired output.
  *
- * If pdeltas is non null stores dx_l, dx_r, dy_t, dy_b. Not the same deltas than in resolve_collision (see below). These deltas are right side box1 to right side box2.
- * Deltas are set to 0 if no collisons and hit2 outside of hit1
+ * If deltas is non null stores dx_l, dx_r, dy_t, dy_b (see under). Same deltas as in resolve_collision (see below).
+ * Deltas are set to 0 if no collisons
  *
- * -------------------------------------->
- * |        +    ####################
- * | dy_top |    #                  #
- * |     ###+############  dx_right #
- * |     #       #      +-----------+
- * |     #       #      #           #
- * |     +-------+      #           #
- * |     #dx_left#      #      Hit2 #
- * |     #       ###########+########
- * |     #              #   |
- * |     #              #   | dy_bottom
- * |     #         Hit1 #   |
- * |     ################   +
- * |
+ * ---------------------------------------------------->
+ * |                     dx_right
+ * |                     +------+
+ * |                     ####################  +
+ * |                     #                  #  |
+ * |           + ################           #  |
+ * |           | #       #      #           #  |
+ * | dy_bottom | #       #      #           #  |
+ * |           | #       #      #           #  | dy_top
+ * |           | #       #      #      Hit2 #  |
+ * |           + #       ####################  |
+ * |             #              #              |
+ * |             #              #              |
+ * |             #         Hit1 #              |
+ * |             ################              +
+ * |             +--------------------------+
+ * |                     dx_left
  * v
+ *
  *
  */
 uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
@@ -257,6 +261,11 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
     float delta_y_top=0;
     float delta_y_bottom=0;
 
+    float dx_right=0;
+    float dx_left=0;
+    float dy_top=0;
+    float dy_bottom=0;
+
 
     // Collision if collide x axis if |x2-x1|<=(w1+w2)/2 and collide y axis if |y2-y1|<=(h1+h2)/2
     if (fabs(dx)<=dx_min && fabs(dy)<=dy_min){
@@ -267,19 +276,25 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
         delta_y_top=(hit2->point->y) - (hit1->point->y);
         delta_y_bottom=(hit2->point->y+hit2->height) - (hit1->point->y+hit1->height);
 
-        if (delta_x_right>=0) answ|= 1<<1;// Collision Right for hit1
-        if (delta_x_left<=0) answ|= 1<<3;// Collision Left for hit1
-        if (delta_y_top<=0) answ|= 1<<0;// Collision Top for hit1
-        if (delta_y_bottom>=0) answ|= 1<<2;// Collision Bottom for hit1
+        dx_right=(hit2->point->x)-(hit1->point->x+hit1->width);
+        dx_left=(hit2->point->x+hit2->width)-(hit1->point->x);
+        dy_top=(hit2->point->y+hit2->height)-(hit1->point->y);
+        dy_bottom=(hit2->point->y)-(hit1->point->y+hit1->height);
+
+        if (delta_x_right>=0) answ |= 1<<1;// Collision Right for hit1
+        if (delta_x_left<=0) answ |= 1<<3;// Collision Left for hit1
+        if (delta_y_top<=0) answ |= 1<<0;// Collision Top for hit1
+        if (delta_y_bottom>=0) answ |= 1<<2;// Collision Bottom for hit1
 
     }
 
-    // Returns the deltas (ds le m ordre que les flags; plus haut indices (3) est )
+    // Returns the deltas (ds le m ordre que les flags; plus haut indices (3) est ).
     if (deltas!=NULL){
-        deltas[0]=delta_y_top;
-        deltas[1]=delta_x_right;
-        deltas[2]=delta_y_bottom;
-        deltas[3]=delta_x_left;
+        // Utilise les macros de maniere à remettre à 0 si ne collide pas.
+        deltas[0]=(dy_top) * (bool)(answ & COLLIDE_TOP);
+        deltas[1]=(dx_right) * (bool)(answ & COLLIDE_RIGHT);
+        deltas[2]=(dy_bottom) * (bool)(answ & COLLIDE_BOTTOM);
+        deltas[3]=(dx_left) * (bool)(answ & COLLIDE_LEFT);
     }
 
     return answ;
@@ -289,72 +304,61 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
  * @brief
  * hit2 is pushed out du coté où il est le moins dedans.
  *
- * If pdeltas is non null stores dx_l, dx_r, dy_t, dy_b. Not the same deltas than in find_collision (see below). These deltas are right side box1 to left side box2, ...
+ * deltas rendus par find_collison.
  *
- * -------------------------------------->
- * |        +    ####################
- * | dy_top |    #                  #
- * |     ###|############  d+_right #
- * |     #  |    #      +---|-------+
- * |     #  |    #      #   |       #
- * |     +--|----+      #   |       #
- * |     #dx_left#      #   |  Hit2 #
- * |     #  |    ###########+########
- * |     #  |           #   |
- * |     #  |           #   | dy_bottom
- * |     #  |      Hit1 #   |
- * |     ###+############   +
- * |
+ * ---------------------------------------------------->
+ * |                     dx_right
+ * |                     +------+
+ * |                     ####################  +
+ * |                     #                  #  |
+ * |           + ################           #  |
+ * |           | #       #      #           #  |
+ * | dy_bottom | #       #      #           #  |
+ * |           | #       #      #           #  | dy_top
+ * |           | #       #      #      Hit2 #  |
+ * |           + #       ####################  |
+ * |             #              #              |
+ * |             #              #              |
+ * |             #         Hit1 #              |
+ * |             ################              +
+ * |             +--------------------------+
+ * |                     dx_left
  * v
  *
+ * mirror mirrors the deltas (set to 1 if it is hit2, -1 if hit1)
  */
-void resolve_collision_closer(Hitbox* hit1, Hitbox* hit2, uint8_t flags) {
+void resolve_collision_to_closer(Hitbox* hit2, float deltas[4], uint8_t collisions, int mirror) {
     // Security
-    if (hit1==NULL || hit2==NULL){
+    if (hit2==NULL || deltas==NULL){
         return;
     }
 
-    // Centers (weird calculations because not centered)
-    Point center1={hit1->point->x+hit1->width/2, hit1->point->y+hit1->height/2};
-    Point center2={hit2->point->x+hit2->width/2, hit2->point->y+hit2->height/2};
-
-    // Distance between centers
-    float dx=center2.x-center1.x;
-    printf("dx: %f\n", dx);
-    float dy=center2.y-center1.y;
-    printf("dy: %f\n", dy);
-    float dx_min=fabs(hit2->width+hit1->width)/2;
-    float dy_min=fabs(hit2->height+hit1->height)/2;
-
-    // Collision if collide x axis if |x2-x1|<=(w1+w2)/2 and collide y axis if |y2-y1|<=(h1+h2)/2
-    if (fabs(dx)<=dx_min && fabs(dy)<=dy_min){
-
-        float delta_x_right=(hit2->point->x+hit2->width)-(hit1->point->x);
-        float delta_x_left=(hit2->point->x)-(hit1->point->x+hit1->width);
-        float delta_y_top=(hit2->point->y)-(hit1->point->y+hit1->height);
-        float delta_y_bottom=(hit2->point->y+hit2->height)-(hit1->point->y);
+    // Finds smaller value
+    float min=100000000;
+    int n=-1;
+    for (int i=0 ; i<4 ; i++){
+        if (((collisions >> i) & 1) != 0 && fabs(deltas[i])<fabs(min)){
+            min=deltas[i];
+            n=i;
+        }
+    }
 
 
-        float min=0;
+
+    for (int i = sizeof(n) * 8 - 1; i >= 0; i--) {
+        int bit = (n >> i) & 1;
+        printf("%d", bit);
+    }
 
 
-        /*for ( ; ; i++){
-            ;
-        }*/
+    printf("min %f\n", min);
+    printf("n %d\n", n);
 
-        hit2->point->x-=delta_x_right;
-        hit2->point->x-=delta_x_left;
-        hit2->point->y+=delta_y_top;
-        hit2->point->y+=delta_y_bottom;
-
-
-        // Returns the deltas
-        /*if (deltas!=NULL){
-            deltas[0]=delta_x_left;
-            deltas[1]=delta_x_right;
-            deltas[2]=delta_y_top;
-            deltas[3]=delta_y_bottom;
-        }*/
+    // Push out hit2
+    if (n==1 || n==3){
+        hit2->point->x-=mirror * min;
+    }else if (n==0 || n==2){
+        hit2->point->y-=mirror * min;
     }
 }
 
