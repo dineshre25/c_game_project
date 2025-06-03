@@ -70,7 +70,8 @@ typedef enum {
   STATE_EXIT = 0,
   STATE_HOME = 1,
   STATE_MENU = 2,
-  STATE_GAME = 3,
+  STATE_MENUC = 3,
+  STATE_GAME = 4,
 } GameState;
 
 
@@ -106,6 +107,7 @@ int menu_loop(sfRenderWindow *window);
 int menuPause_loop(sfRenderWindow *window);
 int menuWin_loop(sfRenderWindow *window, double chrono);
 int menuLose_loop(sfRenderWindow *window, double chrono);
+int menuCharac_loop(sfRenderWindow *window);
 
 void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color);
 
