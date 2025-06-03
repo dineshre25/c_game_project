@@ -132,6 +132,24 @@ MenuLose *initMenuLose(Button *backg, Button *btnTryAgain, Button *btnMenu){
   return menuL;
 }
 
+MenuCharac *initMenuCharac(Button *backg, Button *btnLevel, Button *btnPerso1, Button *btnPerso2, Button *btnPerso3, Button *btnPerso4){
+  MenuCharac *menuCharac=(MenuCharac*)malloc(sizeof(MenuCharac));
+  if(menuCharac==NULL){
+    printf("Could not allocted memory for menu Pause\n");
+    return NULL;
+  }
+  
+  
+  menuCharac->backg=backg;
+  menuCharac->btnLevel=btnLevel;
+  menuCharac->btnPerso1=btnPerso1;
+  menuCharac->btnPerso2=btnPerso2;
+  menuCharac->btnPerso3=btnPerso3;
+  menuCharac->btnPerso4=btnPerso4;
+
+  return menuCharac;
+}
+
 /**
 * @brief Initialize the background
 *
@@ -185,8 +203,7 @@ Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfV
     printf("Could not allocted memory for button\n");
     return NULL;
   }
-  
-  
+
   btn->tex=create_Texture(path);
   btn->spt=create_Sprite(btn->tex);
   sfSprite_setScale(btn->spt,scale);
@@ -299,6 +316,21 @@ void destroy_MenuLose(MenuLose *menuL){
   destroy_Button(menuL->btnTryAgain);
   destroy_Button(menuL->btnMenu);
   free(menuL);
+}
+
+/**
+* @brief Free the allocated memory of the menuCharac
+*
+* @param menuC MenuCharac with an allocated memory
+*/
+void destroy_MenuCharac(MenuCharac *menuC){
+  destroy_Backg(menuC->backg);
+  destroy_Button(menuC->btnLevel);
+  destroy_Button(menuC->btnPerso1);
+  destroy_Button(menuC->btnPerso2);
+  destroy_Button(menuC->btnPerso3);
+  destroy_Button(menuC->btnPerso4);
+  free(menuC);
 }
 
 /**
@@ -867,6 +899,65 @@ int menuLose_loop(sfRenderWindow *window, double chrono){
   destroy_Text(chronoScore);
   destroy_Text(yourChrono);
   destroy_MenuLose(menuL);
+  return STATE_EXIT;
+}
+
+int menuCharac_loop(sfRenderWindow *window){
+  //Init cases, btn and Menu
+  Backg *bgMenuC=initBackg(window,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
+  Button *btnLevel=initButton("./resources/others/btn.png",(sfVector2f){29,369},217,93, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
+  Button *btnPerso1=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
+  Button *btnPerso2=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
+  Button *btnPerso3=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
+  Button *btnPerso4=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
+  
+  MenuCharac *menuC=initMenuCharac(bgMenuC,btnLevel,btnPerso1,btnPerso2,btnPerso3,btnPerso4);
+
+
+  sfRenderWindow_clear(window, sfBlack);
+  sfRenderWindow_drawSprite(window,menuC->backg->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuC->btnLevel->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuC->btnPerso1->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuC->btnPerso2->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuC->btnPerso3->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuC->btnPerso4->spt,NULL);
+  sfRenderWindow_display(window);
+
+  while(sfRenderWindow_isOpen(window)){
+    sfEvent event;
+    while(sfRenderWindow_pollEvent(window, &event)){
+      if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+        sfRenderWindow_close(window);
+        destroy_Home(menuC);
+        return STATE_EXIT;
+      }
+      if(event.mouseButton.button==sfMouseLeft){
+        if(inHitbox_Sprite(menuC->btnLevel->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          destroy_Home(menuC);
+          return STATE_MENU;
+        }
+        if(inHitbox_Sprite(menuC->btnPerso1->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          destroy_Home(menuC);
+          return STATE_GAME;
+        }
+        if(inHitbox_Sprite(menuC->btnPerso2->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          destroy_Home(menuC);
+          return STATE_GAME;
+        }
+        if(inHitbox_Sprite(menuC->btnPerso3->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          destroy_Home(menuC);
+          return STATE_GAME;
+        }
+        if(inHitbox_Sprite(menuC->btnPerso4->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          destroy_Home(menuC);
+          return STATE_GAME;
+        }
+      }
+    }
+  }
+
+  destroy_Home(menuC);
+
   return STATE_EXIT;
 }
 
