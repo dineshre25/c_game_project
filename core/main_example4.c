@@ -34,22 +34,33 @@ int main() {
 
     // Creating map
     Map* pmap = load_map(RandomMapPaths[10]);
-    
     // Creating character
     Character* pcharacter = new_character_default();
     pcharacter->pcoords->x=2;
     pcharacter->pcoords->y=2;
+    pcharacter->max_speed=1;
     //Creating camera
     Camera* pcamera = new_camera_default(window);
-    pcamera->scale = 1000 / 50.0;
+    pcamera->fps = 30;
+    pcamera->scale = 30;
     pcamera->pview_center->x = 0;
     pcamera->pview_center->y = 0;
-    while(sfRenderWindow_isOpen(window)) {
+
+
+
+    clock_t t1=clock();// First time point
+    unsigned int i=0;
+
+    while (sfRenderWindow_isOpen(window)){
+
+        clock_t t2=clock();
+        double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
+
         sfEvent event;
-        while(sfRenderWindow_pollEvent(window, &event)) {
-            if(event.type == sfEvtClosed || event.key.code == sfKeyEscape) {
-                sfRenderWindow_close(window);
-            }
+
+        if ((1.0/dt)<=((double)pcamera->fps)){
+
+
             static sfVector2f last_size={0,0};
             sfVector2u ref = sfRenderWindow_getSize(window);
 
@@ -58,29 +69,75 @@ int main() {
                 last_size.y = ref.y;
                 //pcamera->scale = last_size.x / 20.0;
                 printf("x : %f y: %f scale: %f\n", last_size.x, last_size.y, pcamera->scale);
-
             }
-            //pcamera->pview_center->x = ;
-            //pcamera->pview_center->y = 5;
+
+            // Clear the window
             sfRenderWindow_clear(window, sfBlack);
+
             render_map_camera(pcamera, pmap);
             render_character_camera(pcamera, pcharacter);
             //render_character(pcharacter, (sfVector2f){0, 0}, window, 1);
             sfRenderWindow_display(window);
 
 
+
+
+
             // Logic
 
 
+            printf("dt %f\n", dt);
+
+
+            // All characters are updated
+            add_dt_character(pcharacter, dt);
+
+
+
+            // Keyboard input management
+            int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft);
+            int mv_right=sfKeyboard_isKeyPressed(sfKeyRight);
+            int jump=sfKeyboard_isKeyPressed(sfKeyUp);
+            int down=sfKeyboard_isKeyPressed(sfKeyDown);
+
+            if (mv_left!=0) {
+                printf("go left\n");
+                pcharacter->pcoords->x-=0.1;
+            }
+            if (mv_right!=0) {
+                printf("go right\n");
+                pcharacter->pcoords->x+=0.1;
+            }
+            if (mv_right==0 && mv_left==0){// Reset the x speed to 0 if no keyboard input
+                printf("speedx to 0\n");
+                Point speed={0.0, get_y(pcharacter->pspeed)};
+                set_speed(pcharacter, speed);
+                set_id_active(pcharacter->panimation_group, 0);// TODO 0
+            }
+            if (jump!=0) {
+                printf("jump!\n");
+                pcharacter->pcoords->y-=0.1;
+            }
+            if (down!=0) {
+                printf("jump!\n");
+                pcharacter->pcoords->y+=0.1;
+            }
+
+
+
+
+
+            // Update the camera
+            Point p;
+            p.x=pcharacter->pcoords->x+(pcharacter->phit_box->width/2);
+            p.y=pcharacter->pcoords->y+(pcharacter->phit_box->height/2);
+            update_camera(pcamera, p);
+
         }
-        //i++;
+
     }
 
 
-    //main_loop(plevel, 0);
-    
-    //print_map(plevel->pmap);
-  
     //Free des pointeurs
     free_map(pmap);
     //free_map(pmap);
