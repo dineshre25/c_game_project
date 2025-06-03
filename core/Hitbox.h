@@ -70,16 +70,9 @@ void set_heigth_hitbox(Hitbox * hitbox, float heigth);
 
 void copy_hitbox(Hitbox * src, Hitbox * dst);
 
-//unsigned char test_collision(Hitbox * hit1, Hitbox * hit2);
-
-/*int collision_left(Hitbox * hit_mobil, Hitbox * hit_fixed);     //
-int collision_top(Hitbox * hit_mobil, Hitbox * hit_fixed);
-int collision_right(Hitbox * hit_mobil, Hitbox * hit_fixed);
-int collision_bottom(Hitbox * hit_mobil, Hitbox * hit_fixed);
-int collision(Hitbox * hit_mobil, Hitbox * hit_fixed);*/
-// I think find collison is more concise than the above 5 functions.
-uint8_t find_collision(Hitbox* hit1, Hitbox* hit2);
-uint8_t find_collision3(Hitbox* hit1, Hitbox* hit2);
+uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]);
+void resolve_collision_closer(Hitbox* hit1, Hitbox* hit2, uint8_t flags);
+uint8_t find_collision3(Hitbox* hit1, Hitbox* hit2, float deltas[4]);
 
 // Developper
 

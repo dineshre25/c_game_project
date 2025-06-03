@@ -102,7 +102,7 @@ void collect_coin(Map* pmap, Character* pcharacter, int i, int j){
 
 int find_collisions_coin(Block* pblock, Character* pcharacter) {
     int collision = 0; // Pas de collision au départ
-    if (pblock != NULL && pblock->h != NULL && pblock->blocktype == Gold && find_collision(pcharacter->phit_box, pblock->h)) {
+    if (pblock != NULL && pblock->h != NULL && pblock->blocktype == Gold && find_collision(pcharacter->phit_box, pblock->h, NULL)) {
         collision = 1;  // Affecte 1 si collision avec une pièce
     }
     return collision;
