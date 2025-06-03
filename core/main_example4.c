@@ -34,16 +34,27 @@ int main() {
     
 
     // Creating map
-    Map* pmap = load_map(RandomMapPaths[1]);
+    Character* pcharacter = new_character_default();
+    Map* pmap = load_map(RandomMapPaths[10]);
     print_map(pmap);
+    map_infinite(pmap, pcharacter->phit_box);
+    print_map(pmap);
+    //print_map(pmap);
+    while(1);
+    
+
+    
+    
     
     // Creating character
     sfRenderWindow *window = create_Window("V.1",1000,800);
 
-    Character* pcharacter = new_character_default();
+   
     pcharacter->pcoords->x=2;
     pcharacter->pcoords->y=2;
     pcharacter->max_speed=1;
+
+    
     //Creating camera
     Camera* pcamera = new_camera_default(window);
     pcamera->fps = 30;
@@ -81,8 +92,10 @@ int main() {
 
             render_map_camera(pcamera, pmap);
             render_character_camera(pcamera, pcharacter);
+            
             //render_character(pcharacter, (sfVector2f){0, 0}, window, 1);
             sfRenderWindow_display(window);
+            //map_infinite(pmap, pcharacter->phit_box);
 
 
 

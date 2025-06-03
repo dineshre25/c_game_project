@@ -133,7 +133,7 @@ Map* load_map(const char * filename){
     fscanf(f,"%d",&h);
     fscanf(f,"%s",image);
 
-    printf("done map\n");
+    
 
     Map *m= init_map(w,h,image);
 
@@ -147,6 +147,7 @@ Map* load_map(const char * filename){
     int y=h/BLOCK_SIZE;
     int i,j;
     m->nb_blocks=0;
+
 
     for(j=0; j<y; j++){
         for(i=0; i<x; i++){
@@ -167,6 +168,7 @@ Map* load_map(const char * filename){
             }
         }
     }
+    printf("done map\n");
     fclose(f);
     
 
@@ -175,62 +177,61 @@ Map* load_map(const char * filename){
 
 
 
-void map_infinite(Map *m, Character *c){
-   if(m==NULL){
-    m=load_map(RandomMapPaths[10]);
-    *(c->pcoords)=*(m->start->p);
-  }else if(c->pcoords->x >=20){
+void map_infinite(Map *m, Hitbox *c) {
+  if(1){
     srand(time(NULL));
-    int random = rand() % 10 ; // Random number between 0 and 9
+    int random = rand() % 4 ; // Random number between 0 and 3
     Map * new_map= load_map(RandomMapPaths[random]);
-    if(new_map==NULL){
-      printf("Map could not be loaded\n");
-      return;
-    }
+    printf("Loading map %s\n", RandomMapPaths[random]);
+    
     int xmax= m->width/BLOCK_SIZE;
     int ymax= new_map->height/BLOCK_SIZE + m->height/BLOCK_SIZE;
 
-    for (int i=0;i<xmax;i++){
-      m->blocks[i]=(Block**)(realloc(m->blocks[i],sizeof(Block*)*ymax));
-    }
+    Map *temp_map = init_map(m->width, ymax * BLOCK_SIZE, m->background_image);
+    temp_map->direction = m->direction;
+    temp_map->start = m->start;
+    temp_map->finish = m->finish;
+    temp_map->nb_blocks = m->nb_blocks + new_map->nb_blocks;
+    temp_map->textures = m->textures; // Reuse the same textures
+
+  
 
     int dy= (new_map->height/BLOCK_SIZE) -1;
 
     for (int i=0;i<m->width/BLOCK_SIZE;i++){
       for(int j=0;j<m->height/BLOCK_SIZE;j++){
         if(m->blocks[i][j]!=NULL){
-          m->blocks[i][j+dy]= m->blocks[i][j];
-          m->blocks[i][j]=NULL; 
-          m->blocks[i][j+dy]->p->y = (j+dy)*BLOCK_SIZE;
+          temp_map->blocks[i][j+dy]= m->blocks[i][j];
+          temp_map->blocks[i][j+dy]->p->y = (j+dy)*BLOCK_SIZE;
         }
       }
     }
 
-    if(m->direction == 0){
-      m->direction = 1; // Change direction to right
+    if(temp_map->direction == 0){
+      temp_map->direction = 1; // Change direction to right
       for (int i=0;i<new_map->width/BLOCK_SIZE;i++){
         for(int j=0;j<new_map->height/BLOCK_SIZE;j++){
           if(new_map->blocks[i][j]!=NULL){
-            m->blocks[i][j]= new_map->blocks[((int)(new_map->width/BLOCK_SIZE))-1-i][j];
+            temp_map->blocks[i][j]= new_map->blocks[((int)(new_map->width/BLOCK_SIZE))-1-i][j];
           }
         }
       }
-      
-    }else if (m->direction == 1){
-      m->direction = 0; // Change direction to left
+
+    }else if (temp_map->direction == 1){
+      temp_map->direction = 0; // Change direction to left
       for (int i=0;i<new_map->width/BLOCK_SIZE;i++){
         for(int j=0;j<new_map->height/BLOCK_SIZE;j++){
           if(new_map->blocks[i][j]!=NULL){
-            m->blocks[i][j]= new_map->blocks[i][j];
+            temp_map->blocks[i][j]= new_map->blocks[i][j];
           }
         }
       }
     }
-    m->height += new_map->height;
-    c->pcoords->y += new_map->height - BLOCK_SIZE;
-    m->nb_blocks += new_map->nb_blocks;
+    c->point->y += new_map->height - BLOCK_SIZE;
 
     free_map_pointer(new_map);
+    free_map_pointer(m);
+    m = temp_map;
   }
   
 }
