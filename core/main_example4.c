@@ -30,11 +30,16 @@ int main() {
     printf("Hello\n");
 
     // Creating window
-    sfRenderWindow *window = create_Window("V.1",1000,800);
+    
+    
 
     // Creating map
-    Map* pmap = load_map(RandomMapPaths[10]);
+    Map* pmap = load_map(RandomMapPaths[1]);
+    print_map(pmap);
+    
     // Creating character
+    sfRenderWindow *window = create_Window("V.1",1000,800);
+
     Character* pcharacter = new_character_default();
     pcharacter->pcoords->x=2;
     pcharacter->pcoords->y=2;
