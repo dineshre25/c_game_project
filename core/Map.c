@@ -243,6 +243,21 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
     int ymax = jp + (hit->height / BLOCK_SIZE) + 2;
     int ymin = jp-2;
 
+    if(xmax >= m->width / BLOCK_SIZE) {
+        xmax = m->width / BLOCK_SIZE - 1;
+    }
+
+    if(ymax >= m->height / BLOCK_SIZE) {
+        ymax = m->height / BLOCK_SIZE - 1;
+    }
+
+    if(xmin < 0) {
+        xmin = 0;
+    }
+    if(ymin < 0) {
+        ymin = 0;
+    }
+
     int nb = 4*((hit->height/BLOCK_SIZE) + 4);
 
   Block** blocks = calloc(nb ,sizeof(Block*));
