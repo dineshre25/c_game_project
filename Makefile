@@ -24,13 +24,15 @@ all: create_build_dir main_example main_example2 main_example3 main
 # Activates Debug
 DEBUG:=yes
 ifeq ($(DEBUG),yes)
-CFLAGS+=-g -O0
+	CFLAGS+=-g -O0
 endif
 
 
 # Activates Testing
-TEST:=no
+TEST:=yes
 ifeq ($(TEST),yes)
+	CFLAGS+=-g -O0 -fprofile-arcs -ftest-coverage
+	LDFLAGS += -fprofile-arcs -ftest-coverage
 all: main_test run_test
 endif
 
@@ -70,6 +72,12 @@ main_example3: core/main_example3.o $(OBJECTS)
 main_test: test/main.test.o $(OBJECTS)
 	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
+# Coverage
+coverage: all run_example
+	lcov --capture --directory . --output-file coverage.info
+	genhtml coverage.info --output-directory coverage_html
+
+
 # Compilation
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -85,6 +93,8 @@ OFILES := $(shell find core test view control -name '*.o')
 clean:
 	$(RM) -f $(DFILES) $(OFILES)
 	$(RM) -r -f $(DOCREP) $(BLDREP)
+	$(RM) -f *.gc* *.info
+	$(RM) -r -f coverage_html
 
 
 
