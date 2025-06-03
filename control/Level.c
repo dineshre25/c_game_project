@@ -346,7 +346,7 @@ void iterate(Level* plevel, double dt) {
  * If @steps=0 infinite loop
  */
 int main_loop(Level* plevel, unsigned int steps) {
-    int stop=0;
+    int flagtdPause=0;
 	sfVector2u size_window = get_sizeWindow(plevel->pwindow);
     Button *btnPause = initButton("./resources/others/btn.png", (sfVector2f){265,163}, 207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
     //Background of the map
@@ -370,7 +370,10 @@ int main_loop(Level* plevel, unsigned int steps) {
 
         clock_t t2=clock();
         double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
-        
+        if (flagtdPause==1) {
+            dt=(double)0.055;
+            flagtdPause=0;
+        }
         sfEvent event;
 
         if ((1.0/dt)<=((double)plevel->pcamera->fps)){
@@ -382,18 +385,8 @@ int main_loop(Level* plevel, unsigned int steps) {
             // Render the button
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
 
-            
-
-            if (stop==1) {
-                printf("BBBBBBBBBBBBBBBBBBPos avant ITE: %f %f\n",plevel->pcharacters[0]->pcoords->x,plevel->pcharacters[0]->pcoords->y);
-                sfSleep(sfMilliseconds(1500));
-            }
             iterate(plevel, dt);
-            if (stop==1) {
-                printf("CCCCCCCCCCCCCcccCCCCCccPos apres ITE : %f %f\n",plevel->pcharacters[0]->pcoords->x,plevel->pcharacters[0]->pcoords->y);
-                sfSleep(sfMilliseconds(1500));
-                stop++;
-            }
+
             // Update the camera
             Point p;
             p.x=plevel->pcharacters[0]->pcoords->x+(plevel->pcharacters[0]->phit_box->width/2);
@@ -453,7 +446,6 @@ int main_loop(Level* plevel, unsigned int steps) {
                 i++;
             }
         }
-            
         while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
 
                 if (event.type == sfEvtClosed) {
@@ -465,9 +457,8 @@ int main_loop(Level* plevel, unsigned int steps) {
                 if (event.mouseButton.button==sfMouseLeft || (event.key.code==sfKeyEscape && event.type == sfEvtKeyReleased)){
                     if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})){
                         double dtlate=clock();
-                        printf("AAA Pos avant MP : %f %f\n",plevel->pcharacters[0]->pcoords->x,plevel->pcharacters[0]->pcoords->y);
                         int state = menuPause_loop(plevel->pwindow);
-                        t2=t1;
+                        t1=clock();
                         if(state == STATE_MENU){
                             destroy_Button(btnPause);
                             destroy_Backg(bgMap);
@@ -475,7 +466,7 @@ int main_loop(Level* plevel, unsigned int steps) {
                         }
                         late+=clock()-dtlate;
                         if(state == STATE_GAME){
-                            stop++;
+                            flagtdPause=1;
                             break;
                         }
                     }
