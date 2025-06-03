@@ -168,24 +168,6 @@ Map* load_map(const char * filename){
             }
         }
     }
-    int nb_coin = NB_COIN;
-    Position_coin* pposition = spawn_coins(m, &nb_coin);
-
-    for (int i = 0; i < nb_coin; i++) {
-        int x = pposition[i].i;
-        int y = pposition[i].j;
-
-        // Par sécurité
-        if (m->blocks[x][y] == NULL) {
-            m->blocks[x][y] = generate_block(Gold, x, y);
-            generate_texture(m, m->blocks[x][y]);
-            m->blocks[x][y]->sprite = sfSprite_create();
-            sfSprite_setTexture(m->blocks[x][y]->sprite,
-                                m->textures[(int)m->blocks[x][y]->blocktype], sfTrue);
-            m->nb_blocks++;
-        }
-    }
-    free(pposition);
     fclose(f);
     
 
@@ -250,70 +232,41 @@ void free_map(Map *m){
  * @return list 1D of neighbours blocks
  */
 Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
-  if (hit == NULL || m == NULL || nb_neighbours == NULL) {
+  if (hit == NULL || m == NULL || nb_neighbours == NULL) {  
       printf("get_blocks_in_hitbox - at least one parameter is null\n");
       return NULL;
   }
 
-  int i1 = hit->point->x / BLOCK_SIZE;
-  int j1 = hit->point->y / BLOCK_SIZE;
-  int i2 = (hit->point->x + hit->width - BLOCK_SIZE) / BLOCK_SIZE;
-  int j2 = (hit->point->y + hit->height - BLOCK_SIZE) / BLOCK_SIZE;
+  int ip =(int)(hit->point->x / BLOCK_SIZE);
+  int jp = (int)(hit->point->y / BLOCK_SIZE);
 
-  int nb_cols = m->width / BLOCK_SIZE;
-  int nb_rows = m->height / BLOCK_SIZE;
+  int xmax = ip+2;
+  int xmin = ip-2;
+  int ymax = jp + (hit->height / BLOCK_SIZE) + 2;
+  int ymin = jp-2;
 
-  if (i1 < 0) i1 = 0;
-  if (j1 < 0) j1 = 0;
-  if (i2 >= nb_cols) i2 = nb_cols - 1;
-  if (j2 >= nb_rows) j2 = nb_rows - 1;
+  int nb = 4*((hit->height/BLOCK_SIZE) + 4);
 
-    printf("$$$$$$$$$$$$$ i1= %d, i2= %d\n", i1, i2);
+  Block** blocks = alloc(nb ,sizeof(Block*));
 
-  int malloc_size = (i2 - i1 + 1) * (j2 - j1 + 1);
-  Block** neighbors = malloc(malloc_size * sizeof(Block*));
-
-  int count = 0;
-  for (int j = j1; j <= j2; j++) {
-      for (int i = i1; i <= i2; i++) {
-          if(m->blocks[j][i] != NULL && m->blocks[j][i]->h != NULL) {
-              neighbors[count++] = m->blocks[j][i]; // [j][i] = [y][x]
-          }
+  *nb_neighbours = 0;
+  for (int i = xmin; i<= xmax; i++) {
+      for (int j = ymin; j <= ymax; j++) {
+        if(m->blocks[i][j] != NULL)
+          blocks[*(nb_neighbours)] = m->blocks[i][j]; 
+          (*(nb_neighbours))++;
       }
   }
+  blocks = realloc(blocks, (*nb_neighbours) * sizeof(Block*));
+  if (blocks == NULL) {
+      printf("Memory allocation failed for blocks\n");
+      return NULL;
+  }
+  if (*nb_neighbours == 0) {
+      free(blocks);
+      return NULL; // No neighbours found
+  }
 
-  *nb_neighbours = count;
-    printf("$$$$$$$$$$$$$$$$$$$$$$$$%d\n", count);
-  return neighbors;
+  return blocks;
 }
-
-/**
- * @brief
- * Parcours tt la map pour trouver les collisons avec la uint8_t get_collisions(Map* m, Hitbox* hit)
- * TODO: use the get_neibours func
- */
-uint8_t get_collisions(Map* pmap, Hitbox* phitbox) {
-    uint8_t register_=0;// Contains all the collisions with the neighbouring blocks
-    for (int j=0 ; j < (pmap->width/BLOCK_SIZE); j++){
-        for (int k=0; k < (pmap->height/BLOCK_SIZE) ; k++){
-            if (pmap->blocks[j][k] != NULL && pmap->blocks[j][k]->h != NULL && pmap->blocks[j][k]->blocktype != Gold) {
-                register_ |= find_collision(phitbox, pmap->blocks[j][k]->h);
-            }
-        }
-    }
-    return register_;
-}
-
-uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox) {
-    uint8_t register_ = 0;
-    int nb_neighbours = 0;
-    Block** pblock = get_neighbours(pmap, phitbox, &nb_neighbours);
-    for(int i = 0; i < nb_neighbours; i++) {
-        register_ |= find_collision(phitbox, pblock[i]->h);
-    }
-    free(pblock);
-    return register_;
-}
-
-
 
