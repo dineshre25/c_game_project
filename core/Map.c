@@ -230,20 +230,20 @@ void free_map(Map *m){
  * @return list of neighbours blocks
  */
 Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
-  if (hit == NULL || m == NULL || nb_neighbours == NULL) {  
-      printf("get_blocks_in_hitbox - at least one parameter is null\n");
-      return NULL;
-  }
+    if (hit == NULL || m == NULL || nb_neighbours == NULL) {
+        printf("get_blocks_in_hitbox - at least one parameter is null\n");
+        return NULL;
+    }
 
-  int ip =(int)(hit->point->x / BLOCK_SIZE);
-  int jp = (int)(hit->point->y / BLOCK_SIZE);
+    int ip =(int)(hit->point->x / BLOCK_SIZE);
+    int jp = (int)(hit->point->y / BLOCK_SIZE);
 
-  int xmax = ip+2;
-  int xmin = ip-2;
-  int ymax = jp + (hit->height / BLOCK_SIZE) + 2;
-  int ymin = jp-2;
+    int xmax = ip+2;
+    int xmin = ip-2;
+    int ymax = jp + (hit->height / BLOCK_SIZE) + 2;
+    int ymin = jp-2;
 
-  int nb = 4*((hit->height/BLOCK_SIZE) + 4);
+    int nb = 4*((hit->height/BLOCK_SIZE) + 4);
 
   Block** blocks = calloc(nb ,sizeof(Block*));
 
@@ -251,7 +251,7 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
   for (int i = xmin; i<= xmax; i++) {
       for (int j = ymin; j <= ymax; j++) {
         if(m->blocks[i][j] != NULL){
-          blocks[*(nb_neighbours)] = m->blocks[i][j]; 
+          blocks[*(nb_neighbours)] = m->blocks[i][j];
           (*(nb_neighbours))++;
 		}
       }
@@ -266,7 +266,7 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
       return NULL; // No neighbours found
   }
 
-  return blocks;
+    return blocks;
 }
 
 /**
