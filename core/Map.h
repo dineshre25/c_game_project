@@ -60,6 +60,16 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours);
 uint8_t get_collisions(Map* pamp, Hitbox* phitbox);// Depreciated
 uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox);
 
+typedef struct {
+    int i;
+    int j;
+} Position_coin;
+
+Position_coin* find_possible_coin_positions(Map* map, int* out_count);
+Position_coin* find_coin_position(Map *map, unsigned char *nb_coin);
+void generate_block_coin(Map* pmap);
+
+
 
 
 #endif /* MAP_H */

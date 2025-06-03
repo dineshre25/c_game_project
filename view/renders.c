@@ -165,7 +165,7 @@ void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale
                 float sprite_scale=(BLOCK_SIZE*scale)/((float)32);
                 sfSprite_setScale(m->blocks[i][j]->sprite, (sfVector2f){sprite_scale,sprite_scale});
                 sfRenderWindow_drawSprite(pwindow, m->blocks[i][j]->sprite, NULL);
-                render_hitbox(m->blocks[i][j]->h, position, pwindow, scale);
+                //render_hitbox(m->blocks[i][j]->h, position, pwindow, scale);
             }
         }
     }
