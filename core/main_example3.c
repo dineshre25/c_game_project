@@ -77,9 +77,18 @@ int main() {
             printBinaryUChar(COLLIDE_BOTTOM);
 
 
-            uint8_t mask=find_collision3(phitbox1, phitbox2);
-            //int cond=((mask & COLLIDE_RIGHT)==COLLIDE_RIGHT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
-            //int cond=((mask & COLLIDE_LEFT)==COLLIDE_LEFT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
+            float deltas[4];
+            uint8_t mask=find_collision(phitbox1, phitbox2, deltas);
+            printf("\ndeltas: delta_y_top %f, delta_x_right %f, delta_y_bottom %f, delta_x_left %f\n", deltas[0], deltas[1], deltas[2], deltas[3]);
+            /*
+            deltas[0]=delta_y_top;
+            deltas[1]=delta_x_right;
+            deltas[2]=delta_y_bottom;
+            deltas[3]=delta_x_left;
+            */
+
+
+
             int cond=((mask & COLLIDE_TOP)==COLLIDE_TOP);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
             if (cond){
 
