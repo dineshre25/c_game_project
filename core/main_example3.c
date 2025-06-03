@@ -101,7 +101,7 @@ int main() {
                 // Render a point
                 sfRectangleShape *boxb = sfRectangleShape_create();
 
-                sfRectangleShape_setPosition(boxb, (sfVector2f){500, 40});// upper left corner
+                sfRectangleShape_setPosition(boxb, (sfVector2f){480, 60});// upper left corner
                 sfRectangleShape_setSize(boxb, (sfVector2f){20, 20});
                 sfRectangleShape_setFillColor(boxb, sfColor_fromRGB(255, 0, 255));
 
@@ -116,7 +116,7 @@ int main() {
                 // Render a point
                 sfRectangleShape *boxl = sfRectangleShape_create();
 
-                sfRectangleShape_setPosition(boxl, (sfVector2f){480, 60});// upper left corner
+                sfRectangleShape_setPosition(boxl, (sfVector2f){460, 50});// upper left corner
                 sfRectangleShape_setSize(boxl, (sfVector2f){20, 20});
                 sfRectangleShape_setFillColor(boxl, sfColor_fromRGB(0, 255, 0));
 
@@ -131,7 +131,7 @@ int main() {
                 // Render a point
                 sfRectangleShape *boxr = sfRectangleShape_create();
 
-                sfRectangleShape_setPosition(boxr, (sfVector2f){500, 60});// upper left corner
+                sfRectangleShape_setPosition(boxr, (sfVector2f){500, 50});// upper left corner
                 sfRectangleShape_setSize(boxr, (sfVector2f){20, 20});
                 sfRectangleShape_setFillColor(boxr, sfColor_fromRGB(255, 255, 0));
 
