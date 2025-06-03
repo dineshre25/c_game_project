@@ -380,21 +380,21 @@ uint8_t find_collision3(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
 
         // Collision confirmée
 
-        if(((hit2->point->x+(hit2->width))<= (hit1->point->x+0.1)) &&
-        ((hit2->point->x)>= (hit1->point->x+hit1->width-0.1)) ) { // collision on top or bottom
-            if( hit2->point->y >= (hit1->point->y+hit1->height-0.05)) {
+        if(((hit2->point->x+(hit2->width))>= (hit1->point->x+0.01)) &&
+        ((hit2->point->x)<= (hit1->point->x+hit1->width-0.01)) ) { // collision on top or bottom
+            if( hit2->point->y <= (hit1->point->y+hit1->height-0.01) ) { // hit2 is below hit1
                 result |= 1 << 2; // Collision Bottom
                 hit1->point->y = hit2->point->y - (hit1->height) -0.01; // Move hit1 above hit2
-            } else if( (hit2->point->y+hit2->height) <= (hit1->point->y+0.05)) {
+            } else if( (hit2->point->y+hit2->height) >= (hit1->point->y+0.01) ) { // hit2 is above hit1
                 result |= 1 << 0; // Collision Top
                 hit1->point->y = hit2->point->y + (hit2->height) +0.01; // Move hit1 below hit2
             }
-        }else if( ((hit2->point->y+hit2->height)>= (hit1->point->y+0.05)) &&
-        ((hit2->point->y)<=(hit1->point->y+hit1->height-0.05)) ) { // collision on left or right
-            if(((hit2->point->x)>= (hit1->point->x+hit1->width-0.5))) {
+        }if( ((hit2->point->y+hit2->height)>= (hit1->point->y)) &&
+        ((hit2->point->y)<=(hit1->point->y+hit1->height)) ) { // collision on left or right
+            if(((hit2->point->x)<= (hit1->point->x+hit1->width-0.01))) {
                 result |= 1 << 1; // Collision Right
                 hit1->point->x = hit2->point->x -  (hit1->width) -0.01; // Move hit1 to the left of hit2
-            } else if(((hit2->point->x+hit2->width)<= (hit1->point->x + 0.5))){
+            } else if(((hit2->point->x+hit2->width)>= (hit1->point->x ))){
                 result |= 1 << 3; // Collision Left
                 hit1->point->x = hit2->point->x + (hit2->width) +0.01; // Move hit1 to the right of hit2
             }
