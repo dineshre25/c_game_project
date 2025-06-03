@@ -38,7 +38,7 @@ int main() {
     Character* pcharacter = new_character_default();
     pcharacter->pcoords->x=2;
     pcharacter->pcoords->y=2;
-    pcharacter->max_speed=2;
+    pcharacter->max_speed=1;
     //Creating camera
     Camera* pcamera = new_camera_default(window);
     pcamera->fps = 30;
@@ -98,14 +98,15 @@ int main() {
             int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft);
             int mv_right=sfKeyboard_isKeyPressed(sfKeyRight);
             int jump=sfKeyboard_isKeyPressed(sfKeyUp);
+            int down=sfKeyboard_isKeyPressed(sfKeyDown);
 
             if (mv_left!=0) {
                 printf("go left\n");
-                left_character(pcharacter, dt);
+                pcharacter->pcoords->x-=0.1;
             }
             if (mv_right!=0) {
                 printf("go right\n");
-                right_character(pcharacter, dt);
+                pcharacter->pcoords->x+=0.1;
             }
             if (mv_right==0 && mv_left==0){// Reset the x speed to 0 if no keyboard input
                 printf("speedx to 0\n");
@@ -115,7 +116,11 @@ int main() {
             }
             if (jump!=0) {
                 printf("jump!\n");
-                jump_character(pcharacter, dt);
+                pcharacter->pcoords->y-=0.1;
+            }
+            if (down!=0) {
+                printf("jump!\n");
+                pcharacter->pcoords->y+=0.1;
             }
 
 
