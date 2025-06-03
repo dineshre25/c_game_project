@@ -227,7 +227,7 @@ void iterate(Level* plevel, double dt) {
             for (int j=0 ; j < (plevel->pmap->width/BLOCK_SIZE); j++){
                 for (int k=0; k < (plevel->pmap->height/BLOCK_SIZE) ; k++){
                     if (plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL && plevel->pmap->blocks[j][k]->blocktype != Gold){
-                        register_c |= find_collision(hitbox_k, plevel->pmap->blocks[j][k]->h);
+                        register_c |= find_collision(hitbox_k, plevel->pmap->blocks[j][k]->h, NULL);
                     }
                     if(find_collisions_coin(plevel->pmap->blocks[j][k], plevel->pcharacters[i])) {
                         collect_coin(plevel->pmap, plevel->pcharacters[i], j, k);
