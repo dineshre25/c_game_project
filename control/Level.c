@@ -208,14 +208,7 @@ void iterate(Level* plevel, double dt) {
             /* -- À conserver -- */
 
             // Register for collision
-            uint8_t register_c = 0;// Contains all the collisions with the neighbouring blocks
-            for (int j=0 ; j < (plevel->pmap->width/BLOCK_SIZE); j++){
-                for (int k=0; k < (plevel->pmap->height/BLOCK_SIZE) ; k++){
-                    if (plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL){
-                        register_c |= find_collision(plevel->pcharacters[i]->phit_box, plevel->pmap->blocks[j][k]->h, NULL);
-                    }
-                }
-            }
+            uint8_t register_c = get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box);// Contains all the collisions with the neighbouring blocks
             
             // Register for keyboard direction
             uint8_t register_k = 0;// Contains all the collisions with the neighbouring blocks
