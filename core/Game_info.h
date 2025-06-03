@@ -15,7 +15,7 @@
  ***************/
 // Physics
 #define G 9.81			// Gravity (m/s²)
-#define MAX_FALL_SPEED 3 		// Max fall speed after wich you take damage
+#define MAX_FALL_SPEED 20 		// Max fall speed after wich you take damage
 // Files
 #define MAX_LEN_FILENAME 100			// Max length of a filename
 
