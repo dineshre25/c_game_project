@@ -218,7 +218,7 @@ void iterate(Level* plevel, double dt) {
                     }
                 }
             }*/
-            
+
             // Register for keyboard direction
             uint8_t register_k = 0;// Contains all the collisions with the neighbouring blocks
             Hitbox* hitbox_k=init_hitbox(init_at_origin(), 1, 1);

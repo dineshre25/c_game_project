@@ -245,14 +245,15 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
 
   int nb = 4*((hit->height/BLOCK_SIZE) + 4);
 
-  Block** blocks = alloc(nb ,sizeof(Block*));
+  Block** blocks = calloc(nb ,sizeof(Block*));
 
   *nb_neighbours = 0;
   for (int i = xmin; i<= xmax; i++) {
       for (int j = ymin; j <= ymax; j++) {
-        if(m->blocks[i][j] != NULL)
+        if(m->blocks[i][j] != NULL){
           blocks[*(nb_neighbours)] = m->blocks[i][j]; 
           (*(nb_neighbours))++;
+		}
       }
   }
   blocks = realloc(blocks, (*nb_neighbours) * sizeof(Block*));
