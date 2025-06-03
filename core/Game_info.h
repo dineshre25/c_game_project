@@ -59,7 +59,7 @@ typedef enum {Void,Stone,Quarts,Sand,Water,Lava,Bush,Start,Finish, Gold} Block_t
 
 static const char image_path [10][SIZEMAX] ={"nothing",
     "./resources/imgs/32x/stone32x.png",
-    "./resources/imgs/32x/uarts32x.png",
+    "./resources/imgs/32x/quarts32x.png",
     "./resources/imgs/32x/sand32x.png",
     "./resources/imgs/32x/water32x.png",
     "./resources/imgs/32x/lava32x.png",
