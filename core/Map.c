@@ -355,7 +355,7 @@ Position_coin* find_coin_position(Map *map, unsigned char *nb_coin) {
     Position_coin* coin_pos = malloc(sizeof(Position_coin) * (*nb_coin));
     if (coin_pos == NULL) {
         printf("spawn_coins - malloc failed\n");
-        free_position_coin(possible_positions);
+        free(possible_positions);
         return NULL;
     }
 
@@ -385,6 +385,9 @@ void generate_block_coin(Map* pmap) {
         int j = pos[k].j;
         pmap->blocks[i][j] = generate_block(Gold, i, j);
         pmap->nb_blocks++;
+        generate_texture(pmap, pmap->blocks[i][j]);
+        pmap->blocks[i][j]->sprite = sfSprite_create();
+        sfSprite_setTexture(pmap->blocks[i][j]->sprite, pmap->textures[(int)(pmap->blocks[i][j]->blocktype)], sfTrue);
     }
     free(pos);
 }
