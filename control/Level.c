@@ -417,10 +417,8 @@ int main_loop(Level* plevel, unsigned int steps) {
                     sfRenderWindow_drawSprite(plevel->pwindow, heart_two->spt, NULL);
                 }else if(plevel->pcharacters[0]->life[0] == 1){
                     sfRenderWindow_drawSprite(plevel->pwindow, heart_one->spt, NULL);
-                }else if(plevel->pcharacters[0]->life[0] == 0){
-                    sfRenderWindow_drawSprite(plevel->pwindow, heart_zero->spt, NULL);
                 }else{
-                    printf("main_loop - error when rending life\n");
+                    sfRenderWindow_drawSprite(plevel->pwindow, heart_zero->spt, NULL);
                 }
             //}
           
