@@ -111,8 +111,6 @@ void update_sprites(Map *m, Point *pview_center, float scale) {
 
 
 
-
-
 /**
  * @brief
  * Creates a new map from a csv file
@@ -227,9 +225,9 @@ void free_map(Map *m){
  * @brief
  * get the list of the neighbours blocks
  * @param m map
- * @param hit hitbox
+ * @param hit hitbox of the character
  * @param nb_neighbours number of neighbour blocks
- * @return list 1D of neighbours blocks
+ * @return list of neighbours blocks
  */
 Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
   if (hit == NULL || m == NULL || nb_neighbours == NULL) {  

@@ -450,26 +450,30 @@ uint8_t find_collision3(Hitbox* hit1, Hitbox* hit2) {
     uint8_t result = 0;
 
     if (fabs(dx) <= w && fabs(dy) <= h) {
+
         // Collision confirmée
-       
 
-        if (dy <= h  && dy >= 0) {
-            // Collision horizontale
-            result |= COLLIDE_TOP;  // hit1 touche hit2 par le haut
+        if( ((hit2->point->y+hit2->height)>= (hit1->point->y+0.01)) &&
+        ((hit2->point->y)<=(hit1->point->y+hit1->height-0.01)) ) { // collision on left or right
+            if( dx < 0) {
+                result |= 1 << 3; // Collision Right
+                hit1->point->x = hit2->point->x -  (hit1->width) -0.01; // Move hit1 to the left of hit2
+            } else {
+                result |= 1 << 1; // Collision Left
+                hit1->point->x = hit2->point->x + (hit2->width) +0.01; // Move hit1 to the right of hit2
+            }
 
+        }else if(((hit2->point->x+(hit2->width))>= (hit1->point->x+0.01)) && 
+        ((hit2->point->x)<= (hit1->point->x+hit1->width-0.01)) ) { // collision on top or bottom
+            if( dy < 0) {
+                result |= 1 << 2; // Collision Bottom
+                hit1->point->y = hit2->point->y - (hit1->height) -0.01; // Move hit1 above hit2
+            } else {
+                result |= 1 << 0; // Collision Top
+                hit1->point->y = hit2->point->y + (hit2->height) +0.01; // Move hit1 below hit2
+            }
         }
-        if( (y2-y1) <= h  && (y2-y1) >= 0) {
-            // Collision horizontale
-            result |= COLLIDE_BOTTOM;  // hit1 touche hit2 par le bas
-        }
-        if(dx <= w  && (dx) >= 0) {
-            // Collision verticale
-            result |= COLLIDE_LEFT;  // hit1 touche hit2 par la gauche
-        }
-        if((x2-x1) <= w && (x2-x1) >= 0) {
-            // Collision verticale
-            result |= COLLIDE_RIGHT;  // hit1 touche hit2 par la droite
-        }
+        
     }
 
     return result;
