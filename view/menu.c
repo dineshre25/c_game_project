@@ -530,7 +530,7 @@ int home_loop(sfRenderWindow *window){
   //test_positionBackg(window, home->backg->spt);
   
   //A utiliser seulement pour définir une hitbox précise d'une image
-  /*sfTexture *texTest=create_Texture("./resources/others/cases.png");
+  /*sfTexture *texTest=create_Texture("./resources/others/choixPerso.png");
   sfSprite *sptTest=create_Sprite(texTest);
   sfSprite_setScale(sptTest,(sfVector2f){1,1});
   test_hitbox(window,sptTest); // hg :  318/73  bd : 564/181     sans scale  hg 317/443 => bd : 565/549
@@ -580,7 +580,7 @@ int home_loop(sfRenderWindow *window){
 int menu_loop(sfRenderWindow *window){
   //Init cases, btn and Menu
   Backg *bgMenu=initBackg(window,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
-  Button *btnHome=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
+  Button *btnHome=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,90});
   Menu *menu=initMenu(bgMenu, btnHome);
   Case *case1=initCase("./resources/others/cases.png",(sfVector2f){45,41},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){150,231});
   add_TabCase(menu, case1);
@@ -606,7 +606,7 @@ int menu_loop(sfRenderWindow *window){
           destroy_Menu(menu);
           return STATE_EXIT;
         }
-        if(event.mouseButton.button==sfMouseLeft){
+        if(event.mouseButton.button==sfMouseLeft && event.type==sfEvtMouseButtonReleased){
           if(inHitbox_Sprite(menu->btnHome->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             pressButtonMenu(window,menu, menu->btnHome->spt,(sfVector2f){1.2,1.2});
             destroy_Menu(menu);
@@ -615,7 +615,7 @@ int menu_loop(sfRenderWindow *window){
           if(inHitbox_Sprite(menu->tabCase[0]->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             pressButtonMenu(window,menu, menu->tabCase[0]->spt,(sfVector2f){1.2,1.2});
             destroy_Menu(menu);
-            return STATE_GAME;
+            return STATE_MENUC;
           }
         }
       }
@@ -663,7 +663,7 @@ int menuPause_loop(sfRenderWindow *window){
    while(sfRenderWindow_isOpen(window)){
       sfEvent event;
       while(sfRenderWindow_pollEvent(window, &event)){
-        if(event.type==sfEvtClosed){
+        if(event.type==sfEvtClosed ){
           sfRenderWindow_close(window);
           return STATE_EXIT;
         }
@@ -871,7 +871,7 @@ int menuLose_loop(sfRenderWindow *window, double chrono){
           sfRenderWindow_close(window);
           return STATE_EXIT;
         }
-        if(event.mouseButton.button==sfMouseLeft){
+        if(event.mouseButton.button==sfMouseLeft && event.type == sfEvtKeyReleased){
           if(inHitbox_Sprite(menuL->btnTryAgain->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             destroy_Backg(bgMap);
             destroy_Text(title);
@@ -905,17 +905,20 @@ int menuLose_loop(sfRenderWindow *window, double chrono){
 int menuCharac_loop(sfRenderWindow *window){
   //Init cases, btn and Menu
   Backg *bgMenuC=initBackg(window,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
-  Button *btnLevel=initButton("./resources/others/btn.png",(sfVector2f){29,369},217,93, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
-  Button *btnPerso1=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
-  Button *btnPerso2=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
-  Button *btnPerso3=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
-  Button *btnPerso4=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
+  Button *btnLevel=initButton("./resources/others/btn.png",(sfVector2f){29,369},217,93, (sfVector2f){0.7,0.7}, (sfVector2f){126,90});
+  Button *btnPerso1=initButton("./resources/others/choixPerso.png",(sfVector2f){4,52},121,310, (sfVector2f){0.5,0.5}, (sfVector2f){250,170});
+  Button *btnPerso2=initButton("./resources/others/choixPerso.png",(sfVector2f){135,52},125,310, (sfVector2f){0.5,0.5}, (sfVector2f){410,170});
+  Button *btnPerso3=initButton("./resources/others/choixPerso.png",(sfVector2f){261,52},138,310, (sfVector2f){0.5,0.5}, (sfVector2f){572,170});
+  Button *btnPerso4=initButton("./resources/others/choixPerso.png",(sfVector2f){403,52},161,310, (sfVector2f){0.5,0.5}, (sfVector2f){741,170});
   
   MenuCharac *menuC=initMenuCharac(bgMenuC,btnLevel,btnPerso1,btnPerso2,btnPerso3,btnPerso4);
+
+  sfText *title=create_Text("./resources/fonts/BagelFatOne.ttf", "Choose your character", (sfVector2f){1.5,1.5}, (sfVector2f){300,90}, sfWhite);
 
 
   sfRenderWindow_clear(window, sfBlack);
   sfRenderWindow_drawSprite(window,menuC->backg->spt,NULL);
+  sfRenderWindow_drawText(window,title,NULL);
   sfRenderWindow_drawSprite(window,menuC->btnLevel->spt,NULL);
   sfRenderWindow_drawSprite(window,menuC->btnPerso1->spt,NULL);
   sfRenderWindow_drawSprite(window,menuC->btnPerso2->spt,NULL);
@@ -927,35 +930,41 @@ int menuCharac_loop(sfRenderWindow *window){
     sfEvent event;
     while(sfRenderWindow_pollEvent(window, &event)){
       if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
-        sfRenderWindow_close(window);
+        destroy_Text(title);
         destroy_Home(menuC);
+        sfRenderWindow_close(window);
         return STATE_EXIT;
       }
-      if(event.mouseButton.button==sfMouseLeft){
+      if(event.mouseButton.button==sfMouseLeft && event.type == sfEvtMouseButtonReleased){
         if(inHitbox_Sprite(menuC->btnLevel->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          destroy_Text(title);
           destroy_Home(menuC);
           return STATE_MENU;
         }
         if(inHitbox_Sprite(menuC->btnPerso1->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          destroy_Text(title);
           destroy_Home(menuC);
           return STATE_GAME;
         }
-        if(inHitbox_Sprite(menuC->btnPerso2->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+        if(inHitbox_Sprite(menuC->btnPerso2->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y}) ){
+          destroy_Text(title);
           destroy_Home(menuC);
           return STATE_GAME;
         }
         if(inHitbox_Sprite(menuC->btnPerso3->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          destroy_Text(title);
           destroy_Home(menuC);
           return STATE_GAME;
         }
         if(inHitbox_Sprite(menuC->btnPerso4->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          destroy_Text(title);
           destroy_Home(menuC);
           return STATE_GAME;
         }
       }
     }
   }
-
+  destroy_Text(title);
   destroy_Home(menuC);
 
   return STATE_EXIT;
