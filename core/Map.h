@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #include "debug.h"
 #include "Game_info.h"
@@ -36,6 +37,7 @@ typedef struct {
 
 	Block * start; //start block of the map
     Block * finish; //finish block of the map
+    int direction;
 
     // For rendering stores the textures and sprites
     sfTexture **textures;
@@ -55,6 +57,7 @@ void update_sprites(Map *m, Point *pview_center, float scale); //used in render_
 
 void print_map(Map *m);
 void free_map(Map *m);
+void free_map_pointer(Map *m); //used for infinite maps
 
 Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours);
 uint8_t get_collisions(Map* pamp, Hitbox* phitbox);// Depreciated

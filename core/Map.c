@@ -29,6 +29,7 @@ Map* init_map(const int w, const int h, const char * image){
   m->height = h;
   m->width =w;
   m->nb_blocks=0;
+  m->direction = 0; // Default direction
   m->start = NULL;
   m->finish = NULL;
 
@@ -173,6 +174,68 @@ Map* load_map(const char * filename){
 }
 
 
+
+void map_infinite(Map *m, Character *c){
+   if(m==NULL){
+    m=load_map(RandomMapPaths[10]);
+    *(c->pcoords)=*(m->start->p);
+  }else if(c->pcoords->x >=20){
+    srand(time(NULL));
+    int random = rand() % 10 ; // Random number between 0 and 9
+    Map * new_map= load_map(RandomMapPaths[random]);
+    if(new_map==NULL){
+      printf("Map could not be loaded\n");
+      return;
+    }
+    int xmax= m->width/BLOCK_SIZE;
+    int ymax= new_map->height/BLOCK_SIZE + m->height/BLOCK_SIZE;
+
+    for (int i=0;i<xmax;i++){
+      m->blocks[i]=(Block**)(realloc(m->blocks[i],sizeof(Block*)*ymax));
+    }
+
+    int dy= (new_map->height/BLOCK_SIZE) -1;
+
+    for (int i=0;i<m->width/BLOCK_SIZE;i++){
+      for(int j=0;j<m->height/BLOCK_SIZE;j++){
+        if(m->blocks[i][j]!=NULL){
+          m->blocks[i][j+dy]= m->blocks[i][j];
+          m->blocks[i][j]=NULL; 
+          m->blocks[i][j+dy]->p->y = (j+dy)*BLOCK_SIZE;
+        }
+      }
+    }
+
+    if(m->direction == 0){
+      m->direction = 1; // Change direction to right
+      for (int i=0;i<new_map->width/BLOCK_SIZE;i++){
+        for(int j=0;j<new_map->height/BLOCK_SIZE;j++){
+          if(new_map->blocks[i][j]!=NULL){
+            m->blocks[i][j]= new_map->blocks[((int)(new_map->width/BLOCK_SIZE))-1-i][j];
+          }
+        }
+      }
+      
+    }else if (m->direction == 1){
+      m->direction = 0; // Change direction to left
+      for (int i=0;i<new_map->width/BLOCK_SIZE;i++){
+        for(int j=0;j<new_map->height/BLOCK_SIZE;j++){
+          if(new_map->blocks[i][j]!=NULL){
+            m->blocks[i][j]= new_map->blocks[i][j];
+          }
+        }
+      }
+    }
+    m->height += new_map->height;
+    c->pcoords->y += new_map->height - BLOCK_SIZE;
+    m->nb_blocks += new_map->nb_blocks;
+
+    free_map_pointer(new_map);
+  }
+  
+}
+
+
 /**
  * @brief
  * Prints the created map for test purpose
@@ -217,6 +280,26 @@ void free_map(Map *m){
   free(m->blocks);
   free(m->background_image);
   destroy_TabTexture(m->textures, BLOCK_TYPE_SIZE);
+  free(m);
+}
+
+
+/**
+ * @brief
+ * frees the map pointer
+ * @param[in] : /Map to be freed
+ */
+void free_map_pointer(Map *m){
+  if(m==NULL) return;
+  int x=m->width/BLOCK_SIZE;
+  
+  for(int i=0; i<x; i++){
+    free(m->blocks[i]);
+  }
+  free(m->blocks);
+  free(m->background_image);
+  destroy_TabTexture(m->textures, BLOCK_TYPE_SIZE);
+ 
   free(m);
 }
 
