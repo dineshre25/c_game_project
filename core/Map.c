@@ -304,7 +304,7 @@ uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox) {
  * Find the possible positions for coins
  * @return tab with all possible positions of coins
  */
-Position_coin* find_coin_positions(Map* map, int* out_count) {
+Position_coin* find_possible_coin_positions(Map* map, int* out_count) {
     Position_coin* positions = malloc(sizeof(Position_coin) * map->nb_blocks);
     if(positions == NULL){
         printf("find_coin_positions - error malloc nul\n");
@@ -332,7 +332,7 @@ Position_coin* find_coin_positions(Map* map, int* out_count) {
  * @param nb_coin pointeur of number of coins wanted
  * @return tab with nb_coin positions in the map
  */
-Position_coin* spawn_coins(Map *map, unsigned char *nb_coin) {
+Position_coin* find_coin_position(Map *map, unsigned char *nb_coin) {
     if (map == NULL || nb_coin == NULL) {
         printf("spawn_coins - pointeur nul\n");
         return NULL;
@@ -340,7 +340,7 @@ Position_coin* spawn_coins(Map *map, unsigned char *nb_coin) {
 
     // find possible positions for coins
     int out_count = 0;
-    Position_coin* possible_positions = find_coin_positions(map, &out_count);
+    Position_coin* possible_positions = find_possible_coin_positions(map, &out_count);
     if (possible_positions == NULL || out_count == 0) {
         printf("spawn_coins - no possible positions\n");
         return NULL;
@@ -369,8 +369,24 @@ Position_coin* spawn_coins(Map *map, unsigned char *nb_coin) {
         out_count--;
     }
 
-    free_position_coin(possible_positions);
+    free(possible_positions);
     return coin_pos;
+}
+
+void generate_block_coin(Map* pmap) {
+    if(pmap == NULL) {
+        printf("generate_block_coin - pmap null\n");
+        return;
+    }
+    int nb_coin = (pmap->width + pmap->height) / 3;
+    Position_coin* pos = find_coin_position(pmap, &nb_coin);
+    for(int k = 0; k < nb_coin; k++) {
+        int i = pos[k].i;
+        int j = pos[k].j;
+        pmap->blocks[i][j] = generate_block(Gold, i, j);
+        pmap->nb_blocks++;
+    }
+    free(pos);
 }
 
 

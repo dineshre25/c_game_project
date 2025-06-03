@@ -65,8 +65,9 @@ typedef struct {
     int j;
 } Position_coin;
 
-Position_coin* find_coin_positions(Map* map, int* out_count);
-Position_coin* spawn_coins(Map *map, unsigned char *nb_coin);
+Position_coin* find_possible_coin_positions(Map* map, int* out_count);
+Position_coin* find_coin_position(Map *map, unsigned char *nb_coin);
+void generate_block_coin(Map* pmap);
 
 
 
