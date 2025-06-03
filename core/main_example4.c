@@ -131,7 +131,7 @@ int main() {
             Point p;
             p.x=pcharacter->pcoords->x+(pcharacter->phit_box->width/2);
             p.y=pcharacter->pcoords->y+(pcharacter->phit_box->height/2);
-            //update_camera(plevel->pcamera, p);
+            update_camera(pcamera, p);
 
         }
 
