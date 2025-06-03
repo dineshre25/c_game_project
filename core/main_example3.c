@@ -119,7 +119,7 @@ int main() {
             }
 
             int condl=((mask & COLLIDE_LEFT)==COLLIDE_LEFT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
-            if (condl  ){
+            if (condl){
 
                 // Render a point
                 sfRectangleShape *boxl = sfRectangleShape_create();
@@ -134,7 +134,7 @@ int main() {
             }
 
             int condr=((mask & COLLIDE_RIGHT)==COLLIDE_RIGHT);// || ((mask & COLLIDE_LEFT)==COLLIDE_LEFT);
-            if (condr  ){
+            if (condr){
 
                 // Render a point
                 sfRectangleShape *boxr = sfRectangleShape_create();

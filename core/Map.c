@@ -291,17 +291,17 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
  */
 uint8_t get_collisions(Map* pmap, Hitbox* phitbox) {
     uint8_t register_=0;// Contains all the collisions with the neighbouring blocks
-    for (int j=0 ; j < (pmap->width/BLOCK_SIZE); j++){
-        for (int k=0; k < (pmap->height/BLOCK_SIZE) ; k++){
-            if (pmap->blocks[j][k] != NULL && pmap->blocks[j][k]->h != NULL && pmap->blocks[j][k]->blocktype != Gold) {
+    int nb_neighbours;
+    Block** pneighbours=get_neighbours(pmap, phitbox, &nb_neighbours);
+    for (int i=0 ; i < nb_neighbours ; i++){
+        if (pneighbours[i] != NULL && pneighbours[i]->h != NULL && pneighbours[i]->blocktype != Gold) {
 
-                float deltas[4];
-                uint8_t mask=find_collision(phitbox, pmap->blocks[j][k]->h, deltas);
-                resolve_collision_to_closer(phitbox, deltas, mask, -1);
+            float deltas[4];
+            uint8_t mask=find_collision(phitbox, pneighbours[i]->h, deltas);
+            resolve_collision_to_closer(phitbox, deltas, mask, -1);
 
 
-                register_ |= mask;
-            }
+            register_ |= mask;
         }
     }
     return register_;
