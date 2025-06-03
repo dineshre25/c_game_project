@@ -339,6 +339,7 @@ void iterate(Level* plevel, double dt) {
  * If @steps=0 infinite loop
  */
 int main_loop(Level* plevel, unsigned int steps) {
+    int stop=0;
 	sfVector2u size_window = get_sizeWindow(plevel->pwindow);
     Button *btnPause = initButton("./resources/others/btn.png", (sfVector2f){265,163}, 207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
     //Background of the map
@@ -368,7 +369,6 @@ int main_loop(Level* plevel, unsigned int steps) {
         if ((1.0/dt)<=((double)plevel->pcamera->fps)){
 
             // Clear the window
-            //sfRenderWindow_clear(plevel->pwindow, sfWhite);
             sfRenderWindow_clear(plevel->pwindow, sfBlack);
             //Render the background
             sfRenderWindow_drawSprite(plevel->pwindow, bgMap->spt, NULL);
@@ -377,18 +377,24 @@ int main_loop(Level* plevel, unsigned int steps) {
 
             
 
-
+            if (stop==1) {
+                printf("BBBBBBBBBBBBBBBBBBPos avant ITE: %f %f\n",plevel->pcharacters[0]->pcoords->x,plevel->pcharacters[0]->pcoords->y);
+                sfSleep(sfMilliseconds(1500));
+            }
             iterate(plevel, dt);
+            if (stop==1) {
+                printf("CCCCCCCCCCCCCcccCCCCCccPos apres ITE : %f %f\n",plevel->pcharacters[0]->pcoords->x,plevel->pcharacters[0]->pcoords->y);
+                sfSleep(sfMilliseconds(1500));
+                stop++;
+            }
             // Update the camera
             Point p;
             p.x=plevel->pcharacters[0]->pcoords->x+(plevel->pcharacters[0]->phit_box->width/2);
             p.y=plevel->pcharacters[0]->pcoords->y+(plevel->pcharacters[0]->phit_box->height/2);
             //update_camera(plevel->pcamera, p);
-
             // Renders the level to the window
             render_level(plevel);
             // Iterate (physics, game logic, ...)
-            
 
             // Render the button
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
@@ -444,16 +450,17 @@ int main_loop(Level* plevel, unsigned int steps) {
         while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
 
                 if (event.type == sfEvtClosed) {
-                            destroy_Button(btnPause);
-                            destroy_Backg(bgMap);
+                    destroy_Button(btnPause);
+                    destroy_Backg(bgMap);
                     sfRenderWindow_close(plevel->pwindow);
                     return STATE_EXIT;
                 }
-
                 if (event.mouseButton.button==sfMouseLeft || (event.key.code==sfKeyEscape && event.type == sfEvtKeyReleased)){
                     if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})){
                         double dtlate=clock();
+                        printf("AAA Pos avant MP : %f %f\n",plevel->pcharacters[0]->pcoords->x,plevel->pcharacters[0]->pcoords->y);
                         int state = menuPause_loop(plevel->pwindow);
+                        t2=t1;
                         if(state == STATE_MENU){
                             destroy_Button(btnPause);
                             destroy_Backg(bgMap);
@@ -461,15 +468,21 @@ int main_loop(Level* plevel, unsigned int steps) {
                         }
                         late+=clock()-dtlate;
                         if(state == STATE_GAME){
+                            stop++;
                             break;
                         }
                     }
                 }
                 //Seulement pour tester les loops de fin de level
-                if(event.key.code==sfKeyW){
-                  menuWin_loop(plevel->pwindow,chrono);
-                  menuLose_loop(plevel->pwindow,chrono);
-                  return STATE_EXIT;
+               // printf("AAAAAAAAAAAAAAAA Position sprite : %f %f \n",get_sizeSprite(plevel->pcharacters[0]->psprite).x,get_sizeSprite(plevel->pcharacters[0]->psprite).y );
+                //printf("AAAAAAAAAAAAAAAA coordo : %f %f \n",get_sizeSprite(plevel->pcharacters[0]->psprite).x,get_sizeSprite(plevel->pcharacters[0]->psprite).y);
+                //if(inHitbox_Sprite(plevel->pmap->finish->sprite, (sfVector2f){plevel->pcharacters[0]->pcoords->x, plevel->pcharacters[0]->pcoords->x})){
+                 if(find_collision(plevel->pmap->finish->h,plevel->pcharacters[0]->phit_box, NULL)!=0){
+                //if (event.key.code==sfKeyX){
+                    destroy_Button(btnPause);
+                    destroy_Backg(bgMap);
+                  return menuWin_loop(plevel->pwindow,chrono);
+                  //menuLose_loop(plevel->pwindow,chrono);
                 }
         }
     }
