@@ -188,7 +188,7 @@ void render_level(Level* plevel) {
  */
 void iterate(Level* plevel, double dt) {
     for (int i=0 ; i<plevel->nb_characters ; i++){
-        if(plevel->pcharacters[i] != NULL) {
+        if (plevel->pcharacters[i] != NULL) {
             // All characters are updated
             add_dt_character(plevel->pcharacters[i], dt);
 
@@ -209,27 +209,18 @@ void iterate(Level* plevel, double dt) {
 
             // Register for collision
             uint8_t register_c = get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box);// Contains all the collisions with the neighbouring blocks
-            //uint8_t register_c = 0;// Contains all the collisions with the neighbouring blocks
-            /*for (int j=0 ; j < (plevel->pmap->width/BLOCK_SIZE); j++){
-                for (int k=0; k < (plevel->pmap->height/BLOCK_SIZE) ; k++){
-                    if (plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL){
-                        register_c |= find_collision(plevel->pcharacters[i]->phit_box, plevel->pmap->blocks[j][k]->h);
-                        //mask|=find_collision(plevel->pmap->blocks[j][k]->h, plevel->pcharacters[i]->phit_box);
-                    }
-                }
-            }*/
             
             // Register for keyboard direction
             uint8_t register_k = 0;// Contains all the collisions with the neighbouring blocks
             Hitbox* hitbox_k=init_hitbox(init_at_origin(), 1, 1);
-            copy_hitbox(plevel->pcharacters[i]->phit_box, hitbox_k);
+            copy_hitbox(plevel->pcharacters[i]->phit_box, hitbox_k);//Set the hitbox to the character
             hitbox_k->height*=5/7;       // Height of 5/7 compared to the character's height'
             for (int j=0 ; j < (plevel->pmap->width/BLOCK_SIZE); j++){
                 for (int k=0; k < (plevel->pmap->height/BLOCK_SIZE) ; k++){
                     if (plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL && plevel->pmap->blocks[j][k]->blocktype != Gold){
-                        register_c |= find_collision(hitbox_k, plevel->pmap->blocks[j][k]->h);
+                        register_k |= find_collision(hitbox_k, plevel->pmap->blocks[j][k]->h, NULL);
                     }
-                    if(find_collisions_coin(plevel->pmap->blocks[j][k], plevel->pcharacters[i])) {
+                    if (find_collisions_coin(plevel->pmap->blocks[j][k], plevel->pcharacters[i])) {
                         collect_coin(plevel->pmap, plevel->pcharacters[i], j, k);
                     }
                 }
