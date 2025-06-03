@@ -71,7 +71,7 @@ void set_heigth_hitbox(Hitbox * hitbox, float heigth);
 void copy_hitbox(Hitbox * src, Hitbox * dst);
 
 uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]);
-void resolve_collision_closer(Hitbox* hit1, Hitbox* hit2, uint8_t flags);
+void resolve_collision_to_closer(Hitbox* hit2, float deltas[4], uint8_t collisions, int mirror);
 uint8_t find_collision3(Hitbox* hit1, Hitbox* hit2, float deltas[4]);
 
 // Developper

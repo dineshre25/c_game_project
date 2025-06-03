@@ -211,14 +211,21 @@ void iterate(Level* plevel, double dt) {
             uint8_t register_c = get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box);// Contains all the collisions with the neighbouring blocks
             
             // Register for keyboard direction
-            uint8_t register_k = 0;// Contains all the collisions with the neighbouring blocks
             Hitbox* hitbox_k=init_hitbox(init_at_origin(), 1, 1);
             copy_hitbox(plevel->pcharacters[i]->phit_box, hitbox_k);//Set the hitbox to the character
             hitbox_k->height*=5/7;       // Height of 5/7 compared to the character's height'
+
+            uint8_t register_k = get_collisions(plevel->pmap, hitbox_k);// Contains all the collisions with the neighbouring blocks on the reduced hitbox
+
             for (int j=0 ; j < (plevel->pmap->width/BLOCK_SIZE); j++){
                 for (int k=0; k < (plevel->pmap->height/BLOCK_SIZE) ; k++){
                     if (plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL && plevel->pmap->blocks[j][k]->blocktype != Gold){
-                        register_k |= find_collision(hitbox_k, plevel->pmap->blocks[j][k]->h, NULL);
+
+                        float deltas[4];
+                        uint8_t mask=find_collision(hitbox_k, plevel->pmap->blocks[j][k]->h, deltas);
+                        resolve_collision_to_closer(hitbox_k, deltas, mask, -1);
+
+                        register_k |= mask;
                     }
                     if (find_collisions_coin(plevel->pmap->blocks[j][k], plevel->pcharacters[i])) {
                         collect_coin(plevel->pmap, plevel->pcharacters[i], j, k);
@@ -257,9 +264,9 @@ void iterate(Level* plevel, double dt) {
                 plevel->pcharacters[i]->pspeed->y = 0;// Mirror speed
                 //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
                 // Recenter out of the block
-                while ((get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box) & COLLIDE_TOP)==COLLIDE_TOP){
+                /*while ((get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box) & COLLIDE_TOP)==COLLIDE_TOP){
                     plevel->pcharacters[i]->pcoords->y+=0.01;
-                }
+                }*/
             }
 
             // Manage bottom collision
@@ -279,9 +286,9 @@ void iterate(Level* plevel, double dt) {
                 }
 
                 // Recenter out of the block (autojump)
-                while ((get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box) & COLLIDE_BOTTOM)==COLLIDE_BOTTOM){
+                /*while ((get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box) & COLLIDE_BOTTOM)==COLLIDE_BOTTOM){
                     plevel->pcharacters[i]->pcoords->y-=0.01;
-                }
+                }*/
                 //plevel->pcharacters[i]->pspeed->y=-0.1;
             }
 
