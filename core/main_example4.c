@@ -33,7 +33,8 @@ int main() {
     sfRenderWindow *window = create_Window("V.1",1000,800);
 
     // Creating map
-    Map* pmap = load_map(RandomMapPaths[0]);
+    Map* pmap = load_map(RandomMapPaths[10]);
+    
     // Creating character
     Character* pcharacter = new_character_default();
     pcharacter->pcoords->x=2;
