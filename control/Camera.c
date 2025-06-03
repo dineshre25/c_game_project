@@ -191,7 +191,7 @@ void render_character_camera(Camera* pcamera, Character* pcharacter){
 
     render_character(pcharacter, position, pcamera->pwindow, pcamera->scale); 
     if (pcamera->fhitbox_visible | 1){
-        render_hitbox(pcharacter->phit_box, position, pcamera->pwindow, pcamera->scale);
+        //render_hitbox(pcharacter->phit_box, position, pcamera->pwindow, pcamera->scale);
     }
 }
 
