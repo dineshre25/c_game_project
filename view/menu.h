@@ -57,6 +57,15 @@ typedef struct {
   Button *btnMenu;
 }MenuLose;
 
+typedef struct {
+  Button *backg;
+  Button *btnLevel;
+  Button *btnPerso1;
+  Button *btnPerso2;
+  Button *btnPerso3;
+  Button *btnPerso4;
+}MenuCharac;
+
 typedef enum {
   STATE_EXIT = 0,
   STATE_HOME = 1,
@@ -71,6 +80,7 @@ Menu *initMenu(Backg *backg, Button *btnHome);
 MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu, Button *btnExit);
 MenuWin *initMenuWin(Button *backg, Button *btnPlay, Button *btnMenu);
 MenuLose *initMenuLose(Button *backg, Button *btnTryAgain, Button *btnMenu);
+MenuCharac *initMenuCharac(Button *backg, Button *btnLevel, Button *btnPerso1, Button *btnPerso2, Button *btnPerso3, Button *btnPerso4);
 Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int width, int height);
 Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow);
 Case *initCase(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow);
@@ -80,6 +90,7 @@ void destroy_Menu(Menu *menu);
 void destroy_MenuPause(MenuPause *menuP);
 void destroy_MenuWin(MenuWin *menuW);
 void destroy_MenuLose(MenuLose *menuL);
+void destroy_MenuCharac(MenuCharac *menuC);
 void destroy_Backg(Backg *bg);
 void destroy_Button(Button *btn);
 void destroy_Case(Case *c);
