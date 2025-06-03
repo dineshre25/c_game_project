@@ -27,3 +27,9 @@ doc/**
 
 # Ignores the main
 main
+
+# Ignores lcov files
+*.gcda
+*.gcno
+coverage.info
+coverage_html/
