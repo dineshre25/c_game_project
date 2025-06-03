@@ -378,13 +378,13 @@ int main_loop(Level* plevel, unsigned int steps) {
             
 
             if (stop==1) {
-                printf("BBBBBBBBBBBBBBBBBBPos avant ITE: %f %f\n",plevel->pcharacters[0]->pcoords->x,plevel->pcharacters[0]->pcoords->y);
-                sfSleep(sfMilliseconds(1500));
+                printf("BBBBBBBBBBBBBBBBBB Dt avant ITE: %f Pos avant ITE: %f %f\n",dt, plevel->pcharacters[0]->pcoords->x,plevel->pcharacters[0]->pcoords->y);
+                sfSleep(sfMilliseconds(2500));
             }
             iterate(plevel, dt);
             if (stop==1) {
-                printf("CCCCCCCCCCCCCcccCCCCCccPos apres ITE : %f %f\n",plevel->pcharacters[0]->pcoords->x,plevel->pcharacters[0]->pcoords->y);
-                sfSleep(sfMilliseconds(1500));
+                printf("CCCCCCCCCCCCCcccCCCCCcc Dt apres ITE: %f Pos apres ITE : %f %f\n",dt, plevel->pcharacters[0]->pcoords->x,plevel->pcharacters[0]->pcoords->y);
+                sfSleep(sfMilliseconds(2500));
                 stop++;
             }
             // Update the camera
