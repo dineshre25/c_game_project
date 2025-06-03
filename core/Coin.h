@@ -11,6 +11,5 @@
 
 void collect_coin(Map* pmap, Character* pcharacter, int i, int j);
 int find_collisions_coin(Block* pblock, Character* pcharacter);
-void free_position_coin(Position_coin* pos);
 
 #endif //COIN_H

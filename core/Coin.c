@@ -32,11 +32,3 @@ int find_collisions_coin(Block* pblock, Character* pcharacter) {
     }
     return collision;
 }
-
-
-
-
-
-void free_position_coin(Position_coin* pos){
-    free(pos);
-}
