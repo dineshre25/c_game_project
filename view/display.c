@@ -294,15 +294,11 @@ void center_Sprite(sfRenderWindow *window, sfSprite *sprite){
 void center_SpritesScale(sfRenderWindow *window, sfSprite *sprite, sfVector2f offset){
   sfVector2f newScale;
   sfVector2f vectScale=sfSprite_getScale(sprite);
-  printf("vectscalex : %f y : %f\n",vectScale.x,vectScale.y);
   sfVector2u vectWind=get_sizeWindow(window);
-  printf("size window : %u y : %u\n",vectWind.x,vectWind.y);
   if(has_IntRect(sprite)==1){
     sfVector2u vectRect=get_sizeIntRect(sprite);
-    printf("size rect : %u y : %u\n",vectRect.x,vectRect.y);
     newScale.x=(float)((vectWind.x-2*offset.x)/(vectRect.x*vectScale.x));
     newScale.y=(float)((vectWind.y-2*offset.y)/(vectRect.y*vectScale.y));
-    printf("new scale : %f y : %f\n",newScale.x,newScale.y);
     sfSprite_scale(sprite,newScale);
   }else{
     sfVector2f vectSpt=get_sizeSprite(sprite);

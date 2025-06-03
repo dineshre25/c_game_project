@@ -601,10 +601,10 @@ int menu_loop(sfRenderWindow *window){
 */
 int menuPause_loop(sfRenderWindow *window){
   //Init btns backg and menuP
-  Button *bgMenuPause=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){1,1}, (sfVector2f){0,0}); //2,2.5 276,65
+  Button *bgMenuPause=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){1,1}, (sfVector2f){0,0});
   center_SpritesScale(window, bgMenuPause->spt, (sfVector2f){200,30});
   sfVector2f v= get_Position_Sprite(bgMenuPause->spt);
-  printf("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAx : %f y : %f\n",v.x,v.y);
+
   Button *btnPlay=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){403,91});
   Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){408,211});
   Button *btnExit=initButton("./resources/others/btn.png",(sfVector2f){265,369},207,91, (sfVector2f){1,1}, (sfVector2f){408,339});
@@ -680,9 +680,10 @@ void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color){
 
 int menuWin_loop(sfRenderWindow *window, double chrono){
  //Init btns backg and menuW
-  Button *bgMenu=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){4,3}, (sfVector2f){50,15});
-  Button *btnPlay=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){90,455});
-  Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){693,455});
+  Button *bgMenu=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){1,1}, (sfVector2f){0,0});
+  center_SpritesScale(window, bgMenu->spt, (sfVector2f){50,15});
+  Button *btnPlay=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){90,380});
+  Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){693,380});
   
   MenuWin *menuW=initMenuWin(bgMenu, btnPlay, btnMenu);
   
@@ -783,9 +784,10 @@ int menuWin_loop(sfRenderWindow *window, double chrono){
 
 int menuLose_loop(sfRenderWindow *window, double chrono){
  //Init btns backg and menuL
-  Button *bgMenu=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){4,3}, (sfVector2f){50,15});
-  Button *btnTryAgain=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){90,455});
-  Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){703,455});
+  Button *bgMenu=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){1,1}, (sfVector2f){0,0});
+  center_SpritesScale(window, bgMenu->spt, (sfVector2f){50,15});
+  Button *btnTryAgain=initButton("./resources/others/btn.png",(sfVector2f){29,165},217,93, (sfVector2f){1,1}, (sfVector2f){90,380});
+  Button *btnMenu=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){1,1}, (sfVector2f){703,380});
   
   MenuLose *menuL=initMenuWin(bgMenu, btnTryAgain, btnMenu);
   
