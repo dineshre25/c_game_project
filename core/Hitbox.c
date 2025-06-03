@@ -249,9 +249,9 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
 
     // Distance between centers
     float dx=center2.x-center1.x;
-    printf("dx: %f\n", dx);
+    //printf("dx: %f\n", dx);
     float dy=center2.y-center1.y;
-    printf("dy: %f\n", dy);
+    //printf("dy: %f\n", dy);
     float dx_min=fabs(hit2->width+hit1->width)/2;
     float dy_min=fabs(hit2->height+hit1->height)/2;
 
@@ -347,12 +347,12 @@ void resolve_collision_to_closer(Hitbox* hit2, float deltas[4], uint8_t collisio
 
     for (int i = sizeof(n) * 8 - 1; i >= 0; i--) {
         int bit = (n >> i) & 1;
-        printf("%d", bit);
+        //printf("%d", bit);
     }
 
 
-    printf("min %f\n", min);
-    printf("n %d\n", n);
+    //printf("min %f\n", min);
+    //printf("n %d\n", n);
 
     // Push out hit2
     if (n==1 || n==3){
@@ -450,12 +450,14 @@ void print_hitbox(Hitbox * hit) {
     float p4_X = hit->point->x;
     float p4_Y = hit->point->y + hit->height;
 
+
     //Affichage de la hitbox
-    printf("Hitbox :\n");
+    /*printf("Hitbox :\n");
     printf("\tPoint 1 : (%0.2f, %0.2f)\n", p1_X, p1_Y);
     printf("\tPoint 2 : (%0.2f, %0.2f)\n", p2_X, p2_Y);
     printf("\tPoint 3 : (%0.2f, %0.2f)\n", p3_X, p3_Y);
     printf("\tPoint 4 : (%0.2f, %0.2f)\n", p4_X, p4_Y);
+    */
 }
 
 

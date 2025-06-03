@@ -15,7 +15,7 @@
  */
 
 void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow* pwindow, float scale, sfTexture* ptexture, sfSprite* psprite) {
-    printf("render_animation\n");
+    //printf("render_animation\n");
     if (panimation==NULL || pwindow==NULL || ptexture==NULL || psprite==NULL){
         fprintf(stderr, "render_animation: NULL pointer (panimation or pwindow or ptexture or psprite)\n");
         return;
@@ -29,14 +29,14 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
                                         get_width(panimation) - panimation->marginx2,
                                         get_height(panimation) - panimation->marginy2
                                         );
-    printf("#######render_animation\n");
-    printf("######get_start_x %d\n", get_start_x(panimation));
-    printf("######w %d\n", get_width(panimation));
-    printf("######marginx1 %d\n", panimation->marginx1);
-    printf("######dt %f\n", get_dt_animation(panimation));
-    printf("######duration %f\n", get_duration(panimation));
-    printf("######nb_sprites %d\n", get_nb_sprites(panimation));
-    printf("######x1 %f\n", get_start_x(panimation) + panimation->marginx1 + panimation->w * floor(panimation->dt/panimation->duration*panimation->nb_sprites));
+    //printf("#######render_animation\n");
+    //printf("######get_start_x %d\n", get_start_x(panimation));
+    //printf("######w %d\n", get_width(panimation));
+    //printf("######marginx1 %d\n", panimation->marginx1);
+    //printf("######dt %f\n", get_dt_animation(panimation));
+    //printf("######duration %f\n", get_duration(panimation));
+    //printf("######nb_sprites %d\n", get_nb_sprites(panimation));
+    //printf("######x1 %f\n", get_start_x(panimation) + panimation->marginx1 + panimation->w * floor(panimation->dt/panimation->duration*panimation->nb_sprites));
     set_IntRectangle_To_Sprite(rect_frame, psprite);
     // Set the position of the sprite
 
@@ -114,7 +114,7 @@ void render_animation_group(AnimationGroup* panimation_group, sfVector2f positio
  * \position : positon on the window (in pixels)
  */
 void render_character(Character* pcharacter, sfVector2f position, sfRenderWindow* pwindow, float scale) {
-    printf("render_character\n");
+    //printf("render_character\n");
     if (pcharacter==NULL || pwindow==NULL){
         printf("render_character : NULL pointer (pcharacter or pwindow)\n");
         return ;
@@ -132,7 +132,7 @@ void render_character(Character* pcharacter, sfVector2f position, sfRenderWindow
  * @param[in] : /Map to be rendered and the window: Map *m, window *p
  */
 void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale, sfVector2f ref) {
-    printf("render_map_camera\n");
+    //printf("render_map_camera\n");
     if (m == NULL || pwindow == NULL || pview_center == NULL) {
         printf("render_map : NULL pointer (map or pwindow or pview_center)\n");
         return;

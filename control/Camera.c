@@ -173,7 +173,7 @@ void update_camera(Camera* pcamera, Point character_position){
  * @param[in] : /camera and map to be rendered
  */
 void render_map_camera(Camera* pcamera, Map* pmap){
-    printf("render_map_camera\n");
+    //printf("render_map_camera\n");
     render_map(pmap, pcamera->pwindow, pcamera->pview_center, pcamera->scale,pcamera->ref);
 }
 

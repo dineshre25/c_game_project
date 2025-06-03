@@ -164,7 +164,7 @@ double get_dt_animation_group(AnimationGroup* panimation_group){
  */
 void add_dt_animation_group(AnimationGroup* panimation_group, double dt){
 	if (panimation_group!=NULL){
-		printf("add_dt_animation_group\n");
+		//printf("add_dt_animation_group\n");
 		add_dt_animation(panimation_group->panimations[panimation_group->id_active], dt);
 	}else{
 		printf("panimation_group is NULL\n");

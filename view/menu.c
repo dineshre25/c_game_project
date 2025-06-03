@@ -5,6 +5,7 @@
 #include "display.h"
 #include "menu.h"
 
+
 #define NB_MAX_TAB 10
 
 
@@ -564,7 +565,6 @@ int home_loop(sfRenderWindow *window){
         }
       }
     }
-  
   destroy_Home(home);
 
   return STATE_EXIT;
@@ -871,7 +871,7 @@ int menuLose_loop(sfRenderWindow *window, double chrono){
           sfRenderWindow_close(window);
           return STATE_EXIT;
         }
-        if(event.mouseButton.button==sfMouseLeft && event.type == sfEvtKeyReleased){
+        if(event.mouseButton.button==sfMouseLeft && event.type == sfEvtMouseButtonReleased){
           if(inHitbox_Sprite(menuL->btnTryAgain->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             destroy_Backg(bgMap);
             destroy_Text(title);
