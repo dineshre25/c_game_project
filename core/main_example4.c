@@ -34,7 +34,6 @@ int main() {
 
     // Creating map
     Map* pmap = load_map(RandomMapPaths[10]);
-    
     // Creating character
     Character* pcharacter = new_character_default();
     pcharacter->pcoords->x=2;
@@ -63,6 +62,7 @@ int main() {
             //pcamera->pview_center->x = ;
             //pcamera->pview_center->y = 5;
             sfRenderWindow_clear(window, sfBlack);
+            printf("pmap NULL ? %d\n", pmap==NULL);
             render_map_camera(pcamera, pmap);
             render_character_camera(pcamera, pcharacter);
             //render_character(pcharacter, (sfVector2f){0, 0}, window, 1);
