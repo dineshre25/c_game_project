@@ -138,14 +138,14 @@ MenuLose *initMenuLose(Button *backg, Button *btnTryAgain, Button *btnMenu){
 *
 * @param backg Background of the menu Characters
 * @param btnLevel Button to come back in the menu of levels 
-* @param btnPerso1 Button to choose the character number 1
-* @param btnPerso2 Button to choose the character number 2
-* @param btnPerso3 Button to choose the character number 3
-* @param btnPerso4 Button to choose the character number 4
+* @param btnCharac1 Button to choose the character number 1
+* @param btnCharac2 Button to choose the character number 2
+* @param btnCharac3 Button to choose the character number 3
+* @param btnCharac4 Button to choose the character number 4
 *
 * @return MenuCharac initialized or NULL if the malloc fails
 */
-MenuCharac *initMenuCharac(Button *backg, Button *btnLevel, Button *btnPerso1, Button *btnPerso2, Button *btnPerso3, Button *btnPerso4){
+MenuCharac *initMenuCharac(Button *backg, Button *btnLevel, Button *btnCharac1, Button *btnCharac2, Button *btnCharac3, Button *btnCharac4){
   MenuCharac *menuCharac=(MenuCharac*)malloc(sizeof(MenuCharac));
   if(menuCharac==NULL){
     printf("Could not allocted memory for menu Pause\n");
@@ -155,10 +155,10 @@ MenuCharac *initMenuCharac(Button *backg, Button *btnLevel, Button *btnPerso1, B
   
   menuCharac->backg=backg;
   menuCharac->btnLevel=btnLevel;
-  menuCharac->btnPerso1=btnPerso1;
-  menuCharac->btnPerso2=btnPerso2;
-  menuCharac->btnPerso3=btnPerso3;
-  menuCharac->btnPerso4=btnPerso4;
+  menuCharac->btnCharac1=btnCharac1;
+  menuCharac->btnCharac2=btnCharac2;
+  menuCharac->btnCharac3=btnCharac3;
+  menuCharac->btnCharac4=btnCharac4;
 
   return menuCharac;
 }
@@ -356,10 +356,10 @@ void destroy_MenuLose(MenuLose *menuL){
 void destroy_MenuCharac(MenuCharac *menuC){
   destroy_Backg(menuC->backg);
   destroy_Button(menuC->btnLevel);
-  destroy_Button(menuC->btnPerso1);
-  destroy_Button(menuC->btnPerso2);
-  destroy_Button(menuC->btnPerso3);
-  destroy_Button(menuC->btnPerso4);
+  destroy_Button(menuC->btnCharac1);
+  destroy_Button(menuC->btnCharac2);
+  destroy_Button(menuC->btnCharac3);
+  destroy_Button(menuC->btnCharac4);
   free(menuC);
 }
 
@@ -937,12 +937,12 @@ int menuCharac_loop(sfRenderWindow *window){
   //Init cases, btn and Menu
   Backg *bgMenuC=initBackg(window,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
   Button *btnLevel=initButton("./resources/others/btn.png",(sfVector2f){29,369},217,93, (sfVector2f){0.7,0.7}, (sfVector2f){126,90});
-  Button *btnPerso1=initButton("./resources/others/choixPerso.png",(sfVector2f){4,52},121,310, (sfVector2f){0.5,0.5}, (sfVector2f){250,170});
-  Button *btnPerso2=initButton("./resources/others/choixPerso.png",(sfVector2f){135,52},125,310, (sfVector2f){0.5,0.5}, (sfVector2f){410,170});
-  Button *btnPerso3=initButton("./resources/others/choixPerso.png",(sfVector2f){261,52},138,310, (sfVector2f){0.5,0.5}, (sfVector2f){572,170});
-  Button *btnPerso4=initButton("./resources/others/choixPerso.png",(sfVector2f){403,52},161,310, (sfVector2f){0.5,0.5}, (sfVector2f){741,170});
+  Button *btnCharac1=initButton("./resources/others/choixPerso.png",(sfVector2f){4,52},121,310, (sfVector2f){0.5,0.5}, (sfVector2f){250,170});
+  Button *btnCharac2=initButton("./resources/others/choixPerso.png",(sfVector2f){135,52},125,310, (sfVector2f){0.5,0.5}, (sfVector2f){410,170});
+  Button *btnCharac3=initButton("./resources/others/choixPerso.png",(sfVector2f){261,52},138,310, (sfVector2f){0.5,0.5}, (sfVector2f){572,170});
+  Button *btnCharac4=initButton("./resources/others/choixPerso.png",(sfVector2f){403,52},161,310, (sfVector2f){0.5,0.5}, (sfVector2f){741,170});
   
-  MenuCharac *menuC=initMenuCharac(bgMenuC,btnLevel,btnPerso1,btnPerso2,btnPerso3,btnPerso4);
+  MenuCharac *menuC=initMenuCharac(bgMenuC,btnLevel,btnCharac1,btnCharac2,btnCharac3,btnCharac4);
 
   sfText *title=create_Text("./resources/fonts/BagelFatOne.ttf", "Choose your character", (sfVector2f){1.5,1.5}, (sfVector2f){300,90}, sfWhite);
 
@@ -951,10 +951,10 @@ int menuCharac_loop(sfRenderWindow *window){
   sfRenderWindow_drawSprite(window,menuC->backg->spt,NULL);
   sfRenderWindow_drawText(window,title,NULL);
   sfRenderWindow_drawSprite(window,menuC->btnLevel->spt,NULL);
-  sfRenderWindow_drawSprite(window,menuC->btnPerso1->spt,NULL);
-  sfRenderWindow_drawSprite(window,menuC->btnPerso2->spt,NULL);
-  sfRenderWindow_drawSprite(window,menuC->btnPerso3->spt,NULL);
-  sfRenderWindow_drawSprite(window,menuC->btnPerso4->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuC->btnCharac1->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuC->btnCharac2->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuC->btnCharac3->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuC->btnCharac4->spt,NULL);
   sfRenderWindow_display(window);
 
   while(sfRenderWindow_isOpen(window)){
@@ -972,22 +972,22 @@ int menuCharac_loop(sfRenderWindow *window){
           destroy_Home(menuC);
           return STATE_MENU;
         }
-        if(inHitbox_Sprite(menuC->btnPerso1->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+        if(inHitbox_Sprite(menuC->btnCharac1->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
           destroy_Text(title);
           destroy_Home(menuC);
           return STATE_GAME;
         }
-        if(inHitbox_Sprite(menuC->btnPerso2->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y}) ){
+        if(inHitbox_Sprite(menuC->btnCharac2->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y}) ){
           destroy_Text(title);
           destroy_Home(menuC);
           return STATE_GAME;
         }
-        if(inHitbox_Sprite(menuC->btnPerso3->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+        if(inHitbox_Sprite(menuC->btnCharac3->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
           destroy_Text(title);
           destroy_Home(menuC);
           return STATE_GAME;
         }
-        if(inHitbox_Sprite(menuC->btnPerso4->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+        if(inHitbox_Sprite(menuC->btnCharac4->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
           destroy_Text(title);
           destroy_Home(menuC);
           return STATE_GAME;
