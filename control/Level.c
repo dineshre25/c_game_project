@@ -340,7 +340,6 @@ void iterate(Level* plevel, double dt) {
  * If @steps=0 infinite loop
  */
 int main_loop(Level* plevel, unsigned int steps) {
-    int flagtdPause=0;
 	sfVector2u size_window = get_sizeWindow(plevel->pwindow);
     Button *btnPause = initButton("./resources/others/btn.png", (sfVector2f){265,163}, 207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
     //Background of the map
@@ -364,10 +363,7 @@ int main_loop(Level* plevel, unsigned int steps) {
 
         clock_t t2=clock();
         double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
-        if (flagtdPause==1) {
-            dt=(double)0.055;
-            flagtdPause=0;
-        }
+    
         sfEvent event;
 
         if ((1.0/dt)<=((double)plevel->pcamera->fps)){
@@ -402,10 +398,16 @@ int main_loop(Level* plevel, unsigned int steps) {
             }
 
             // Render coin's character
+            sfSprite *sptCoin=create_Sprite(create_Texture("./resources/imgs/32x/gold32x.png"));
+            sfSprite_setScale(sptCoin,(sfVector2f){1.5,1.5});
+            set_Position_Sprite(sptCoin, (sfVector2f){size_window.x - 105, 77});
+            sfRenderWindow_drawSprite(plevel->pwindow,sptCoin,NULL);
+            destroy_Sprite(sptCoin);
+            
             char buffer[16];
-            sprintf(buffer, "%d", plevel->pcharacters[0]->pcoin);
+            sprintf(buffer, "X %d", plevel->pcharacters[0]->pcoin);
 
-            sfText *nb_coin = create_Text("./resources/fonts/chrono.ttf", buffer, (sfVector2f){1,1}, (sfVector2f){size_window.x - 101, 70}, sfWhite);
+            sfText *nb_coin = create_Text("./resources/fonts/BagelFatOne.ttf", buffer, (sfVector2f){1,1}, (sfVector2f){size_window.x - 76, 86}, sfWhite);
             sfRenderWindow_drawText(plevel->pwindow, nb_coin, NULL);
             destroy_Text(nb_coin);
 
@@ -460,17 +462,12 @@ int main_loop(Level* plevel, unsigned int steps) {
                         }
                         late+=clock()-dtlate;
                         if(state == STATE_GAME){
-                            flagtdPause=1;
                             break;
                         }
                     }
                 }
-                //Seulement pour tester les loops de fin de level
-               // printf("AAAAAAAAAAAAAAAA Position sprite : %f %f \n",get_sizeSprite(plevel->pcharacters[0]->psprite).x,get_sizeSprite(plevel->pcharacters[0]->psprite).y );
-                //printf("AAAAAAAAAAAAAAAA coordo : %f %f \n",get_sizeSprite(plevel->pcharacters[0]->psprite).x,get_sizeSprite(plevel->pcharacters[0]->psprite).y);
-                //if(inHitbox_Sprite(plevel->pmap->finish->sprite, (sfVector2f){plevel->pcharacters[0]->pcoords->x, plevel->pcharacters[0]->pcoords->x})){
+            
                  if((find_collision(plevel->pmap->finish->h,plevel->pcharacters[0]->phit_box, NULL)!=0) || event.key.code==sfKeyX){
-                //if (event.key.code==sfKeyX){
                     destroy_Button(btnPause);
                     destroy_Backg(bgMap);
                   return menuWin_loop(plevel->pwindow,chrono);
