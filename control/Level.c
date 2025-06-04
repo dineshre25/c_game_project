@@ -380,12 +380,12 @@ int main_loop(Level* plevel, unsigned int steps) {
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
 
             iterate(plevel, dt);
-
             // Update the camera
             Point p;
             p.x=plevel->pcharacters[0]->pcoords->x+(plevel->pcharacters[0]->phit_box->width/2);
             p.y=plevel->pcharacters[0]->pcoords->y+(plevel->pcharacters[0]->phit_box->height/2);
-            //update_camera(plevel->pcamera, p);
+            update_camera(plevel->pcamera, *(plevel->pcharacters[0]->pcoords));
+
             // Renders the level to the window
             render_level(plevel);
             // Iterate (physics, game logic, ...)
