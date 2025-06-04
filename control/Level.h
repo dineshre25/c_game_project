@@ -27,7 +27,8 @@
 /**
  * struct Level
  * @brief
- * Will manage the mainloop, gravity, time, a map of the level and the characters in our game
+ * Will manage the mainloop, gravity, time, a map of the
+ * level and the characters in our game
  * Window is not handled locally but provided to Level
  */
 typedef struct {

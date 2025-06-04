@@ -284,12 +284,6 @@ void iterate(Level* plevel, double dt) {
                     printf("losing a life\n");
                     lose_life(plevel->pcharacters[i]);
                 }
-
-                // Recenter out of the block (autojump)
-                /*while ((get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box) & COLLIDE_BOTTOM)==COLLIDE_BOTTOM){
-                    plevel->pcharacters[i]->pcoords->y-=0.01;
-                }*/
-                //plevel->pcharacters[i]->pspeed->y=-0.1;
             }
 
 
