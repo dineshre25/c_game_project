@@ -12,7 +12,7 @@
 * @brief Initialize the home of the video game
 *
 * @param backg Background of the home
-* @param btnStart Button to enter in the menu of the video game 
+* @param btnStart Button to enter in the menu of levels
 * @param btnExit Button to exit the video game and close the window
 *
 * @return Home initialized or NULL if the malloc fails
@@ -64,7 +64,8 @@ Menu *initMenu(Backg *backg, Button *btnHome){
 *
 * @param backg Background of the menu Pause
 * @param btnPlay Button to come back in the game 
-* @param btnMenu Button to come back in the menu of the game 
+* @param btnMenu Button to come back in the menu of levels 
+* @param btnExit Button to leave the video game 
 *
 * @return MenuPause initialized or NULL if the malloc fails
 */
@@ -89,7 +90,7 @@ MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu, Button
 *
 * @param backg Background of the menu Win
 * @param btnPlay Button to replay the level
-* @param btnMenu Button to come back in the menu 
+* @param btnMenu Button to come back in the menu of levels
 *
 * @return MenuWin initialized or NULL if the malloc fails
 */
@@ -112,8 +113,8 @@ MenuWin *initMenuWin(Button *backg, Button *btnPlay, Button *btnMenu){
 * @brief Initialize the menu Lose at the end of the game
 *
 * @param backg Background of the menu Lose
-* @param btnPlay Button to retry the level
-* @param btnMenu Button to come back in the menu 
+* @param btnTryAgain Button to retry the level
+* @param btnMenu Button to come back in the menu of levels 
 *
 * @return MenuLose initialized or NULL if the malloc fails
 */
@@ -132,6 +133,18 @@ MenuLose *initMenuLose(Button *backg, Button *btnTryAgain, Button *btnMenu){
   return menuL;
 }
 
+/**
+* @brief Initialize the menu Characters to choose your character before playing
+*
+* @param backg Background of the menu Characters
+* @param btnLevel Button to come back in the menu of levels 
+* @param btnPerso1 Button to choose the character number 1
+* @param btnPerso2 Button to choose the character number 2
+* @param btnPerso3 Button to choose the character number 3
+* @param btnPerso4 Button to choose the character number 4
+*
+* @return MenuCharac initialized or NULL if the malloc fails
+*/
 MenuCharac *initMenuCharac(Button *backg, Button *btnLevel, Button *btnPerso1, Button *btnPerso2, Button *btnPerso3, Button *btnPerso4){
   MenuCharac *menuCharac=(MenuCharac*)malloc(sizeof(MenuCharac));
   if(menuCharac==NULL){
@@ -222,7 +235,7 @@ Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfV
 }
 
 /**
-* @brief Initialize the case of the level
+* @brief Initialize the case of the different levels
 *
 * @param path Path of the texture in folders 
 * @param posInImage Origin of the sprite for the IntRect
@@ -254,6 +267,23 @@ Case *initCase(char *path, sfVector2f posInImage, int width, int height, sfVecto
   }
   set_Position_Sprite(newcase->spt, posInWindow);
   return newcase;
+}
+
+/**
+* @brief Display the window with the menu and its levels
+*
+* @param menu Menu of levels displayed on the window
+* @param window Window displayed
+* @param color Color of background
+*/
+void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color){
+    sfRenderWindow_clear(window, color);
+    sfRenderWindow_drawSprite(window,menu->backg->spt,NULL);
+    for(int i=0;i<*(menu->nbtabCase);i++){
+		sfRenderWindow_drawSprite(window,menu->tabCase[i]->spt,NULL);
+    }
+    sfRenderWindow_drawSprite(window,menu->btnHome->spt,NULL);
+    sfRenderWindow_display(window);
 }
 
 /**
@@ -512,11 +542,11 @@ void pressButtonMenuPause(sfRenderWindow *window, MenuPause *menuP, sfSprite *sp
 
 
 /**
-* @brief Loop of the home of the video game
+* @brief Loop of the home menu
 *
 * @param window Window where the home is displayed
 *
-* @return 1 if Start is pressed or 3 for exit
+* @return STATE_MENU if button Start is pressed or STATE_EXIT if the window want to be closed
 */
 int home_loop(sfRenderWindow *window){
   //Init btns backg and home
@@ -526,7 +556,7 @@ int home_loop(sfRenderWindow *window){
 
   Home *home = initHome(bgHome, btnStart, btnExit);
   
-  //A utiliser seulement pour définir une position précise sur un fond (ex : backg)
+  //A utiliser seulement pour définir une position précise sur un fond (ex : backg) AAAAAAAAAAAAAAAAAAAA Enlever avant rendre code
   //test_positionBackg(window, home->backg->spt);
   
   //A utiliser seulement pour définir une hitbox précise d'une image
@@ -571,11 +601,11 @@ int home_loop(sfRenderWindow *window){
 }
 
 /**
-* @brief Loop of the menu of the video game
+* @brief Loop of the menu of levels
 *
 * @param window Window where the menu is displayed
 *
-* @return 1 if a level is chosen, 2 if Home is pressed or 3 if the window is closed
+* @return STATE_MENUC if a level is chosen, STATE_HOME if button Home is pressed or STATE_EXIT if the window want to be closed
 */
 int menu_loop(sfRenderWindow *window){
   //Init cases, btn and Menu
@@ -627,9 +657,9 @@ int menu_loop(sfRenderWindow *window){
 /**
 * @brief Loop of the menuPause of the game
 *
-* @param window Window where the menu is displayed
+* @param window Window where the menuPause is displayed
 *
-* @return 1 if Play is pressed, 2 if Menu is pressed or 3 if the window is closed
+* @return STATE_GAME if button Play is pressed, STATE_MENU if button Menu is pressed or STATE_EXIT if the window want to be closed
 */
 int menuPause_loop(sfRenderWindow *window){
   //Init btns backg and menuP
@@ -691,25 +721,13 @@ int menuPause_loop(sfRenderWindow *window){
   return STATE_EXIT;
 }
 
-
-
 /**
-* @brief Display the window with the menu and its levels
+* @brief Loop of the menu if level is won
 *
-* @param menu Menu displayed on the window
-* @param window Window displayed
-* @param color Color of background
+* @param window Window where the menu is displayed
+*
+* @return STATE_GAME if button Play is pressed, STATE_MENU if button Menu is pressed or STATE_EXIT if the window want to be closed
 */
-void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color){
-    sfRenderWindow_clear(window, color);
-    sfRenderWindow_drawSprite(window,menu->backg->spt,NULL);
-    for(int i=0;i<*(menu->nbtabCase);i++){
-		sfRenderWindow_drawSprite(window,menu->tabCase[i]->spt,NULL);
-    }
-    sfRenderWindow_drawSprite(window,menu->btnHome->spt,NULL);
-    sfRenderWindow_display(window);
-}
-
 int menuWin_loop(sfRenderWindow *window, double chrono){
  //Init btns backg and menuW
   Button *bgMenu=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){1,1}, (sfVector2f){0,0});
@@ -813,7 +831,13 @@ int menuWin_loop(sfRenderWindow *window, double chrono){
   return STATE_EXIT;
 }
 
-
+/**
+* @brief Loop of the menu if level is lost
+*
+* @param window Window where the menu is displayed
+*
+* @return STATE_GAME if button TryAgain is pressed, STATE_MENU if button Menu is pressed or STATE_EXIT if the window want to be closed
+*/
 int menuLose_loop(sfRenderWindow *window, double chrono){
  //Init btns backg and menuL
   Button *bgMenu=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){1,1}, (sfVector2f){0,0});
@@ -902,6 +926,13 @@ int menuLose_loop(sfRenderWindow *window, double chrono){
   return STATE_EXIT;
 }
 
+/**
+* @brief Loop of the menu to choose the character
+*
+* @param window Window where the menu is displayed
+*
+* @return STATE_GAME if a character is chosen, STATE_MENU if button Menu is pressed or STATE_EXIT if the window want to be closed
+*/
 int menuCharac_loop(sfRenderWindow *window){
   //Init cases, btn and Menu
   Backg *bgMenuC=initBackg(window,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
