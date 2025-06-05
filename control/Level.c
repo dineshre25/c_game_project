@@ -283,12 +283,6 @@ void iterate(Level* plevel, double dt) {
                     //printf("losing a life\n");
                     lose_life(plevel->pcharacters[i]);
                 }
-
-                // Recenter out of the block (autojump)
-                /*while ((get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box) & COLLIDE_BOTTOM)==COLLIDE_BOTTOM){
-                    plevel->pcharacters[i]->pcoords->y-=0.01;
-                }*/
-                //plevel->pcharacters[i]->pspeed->y=-0.1;
             }
 
 
@@ -344,7 +338,6 @@ void iterate(Level* plevel, double dt) {
  * If @steps=0 infinite loop
  */
 int main_loop(Level* plevel, unsigned int steps) {
-    int flagtdPause=0;
 	sfVector2u size_window = get_sizeWindow(plevel->pwindow);
     Button *btnPause = initButton("./resources/others/btn.png", (sfVector2f){265,163}, 207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
     //Background of the map
@@ -367,10 +360,7 @@ int main_loop(Level* plevel, unsigned int steps) {
     while (i<=steps && sfRenderWindow_isOpen(plevel->pwindow)){
         clock_t t2=clock();
         double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
-        if (flagtdPause==1) {
-            dt=(double)0.055;
-            flagtdPause=0;
-        }
+    
         sfEvent event;
 
         if ((1.0/dt)<=((double)plevel->pcamera->fps)){
@@ -383,12 +373,12 @@ int main_loop(Level* plevel, unsigned int steps) {
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
 
             iterate(plevel, dt);
-
             // Update the camera
             Point p;
             p.x=plevel->pcharacters[0]->pcoords->x+(plevel->pcharacters[0]->phit_box->width/2);
             p.y=plevel->pcharacters[0]->pcoords->y+(plevel->pcharacters[0]->phit_box->height/2);
-            //update_camera(plevel->pcamera, p);
+            update_camera(plevel->pcamera, *(plevel->pcharacters[0]->pcoords));
+
             // Renders the level to the window
             render_level(plevel);
             // Iterate (physics, game logic, ...)
@@ -405,10 +395,16 @@ int main_loop(Level* plevel, unsigned int steps) {
             }
 
             // Render coin's character
+            sfSprite *sptCoin=create_Sprite(create_Texture("./resources/imgs/32x/gold32x.png"));
+            sfSprite_setScale(sptCoin,(sfVector2f){1.5,1.5});
+            set_Position_Sprite(sptCoin, (sfVector2f){size_window.x - 105, 77});
+            sfRenderWindow_drawSprite(plevel->pwindow,sptCoin,NULL);
+            destroy_Sprite(sptCoin);
+            
             char buffer[16];
-            sprintf(buffer, "%d", plevel->pcharacters[0]->pcoin);
+            sprintf(buffer, "X %d", plevel->pcharacters[0]->pcoin);
 
-            sfText *nb_coin = create_Text("./resources/fonts/chrono.ttf", buffer, (sfVector2f){1,1}, (sfVector2f){size_window.x - 101, 70}, sfWhite);
+            sfText *nb_coin = create_Text("./resources/fonts/BagelFatOne.ttf", buffer, (sfVector2f){1,1}, (sfVector2f){size_window.x - 76, 86}, sfWhite);
             sfRenderWindow_drawText(plevel->pwindow, nb_coin, NULL);
             destroy_Text(nb_coin);
 
@@ -464,12 +460,11 @@ int main_loop(Level* plevel, unsigned int steps) {
                         }
                         late+=clock()-dtlate;
                         if(state == STATE_GAME){
-                            flagtdPause=1;
                             break;
                         }
                     }
                 }
-                //Seulement pour tester les loops de fin de level
+
                  if((find_collision(plevel->pmap->finish->h,plevel->pcharacters[0]->phit_box, NULL)!=0) || event.key.code==sfKeyX){
                     destroy_Button(btnPause);
                     destroy_Backg(bgMap);

@@ -26,17 +26,6 @@ sfRenderWindow * create_Window(char *title, int width, int height){
 }
 
 /**
-* @brief Display the window with a background's color
-*
-* @param window Window displayed
-* @param color Color of background
-*/
-void display_Window(sfRenderWindow * window, sfColor color){
-    sfRenderWindow_clear(window, color);
-    sfRenderWindow_display(window);
-}
-
-/**
 * @brief Get the size of the window
 *
 * @param window Window whose the size is returned
@@ -178,21 +167,6 @@ void display_Sprite(const sfSprite *sprite, sfRenderWindow *window, sfColor colo
 }
 
 /**
-* @brief Display the window with two sprites and a background's color
-*
-* @param sprite First sprite drew on the window
-* @param sprite2 Second sprite drew on the window
-* @param window Window displayed
-* @param color Color of background
-*/
-void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWindow *window, sfColor color){
-    sfRenderWindow_clear(window, color);
-    sfRenderWindow_drawSprite(window,sprite,NULL);
-    sfRenderWindow_drawSprite(window,sprite2,NULL);
-    sfRenderWindow_display(window);
-}
-
-/**
 * @brief Display the window with three sprites and a background's color
 *
 * @param sprite First sprite drew on the window
@@ -207,29 +181,6 @@ void display_Sprite3(const sfSprite *sprite,const sfSprite *sprite2,const sfSpri
     sfRenderWindow_drawSprite(window,sprite2,NULL);
     sfRenderWindow_drawSprite(window,sprite3,NULL);
     sfRenderWindow_display(window);
-}
-
-/**
-* @brief Display the window with a sprite without clear before
-*
-* @param sprite Sprite drew on the window
-* @param window Window displayed
-*/
-void display_Spritenoclear(const sfSprite *sprite, sfRenderWindow *window){
-  sfRenderWindow_drawSprite(window,sprite,NULL);
-  sfRenderWindow_display(window);
-}
-
-/**
-* @brief Display the size of the sprite
-*
-* @param sprite Sprite whose the size is displayed
-*/
-void display_sizeSprite(sfSprite * sprite){
-	printf("\n");
-	printf("Width of the sprite : %f\n", get_sizeSprite(sprite).x);
-	printf("Heigth of the sprite : %f\n", get_sizeSprite(sprite).y);
-	printf("\n");
 }
 
 /**
@@ -271,7 +222,7 @@ sfVector2f get_sizeSprite(const sfSprite * sprite){
 }
 
 /**
-* @brief Set the position of the sprite without display it
+* @brief Center the position of the sprite without display it
 *
 * @param window Window whose the size is token like references
 * @param sprite Sprite whose the position will be set on the center
@@ -290,7 +241,13 @@ void center_Sprite(sfRenderWindow *window, sfSprite *sprite){
 }
 
 
-
+/**
+* @brief Scale the sprite and center it to respect the offset of width and height
+*
+* @param window Window whose the size is token
+* @param sprite Sprite whose the size will be scale and the position will be set on the center
+* @param offset Offset.x will be the space between the left window edge and the sprite and Offset.y the space between the top window edge and the sprite
+*/
 void center_SpritesScale(sfRenderWindow *window, sfSprite *sprite, sfVector2f offset){
   sfVector2f newScale;
   sfVector2f vectScale=sfSprite_getScale(sprite);
@@ -314,72 +271,10 @@ void center_SpritesScale(sfRenderWindow *window, sfSprite *sprite, sfVector2f of
 * @brief Set the position of the sprite without display it
 *
 * @param sprite Sprite whose the position will be set
-* @param vector Vector two dimension which replace the position of the sprite
+* @param vector Vector two dimensions which replaces the position of the sprite
 */
 void set_Position_Sprite(sfSprite *sprite, sfVector2f vector){
     sfSprite_setPosition(sprite,vector);
-}
-
-/**
-* @@brief Move the sprite changing its position without display it
-*
-* @param sprite Sprite whose the position will be changed
-* @param vector Offset two dimension which is added with the position of the sprite
-*/
-void move_Position_Sprite(sfSprite *sprite, sfVector2f vector){     // A sup car collision ?
-	int diffx=get_Position_Sprite(sprite).x-vector.x;
-	int diffy=get_Position_Sprite(sprite).y-vector.y;
-	int diffendx=1150-(get_Position_Sprite(sprite).x+vector.x);
-	int diffendy=635-(get_Position_Sprite(sprite).y+vector.y);
-	if (vector.x>=0 && vector.y>=0) {
-		if (diffendx<0 && diffendy<0) {
-		sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y+diffendy});
-		}
-		else if (diffendx>=0 && diffendy<0) {
-			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y+diffendy});
-		}else if (diffendx<0 && diffendy>=0) {
-			sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y});
-		}else {
-			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
-		}
-	}else if (vector.x<0 && vector.y<0) {
-		if (diffx<0 && diffy<0) {
-			sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y-diffy+40});
-		}else if (diffx>=0 && diffy<0) {
-			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y-diffy+40});
-		}else if (diffx<0 && diffy>=0) {
-			sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y});
-		}else {
-			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
-		}
-	}else if (vector.x>=0 && vector.y<0) {
-		if (diffendx<0 && diffy<0) {
-			sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y-diffy+40});
-		}else if (diffendx<0 && diffy>=0) {
-			sfSprite_move(sprite,(sfVector2f){vector.x+diffendx,vector.y});
-		}else if (diffendx>=0 && diffy<0) {
-			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y-diffy+40});
-		}else {
-			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
-		}
-	}else {
-		if (diffx<0 && diffendy<0) {
-			sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y+diffendy});
-		}else if (diffx<0 && diffendy>=0) {
-			sfSprite_move(sprite,(sfVector2f){vector.x-diffx+75,vector.y});
-		}else if (diffx>=0 && diffendy<0) {
-			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y+diffendy});
-		}else {
-			sfSprite_move(sprite,(sfVector2f){vector.x,vector.y});
-		}
-	}
-
-	if (diffx<0 || diffy<0) {
-		if (diffx<0) {
-			sfSprite_move(sprite,(sfVector2f){});
-		}
-	}
-	sfSprite_move(sprite,vector);
 }
 
 /**
@@ -497,24 +392,6 @@ void set_IntRectangle_To_Sprite(const sfIntRect *rectangle, sfSprite *sprite){
 }
 
 /**
-* @brief Set an IntRect, then set the texture of the sprite
-*
-* @param rectangle IntRect which will be modified
-* @param posInImage Position of the IntRect on an image
-* @param width Width of the IntRect
-* @param height Height of the IntRect
-* @param sprite Sprite which will be set
-*/
-void set_IntRectangle_And_Sprite(sfIntRect *rectangle, sfVector2f posInImage, int width, int height, sfSprite *sprite){
-	if(rectangle==NULL){
-		printf("Warning set_IntRectangle_And_Sprite: rectangle NULL\n");
-	}else{
-		set_IntRectangle(rectangle, posInImage, width, height);
-		set_IntRectangle_To_Sprite(rectangle, sprite);
-	}
-}
-
-/**
 * @brief Free the allocated memory of the IntRectangle
 *
 * @param rect IntRectangle with an allocated memory
@@ -612,95 +489,7 @@ void test_positionBackg(sfRenderWindow *window, sfSprite *sprite){
  * @return nbTab update
  */
 #define NB_MAX_TAB 255 // TODO move to somewhere else
-int add_TabT(sfTexture **tab, sfTexture *texture, int nbTab){
-  if(nbTab<NB_MAX_TAB){
-    tab[nbTab]=texture;
-    nbTab++;
-    return nbTab;
-  }else{
-    fprintf(stderr,"Could not add a texture\n");
-    return 0;
-  }
-}
 
-/**
-* @brief Add the sprite in the tab
-*
-* @param tab Tab which stocks sprite pointer
-* @param sprite Sprite pointer which is stocked
-* @param nbTab Number of sprite pointer in the tab
-*
-* @return nbTab update
-*/
-int add_TabS(sfSprite **tab, sfSprite *sprite, int nbTab){
-  if(nbTab<NB_MAX_TAB){
-    tab[nbTab]=sprite;
-    nbTab++;
-    return nbTab;
-  }else{
-    fprintf(stderr,"Could not add a sprite\n");
-    return 0;
-  }
-}
-
-/**
-* @brief Add the IntRect in the tab
-*
-* @param tab Tab which stocks IntRect pointer
-* @param rect IntRect pointer which is stocked
-* @param nbTab Number of IntRect pointer in the tab
-*
-* @return nbTab update
-*/
-int add_TabR(sfIntRect **tab, sfIntRect *rect, int nbTab){
-  if(nbTab<NB_MAX_TAB){
-    tab[nbTab]=rect;
-    nbTab++;
-    return nbTab;
-  }else{
-    fprintf(stderr,"Could not add a IntRect\n");
-    return 0;
-  }
-}
-
-/**
-* @brief Free the allocated memory of all the texture of the tab
-*
-* @param tab Tab of texture pointer
-* @param nbTab Number of texture pointer in the tab
-*/
-void destroy_TabT(sfTexture **tab, int nbTab){
-  int i;
-  for(i=0;i<nbTab;i++){
-    destroy_Texture(tab[i]);
-  }
-}
-
-/**
-* @brief Free the allocated memory of all the sprite of the tab
-*
-* @param tab Tab of sprite pointer
-* @param nbTab Number of sprite pointer in the tab
-*/
-void destroy_TabS(sfSprite **tab, int nbTab){
-  int i;
-  for(i=0;i<nbTab;i++){
-    destroy_Sprite(tab[i]);
-  }
-}
-
-/**
-* @brief Free the allocated memory of all the IntRect of the tab
-*
-* @param tab Tab of IntRect pointer
-* @param nbTab Number of IntRect pointer in the tab
-*/
-void destroy_TabR(sfIntRect **tab, int nbTab){
-  int i;
-  for(i=0;i<nbTab;i++){
-    destroy_IntRectangle(tab[i]);
-  }
-}
 
 /**
 * @brief Create a text with a font

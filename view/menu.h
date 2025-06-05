@@ -62,10 +62,10 @@ typedef struct {
 typedef struct {
   Button *backg;
   Button *btnLevel;
-  Button *btnPerso1;
-  Button *btnPerso2;
-  Button *btnPerso3;
-  Button *btnPerso4;
+  Button *btnCharac1;
+  Button *btnCharac2;
+  Button *btnCharac3;
+  Button *btnCharac4;
 }MenuCharac;
 
 typedef enum {
@@ -85,10 +85,11 @@ Menu *initMenu(Backg *backg, Button *btnHome);
 MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu, Button *btnExit);
 MenuWin *initMenuWin(Button *backg, Button *btnPlay, Button *btnMenu);
 MenuLose *initMenuLose(Button *backg, Button *btnTryAgain, Button *btnMenu);
-MenuCharac *initMenuCharac(Button *backg, Button *btnLevel, Button *btnPerso1, Button *btnPerso2, Button *btnPerso3, Button *btnPerso4);
+MenuCharac *initMenuCharac(Button *backg, Button *btnLevel, Button *btnCharac1, Button *btnCharac2, Button *btnCharac3, Button *btnCharac4);
 Backg *initBackg(sfRenderWindow *window, char *path, sfVector2f posInImage, int width, int height);
 Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow);
 Case *initCase(char *path, sfVector2f posInImage, int width, int height, sfVector2f scale, sfVector2f posInWindow);
+void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color);
 
 void destroy_Home(Home *home);
 void destroy_Menu(Menu *menu);
@@ -112,7 +113,5 @@ int menuPause_loop(sfRenderWindow *window);
 int menuWin_loop(sfRenderWindow *window, double chrono);
 int menuLose_loop(sfRenderWindow *window, double chrono);
 int menuCharac_loop(sfRenderWindow *window);
-
-void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color);
 
 #endif /* MENU_H_ */
