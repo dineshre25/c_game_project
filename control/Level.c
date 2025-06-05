@@ -447,6 +447,10 @@ int main_loop(Level* plevel, unsigned int steps) {
         while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
 
                 if (event.type == sfEvtClosed) {
+                    destroy_Case(heart_zero);
+                    destroy_Case(heart_one);
+                    destroy_Case(heart_two);
+                    destroy_Case(heart_all);
                     destroy_Button(btnPause);
                     destroy_Backg(bgMap);
                     sfRenderWindow_close(plevel->pwindow);
@@ -458,6 +462,10 @@ int main_loop(Level* plevel, unsigned int steps) {
                         int state = menuPause_loop(plevel->pwindow);
                         t1=clock();
                         if(state == STATE_MENU){
+                            destroy_Case(heart_zero);
+                            destroy_Case(heart_one);
+                            destroy_Case(heart_two);
+                            destroy_Case(heart_all);
                             destroy_Button(btnPause);
                             destroy_Backg(bgMap);
                             return STATE_MENU;
@@ -470,17 +478,29 @@ int main_loop(Level* plevel, unsigned int steps) {
                 }
 
                  if((find_collision(plevel->pmap->finish->h,plevel->pcharacters[0]->phit_box, NULL)!=0) || event.key.code==sfKeyX){
+                    destroy_Case(heart_zero);
+                    destroy_Case(heart_one);
+                    destroy_Case(heart_two);
+                    destroy_Case(heart_all);
                     destroy_Button(btnPause);
                     destroy_Backg(bgMap);
                   return menuWin_loop(plevel->pwindow,chrono);
                 }
                 if((is_dead(plevel->pcharacters[0])==1) || event.key.code==sfKeyC){
+                  destroy_Case(heart_zero);
+                  destroy_Case(heart_one);
+                  destroy_Case(heart_two);
+                  destroy_Case(heart_all);
                   destroy_Button(btnPause);
                   destroy_Backg(bgMap);
                   return menuLose_loop(plevel->pwindow,chrono);
                 }
         }
     }
+    destroy_Case(heart_zero);
+    destroy_Case(heart_one);
+    destroy_Case(heart_two);
+    destroy_Case(heart_all);
     destroy_Button(btnPause);
     destroy_Backg(bgMap);
     return STATE_EXIT;
