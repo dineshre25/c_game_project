@@ -57,6 +57,7 @@ void free_animation_group(AnimationGroup* panimation_group){
 		for (unsigned char i=0 ; i<panimation_group->nb_animations ; i++){
 			free_animation(panimation_group->panimations[i]);
 		}
+		free(panimation_group->panimations);
 		destroy_Texture(panimation_group->ptexture);
 		destroy_Sprite(panimation_group->psprite);
 		free(panimation_group);
