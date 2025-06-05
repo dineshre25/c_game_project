@@ -21,14 +21,15 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
         return;
     }
     // Choice of the frame in sprite sheet
-    sfIntRect *rect_frame=create_IntRectangle(
-                                        (sfVector2f){
+    sfIntRect rect_frame;
+    set_IntRectangle(&rect_frame,(sfVector2f){
                                             get_start_x(panimation) + panimation->marginx1 + panimation->w * floor(panimation->dt/panimation->duration*panimation->nb_sprites),
                                             get_start_y(panimation) + panimation->marginy1 + panimation->h
                                         },
                                         get_width(panimation) - panimation->marginx2,
                                         get_height(panimation) - panimation->marginy2
                                         );
+    
     //printf("#######render_animation\n");
     //printf("######get_start_x %d\n", get_start_x(panimation));
     //printf("######w %d\n", get_width(panimation));
@@ -37,7 +38,8 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
     //printf("######duration %f\n", get_duration(panimation));
     //printf("######nb_sprites %d\n", get_nb_sprites(panimation));
     //printf("######x1 %f\n", get_start_x(panimation) + panimation->marginx1 + panimation->w * floor(panimation->dt/panimation->duration*panimation->nb_sprites));
-    set_IntRectangle_To_Sprite(rect_frame, psprite);
+    
+    sfSprite_setTextureRect(psprite,rect_frame);
     // Set the position of the sprite
 
     // Set pos on window
