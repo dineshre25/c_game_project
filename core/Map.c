@@ -304,6 +304,7 @@ uint8_t get_collisions(Map* pmap, Hitbox* phitbox) {
             register_ |= mask;
         }
     }
+    free(pneighbours);
     return register_;
 }
 
