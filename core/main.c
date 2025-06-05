@@ -115,18 +115,19 @@ int main() {
           case STATE_MENUC:
                 state=menuCharac_loop(window);
               if (state == STATE_GAME) {
-                  if(plevel!=NULL){
-                    free_level(plevel);
-                  }
-                  plevel = new_level_default(window);
-                  if (!plevel) {
-                      fprintf(stderr, "Erreur chargement niveau\n");
-                      state = STATE_MENU;
-                  }
               }
               break;
 
           case STATE_GAME:
+                if(plevel!=NULL){
+                  free_level(plevel);
+                }
+                plevel = new_level_default(window);
+                if (!plevel) {
+                  fprintf(stderr, "Erreur chargement niveau\n");
+                  state = STATE_MENU;
+                  break;
+                }
                 state = main_loop(plevel, 0);
               break;
 
