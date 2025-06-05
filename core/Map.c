@@ -49,11 +49,6 @@ Map* init_map(const int w, const int h, const char * image){
           m->blocks[i][j]=NULL;
       }
   }
-  m->textures =(sfTexture**)malloc(BLOCK_TYPE_SIZE*sizeof(sfTexture*));
-  for (i=0;i<BLOCK_TYPE_SIZE;i++) {
-      m->textures[i]=NULL;
-  }
-
 
   return m;
 }
@@ -67,22 +62,6 @@ Map* init_map(const int w, const int h, const char * image){
 void set_map_image(Map *m,const char *image){
     strcpy(m->background_image, image);
 }
-
-/**
- * @brief
- * Generates a new texture for the block/sprite
- * @param[in] : /block type, x and y coordinates
- * @return : /Address of the Block : Block
- */
-static void generate_texture(Map *m,Block *b) {
-    int x=(int)b->blocktype;
-    m->textures[x] = sfTexture_createFromFile(get_image_path(b),NULL);
-    if (m->textures[x]!=NULL ) {
-
-    }
-}
-
-
 
 
 /**
@@ -133,7 +112,6 @@ Map* load_map(const char * filename){
     fscanf(f,"%s",image);
 
     printf("done map\n");
-
     Map *m= init_map(w,h,image);
 
     if(m==NULL){
@@ -154,9 +132,12 @@ Map* load_map(const char * filename){
             if (temp!=0) {
                 m->blocks[i][j]=generate_block(temp,i,j);
                 m->nb_blocks++;
-                generate_texture(m, m->blocks[i][j]);
+        
                 m->blocks[i][j]->sprite = sfSprite_create();
-                sfSprite_setTexture(m->blocks[i][j]->sprite, m->textures[(int)(m->blocks[i][j]->blocktype)], sfTrue);
+                sfTexture *textypeblock=sfTexture_createFromFile(get_image_path(m->blocks[i][j]),NULL);
+                
+                sfSprite_setTexture(m->blocks[i][j]->sprite, textypeblock, sfTrue);
+
                 if(m->blocks[i][j]->blocktype==Start) {
                    m->start = m->blocks[i][j];
                 }
@@ -216,7 +197,7 @@ void free_map(Map *m){
   }
   free(m->blocks);
   free(m->background_image);
-  destroy_TabTexture(m->textures, BLOCK_TYPE_SIZE);
+  //destroy_TabTexture(m->textures, BLOCK_TYPE_SIZE);
   free(m);
 }
 
@@ -407,9 +388,9 @@ void generate_block_coin(Map* pmap) {
         int j = pos[k].j;
         pmap->blocks[i][j] = generate_block(Gold, i, j);
         pmap->nb_blocks++;
-        generate_texture(pmap, pmap->blocks[i][j]);
+        sfTexture *textypeblock=sfTexture_createFromFile(get_image_path(pmap->blocks[i][j]),NULL);
         pmap->blocks[i][j]->sprite = sfSprite_create();
-        sfSprite_setTexture(pmap->blocks[i][j]->sprite, pmap->textures[(int)(pmap->blocks[i][j]->blocktype)], sfTrue);
+        sfSprite_setTexture(pmap->blocks[i][j]->sprite, textypeblock, sfTrue);
     }
     free(pos);
 }

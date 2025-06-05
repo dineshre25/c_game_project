@@ -46,8 +46,6 @@ Map* init_map_default();
 Map* init_map(const int l, const int w, const char *image);
 void set_map_image(Map*m, const char *image);
 
-//void generate_texture(Map *m,Block* b);
-
 Map * load_map(const char * filename);
 
 

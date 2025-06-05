@@ -84,7 +84,7 @@ static void generate_hitbox(Block *b){
 static void generate_point_from_matrix(Block *b, const int i, const int j){
   float x =(float)(i*BLOCK_SIZE);
   float y =(float)(j*BLOCK_SIZE);
-  b->p=(Point*)init_point(x,y);
+  b->p=init_point(x,y);
 }
 
 
@@ -102,9 +102,12 @@ Block * generate_block(const Block_type bt, const int i, const int j){
 void free_block(Block *b){
   if(b==NULL) return;
   if(b->h!=NULL) free_hitbox(b->h);
+  destroy_Texture(sfSprite_getTexture(b->sprite));
   if(b->sprite!=NULL) sfSprite_destroy(b->sprite);
   //if(b->anim!=NULL) free_animation(b->anim);
-  if(b->p!=NULL) free_point(b->p);
+  if(b->p!=NULL){
+    free_point(b->p);
+  }
   free(b);
 }
 
