@@ -33,3 +33,7 @@ main
 *.gcno
 coverage.info
 coverage_html/
+
+# Ignores valgrind_report file
+valgrind_report.txt
+

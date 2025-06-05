@@ -115,6 +115,9 @@ int main() {
           case STATE_MENUC:
                 state=menuCharac_loop(window);
               if (state == STATE_GAME) {
+                  if(plevel!=NULL){
+                    free_level(plevel);
+                  }
                   plevel = new_level_default(window);
                   if (!plevel) {
                       fprintf(stderr, "Erreur chargement niveau\n");
@@ -125,7 +128,6 @@ int main() {
 
           case STATE_GAME:
                 state = main_loop(plevel, 0);
-                free_level(plevel);
                 plevel = new_level_default(window);
               break;
 
@@ -134,8 +136,9 @@ int main() {
               break;
       }
   }
-
-  free_level(plevel);
+  if(plevel!=NULL){
+    free_level(plevel);
+  }
   sfMusic_destroy(music);
 
 
