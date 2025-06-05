@@ -395,10 +395,12 @@ int main_loop(Level* plevel, unsigned int steps) {
             }
 
             // Render coin's character
-            sfSprite *sptCoin=create_Sprite(create_Texture("./resources/imgs/32x/gold32x.png"));
+            sfTexture *textureCoin=create_Texture("./resources/imgs/32x/gold32x.png");
+            sfSprite *sptCoin=create_Sprite(textureCoin);
             sfSprite_setScale(sptCoin,(sfVector2f){1.5,1.5});
             set_Position_Sprite(sptCoin, (sfVector2f){size_window.x - 105, 77});
             sfRenderWindow_drawSprite(plevel->pwindow,sptCoin,NULL);
+            destroy_Texture(textureCoin);
             destroy_Sprite(sptCoin);
             
             char buffer[16];

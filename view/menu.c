@@ -694,6 +694,7 @@ int menuPause_loop(sfRenderWindow *window){
       sfEvent event;
       while(sfRenderWindow_pollEvent(window, &event)){
         if(event.type==sfEvtClosed ){
+          destroy_MenuPause(menuP);
           sfRenderWindow_close(window);
           return STATE_EXIT;
         }
@@ -711,6 +712,7 @@ int menuPause_loop(sfRenderWindow *window){
             return STATE_MENU;
           }
           if(inHitbox_Sprite(menuP->btnExit->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            destroy_MenuPause(menuP);
             sfRenderWindow_close(window);
             return STATE_EXIT;
           }
@@ -962,41 +964,41 @@ int menuCharac_loop(sfRenderWindow *window){
     while(sfRenderWindow_pollEvent(window, &event)){
       if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
         destroy_Text(title);
-        destroy_Home(menuC);
+        destroy_MenuCharac(menuC);
         sfRenderWindow_close(window);
         return STATE_EXIT;
       }
       if(event.mouseButton.button==sfMouseLeft && event.type == sfEvtMouseButtonReleased){
         if(inHitbox_Sprite(menuC->btnLevel->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
           destroy_Text(title);
-          destroy_Home(menuC);
+          destroy_MenuCharac(menuC);
           return STATE_MENU;
         }
         if(inHitbox_Sprite(menuC->btnCharac1->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
           destroy_Text(title);
-          destroy_Home(menuC);
+          destroy_MenuCharac(menuC);
           return STATE_GAME;
         }
         if(inHitbox_Sprite(menuC->btnCharac2->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y}) ){
           destroy_Text(title);
-          destroy_Home(menuC);
+          destroy_MenuCharac(menuC);
           return STATE_GAME;
         }
         if(inHitbox_Sprite(menuC->btnCharac3->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
           destroy_Text(title);
-          destroy_Home(menuC);
+          destroy_MenuCharac(menuC);
           return STATE_GAME;
         }
         if(inHitbox_Sprite(menuC->btnCharac4->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
           destroy_Text(title);
-          destroy_Home(menuC);
+          destroy_MenuCharac(menuC);
           return STATE_GAME;
         }
       }
     }
   }
   destroy_Text(title);
-  destroy_Home(menuC);
+  destroy_MenuCharac(menuC);
 
   return STATE_EXIT;
 }

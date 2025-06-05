@@ -50,6 +50,9 @@ run_test:
 
 create_build_dir:
 	mkdir -p ./build
+	
+valgrd : 
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --log-file=valgrind_report.txt ./build/main
 
 
 # Linking
