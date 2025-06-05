@@ -46,7 +46,7 @@ void* music_thread(void* arg) {
 }
 
 
-sfMusic *create_music(char *filename) {
+sfMusic *create_music(char *filename) {       //UTILITER ??? AAAAAAAAAAAAAAAAAAAAAAA
 	FILE* file = fopen(filename, "rb");
     if (!file) {
         perror("Failed to open file");
@@ -88,9 +88,8 @@ int main() {
   Level *plevel = NULL;
   
   //Init music
-	sfMusic *music=create_music("./resources/music/ROD.ogg");
-
-	sfMusic_setVolume(music,20.0);
+    sfMusic * music=sfMusic_createFromFile("./resources/music/ROD.ogg");
+    sfMusic_setVolume(music,20.0);
     sfMusic_setLoop(music, sfTrue);
     sfMusic_play(music);
 
