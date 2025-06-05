@@ -343,8 +343,8 @@ int main_loop(Level* plevel, unsigned int steps) {
     //Background of the map
     Backg *bgMap=initBackg(plevel->pwindow,"./resources/others/backg.png", (sfVector2f){0,0}, 626, 351);
     Case *heart_zero = initCase("./resources/others/heart_zero_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 50});
-    Case *heart_one = initCase("./resources/others/heart_one_47x13png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 50});
-    Case *heart_two = initCase("./resources/others/heart_two_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.5,2.5}, (sfVector2f){size_window.x - 101, 50});
+    Case *heart_one = initCase("./resources/others/heart_one_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 50});
+    Case *heart_two = initCase("./resources/others/heart_two_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 50});
     Case *heart_all = initCase("./resources/others/heart_all_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 50});
 
     //time_t t1=time(NULL);// First time point
@@ -469,9 +469,8 @@ int main_loop(Level* plevel, unsigned int steps) {
                     destroy_Button(btnPause);
                     destroy_Backg(bgMap);
                   return menuWin_loop(plevel->pwindow,chrono);
-                  //menuLose_loop(plevel->pwindow,chrono);
                 }
-                if(event.key.code==sfKeyC){
+                if((is_dead(plevel->pcharacters[0])==1) || event.key.code==sfKeyC){
                   destroy_Button(btnPause);
                   destroy_Backg(bgMap);
                   return menuLose_loop(plevel->pwindow,chrono);
