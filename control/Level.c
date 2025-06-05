@@ -279,10 +279,12 @@ void iterate(Level* plevel, double dt) {
             }
             if ((register_c & COLLIDE_BOTTOM) == COLLIDE_BOTTOM){// If collide with the ground, set speedy to 0.
                 // If hit the ground at more than the speed limit for Fall damage (TODO: move cst to character)
-                if (distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED){
+                Point *ptr=init_at_origin();
+                if (distance(plevel->pcharacters[i]->pspeed,ptr ) >= MAX_FALL_SPEED){
                     //printf("losing a life\n");
                     lose_life(plevel->pcharacters[i]);
                 }
+                free_point(ptr);
             }
 
 
