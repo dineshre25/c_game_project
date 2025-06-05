@@ -211,7 +211,8 @@ void iterate(Level* plevel, double dt) {
             uint8_t register_c = get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box);// Contains all the collisions with the neighbouring blocks
             
             // Register for keyboard direction
-            Hitbox* hitbox_k=init_hitbox(init_at_origin(), 1, 1);
+            Point *ptr2=init_at_origin();
+            Hitbox* hitbox_k=init_hitbox(ptr2, 1, 1);
             copy_hitbox(plevel->pcharacters[i]->phit_box, hitbox_k);//Set the hitbox to the character
             hitbox_k->height*=5/7;       // Height of 5/7 compared to the character's height'
 
@@ -224,7 +225,6 @@ void iterate(Level* plevel, double dt) {
                         float deltas[4];
                         uint8_t mask=find_collision(hitbox_k, plevel->pmap->blocks[j][k]->h, deltas);
                         resolve_collision_to_closer(hitbox_k, deltas, mask, -1);
-
                         register_k |= mask;
                     }
                     if (find_collisions_coin(plevel->pmap->blocks[j][k], plevel->pcharacters[i])) {
@@ -329,6 +329,8 @@ void iterate(Level* plevel, double dt) {
                 //printf("jump!\n");
                 jump_character(plevel->pcharacters[i], dt);
             }
+            free_point(ptr2);
+            free_hitbox(hitbox_k);
         }
     }
     //add_dt_map(plevel->pmap, dt);
