@@ -35,15 +35,6 @@ int get_block_type(Block *b) {
 
 /**
  * @brief
- * Modifies or sets the coordinates of the block
- * @param[in] : /block to be modified: Block *b, Point *p
- */
-void set_point_block(Block *b,Point *p){
-  b->p=p;
-}
-
-/**
- * @brief
  * Gives the path of the image corresponding to the block
  * @param[in] : Block *b
  * @return : the path
