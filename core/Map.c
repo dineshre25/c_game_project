@@ -152,7 +152,12 @@ Map* load_map(const char * filename){
 }
 
 
-
+/**
+ * @brief
+ * Creates a new map if map is NULL or if the character is below a certain threshold, then loads a new map on top of the current one
+ * @param[in] : /Map to be loaded and the character's hitbox
+ * @return : /Address of the Map : Map
+ */
 Map * map_infinite(Map *m, Hitbox *c) {
     if(m == NULL) {
         m=load_map(RandomMapPaths[10]);
