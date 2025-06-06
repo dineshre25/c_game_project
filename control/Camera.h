@@ -50,9 +50,5 @@ void update_camera(Camera* pcamera, Point camera_position);
 
 void render_map_camera(Camera* pcamera, Map* pmap);
 void render_character_camera(Camera* pcamera, Character* pcharacter);
-void render_hitbox_camera(Camera* pcamera, Hitbox* phitbox);
-void render_point_camera(Camera* pcamera, Point* ppoint);
-
-
 
 #endif /* CAMERA_H_ */

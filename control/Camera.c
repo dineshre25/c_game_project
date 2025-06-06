@@ -116,18 +116,4 @@ void render_character_camera(Camera* pcamera, Character* pcharacter){
     }
 }
 
-/***
- * Not used
- */
-/*void render_hitbox_camera(Camera* pcamera, Hitbox* phitbox){
-    Point* deltap=substract(phitbox->point, pcamera->pview_center);
-    scale_point(deltap, pcamera->scale);
-
-    render_hitbox(phitbox, pcamera->pwindow, to_sfVector2f(*deltap), pcamera->scale);
-}*/
-
-void render_point_camera(Camera* pcamera, Point* ppoint){
-    ;
-}
-
 
