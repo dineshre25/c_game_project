@@ -95,16 +95,7 @@ int main() {
                     printf("x : %f y: %f scale: %f\n", last_size.x, last_size.y, pcamera->scale);
                 }
 
-                // Clear the window
-                sfRenderWindow_clear(window, sfBlack);
-
-                render_map_camera(pcamera, pmap);
-                render_character_camera(pcamera, pcharacter);
                 
-                //render_character(pcharacter, (sfVector2f){0, 0}, window, 1);
-                sfRenderWindow_display(window);
-                //map_infinite(pmap, pcharacter->phit_box);
-
 
 
 
@@ -136,7 +127,7 @@ int main() {
                 }
                 if (mv_right==0 && mv_left==0){// Reset the x speed to 0 if no keyboard input
                     printf("speedx to 0\n");
-                    Point speed={0.0, get_y(pcharacter->pspeed)};
+                    Point speed={0.0, pcharacter->pspeed->y};
                     set_speed(pcharacter, speed);
                     set_id_active(pcharacter->panimation_group, 0);// TODO 0
                 }
@@ -157,8 +148,20 @@ int main() {
                 Point p;
                 p.x=pcharacter->pcoords->x+(pcharacter->phit_box->width/2);
                 p.y=pcharacter->pcoords->y+(pcharacter->phit_box->height/2);
-                update_camera(pcamera, p);
+                
                 pmap=map_infinite(pmap, pcharacter->phit_box);
+                update_camera(pcamera, p);
+
+                // Clear the window
+                sfRenderWindow_clear(window, sfBlack);
+
+                render_map_camera(pcamera, pmap);
+                render_character_camera(pcamera, pcharacter);
+                
+                //render_character(pcharacter, (sfVector2f){0, 0}, window, 1);
+                sfRenderWindow_display(window);
+                //map_infinite(pmap, pcharacter->phit_box);
+
 
             }
 
