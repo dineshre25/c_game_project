@@ -26,7 +26,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
     plevel->pmap = load_map(MapPaths[0]);
     // Characters
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
-    plevel->pcharacters[0] = new_character(PEASANT, (Point){8,8});
+    plevel->pcharacters[0] = new_character(PEASANT, (Point){plevel->pmap->start->p->x,plevel->pmap->start->p->y});
     plevel->nb_characters = 1;
     // Camera
     plevel->pcamera = new_camera_default(plevel->pwindow);
@@ -49,29 +49,39 @@ Level* new_level_default(sfRenderWindow* pwindow) {
 /**
  * @brief
  * Create a new Level from a Map, and a list of characters
+ * level between 0 and max nb of levels
  */
-/*Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Character** pcharacters,
-    unsigned int nb_characters) {
+Level* new_level(sfRenderWindow* pwindow, unsigned int level) {
     Level * plevel = (Level*)malloc(sizeof(Level));
     if(plevel == NULL) {
-        fprintf(stderr, "new_level - malloc failure\n");
+        fprintf(stderr, "new_level_defaut - malloc failure\n");
         return NULL;
     }
     // Window
     plevel->pwindow=pwindow;
     // Map
-    plevel->pmap = pmap;
-    // Character
-    plevel->pcharacters = pcharacters;
-    plevel->nb_characters = nb_characters;
-
+    plevel->pmap = load_map(MapPaths[level]);
+    // Characters
+    plevel->pcharacters = (Character**)malloc(sizeof(Character*));
+    plevel->pcharacters[0] = new_character(PEASANT, (Point){plevel->pmap->start->p->x,plevel->pmap->start->p->y});
+    plevel->nb_characters = 1;
+    // Camera
     plevel->pcamera = new_camera_default(plevel->pwindow);
+    plevel->pcamera->scale=50;
     plevel->pcamera->pview_center->x=0;
-    plevel->pcamera->pview_center->y=5;
+    plevel->pcamera->pview_center->y=0;
 
+    if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL || plevel->pcamera == NULL) {
+        printf("new_level_default - character loading failed\n");
+        free(plevel->pcharacters[0]);
+        free(plevel->pcharacters);
+        free(plevel->pmap);
+        free(plevel);
+        return NULL;
+    }
 
     return plevel;
-}*/
+}
 
 /**
  * @brief

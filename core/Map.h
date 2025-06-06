@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #include "debug.h"
 #include "Game_info.h"
@@ -36,20 +37,26 @@ typedef struct {
 
 	Block * start; //start block of the map
     Block * finish; //finish block of the map
+    int direction;
 
     
 }Map;
 
 
-Map* init_map(const int l, const int w, const char *image);
+Map* init_map(const int w, const int h, const char *image);
 void set_map_image(Map*m, const char *image);
 
 Map * load_map(const char * filename);
 
 
-void update_sprites(Map *m, Point *pview_center, float scale); //used in render_map
 
+
+Map * map_infinite(Map *m, Hitbox *c); //used for infinite maps
+
+void print_map(Map *m);
 void free_map(Map *m);
+void free_map_pointer(Map *m); //used for infinite maps
+
 
 Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours);
 uint8_t get_collisions(Map* pamp, Hitbox* phitbox);// Depreciated
