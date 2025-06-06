@@ -45,23 +45,6 @@ Camera* new_camera_default(sfRenderWindow* pwindow);
 Camera* new_camera(sfRenderWindow* pwindow, unsigned char fps);
 void free_camera(Camera* pcamera);
 
-// Getters/Setters
-unsigned char get_fps_camera(Camera* pcamera);
-void set_fps_camera(Camera* pcamera, unsigned char fps);
-
-sfRenderWindow* get_window_camera(Camera* pcamera);
-void set_window_camera(Camera* pcamera, sfRenderWindow* pwindow);
-
-Point* get_view_center_level(Camera* pcamera);
-void set_view_center_level(Camera* pcamera, Point* ppoint);
-
-float get_scale_camera(Camera* pcamera);
-void set_scale_camera(Camera* pcamera, float scale);
-
-float get_ref_camera(Camera* pcamera);
-void set_ref_camera(Camera* pcamera, sfVector2f* ref);
-
-
 // Methods
 void update_camera(Camera* pcamera, Point camera_position);
 
