@@ -14,7 +14,6 @@
 
 //#include "menu.h"
 //#include "../core/core_includes.h"
-#include "../view/functions_utils.h"
 
 // Reffer to those types when outside of display.h
 #define WINDOW sfRenderWindow
