@@ -333,46 +333,7 @@ uint8_t find_collision3(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
 
 
 
-// Developper
-
-/**
- * @brief Print in the terminal the coordinates of a hitbox.
- *
- * Prints the four corner points of the given hitbox, assuming it is centered
- * on its reference point with specified length and width.
- *
- * @param hit Pointer to the hitbox to print in terminal.
- */
-void print_hitbox(Hitbox * hit) {
-    if(hit == NULL) {
-        printf("print_hitbox - null hitbox\n");
-        return;
-    }
-
-    //Calcul des coordonnées des 4 points de la hitbox
-    //Haut gauche
-    float p1_X = hit->point->x;
-    float p1_Y = hit->point->y;
-    //Haut droit
-    float p2_X = hit->point->x + hit->width;
-    float p2_Y = hit->point->y;
-    //Bas droit
-    float p3_X = hit->point->x + hit->width;
-    float p3_Y = hit->point->y + hit->height;
-    //Bas gauche
-    float p4_X = hit->point->x;
-    float p4_Y = hit->point->y + hit->height;
-
-
-    //Affichage de la hitbox
-    /*printf("Hitbox :\n");
-    printf("\tPoint 1 : (%0.2f, %0.2f)\n", p1_X, p1_Y);
-    printf("\tPoint 2 : (%0.2f, %0.2f)\n", p2_X, p2_Y);
-    printf("\tPoint 3 : (%0.2f, %0.2f)\n", p3_X, p3_Y);
-    printf("\tPoint 4 : (%0.2f, %0.2f)\n", p4_X, p4_Y);
-    */
-}
-
+// Developper NE PAS TESTER AAAAAAAAAAAAAAAAAAAA
 
 void draw_hitbox(sfRenderWindow* window, Hitbox* hb, sfColor color, float scale) {
     sfRectangleShape* rect = sfRectangleShape_create();
