@@ -133,11 +133,6 @@ Map* load_map(const char * filename){
                 m->blocks[i][j]=generate_block(temp,i,j);
                 m->nb_blocks++;
         
-                m->blocks[i][j]->sprite = sfSprite_create();
-                sfTexture *textypeblock=sfTexture_createFromFile(get_image_path(m->blocks[i][j]),NULL);
-                
-                sfSprite_setTexture(m->blocks[i][j]->sprite, textypeblock, sfTrue);
-
                 if(m->blocks[i][j]->blocktype==Start) {
                    m->start = m->blocks[i][j];
                 }

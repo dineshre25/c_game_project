@@ -20,6 +20,7 @@ Block * init_block(Block_type bt){
   b->p=NULL;
   b->h=NULL;
   b->sprite=NULL;
+  b->texture=NULL;
   return b;
 
 }
@@ -86,6 +87,10 @@ Block * generate_block(const Block_type bt, const int i, const int j){
   generate_point_from_matrix(b,i,j);
   generate_hitbox(b);
   generate_animation(b);
+  b->sprite = sfSprite_create();
+  b->texture = sfTexture_createFromFile(get_image_path(b), NULL);
+  
+  sfSprite_setTexture(b->sprite, b->texture, sfTrue);
   return b;
 }
 
