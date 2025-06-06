@@ -15,7 +15,7 @@ SOURCES		:=
 OBJECTS		:= core/debug.o view/display.o control/Camera.o view/renders.o core/Point.o core/Block.o core/Map.o core/Hitbox.o core/Coin.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o
 HEADERS		:=
 
-OBJECTS_TEST := core/Point.o core/Hitbox.o core/Animation.o
+OBJECTS_TEST := core/Point.o core/Hitbox.o core/Animation.o core/AnimationGroup.o view/display.o
 
 # Are declared as PHONY the following:
 .PHONY: all clean
@@ -25,7 +25,7 @@ all: create_build_dir main_example main_example2 main_example3 main
 
 
 # Activates Debug
-DEBUG:=yes
+DEBUG:=no
 ifeq ($(DEBUG),yes)
 	CFLAGS+=-g -O0
 endif
