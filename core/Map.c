@@ -91,6 +91,7 @@ static void generate_texture(Map *m,Block *b) {
  * Updates the sprites coordinates and scale of the map
  * @param[in] : /Map to be updated
  */
+/*
 void update_sprites(Map *m, Point *pview_center, float scale) {
     int i,j;
     for(i=0; i<m->width/BLOCK_SIZE; i++){
@@ -106,8 +107,7 @@ void update_sprites(Map *m, Point *pview_center, float scale) {
         }
     }
 }
-
-
+*/
 
 
 
@@ -177,67 +177,78 @@ Map* load_map(const char * filename){
 
 
 
-void map_infinite(Map *m, Hitbox *c) {
-  if(1){
-    srand(time(NULL));
-    int random = rand() % 4 ; // Random number between 0 and 3
-    Map * new_map= load_map(RandomMapPaths[random]);
-    printf("Loading map %s\n", RandomMapPaths[random]);
-    
-    int xmax= m->width/BLOCK_SIZE;
-    int ymax= new_map->height/BLOCK_SIZE + m->height/BLOCK_SIZE;
-
-    Map *temp_map = init_map(m->width, (ymax * BLOCK_SIZE), m->background_image);
-    temp_map->direction = m->direction;
-    temp_map->start = m->start;
-    temp_map->finish = m->finish;
-    temp_map->nb_blocks = m->nb_blocks + new_map->nb_blocks;
-    
-
-  
-
-    int dy= (new_map->height/BLOCK_SIZE);
-
-    for (int i=0;i<m->width/BLOCK_SIZE;i++){
-      for(int j=0;j<m->height/BLOCK_SIZE;j++){
-        if(m->blocks[i][j]!=NULL){
-          temp_map->blocks[i][j+dy]= m->blocks[i][j];
-          temp_map->blocks[i][j+dy]->p->y = (j+dy)*BLOCK_SIZE;
-        }
-      }
+Map * map_infinite(Map *m, Hitbox *c) {
+    if(m == NULL) {
+        m=load_map(RandomMapPaths[10]);
+        set_to(c->point, m->start->p->x, m->start->p->y); // Initialize character position
     }
+    if(c->point->y <= 20.0) { //load a new map if the character is below 20m threshold
+        srand(time(NULL));
+        int random = rand() % 4 ; // Random number between 0 and 3
+        Map * new_map= load_map(RandomMapPaths[random]);
+        
+        printf("Loading map %s\n", RandomMapPaths[random]);
+    
+        int xmax= m->width/BLOCK_SIZE;
+        int ymax= new_map->height/BLOCK_SIZE + m->height/BLOCK_SIZE;
 
-    if(temp_map->direction == 0){
-      temp_map->direction = 1; // Change direction to right
-      for (int i=0;i<new_map->width/BLOCK_SIZE;i++){
-        for(int j=0;j<new_map->height/BLOCK_SIZE;j++){
-          if(new_map->blocks[i][j]!=NULL){
-            temp_map->blocks[i][j]= new_map->blocks[((int)(new_map->width/BLOCK_SIZE))-1-i][j];
-          }else{
-            temp_map->blocks[i][j]=NULL;
-          }
-        }
-      }
+        Map *temp_map = init_map(m->width, (ymax * BLOCK_SIZE), m->background_image);
+        
+        temp_map->direction = m->direction; // Keep the same direction
+        temp_map->nb_blocks = m->nb_blocks + new_map->nb_blocks; // Update the number of blocks
+        temp_map->start = m->start; // Keep the same start block
+        temp_map->finish = new_map->finish; // Update the finish block to the new map's finish  
+   
 
-    }else if (temp_map->direction == 1){
-      temp_map->direction = 0; // Change direction to left
-      for (int i=0;i<new_map->width/BLOCK_SIZE;i++){
-        for(int j=0;j<new_map->height/BLOCK_SIZE;j++){
-          if(new_map->blocks[i][j]!=NULL){
-            temp_map->blocks[i][j]= new_map->blocks[i][j];
-          }else {
-            temp_map->blocks[i][j]=NULL;
-          }
+        int dy= (new_map->height/BLOCK_SIZE);
+        int i,j;
+
+        // Copy the existing blocks to the new map
+        for (i=0;i<xmax;i++){
+            for(j=0;j<m->height/BLOCK_SIZE;j++){
+                if(m->blocks[i][j]!=NULL){
+                    temp_map->blocks[i][j+dy]= m->blocks[i][j];
+                    set_to(temp_map->blocks[i][j+dy]->p, (i*BLOCK_SIZE), (j+dy)*BLOCK_SIZE);
+                }
+            }
         }
-      }
+        
+        // Copy the new blocks to the new map
+        if(temp_map->direction == 0){
+            temp_map->direction = 1; // Change direction to right
+            
+            for (i=0;i<xmax;i++){
+                for(j=0;j<new_map->height/BLOCK_SIZE;j++){
+                    if(new_map->blocks[(xmax-i-1)][j]!=NULL){
+                        temp_map->blocks[i][j] = new_map->blocks[(xmax-i-1)][j];
+                        new_map->blocks[(xmax-i-1)][j]= NULL; // Clear the block in the new map
+                        set_to(temp_map->blocks[i][j]->p, i*BLOCK_SIZE, j*BLOCK_SIZE);
+                    }
+                }
+            }
+            
+
+        }else if (temp_map->direction == 1){
+            temp_map->direction = 0; // Change direction to left
+            for (i=0;i<xmax;i++){
+                for(j=0;j<new_map->height/BLOCK_SIZE;j++){
+                    if(new_map->blocks[i][j]!=NULL){
+                        temp_map->blocks[i][j] = new_map->blocks[i][j];
+                        new_map->blocks[i][j]= NULL; // Clear the block in the new map
+                        set_to(temp_map->blocks[i][j]->p, i*BLOCK_SIZE, j*BLOCK_SIZE);
+                    }
+                }
+            }
+        }
+        c->point->y += new_map->height;
+        free_map_pointer(m); // Free the old map
+        free_map_pointer(new_map); // Free the new map
+        
+        return temp_map;
     }
-    c->point->y += new_map->height;
-
-    free_map_pointer(new_map);
-    free_map_pointer(m);
-    m = temp_map;
-  }
-  
+    //print_map(m); // Print the map for debugging
+    
+    return m; // Return the current map if no new map is loaded
 }
 
 
@@ -254,7 +265,7 @@ void print_map(Map *m){
   for(j=0; j<(m->height/BLOCK_SIZE); j++){
     for(i=0; i<(m->width/BLOCK_SIZE); i++){
       if(m->blocks[i][j]==NULL){
-        printf(" ");
+        printf("0");
       }
       else{
       	printf("%d",m->blocks[i][j]->blocktype);
