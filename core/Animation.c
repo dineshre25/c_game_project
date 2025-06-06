@@ -76,7 +76,7 @@ unsigned int get_height(Animation* panimation){
  * @brief
  * Returns the x position where the sprite starts or -1 if panimation=NULL
  */
-unsigned int get_start_x(Animation* panimation){
+int get_start_x(Animation* panimation){
 	if (panimation!=NULL){
 		return panimation->start_x;
 	}
@@ -87,7 +87,7 @@ unsigned int get_start_x(Animation* panimation){
  * @brief
  * Returns the y position where the sprite starts or -1 if panimation=NULL
  */
-unsigned int get_start_y(Animation* panimation){
+int get_start_y(Animation* panimation){
 	if (panimation!=NULL){
 		return panimation->start_y;
 	}

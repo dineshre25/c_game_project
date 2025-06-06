@@ -58,8 +58,8 @@ void free_animation(Animation* panimation);
 //Getters/Setters
 unsigned int get_width(Animation* panimation);
 unsigned int get_height(Animation* panimation);
-unsigned int get_start_x(Animation* panimation);
-unsigned int get_start_y(Animation* panimation);
+int get_start_x(Animation* panimation);
+int get_start_y(Animation* panimation);
 // TODO getters for margins
 unsigned char get_nb_sprites(Animation* panimation);
 double get_dt_animation(Animation* panimation);
