@@ -11,8 +11,8 @@
 
 #include "Point.test.h"
 #include "Hitbox.test.h"
-/*
 #include "Animation.test.h"
+/*
 #include "AnimationGroup.test.h"
 #include "Character.test.h"
 #include "Block.test.h"
@@ -64,7 +64,7 @@ int main() {
 		//cmocka_unit_test(test_print_map),
 		cmocka_unit_test(test_free_map)
 	};
-	
+	*/
 	// Animation
 	const struct CMUnitTest tests_group_animation[] = {
 		cmocka_unit_test(test_get_filename_animation),
@@ -76,22 +76,15 @@ int main() {
 		cmocka_unit_test(test_get_start_x),
 		cmocka_unit_test(test_get_start_y),
 		cmocka_unit_test(test_get_scale),
-		
-		cmocka_unit_test(test_set_filename_animation),
-		cmocka_unit_test(test_set_id),
-		cmocka_unit_test(test_set_nb_sprites),
-		cmocka_unit_test(test_set_duration),
-		cmocka_unit_test(test_set_width),
-		cmocka_unit_test(test_set_height),
-		cmocka_unit_test(test_set_start_x),
-		cmocka_unit_test(test_set_start_y),
 		cmocka_unit_test(test_next_animation),
 		cmocka_unit_test(test_previous_animation),
 		cmocka_unit_test(test_first_animation),
 		cmocka_unit_test(test_last_animation),
 		cmocka_unit_test(test_modulo_navigation_animation),
+		cmocka_unit_test(test_get_dt_animation),
+		cmocka_unit_test(test_add_dt_animation),
 	};
-
+	/*
 	// AnimationGroup
 	const struct CMUnitTest tests_group_animation_group[] = {
 		cmocka_unit_test(test_get_filename_animation_group),
@@ -142,10 +135,11 @@ int main() {
 	*/
 	// Launch tests
 	return cmocka_run_group_tests(tests_group_point, NULL, NULL)
-		//+ cmocka_run_group_tests(tests_group_animation, setup_group_animation, teardown_group_animation)
+		+ cmocka_run_group_tests(tests_group_hitbox, NULL, NULL)
+		+ cmocka_run_group_tests(tests_group_animation, setup_group_animation, teardown_group_animation)
 		//+ cmocka_run_group_tests(tests_group_animation_group, setup_group_animation_group, teardown_group_animation_group)
 		//+ cmocka_run_group_tests(tests_group_character, setup_group_character, teardown_group_character)
-		+ cmocka_run_group_tests(tests_group_hitbox, NULL, NULL)
+
 		//+ cmocka_run_group_tests(tests_group_block, NULL, NULL)
 		//+ cmocka_run_group_tests(tests_group_map, NULL, NULL);
 	;
