@@ -49,7 +49,7 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
     //Set scale
     sfSprite_setScale(psprite,
                       (sfVector2f){
-                            scale / (panimation->w),
+                            scale*panimation->dir / (panimation->w),
                             scale / (panimation->h)
                     });
     // TODO
