@@ -187,16 +187,16 @@ void map_infinite(Map *m, Hitbox *c) {
     int xmax= m->width/BLOCK_SIZE;
     int ymax= new_map->height/BLOCK_SIZE + m->height/BLOCK_SIZE;
 
-    Map *temp_map = init_map(m->width, ymax * BLOCK_SIZE, m->background_image);
+    Map *temp_map = init_map(m->width, (ymax * BLOCK_SIZE), m->background_image);
     temp_map->direction = m->direction;
     temp_map->start = m->start;
     temp_map->finish = m->finish;
     temp_map->nb_blocks = m->nb_blocks + new_map->nb_blocks;
-    temp_map->textures = m->textures; // Reuse the same textures
+    
 
   
 
-    int dy= (new_map->height/BLOCK_SIZE) -1;
+    int dy= (new_map->height/BLOCK_SIZE);
 
     for (int i=0;i<m->width/BLOCK_SIZE;i++){
       for(int j=0;j<m->height/BLOCK_SIZE;j++){
@@ -213,6 +213,8 @@ void map_infinite(Map *m, Hitbox *c) {
         for(int j=0;j<new_map->height/BLOCK_SIZE;j++){
           if(new_map->blocks[i][j]!=NULL){
             temp_map->blocks[i][j]= new_map->blocks[((int)(new_map->width/BLOCK_SIZE))-1-i][j];
+          }else{
+            temp_map->blocks[i][j]=NULL;
           }
         }
       }
@@ -223,11 +225,13 @@ void map_infinite(Map *m, Hitbox *c) {
         for(int j=0;j<new_map->height/BLOCK_SIZE;j++){
           if(new_map->blocks[i][j]!=NULL){
             temp_map->blocks[i][j]= new_map->blocks[i][j];
+          }else {
+            temp_map->blocks[i][j]=NULL;
           }
         }
       }
     }
-    c->point->y += new_map->height - BLOCK_SIZE;
+    c->point->y += new_map->height;
 
     free_map_pointer(new_map);
     free_map_pointer(m);

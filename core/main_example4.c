@@ -36,20 +36,28 @@ int main() {
     // Creating map
     Character* pcharacter = new_character_default();
     Map* pmap = load_map(RandomMapPaths[10]);
-    print_map(pmap);
-    map_infinite(pmap, pcharacter->phit_box);
-    print_map(pmap);
-    //print_map(pmap);
-    while(1);
+
     
 
     
+    //map_infinite(pmap, pcharacter->phit_box);
+    print_map(pmap);
+    int xmax= pmap->width / BLOCK_SIZE;
+    int math= (pmap->height+10) / BLOCK_SIZE;
+    int x,y;
+    for (x=0;x<xmax;x++){
+      realloc(*(pmap->blocks[x]), sizeof(Block*)*math);
+      for(y=pmap->height/BLOCK_SIZE;y<math;y++){
+            pmap->blocks[x][y]=NULL;
+       }
+    }
+
+    print_map(pmap);
     
-    
+
     // Creating character
     sfRenderWindow *window = create_Window("V.1",1000,800);
 
-   
     pcharacter->pcoords->x=2;
     pcharacter->pcoords->y=2;
     pcharacter->max_speed=1;

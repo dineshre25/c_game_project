@@ -87,8 +87,9 @@ DFILES := $(shell find core test view control -name '*.d')
 OFILES := $(shell find core test view control -name '*.o')
 
 clean:
-	$(RM) -f $(DFILES) $(OFILES)
-	$(RM) -r -f $(DOCREP) $(BLDREP)
+	$(RM) -f $(DFILES) $(OFILES) $(wildcard core/*.gcno) $(wildcard control/*.gcno) $(wildcard view/*.gcno)
+	$(RM) -r -f $(DOCREP) $(BLDREP) 
+	
 
 
 
