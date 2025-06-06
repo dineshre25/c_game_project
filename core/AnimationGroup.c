@@ -47,11 +47,6 @@ AnimationGroup* new_animation_group(const char* filename, const float data[][11]
 	return panimation_group;
 }
 
-/*AnimationGroup* copy_animation_group(AnimationGroup* panimation_group) {
-	//float data[][7];
-	return new_animation_group(panimation_group->filename, );
-}*/
-
 void free_animation_group(AnimationGroup* panimation_group){
 	if (panimation_group!=NULL){
 		for (unsigned char i=0 ; i<panimation_group->nb_animations ; i++){
@@ -70,27 +65,6 @@ void free_animation_group(AnimationGroup* panimation_group){
 //Getters/Setters
 /**
  * @brief
- * Returns the repertory where the spritesheet can be found or NULL if @panimation_group=NULL
- */
-char* get_filename_animation_group(AnimationGroup* panimation_group){
-	if (panimation_group!=NULL){
-		return panimation_group->filename;
-	}
-	return NULL;
-}
-
-/**
- * @brief
- * Set the repertory to @filename (where the spritesheet can be found)
- */
-void set_filename_animation_group(AnimationGroup* panimation_group, const char* filename){
-	if (panimation_group!=NULL){
-		memcpy(panimation_group->filename, filename, MAX_LEN_FILENAME);
-	}
-}
-
-/**
- * @brief
  * Gets a pointer to the active animation (identified by @id_active).
  * @return
  * Returns a pointer to the active animation.
@@ -101,28 +75,6 @@ Animation* get_active(AnimationGroup* panimation_group){
 		return panimation_group->panimations[panimation_group->id_active];
 	}
 	return NULL;
-}
-
-/**
- * @brief
- * Returns the number of frames that constitute this animation or 0 if @panimation_group=NULL.
- */
-unsigned char get_nb_animations(AnimationGroup* panimation_group){
-	if (panimation_group!=NULL){
-		return panimation_group->nb_animations;
-	}
-	return 0;
-}
-
-/**
- * @brief
- * Returns the id of the active animation (between 0 and nb_animations) or 0 if @panimation_group=NULL.
- */
-unsigned char get_id_active(AnimationGroup* panimation_group){
-	if (panimation_group!=NULL){
-		return panimation_group->id_active;
-	}
-	return 0;
 }
 
 /**
@@ -141,20 +93,6 @@ void set_id_active(AnimationGroup* panimation_group, unsigned char id_active){
 		}
 		panimation_group->id_active=id_active;
 	}
-}
-
-/**
- * @brief
- * Get the actual dt in seconds spend since the begginig of the active animation.
- * @return
- * -1 if panimation_group=NULL
- * 
- */
-double get_dt_animation_group(AnimationGroup* panimation_group){
-	if (panimation_group!=NULL){
-		return get_dt_animation(panimation_group->panimations[panimation_group->id_active]);
-	}
-	return -1;
 }
 
 /**

@@ -41,18 +41,11 @@ typedef struct{
 
 // Constructors/Destructors
 AnimationGroup* new_animation_group(const char* filename, const float data[][11], unsigned char nb_animations);
-//AnimationGroup* copy_animation_group(AnimationGroup* panimation_group);
 void free_animation_group(AnimationGroup* panimation_group);
 
 //Getters/Setters
-char* get_filename_animation_group(AnimationGroup* panimation_group);
-void set_filename_animation_group(AnimationGroup* panimation_group, const char* filename);
 Animation* get_active(AnimationGroup* panimation_group);
-unsigned char get_nb_animations(AnimationGroup* panimation_group);
-//void set_nb_animations(AnimationGroup* panimation_group);             //TODO
-unsigned char get_id_active(AnimationGroup* panimation_group);
 void set_id_active(AnimationGroup* panimation_group, unsigned char id_active);
-double get_dt_animation_group(AnimationGroup* panimation_group);
 void add_dt_animation_group(AnimationGroup* panimation_group, double dt);
 //Over Animation
 
