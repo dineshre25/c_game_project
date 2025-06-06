@@ -107,68 +107,6 @@ unsigned char get_nb_sprites(Animation* panimation){
 
 /**
  * @brief
- * Changes the number of sprites contained in this animation.
- * @param
- * \panimation Pointer to the animation
- * \nb_sprites New nb_sprites
- */
-void set_nb_sprites(Animation* panimation, unsigned char nb_sprites){
-	if (panimation!=NULL){
-		panimation->nb_sprites=nb_sprites;
-	}
-}
-
-/**
- * @brief
- * Returns the scale of this animation.
- * @param
- * \panimation Pointer to the animation
- * @return
- * scale or -1 if panimation=NULL
- */
-float get_scale(Animation* panimation){
-	if (panimation!=NULL){
-		return panimation->scale;
-	}
-	return -1;
-}
-
-/**
- * @brief
- * Changes the y-beginning of this animation.
- * @param
- * \panimation Pointer to the animation
- * \start_y New start_y of the animation
- */
-void set_scale(Animation* panimation, float scale){
-	if (panimation!=NULL){
-		panimation->scale=scale;
-	}
-}
-
-/**
- * @brief
- * Returns the id of the active frame/sprite
- */
-unsigned char get_id(Animation* panimation){
-	return panimation->id;
-}
-
-/**
- * @brief
- * Changes the active sprite to the required frame position.
- * @param
- * \panimation Pointer to the animation
- * \id New id
- */
-void set_id(Animation* panimation, unsigned char id){
-	if (panimation!=NULL){
-		panimation->id=id%panimation->nb_sprites;
-	}
-}
-
-/**
- * @brief
  * Returns the delta time spent since the beginning of the animation or -1 if panimation=NULL
  */
 double get_dt_animation(Animation* panimation){
@@ -199,33 +137,6 @@ void add_dt_animation(Animation* panimation, double dt){
 		//printf("panimation is NULL\n");
 	}
 }
-
-/**
- * @brief
- * Returns the duration of the animation or -1 if @panimation=NULL
- */
-double get_duration(Animation* panimation){
-	if (panimation!=NULL){
-		return panimation->duration;
-	}
-	return -1;
-}
-
-/**
- * @brief
- * Changes the duration of this animation.
- * @param
- * \panimation Pointer to the animation
- * \duration New duration of the animation
- */
-void set_duration(Animation* panimation, double duration){
-	if (panimation!=NULL){
-		panimation->duration=duration;
-	}
-}
-
-
-
 
 // Methods
 /**

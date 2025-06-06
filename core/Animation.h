@@ -61,17 +61,9 @@ unsigned int get_height(Animation* panimation);
 unsigned int get_start_x(Animation* panimation);
 unsigned int get_start_y(Animation* panimation);
 // TODO getters for margins
-float get_scale(Animation* panimation);
-void set_scale(Animation* panimation, float scale);
 unsigned char get_nb_sprites(Animation* panimation);
-void set_nb_sprites(Animation* panimation, unsigned char nb_sprites);
-unsigned char get_id(Animation* panimation);
-void set_id(Animation* panimation, unsigned char id);
 double get_dt_animation(Animation* panimation);
 void add_dt_animation(Animation* panimation, double dt);
-double get_duration(Animation* panimation);
-void set_duration(Animation* panimation, double duration);
-
 
 // Methods
 void next_animation(Animation* panimation);
