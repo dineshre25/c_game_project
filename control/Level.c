@@ -23,6 +23,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
     // Window
     plevel->pwindow=pwindow;
     // Map
+    plevel->id=0;
     plevel->pmap = load_map(MapPaths[0]);
     // Characters
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
@@ -60,6 +61,7 @@ Level* new_level(sfRenderWindow* pwindow, unsigned int level) {
     // Window
     plevel->pwindow=pwindow;
     // Map
+    plevel->id=level;
     plevel->pmap = load_map(MapPaths[level]);
     // Characters
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
@@ -199,6 +201,11 @@ void render_level(Level* plevel) {
 void iterate(Level* plevel, double dt) {
     for (int i=0 ; i<plevel->nb_characters ; i++){
         if (plevel->pcharacters[i] != NULL) {
+            // Map infinie
+            if (plevel->id==-1){
+                plevel->pmap=map_infinite(plevel->pmap, plevel->pcharacters[i]->phit_box);
+            }
+
             // All characters are updated
             add_dt_character(plevel->pcharacters[i], dt);
 

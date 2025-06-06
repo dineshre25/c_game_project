@@ -26,32 +26,40 @@ Map* init_map(const int w, const int h, const char * image){
       	return NULL;
   	}
 
+<<<<<<< HEAD
   m->height = h;
   m->width =w;
   m->nb_blocks=0;
   m->direction = 0; // Default direction
   m->start = NULL;
   m->finish = NULL;
+=======
+    m->height = h;
+    m->width =w;
+    m->nb_blocks=0;
+    m->start = NULL;
+    m->finish = NULL;
+>>>>>>> f06cabd (Cleaning up)
 
-  m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
-  if(image!=NULL) strcpy(m->background_image, image);
-  else{
-    return NULL;
-  }
+    m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
+    if(image!=NULL) strcpy(m->background_image, image);
+    else{
+        return NULL;
+    }
 
-  int math=h/BLOCK_SIZE;
-  int matw=w/BLOCK_SIZE;
+    int math=h/BLOCK_SIZE;
+    int matw=w/BLOCK_SIZE;
 
-  m->blocks=(Block ***)(malloc(sizeof(Block*)*matw));
-  int i,j;
-  for (i=0;i<matw;i++){
-      m->blocks[i]=(Block**)(malloc(sizeof(Block*)*math));
-      for(j=0;j<math;j++){
-          m->blocks[i][j]=NULL;
-      }
-  }
+    m->blocks=(Block ***)(malloc(sizeof(Block*)*matw));
+    int i,j;
+    for (i=0;i<matw;i++){
+        m->blocks[i]=(Block**)(malloc(sizeof(Block*)*math));
+        for(j=0;j<math;j++){
+            m->blocks[i][j]=NULL;
+        }
+    }
 
-  return m;
+    return m;
 }
 
 
@@ -262,21 +270,21 @@ void print_map(Map *m){
  * @param[in] : /Map to be freed
  */
 void free_map(Map *m){
-  if(m==NULL) return;
-  int x=m->width/BLOCK_SIZE;
-  int y=m->height/BLOCK_SIZE;
-  int i,j;
-  for(i=0; i<x; i++){
-    for(j=0; j<y; j++){
-      free_block(m->blocks[i][j]);
+    if(m==NULL) return;
+    int x=m->width/BLOCK_SIZE;
+    int y=m->height/BLOCK_SIZE;
+    int i,j;
+    for(i=0; i<x; i++){
+        for(j=0; j<y; j++){
+        free_block(m->blocks[i][j]);
+        }
     }
-  }
-  for(i=0; i<x; i++){
-    free(m->blocks[i]);
-  }
-  free(m->blocks);
-  free(m->background_image);
-  free(m);
+    for(i=0; i<x; i++){
+        free(m->blocks[i]);
+    }
+    free(m->blocks);
+    free(m->background_image);
+    free(m);
 }
 
 
@@ -295,6 +303,7 @@ void free_map_pointer(Map *m){
   free(m->blocks);
   free(m->background_image);
   free(m);
+
 }
 
 
@@ -337,26 +346,26 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
 
     int nb = 4*((hit->height/BLOCK_SIZE) + 4);
 
-  Block** blocks = calloc(nb ,sizeof(Block*));
+    Block** blocks = calloc(nb ,sizeof(Block*));
 
-  *nb_neighbours = 0;
-  for (int i = xmin; i<= xmax; i++) {
-      for (int j = ymin; j <= ymax; j++) {
-        if(m->blocks[i][j] != NULL){
-          blocks[*(nb_neighbours)] = m->blocks[i][j];
-          (*(nb_neighbours))++;
-		}
-      }
-  }
-  blocks = realloc(blocks, (*nb_neighbours) * sizeof(Block*));
-  if (blocks == NULL) {
-      printf("Memory allocation failed for blocks\n");
-      return NULL;
-  }
-  if (*nb_neighbours == 0) {
-      free(blocks);
-      return NULL; // No neighbours found
-  }
+    *nb_neighbours = 0;
+    for (int i = xmin; i<= xmax; i++) {
+        for (int j = ymin; j <= ymax; j++) {
+            if(m->blocks[i][j] != NULL){
+            blocks[*(nb_neighbours)] = m->blocks[i][j];
+            (*(nb_neighbours))++;
+            }
+        }
+    }
+    blocks = realloc(blocks, (*nb_neighbours) * sizeof(Block*));
+    if (blocks == NULL) {
+        printf("Memory allocation failed for blocks\n");
+        return NULL;
+    }
+    if (*nb_neighbours == 0) {
+        free(blocks);
+        return NULL; // No neighbours found
+    }
 
     return blocks;
 }
