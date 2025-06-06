@@ -6,7 +6,7 @@
 
 #include "Level.h"
 
-#include "../core/Coin.h"
+
 
 // Constructors / Destructors
 

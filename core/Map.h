@@ -15,6 +15,9 @@
 #include "Point.h"
 #include "Block.h"
 
+
+#include "Character.h"
+
 #include <SFML/Graphics.h>
 
 
@@ -47,28 +50,25 @@ Map* init_map(const int w, const int h, const char *image);
 void set_map_image(Map*m, const char *image);
 
 Map * load_map(const char * filename);
-
-
-
-
 Map * map_infinite(Map *m, Hitbox *c); //used for infinite maps
 
+//for debugging
 void print_map(Map *m);
+
+//free functions
 void free_map(Map *m);
 void free_map_pointer(Map *m); //used for infinite maps
 
 
+//collision functions
 Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours);
 uint8_t get_collisions(Map* pamp, Hitbox* phitbox);// Depreciated
 uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox);
 
-typedef struct {
-    int i;
-    int j;
-} Position_coin;
 
-Position_coin* find_possible_coin_positions(Map* map, int* out_count);
-Position_coin* find_coin_position(Map *map, unsigned char *nb_coin);
+//coin functions
 void generate_block_coin(Map* pmap);
+void collect_coin(Map* pmap, Character* pcharacter, int i, int j);
+int find_collisions_coin(Block* pblock, Character* pcharacter);
 
 #endif /* MAP_H */

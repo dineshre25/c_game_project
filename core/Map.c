@@ -9,7 +9,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "Coin.h"
 
 
 
@@ -387,6 +386,13 @@ uint8_t get_collisions(Map* pmap, Hitbox* phitbox) {
     return register_;
 }
 
+/**
+ * @brief
+ * Gets the collisions with the neighbours of the hitbox
+ * @param pmap pointer to the map
+ * @param phitbox pointer to the hitbox
+ * @return uint8_t register_ containing the collisions with the neighbours
+ */
 uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox) {
     uint8_t register_ = 0;
     int nb_neighbours = 0;
@@ -400,87 +406,7 @@ uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox) {
 
 
 
-/**
- * @brief
- * Find the possible positions for coins
- * @return tab with all possible positions of coins
- */
-/*
-Position_coin* find_possible_coin_positions(Map* map, int* out_count) {
-    Position_coin* positions = malloc(sizeof(Position_coin) * map->nb_blocks);
-    if(positions == NULL){
-        printf("find_coin_positions - error malloc nul\n");
-        return NULL;
-    }
-    int count = 0;
-
-    for (int i = 0; i < (map->width / BLOCK_SIZE - 1); i++) {
-        for (int j = 0; j < (map->height / BLOCK_SIZE - 1); j++) {
-            if (map->blocks[i][j] == NULL &&
-                map->blocks[i][j + 1] != NULL) {
-                positions[count++] = (Position_coin){i, j};
-            }
-        }
-    }
-
-    *out_count = count;
-    return realloc(positions, sizeof(Position_coin) * count);
-}
-*/
-
-/**
- * @brief
- * Find and choose randomly nb_coin positions for coins
- * @param map
- * @param nb_coin pointeur of number of coins wanted
- * @return tab with nb_coin positions in the map
- */
-/*
-Position_coin* find_coin_position(Map *map, unsigned char *nb_coin) {
-    if (map == NULL || nb_coin == NULL) {
-        printf("spawn_coins - pointeur nul\n");
-        return NULL;
-    }
-
-    // find possible positions for coins
-    int out_count = 0;
-    Position_coin* possible_positions = find_possible_coin_positions(map, &out_count);
-    if (possible_positions == NULL || out_count == 0) {
-        printf("spawn_coins - no possible positions\n");
-        return NULL;
-    }
-
-    // If more coin than possible positions
-    if (*nb_coin > out_count) {
-        *nb_coin = out_count;
-    }
-
-    // Allocate a tab with positions of the nb_coin coins
-    Position_coin* coin_pos = malloc(sizeof(Position_coin) * (*nb_coin));
-    if (coin_pos == NULL) {
-        printf("spawn_coins - malloc failed\n");
-        free(possible_positions);
-        return NULL;
-    }
-
-    // Complete tab with random positions without double
-    for (int i = 0; i < *nb_coin; i++) {
-        int idx = rand() % out_count;
-        coin_pos[i] = possible_positions[idx];
-
-        // eliminate double
-        possible_positions[idx] = possible_positions[out_count - 1];
-        out_count--;
-    }
-
-    free(possible_positions);
-    return coin_pos;
-}
-*/
-
-
-
-/**
+ /**
  * @brief
  * Generates gold coins (blocks of type Gold) in the map
  * The number of coins is determined by the map's dimensions. 
@@ -511,5 +437,49 @@ void generate_block_coin(Map* pmap) {
     }
 }
 
+
+/**
+ * @brief
+ * Collects a coin from the map and updates the character's coin count.
+ * The function checks if the character pointer is NULL and returns if it is.
+ * @param pmap pointer to the map
+ * @param pcharacter pointer to the character
+ * @param i row index of the block
+ * @param j column index of the block
+ */
+void collect_coin(Map* pmap, Character* pcharacter, int i, int j){
+    if(pcharacter == NULL){
+        printf("collect_coin - pointer nul\n");
+        return;
+    }
+
+    if (pmap->blocks[i][j] == NULL) {
+        // Pas de bloc à collecter ici
+        return;
+    }
+
+    pcharacter->pcoin++;  // incrémente le compteur de pièces
+
+    
+    free_block(pmap->blocks[i][j]);     // libérer le bloc lui-même
+
+    pmap->blocks[i][j] = NULL;     // supprimer la référence au bloc
+}
+
+/**
+ * @brief
+ * Checks for collisions between a block and a character.
+ * If a collision is detected, it returns 1; otherwise, it returns 0.
+ * @param pblock pointer to the block
+ * @param pcharacter pointer to the character
+ * @return 1 if there is a collision, 0 otherwise
+ */
+int find_collisions_coin(Block* pblock, Character* pcharacter) {
+    int collision = 0; // Pas de collision au départ
+    if (pblock != NULL && pblock->h != NULL && pblock->blocktype == Gold && find_collision(pcharacter->phit_box, pblock->h, NULL)) {
+        collision = 1;  // Affecte 1 si collision avec une pièce
+    }
+    return collision;
+}
 
 
