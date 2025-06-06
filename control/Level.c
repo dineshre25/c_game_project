@@ -62,7 +62,11 @@ Level* new_level(sfRenderWindow* pwindow, unsigned int level) {
     plevel->pwindow=pwindow;
     // Map
     plevel->id=level;
-    plevel->pmap = load_map(MapPaths[level]);
+    if (level==-1){
+        plevel->pmap = NULL;
+    }else{
+        plevel->pmap = load_map(MapPaths[level]);
+    }
     // Characters
     plevel->pcharacters = (Character**)malloc(sizeof(Character*));
     plevel->pcharacters[0] = new_character(PEASANT, (Point){plevel->pmap->start->p->x,plevel->pmap->start->p->y});
@@ -73,7 +77,7 @@ Level* new_level(sfRenderWindow* pwindow, unsigned int level) {
     plevel->pcamera->pview_center->x=0;
     plevel->pcamera->pview_center->y=0;
 
-    if(plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL || plevel->pcamera == NULL) {
+    if (plevel->pmap == NULL || plevel->pcharacters == NULL || plevel->pcharacters[0] == NULL || plevel->pcamera == NULL) {
         printf("new_level_default - character loading failed\n");
         free(plevel->pcharacters[0]);
         free(plevel->pcharacters);
