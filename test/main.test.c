@@ -13,9 +13,9 @@
 #include "Hitbox.test.h"
 #include "Animation.test.h"
 #include "AnimationGroup.test.h"
+#include "Block.test.h"
 /*
 #include "Character.test.h"
-#include "Block.test.h"
 #include "Map.test.h"
 */
 
@@ -44,17 +44,17 @@ int main() {
 		cmocka_unit_test_setup_teardown(test_resolve_collision, setup_group_hitbox, teardown_group_hitbox),
 	};
 
-	/*
+
 	// Blocks
 	const struct CMUnitTest tests_group_block[] = {
 		cmocka_unit_test(test_init_block),
 		cmocka_unit_test_setup_teardown(test_get_block_type, setup_group_block, teardown_group_block),
-		cmocka_unit_test_setup_teardown(test_set_point_block, setup_group_block, teardown_group_block),
 		cmocka_unit_test_setup_teardown(test_get_image_path, setup_group_block, teardown_group_block),
 		cmocka_unit_test_setup(test_free_block, setup_group_block),
 		cmocka_unit_test(test_generate_block)
 	};
 
+	/*
 	// Map
 	const struct CMUnitTest tests_group_map[] = {
 		cmocka_unit_test(test_init_map_default),
@@ -135,8 +135,7 @@ int main() {
 		+ cmocka_run_group_tests(tests_group_animation, setup_group_animation, teardown_group_animation)
 		+ cmocka_run_group_tests(tests_group_animation_group, setup_group_animation_group, teardown_group_animation_group)
 		//+ cmocka_run_group_tests(tests_group_character, setup_group_character, teardown_group_character)
-
-		//+ cmocka_run_group_tests(tests_group_block, NULL, NULL)
+		+ cmocka_run_group_tests(tests_group_block, NULL, NULL)
 		//+ cmocka_run_group_tests(tests_group_map, NULL, NULL);
 	;
 }

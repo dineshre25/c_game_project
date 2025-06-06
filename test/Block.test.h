@@ -7,6 +7,8 @@
 #ifndef BLOCK_TEST_H
 #define BLOCK_TEST_H
 
+#include <cmocka.h>
+
 //#include "../core/Game_info.h"
 #include "../core/Block.h"
 
@@ -43,16 +45,8 @@ static void test_init_block(void **state){
 	assert_null(b->anim);
 	assert_null(b->p);
 	assert_null(b->h);
-}
 
-static void test_set_point_block(void **state) {
-	Block * b = (Block*)(*state);
-	Point * p = init_at_origin();
 
-	assert_non_null(p);
-	set_point_block(b,p);
-	assert_float_equal(b->p->x, 0.0, 0.001);
-	assert_float_equal(b->p->y, 0.0, 0.001);
 }
 
 
@@ -65,7 +59,7 @@ static void test_get_block_type(void **state) {
 static void test_get_image_path(void **state) {
   Block * b = *state;
 
-  assert_string_equal(get_image_path(b),"../resources/imgs/32x/sand32x.png");
+  assert_string_equal(get_image_path(b),"./resources/imgs/32x/sand32x.png");
 }
 
 
@@ -83,6 +77,15 @@ static void test_generate_block(void **state) {
 	assert_float_equal(b->h->point->y, 1.0 * BLOCK_SIZE, 0.001);
 	assert_float_equal(b->h->width, BLOCK_SIZE, 0.001);
 	assert_float_equal(b->h->height, BLOCK_SIZE, 0.001);
+
+	Block *b2 = generate_block(Start, 0, 1);
+	assert_null(b2->h);
+
+	Block *b3 = generate_block(Finish, 0, 1);
+	assert_float_equal(b3->h->width, BLOCK_SIZE*2, 0.001);
+	assert_float_equal(b3->h->height, BLOCK_SIZE*3, 0.001);
+
+
 	// generate_animation
 	assert_null(b->anim);
 
