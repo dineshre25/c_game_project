@@ -50,13 +50,5 @@ void add_dt_animation_group(AnimationGroup* panimation_group, double dt);
 //Over Animation
 
 // Methods
-void next_animation_group(AnimationGroup* panimation_group);
-void previous_animation_group(AnimationGroup* panimation_group);
-void first_animation_group(AnimationGroup* panimation_group);
-void last_animation_group(AnimationGroup* panimation_group);
-
-/*void set_data(AnimationGroup* panimation_group, float data[][4], unsigned char nb_animations);
-void addAnimation(AnimationGroup* panimation_group, char* filename);*/
-
 
 #endif /* AnimationGroup */

@@ -110,46 +110,6 @@ void add_dt_animation_group(AnimationGroup* panimation_group, double dt){
 	}
 }
 
-
-
 // Methods
-/**
- * @brief
- * Switch to the next frame
- */
-void next_animation_group(AnimationGroup* panimation_group){
-	if (panimation_group!=NULL){
-		next_animation(panimation_group->panimations[panimation_group->id_active]);
-	}
-}
 
-/**
- * @brief
- * Switch to the previous frame
- */
-void previous_animation_group(AnimationGroup* panimation_group){
-	if (panimation_group!=NULL){
-		previous_animation(panimation_group->panimations[panimation_group->id_active]);
-	}
-}
-
-/**
- * @brief
- * Reset to the first frame.
- */
-void first_animation_group(AnimationGroup* panimation_group){
-	if (panimation_group!=NULL){
-		first_animation(panimation_group->panimations[panimation_group->id_active]);
-	}
-}
-
-/**
- * @brief
- * Reset to the first frame.
- */
-void last_animation_group(AnimationGroup* panimation_group){
-	if (panimation_group!=NULL){
-		last_animation(panimation_group->panimations[panimation_group->id_active]);
-	}
-}
 
