@@ -14,10 +14,9 @@
 #include "Animation.test.h"
 #include "AnimationGroup.test.h"
 #include "Block.test.h"
-/*
 #include "Character.test.h"
-#include "Map.test.h"
-*/
+//#include "Map.test.h"
+
 
 
 int main() {
@@ -98,7 +97,7 @@ int main() {
 		//cmocka_unit_test(),
 		//cmocka_unit_test(),
 	};
-	/*
+
 	// Character
 	const struct CMUnitTest tests_group_character[] = {
 		cmocka_unit_test(test_new_character_default),
@@ -113,13 +112,11 @@ int main() {
 		cmocka_unit_test(test_get_acc),
 		cmocka_unit_test(test_get_hitbox_character),
 		cmocka_unit_test(test_get_animation_group),
-		
-		cmocka_unit_test(test_set_life),
-		cmocka_unit_test(test_set_max_life),
-		cmocka_unit_test(test_set_position),
+
 		cmocka_unit_test(test_set_speed),
-		cmocka_unit_test(test_set_max_speed),
-		
+
+		cmocka_unit_test(test_add_dt_character),
+		cmocka_unit_test(test_load_type_character),
 		cmocka_unit_test(test_lose_life),
 		cmocka_unit_test(test_move_character),
 		cmocka_unit_test(test_left_character),
@@ -128,14 +125,16 @@ int main() {
 		cmocka_unit_test(test_is_dead),
 	};
 	
-	*/
+
 	// Launch tests
 	return cmocka_run_group_tests(tests_group_point, NULL, NULL)
 		+ cmocka_run_group_tests(tests_group_hitbox, NULL, NULL)
 		+ cmocka_run_group_tests(tests_group_animation, setup_group_animation, teardown_group_animation)
-		+ cmocka_run_group_tests(tests_group_animation_group, setup_group_animation_group, teardown_group_animation_group)
-		//+ cmocka_run_group_tests(tests_group_character, setup_group_character, teardown_group_character)
 		+ cmocka_run_group_tests(tests_group_block, NULL, NULL)
+		+ cmocka_run_group_tests(tests_group_character, setup_group_character, teardown_group_character)
+		+ cmocka_run_group_tests(tests_group_animation_group, setup_group_animation_group, teardown_group_animation_group)
+
+
 		//+ cmocka_run_group_tests(tests_group_map, NULL, NULL);
 	;
 }

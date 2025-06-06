@@ -29,7 +29,6 @@ Map* init_map(const int w, const int h, const char * image){
   m->height = h;
   m->width =w;
   m->nb_blocks=0;
-  m->direction = 0; // Default direction
   m->start = NULL;
   m->finish = NULL;
 
@@ -112,9 +111,7 @@ Map* load_map(const char * filename){
     fscanf(f,"%d",&h);
     fscanf(f,"%s",image);
 
-
-
-
+    printf("done map\n");
     Map *m= init_map(w,h,image);
 
     if(m==NULL){
@@ -128,7 +125,6 @@ Map* load_map(const char * filename){
     int i,j;
     m->nb_blocks=0;
 
-
     for(j=0; j<y; j++){
         for(i=0; i<x; i++){
             int temp;
@@ -136,12 +132,7 @@ Map* load_map(const char * filename){
             if (temp!=0) {
                 m->blocks[i][j]=generate_block(temp,i,j);
                 m->nb_blocks++;
-
-                m->blocks[i][j]->sprite = sfSprite_create();
-                sfTexture *textypeblock=sfTexture_createFromFile(get_image_path(m->blocks[i][j]),NULL);
-
-                sfSprite_setTexture(m->blocks[i][j]->sprite, textypeblock, sfTrue);
-
+        
                 if(m->blocks[i][j]->blocktype==Start) {
                    m->start = m->blocks[i][j];
                 }
@@ -155,95 +146,6 @@ Map* load_map(const char * filename){
     
 
     return m;
-}
-
-
-
-void map_infinite(Map *m, Hitbox *c) {
-  if(1){
-    srand(time(NULL));
-    int random = rand() % 4 ; // Random number between 0 and 3
-    Map * new_map= load_map(RandomMapPaths[random]);
-    printf("Loading map %s\n", RandomMapPaths[random]);
-
-    int xmax= m->width/BLOCK_SIZE;
-    int ymax= new_map->height/BLOCK_SIZE + m->height/BLOCK_SIZE;
-
-    Map *temp_map = init_map(m->width, (ymax * BLOCK_SIZE), m->background_image);
-    temp_map->direction = m->direction;
-    temp_map->start = m->start;
-    temp_map->finish = m->finish;
-    temp_map->nb_blocks = m->nb_blocks + new_map->nb_blocks;
-
-
-
-
-    int dy= (new_map->height/BLOCK_SIZE);
-
-    for (int i=0;i<m->width/BLOCK_SIZE;i++){
-      for(int j=0;j<m->height/BLOCK_SIZE;j++){
-        if(m->blocks[i][j]!=NULL){
-          temp_map->blocks[i][j+dy]= m->blocks[i][j];
-          temp_map->blocks[i][j+dy]->p->y = (j+dy)*BLOCK_SIZE;
-        }
-      }
-    }
-
-    if(temp_map->direction == 0){
-      temp_map->direction = 1; // Change direction to right
-      for (int i=0;i<new_map->width/BLOCK_SIZE;i++){
-        for(int j=0;j<new_map->height/BLOCK_SIZE;j++){
-          if(new_map->blocks[i][j]!=NULL){
-            temp_map->blocks[i][j]= new_map->blocks[((int)(new_map->width/BLOCK_SIZE))-1-i][j];
-          }else{
-            temp_map->blocks[i][j]=NULL;
-          }
-        }
-      }
-
-    }else if (temp_map->direction == 1){
-      temp_map->direction = 0; // Change direction to left
-      for (int i=0;i<new_map->width/BLOCK_SIZE;i++){
-        for(int j=0;j<new_map->height/BLOCK_SIZE;j++){
-          if(new_map->blocks[i][j]!=NULL){
-            temp_map->blocks[i][j]= new_map->blocks[i][j];
-          }else {
-            temp_map->blocks[i][j]=NULL;
-          }
-        }
-      }
-    }
-    c->point->y += new_map->height;
-
-    free_map_pointer(new_map);
-    free_map_pointer(m);
-    m = temp_map;
-  }
-
-}
-
-
-/**
- * @brief
- * Prints the created map for test purpose
- * @param[in] : /Map loaded from map file
- */
-void print_map(Map *m){
-  if (m == NULL) return;
-
-  int i,j;
-  printf("%s\n",m->background_image);
-  for(j=0; j<(m->height/BLOCK_SIZE); j++){
-    for(i=0; i<(m->width/BLOCK_SIZE); i++){
-      if(m->blocks[i][j]==NULL){
-        printf(" ");
-      }
-      else{
-      	printf("%d",m->blocks[i][j]->blocktype);
-      }
-    }
-    printf("\n");
-  }
 }
 
 /**
@@ -267,26 +169,6 @@ void free_map(Map *m){
   free(m->blocks);
   free(m->background_image);
   //destroy_TabTexture(m->textures, BLOCK_TYPE_SIZE);
-  free(m);
-}
-
-
-/**
- * @brief
- * frees the map pointer
- * @param[in] : /Map to be freed
- */
-void free_map_pointer(Map *m){
-  if(m==NULL) return;
-  int x=m->width/BLOCK_SIZE;
-
-  for(int i=0; i<x; i++){
-    free(m->blocks[i]);
-  }
-  free(m->blocks);
-  free(m->background_image);
-  //destroy_TabTexture(m->textures, BLOCK_TYPE_SIZE);
-
   free(m);
 }
 

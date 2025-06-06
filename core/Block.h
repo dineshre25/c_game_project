@@ -28,6 +28,7 @@ typedef struct{
   Animation * anim;
   Hitbox *h;
   sfSprite *sprite;
+  sfTexture *texture; // Texture for the sprite
 }Block;
 
 Block * init_block(Block_type bt);

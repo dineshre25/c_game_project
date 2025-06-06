@@ -39,8 +39,7 @@ typedef struct {
     Block * finish; //finish block of the map
     int direction;
 
-    // For rendering stores the textures and sprites
-    sfTexture **textures;
+    
 }Map;
 
 
