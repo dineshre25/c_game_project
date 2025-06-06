@@ -25,7 +25,7 @@ all: create_build_dir main_example main_example2 main_example3 main
 
 
 # Activates Debug
-DEBUG:=yes
+DEBUG:=no
 ifeq ($(DEBUG),yes)
 	CFLAGS+=-g -O0
 endif
