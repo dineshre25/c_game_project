@@ -153,30 +153,6 @@ Map* load_map(const char * filename){
     return m;
 }
 
-
-/**
- * @brief
- * Prints the created map for test purpose
- * @param[in] : /Map loaded from map file
- */
-void print_map(Map *m){
-  if (m == NULL) return;
-
-  int i,j;
-  printf("%s\n",m->background_image);
-  for(j=0; j<(m->height/BLOCK_SIZE); j++){
-    for(i=0; i<(m->width/BLOCK_SIZE); i++){
-      if(m->blocks[i][j]==NULL){
-        printf(" ");
-      }
-      else{
-      	printf("%d",m->blocks[i][j]->blocktype);
-      }
-    }
-    printf("\n");
-  }
-}
-
 /**
  * @brief
  * frees the map

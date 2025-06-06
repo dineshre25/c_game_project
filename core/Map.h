@@ -51,7 +51,6 @@ Map * load_map(const char * filename);
 
 void update_sprites(Map *m, Point *pview_center, float scale); //used in render_map
 
-void print_map(Map *m);
 void free_map(Map *m);
 
 Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours);
@@ -66,8 +65,5 @@ typedef struct {
 Position_coin* find_possible_coin_positions(Map* map, int* out_count);
 Position_coin* find_coin_position(Map *map, unsigned char *nb_coin);
 void generate_block_coin(Map* pmap);
-
-
-
 
 #endif /* MAP_H */
