@@ -23,7 +23,9 @@ Camera* new_camera_default(sfRenderWindow* pwindow){
     pcamera->pview_center=init_at_origin();
     pcamera->scale= 100;
 
-    pcamera->fhitbox_visible=0;// 1 for testing
+    pcamera->fhitbox_visible=0; // 1 for testing
+    pcamera->fgrids_visible=0;  // 1 for testing
+    pcamera->debug=0;           // 1 for testing
 
     pcamera->ref.x=0;
     pcamera->ref.y=0;
@@ -53,7 +55,9 @@ Camera* new_camera(sfRenderWindow* pwindow, unsigned char fps){
 
     pcamera->pview_center=init_at_origin();
     pcamera->scale = 100;
-    pcamera->fhitbox_visible=0;// 1 for testing
+    pcamera->fhitbox_visible=0; // 1 for testing
+    pcamera->fgrids_visible=0;  // 1 for testing
+    pcamera->debug=0;           // 1 for testing
 
     pcamera->ref.x=(sfRenderWindow_getSize(pwindow).x)/2;
     pcamera->ref.y=(sfRenderWindow_getSize(pwindow).y)/2;
@@ -97,7 +101,7 @@ void update_camera(Camera* pcamera, Point character_position){
  */
 void render_map_camera(Camera* pcamera, Map* pmap){
     //printf("render_map_camera\n");
-    render_map(pmap, pcamera->pwindow, pcamera->pview_center, pcamera->scale,pcamera->ref);
+    render_map(pmap, pcamera->pwindow, pcamera->pview_center, pcamera->scale,pcamera->ref, pcamera->debug);
 }
 
 /**
@@ -112,10 +116,13 @@ void render_character_camera(Camera* pcamera, Character* pcharacter){
     sfVector2f position = {((pcharacter->pcoords->x)-(pcamera->pview_center->x))*(pcamera->scale) +pcamera->ref.x,
                         ((pcharacter->pcoords->y)-(pcamera->pview_center->y))*(pcamera->scale) + pcamera->ref.y};
 
-    render_character(pcharacter, position, pcamera->pwindow, pcamera->scale); 
-    if (pcamera->fhitbox_visible | 1){
-        //render_hitbox(pcharacter->phit_box, position, pcamera->pwindow, pcamera->scale);
+    render_character(pcharacter, position, pcamera->pwindow, pcamera->scale, pcamera->debug);
+    /*if (pcamera->fhitbox_visible){
+        render_hitbox(pcharacter->phit_box, position, pcamera->pwindow, pcamera->scale, pcamera->debug);
     }
+    if (pcamera->fgrids_visible){
+        render_hitbox(pcharacter->phit_box, position, pcamera->pwindow, pcamera->scale, pcamera->debug);
+    }*/
 }
 
 

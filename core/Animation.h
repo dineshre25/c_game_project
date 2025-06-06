@@ -72,6 +72,8 @@ void previous_animation(Animation* panimation);
 void first_animation(Animation* panimation);
 void last_animation(Animation* panimation);
 
+// Debug
+void toConsole(Animation* panimation);
 
 
 #endif /* Animation.h */

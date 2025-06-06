@@ -185,3 +185,17 @@ void last_animation(Animation* panimation){
 	}
 }
 
+
+
+// Debug
+void toConsole(Animation* panimation){
+	printf("\n*Animation\n");
+	printf(" - w: %u ; h: %u\n", panimation->w, panimation->h);
+	printf(" - start_x: %u ; start_y: %u\n", panimation->start_x, panimation->start_y);
+	printf(" - marginx1: %u ; marginx2: %u ; marginy1: %u ; marginy2: %u\n", panimation->marginx1, panimation->marginx2, panimation->marginy1, panimation->marginy2);
+	printf(" - id_active: %d\n", panimation->id);
+	printf(" - dt: %f\n", panimation->dt);
+
+}
+
+
