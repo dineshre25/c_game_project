@@ -54,19 +54,12 @@ typedef struct{
 // Constructors/Destructors
 Animation* new_animation(const char* filename, const float data[11]);
 void free_animation(Animation* panimation);
-Animation* copy_animation(Animation* panimation);
 
 //Getters/Setters
-char* get_filename_animation(Animation* panimation);
-void set_filename_animation(Animation* panimation, char* filename);
 unsigned int get_width(Animation* panimation);
-void set_width(Animation* panimation, unsigned int width);
 unsigned int get_height(Animation* panimation);
-void set_height(Animation* panimation, unsigned int height);
 unsigned int get_start_x(Animation* panimation);
-void set_start_x(Animation* panimation, unsigned int start_x);
 unsigned int get_start_y(Animation* panimation);
-void set_start_y(Animation* panimation, unsigned int start_y);
 // TODO getters for margins
 float get_scale(Animation* panimation);
 void set_scale(Animation* panimation, float scale);
