@@ -134,21 +134,26 @@ static void test_set_speed(void **state) {
 // Methods
 
 
-/*static void test_add_dt_character(void **state) {
+static void test_add_dt_character(void **state) {
     Character* pcharacter = (Character*)(*state);
 
-	add_dt_character(pcharacter, 12);
+	add_dt_character(NULL, 12);
 
-	//assert_float_equal(get_max_speed(pcharacter), 12, 0.001);
+	pcharacter->pspeed->y = 30;
+	add_dt_character(pcharacter, 2);
+	assert_float_equal(MAX_FALL_SPEED, pcharacter->pspeed->y, 0.001);
+	assert_float_equal(pcharacter->pcoords->x, 0, 0.001);
+	assert_float_equal(pcharacter->pcoords->y, 40, 0.001);
+
+	pcharacter->pspeed->y = 0;
+	pcharacter->pcoords->y = 0;
 }
 
 static void test_load_type_character(void **state) {
     Character* pcharacter = (Character*)(*state);
 
-	add_dt_character(pcharacter, 12);
-
-	//assert_float_equal(get_max_speed(pcharacter), 12, 0.001);
-}*/
+	load_type_character(pcharacter, PEASANT);
+}
 
 static void test_lose_life(void **state) {
     Character* pcharacter = (Character*)(*state);
@@ -233,45 +238,9 @@ static void test_is_dead(void **state) {
 
     //Reset
     pcharacter->life[0] = 3;
+
+	assert_int_equal(-1, is_dead(NULL));
 }
-
-/*static void test_copy_chracter(void **state) {
-    Character* pcharacter1 = (Character*)(*state);
-    
-    Point* pp = init_at_origin();
-    Character* pcharacter2 = new_character(PEASANT, *pp);
-    assert_non_null(pcharacter2);
-
-    Character* pcharacter3 = copy_character(pcharacter1);
-    assert_non_null(pcharacter3);
-    
-    Character* pcharacter4 = copy_character(pcharacter2);
-    assert_non_null(pcharacter4);
-    
-    assert_double_equal(get_point_Hitbox(hit1)->x, 1.0, 0.001);
-    assert_double_equal(get_point_Hitbox(hit1)->y, 2.0, 0.001);
-    assert_double_equal(get_point_Hitbox(hit2)->x, 0.0, 0.001);
-    assert_double_equal(get_point_Hitbox(hit2)->y, 0.0, 0.001);
-    assert_double_equal(get_width_hitbox(hit1), 4.0, 0.001);
-    assert_double_equal(get_heigth_hitbox(hit1), 3.0, 0.001);
-    assert_double_equal(get_width_hitbox(hit2), 1.0, 0.001);
-    assert_double_equal(get_heigth_hitbox(hit2), 1.0, 0.001);
-
-    copy_hitbox(hit1, hit2);
-    assert_double_equal(get_point_Hitbox(hit2)->x, 1.0, 0.001);
-    assert_double_equal(get_point_Hitbox(hit2)->y, 2.0, 0.001);
-    assert_double_equal(get_width_hitbox(hit2), 4.0, 0.001);
-    assert_double_equal(get_heigth_hitbox(hit2), 3.0, 0.001);
-
-    free_character(pcharacter1);
-    free_character(pcharacter2);
-    free_character(pcharacter3);
-    free_character(pcharacter4);
-    free_point(pp);
-}*/
-
-
-
 
 static int teardown_group_character(void **state) {
 	printf("\nteardown_group_character\n");
