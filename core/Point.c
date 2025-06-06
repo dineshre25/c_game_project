@@ -89,13 +89,6 @@ int copy_point(const Point *src, Point *dst) {
 }
 
 
-
-
-
-
-// Getters/Setters
-
-
 // Methods
 
 /**

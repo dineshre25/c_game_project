@@ -28,12 +28,11 @@ int main() {
 		cmocka_unit_test_setup(test_free_point, setup_group_point),
 		cmocka_unit_test_setup_teardown(test_create_copy, setup_group_point, teardown_group_point),
 		cmocka_unit_test_setup_teardown(test_copy_point, setup_group_point, teardown_group_point),
-
-		cmocka_unit_test_setup_teardown(test_getters_setters_point, setup_group_point, teardown_group_point),
-
 		cmocka_unit_test_setup_teardown(test_all_distance, setup_group_point, teardown_group_point),
 		cmocka_unit_test_setup_teardown(test_translate, setup_group_point, teardown_group_point),
 		cmocka_unit_test(test_scale_point),
+		cmocka_unit_test_setup_teardown(test_add_point, setup_group_point, teardown_group_point),
+		cmocka_unit_test_setup_teardown(test_sub_point, setup_group_point, teardown_group_point),
 	};
 
 	/*
