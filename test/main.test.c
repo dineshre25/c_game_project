@@ -15,6 +15,7 @@
 #include "AnimationGroup.test.h"
 #include "Block.test.h"
 #include "Character.test.h"
+#include "Camera.test.h"
 //#include "Map.test.h"
 
 
@@ -124,6 +125,12 @@ int main() {
 		cmocka_unit_test(test_jump_character),
 		cmocka_unit_test(test_is_dead),
 	};
+
+	const struct CMUnitTest tests_group_camera[] = {
+		cmocka_unit_test(test_new_camera),
+		cmocka_unit_test(test_update_camera),
+		cmocka_unit_test(test_all_renders),
+	};
 	
 
 	// Launch tests
@@ -133,6 +140,7 @@ int main() {
 		+ cmocka_run_group_tests(tests_group_block, NULL, NULL)
 		+ cmocka_run_group_tests(tests_group_character, setup_group_character, teardown_group_character)
 		+ cmocka_run_group_tests(tests_group_animation_group, setup_group_animation_group, teardown_group_animation_group)
+		+ cmocka_run_group_tests(tests_group_camera, setup_group_camera, teardown_group_camera);
 
 
 		//+ cmocka_run_group_tests(tests_group_map, NULL, NULL);

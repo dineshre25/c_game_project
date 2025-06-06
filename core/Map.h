@@ -42,7 +42,6 @@ typedef struct {
 }Map;
 
 
-Map* init_map_default();
 Map* init_map(const int l, const int w, const char *image);
 void set_map_image(Map*m, const char *image);
 
