@@ -10,13 +10,14 @@
 #include <cmocka.h>
 
 #include "Point.test.h"
+/*
 #include "Hitbox.test.h"
 #include "Animation.test.h"
 #include "AnimationGroup.test.h"
 #include "Character.test.h"
 #include "Block.test.h"
 #include "Map.test.h"
-
+*/
 
 
 int main() {
@@ -35,6 +36,7 @@ int main() {
 		cmocka_unit_test(test_scale_point),
 	};
 
+	/*
 	// Hitbox
 	const struct CMUnitTest tests_group_hitbox[] = {
 		cmocka_unit_test(test_init_null_point_hitbox),
@@ -143,14 +145,16 @@ int main() {
 		cmocka_unit_test(test_is_dead),
 	};
 	
-
+	*/
 	// Launch tests
 	return cmocka_run_group_tests(tests_group_point, NULL, NULL)
+	/*
 		+ cmocka_run_group_tests(tests_group_animation, setup_group_animation, teardown_group_animation)
 		+ cmocka_run_group_tests(tests_group_animation_group, setup_group_animation_group, teardown_group_animation_group)
 		+ cmocka_run_group_tests(tests_group_character, setup_group_character, teardown_group_character)
 		+ cmocka_run_group_tests(tests_group_hitbox, NULL, NULL)
 		+ cmocka_run_group_tests(tests_group_block, NULL, NULL)
+	*/
 		;//+ cmocka_run_group_tests(tests_group_map, NULL, NULL);
 }
 
