@@ -191,6 +191,7 @@ void left_character(Character* pcharacter, double dt) {
 			pcharacter->pspeed->x = -CharacterInfos[0][1];
 		}*/
 		set_id_active(pcharacter->panimation_group, 0);
+		get_active(pcharacter->panimation_group)->dir=-1;
 	}
 }
 
@@ -205,6 +206,7 @@ void right_character(Character* pcharacter, double dt) {
 			pcharacter->pspeed->x = CharacterInfos[0][1];
 		}*/
 		set_id_active(pcharacter->panimation_group, 0);
+		get_active(pcharacter->panimation_group)->dir=1;
 	}
 }
 

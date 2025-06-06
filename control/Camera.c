@@ -70,6 +70,8 @@ void free_camera(Camera* pcamera){
     free(pcamera);
 }
 
+
+
 // Methods
 
 /**

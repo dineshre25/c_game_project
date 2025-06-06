@@ -37,6 +37,8 @@ Animation* new_animation(const char* filename, const float data[11]){
 	panimation->marginx2=(unsigned int)data[8];
 	panimation->marginy1=(unsigned int)data[9];
 	panimation->marginy2=(unsigned int)data[10];
+
+	panimation->dir=1;
 	
 	return panimation;
 }
