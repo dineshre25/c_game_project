@@ -61,8 +61,4 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]);
 void resolve_collision_to_closer(Hitbox* hit2, float deltas[4], uint8_t collisions, int mirror);
 uint8_t find_collision3(Hitbox* hit1, Hitbox* hit2, float deltas[4]);
 
-// Developper NE PAS TESTER AAAAAAAAAAAAAAAAAAAA
-
-void draw_hitbox(sfRenderWindow* window, Hitbox* hb, sfColor color, float scale);
-
 #endif //HITBOX_H
