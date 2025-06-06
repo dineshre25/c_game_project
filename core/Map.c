@@ -26,20 +26,11 @@ Map* init_map(const int w, const int h, const char * image){
       	return NULL;
   	}
 
-<<<<<<< HEAD
-  m->height = h;
-  m->width =w;
-  m->nb_blocks=0;
-  m->direction = 0; // Default direction
-  m->start = NULL;
-  m->finish = NULL;
-=======
     m->height = h;
     m->width =w;
     m->nb_blocks=0;
     m->start = NULL;
     m->finish = NULL;
->>>>>>> f06cabd (Cleaning up)
 
     m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
     if(image!=NULL) strcpy(m->background_image, image);
