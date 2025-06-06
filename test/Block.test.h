@@ -90,6 +90,8 @@ static void test_generate_block(void **state) {
 	assert_null(b->anim);
 
 	free_block(b);
+	free_block(b2);
+	free_block(b3);
 }
 
 static void test_free_block(void **state) {
