@@ -12,6 +12,7 @@
 #include "Coin.h"
 
 
+
 /**
  * @brief
  * Creates a new map
@@ -145,6 +146,7 @@ Map* load_map(const char * filename){
         }
     }
     fclose(f);
+    generate_block_coin(m); // Generate coins in the map
     
 
     return m;
@@ -403,6 +405,7 @@ uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox) {
  * Find the possible positions for coins
  * @return tab with all possible positions of coins
  */
+/*
 Position_coin* find_possible_coin_positions(Map* map, int* out_count) {
     Position_coin* positions = malloc(sizeof(Position_coin) * map->nb_blocks);
     if(positions == NULL){
@@ -423,6 +426,7 @@ Position_coin* find_possible_coin_positions(Map* map, int* out_count) {
     *out_count = count;
     return realloc(positions, sizeof(Position_coin) * count);
 }
+*/
 
 /**
  * @brief
@@ -431,6 +435,7 @@ Position_coin* find_possible_coin_positions(Map* map, int* out_count) {
  * @param nb_coin pointeur of number of coins wanted
  * @return tab with nb_coin positions in the map
  */
+/*
 Position_coin* find_coin_position(Map *map, unsigned char *nb_coin) {
     if (map == NULL || nb_coin == NULL) {
         printf("spawn_coins - pointeur nul\n");
@@ -471,24 +476,39 @@ Position_coin* find_coin_position(Map *map, unsigned char *nb_coin) {
     free(possible_positions);
     return coin_pos;
 }
+*/
 
+
+
+/**
+ * @brief
+ * Generates gold coins (blocks of type Gold) in the map
+ * The number of coins is determined by the map's dimensions. 
+ * Coins are placed randomly in the map, ensuring that they do not overlap with existing blocks.
+ * @param pmap pointer to the map where coins will be generated
+ * The function checks if the map pointer is NULL and returns if it is.
+ */
 void generate_block_coin(Map* pmap) {
     if(pmap == NULL) {
         printf("generate_block_coin - pmap null\n");
         return;
     }
     int nb_coin = (pmap->width + pmap->height) / 3;
-    Position_coin* pos = find_coin_position(pmap, &nb_coin);
-    for(int k = 0; k < nb_coin; k++) {
-        int i = pos[k].i;
-        int j = pos[k].j;
-        pmap->blocks[i][j] = generate_block(Gold, i, j);
-        pmap->nb_blocks++;
-        sfTexture *textypeblock=sfTexture_createFromFile(get_image_path(pmap->blocks[i][j]),NULL);
-        pmap->blocks[i][j]->sprite = sfSprite_create();
-        sfSprite_setTexture(pmap->blocks[i][j]->sprite, textypeblock, sfTrue);
+    
+    int i,j;
+    
+    while(nb_coin > 0) {
+        i=rand() % (int)(pmap->width / BLOCK_SIZE);
+        j=rand() % (int)(pmap->height / BLOCK_SIZE) -1; // -1 to avoid the last row which is usually empty
+        if(pmap->blocks[i][j] == NULL && pmap->blocks[i][j + 1] != NULL
+        && pmap->blocks[i][j+1]->blocktype != Lava 
+        && pmap->blocks[i][j+1]->blocktype != Water
+        && pmap->blocks[i][j+1]->blocktype != Gold) {
+            pmap->blocks[i][j] = generate_block(Gold, i, j);
+            pmap->nb_blocks++;
+            nb_coin--;
+        }
     }
-    free(pos);
 }
 
 
