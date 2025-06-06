@@ -4,6 +4,7 @@
 ############
 
 CC		:= gcc
+
 CFLAGS		:= -Wall -Wextra -MMD
 LDFLAGS		:= -L/usr/local/lib -L/usr/lib
 LDLIBS		:= -lm -lcsfml-graphics -lcsfml-window -lcsfml-audio -lcsfml-system #-lcmocka
@@ -11,26 +12,31 @@ DOCREP		:= doc
 BLDREP		:= build
 
 SOURCES		:=
-OBJECTS		:= core/debug.o view/display.o control/Camera.o view/renders.o core/Point.o core/Block.o core/Map.o core/Hitbox.o core/Coin.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o view/functions_utils.o
+OBJECTS		:= core/debug.o view/display.o control/Camera.o view/renders.o core/Point.o core/Block.o core/Map.o core/Hitbox.o core/Coin.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o
 HEADERS		:=
+
+OBJECTS_TEST := core/Point.o core/Hitbox.o core/Animation.o core/AnimationGroup.o core/Block.o view/display.o
 
 # Are declared as PHONY the following:
 .PHONY: all clean
 
 
-all: create_build_dir main_example main_example2 main_example3 main_example4 main
+all: create_build_dir main_example main_example2 main_example3 main
 
 
 # Activates Debug
-DEBUG:=yes
+DEBUG:=no
 ifeq ($(DEBUG),yes)
-CFLAGS+=-g -O0
+	CFLAGS+=-g -O0
 endif
 
 
 # Activates Testing
 TEST:=no
 ifeq ($(TEST),yes)
+	CFLAGS+=-g -O0 -fprofile-arcs -ftest-coverage
+	LDFLAGS += -fprofile-arcs -ftest-coverage
+	LDLIBS += -lcmocka
 all: main_test run_test
 endif
 
@@ -47,6 +53,9 @@ run_test:
 
 create_build_dir:
 	mkdir -p ./build
+	
+valgrnd : 
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --log-file=valgrind_report.txt ./build/main
 
 
 # Linking
@@ -66,13 +75,15 @@ main_example2: core/main_example2.o $(OBJECTS)
 main_example3: core/main_example3.o $(OBJECTS)
 	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
-# Linking example4
-main_example4: core/main_example4.o $(OBJECTS)
+# Linking test
+main_test: test/main.test.o $(OBJECTS_TEST)
 	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
-# Linking test
-main_test: test/main.test.o $(OBJECTS)
-	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
+# Coverage
+coverage: all
+	lcov --capture --directory . --output-file coverage.info
+	genhtml coverage.info --output-directory coverage_html
+
 
 # Compilation
 %.o: %.c
@@ -85,11 +96,14 @@ main_test: test/main.test.o $(OBJECTS)
 
 DFILES := $(shell find core test view control -name '*.d')
 OFILES := $(shell find core test view control -name '*.o')
+GCDAFILES := $(shell find core test view control -name '*.gcda')
+GCNOFILES := $(shell find core test view control -name '*.gcno')
 
 clean:
-	$(RM) -f $(DFILES) $(OFILES) $(wildcard core/*.gcno) $(wildcard control/*.gcno) $(wildcard view/*.gcno)
-	$(RM) -r -f $(DOCREP) $(BLDREP) 
-	
+	$(RM) -f $(DFILES) $(OFILES) $(GCDAFILES) $(GCNOFILES)
+	$(RM) -r -f $(DOCREP) $(BLDREP)
+	$(RM) -f *.gc* *.info
+	$(RM) -r -f coverage_html
 
 
 

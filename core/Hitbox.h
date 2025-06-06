@@ -53,30 +53,11 @@ void free_hitbox(Hitbox *hitbox);
 
 // Getters / setters
 
-Point * get_point_hitbox(Hitbox * hitbox);
-
-float get_width_hitbox(Hitbox * hitbox);
-
-float get_heigth_hitbox(Hitbox * hitbox);
-
-void set_point_hitbox(Hitbox * hitbox, Point * p);
-
-void set_width_hitbox(Hitbox * hitbox, float width);
-
-void set_heigth_hitbox(Hitbox * hitbox, float heigth);
-
-
 // Methods
 
 void copy_hitbox(Hitbox * src, Hitbox * dst);
 
 uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]);
-void resolve_collision_closer(Hitbox* hit1, Hitbox* hit2, uint8_t flags);
-uint8_t find_collision3(Hitbox* hit1, Hitbox* hit2, float deltas[4]);
-
-// Developper
-
-void print_hitbox(Hitbox * hitbox);
-
+void resolve_collision_to_closer(Hitbox* hit2, float deltas[4], uint8_t collisions, int mirror);
 
 #endif //HITBOX_H

@@ -89,69 +89,6 @@ int copy_point(const Point *src, Point *dst) {
 }
 
 
-
-
-
-
-// Getters/Setters
-
-/**
- * @brief Gets the X coordinate of a point.
- *
- * This function returns the x-coordinate of the given point. If the point is NULL,
- * a warning is printed and a predefined error value (FLT_MAX) is returned.
- *
- * @param p Pointer to the point from which the X coordinate is retrieved.
- * @return The X coordinate of the point, or FLT_MAX if the point is NULL.
- */
-float get_x(Point *p) {
-    if (p == NULL) {
-        printf("get_x - null point\n");
-        return FLT_MAX;  // Error value
-    }
-    return p->x;
-}
-
-/**
- * @brief Gets the Y coordinate of a point.
- *
- * This function returns the y-coordinate of the given point. If the point is NULL,
- * a warning is printed and a predefined error value (FLT_MAX) is returned.
- *
- * @param p Pointer to the point from which the Y coordinate is retrieved.
- * @return The Y coordinate of the point, or FLT_MAX if the point is NULL.
- */
-float get_y(Point *p) {
-    if (p == NULL) {
-        printf("get_y - null point\n");
-        return FLT_MAX;  // Error value
-    }
-    return p->y;
-}
-
-/**
- * @brief Modify the coordinates of a point.
- *
- * @param p Pointer to the point to be modified.
- * @param x The new x-coordinate.
- * @param y The new y-coordinate.
- */
-void set_to(Point *p, const float x, const float y) {
-    if (p == NULL) {
-        printf("set_to - null pointer\n");
-        return;
-    }
-    p->x = x;
-    p->y = y;
-}
-
-
-
-
-
-
-
-
 // Methods
 
 /**

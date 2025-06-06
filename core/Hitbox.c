@@ -66,93 +66,6 @@ void free_hitbox(Hitbox *hitbox) {
 
 // Getters / setters
 
-/**
- * @brief Retrieves the point associated with a hitbox.
- *
- * @param hitbox Pointer to the hitbox.
- * @return Point* Pointer to the hitbox's point, or NULL if the hitbox is NULL.
- */
-Point * get_point_hitbox(Hitbox * hitbox) {
-      if(hitbox == NULL) {
-            printf("get_point_Hitbox - null hitbox\n");
-            return NULL;
-      }
-      return hitbox->point;
-}
-
-/**
- * @brief Retrieves the width of a hitbox.
- *
- * @param hitbox Pointer to the hitbox.
- * @return The width of the hitbox, or 999 if the hitbox is NULL.
- */
-float get_width_hitbox(Hitbox * hitbox) {
-    if(hitbox == NULL) {
-        printf("get_width_hitbox - null hitbox\n");
-        return FLT_MAX;
-    }
-    return hitbox->width;
-}
-
-/**
- * @brief Retrieves the heigth of a hitbox.
- *
- * @param hitbox Pointer to the hitbox.
- * @return The heigth of the hitbox, or 999 if the hitbox is NULL.
- */
-float get_heigth_hitbox(Hitbox * hitbox) {
-    if(hitbox == NULL) {
-        printf("get_heigth_hitbox - null hitbox\n");
-        return FLT_MAX;
-    }
-    return hitbox->height;
-}
-
-/**
- * @brief Set new point to a hitbox
- *
- *
- * @param hitbox
- * @param p
- */
-void set_point_hitbox(Hitbox * hitbox, Point * p) {
-    if (hitbox == NULL) {
-        printf("set_point_hitbox - null hitbox\n");
-        return;
-    }
-    hitbox->point->x = p->x;
-    hitbox->point->y = p->y;
-}
-
-/**
- * @brief Set new width to a hitbox
- *
- * @param hitbox
- * @param width
- */
-void set_width_hitbox(Hitbox * hitbox, float width) {
-    if (hitbox == NULL) {
-        printf("set_width_hitbox - null hitbox\n");
-        return;
-    }
-    hitbox->width = width;
-}
-
-/**
- * @brief Set new heigth to a hitbox
- *
- * @param hitbox
- * @param heigth
- */
-void set_heigth_hitbox(Hitbox * hitbox, float heigth) {
-    if (hitbox == NULL) {
-        printf("set_width_hitbox - null hitbox\n");
-        return;
-    }
-    hitbox->height = heigth;
-}
-
-
 // Methods
 
 /**
@@ -211,24 +124,28 @@ void copy_hitbox(Hitbox * src, Hitbox * dst) {
  * The flags are defined in the header (COLLIDE_TOP, COLLIDE_RIGHT, COLLIDE_BOTTOM, COLLIDE_LEFT)
  * can be chained using the or operator | to check for the desired output.
  *
- * If pdeltas is non null stores dx_l, dx_r, dy_t, dy_b. Not the same deltas than in resolve_collision (see below). These deltas are right side box1 to right side box2.
- * Deltas are set to 0 if no collisons and hit2 outside of hit1
+ * If deltas is non null stores dx_l, dx_r, dy_t, dy_b (see under). Same deltas as in resolve_collision (see below).
+ * Deltas are set to 0 if no collisons
  *
- * -------------------------------------->
- * |        +    ####################
- * | dy_top |    #                  #
- * |     ###+############  dx_right #
- * |     #       #      +-----------+
- * |     #       #      #           #
- * |     +-------+      #           #
- * |     #dx_left#      #      Hit2 #
- * |     #       ###########+########
- * |     #              #   |
- * |     #              #   | dy_bottom
- * |     #         Hit1 #   |
- * |     ################   +
- * |
+ * ---------------------------------------------------->
+ * |                     dx_right
+ * |                     +------+
+ * |                     ####################  +
+ * |                     #                  #  |
+ * |           + ################           #  |
+ * |           | #       #      #           #  |
+ * | dy_bottom | #       #      #           #  |
+ * |           | #       #      #           #  | dy_top
+ * |           | #       #      #      Hit2 #  |
+ * |           + #       ####################  |
+ * |             #              #              |
+ * |             #              #              |
+ * |             #         Hit1 #              |
+ * |             ################              +
+ * |             +--------------------------+
+ * |                     dx_left
  * v
+ *
  *
  */
 uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
@@ -245,9 +162,9 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
 
     // Distance between centers
     float dx=center2.x-center1.x;
-    printf("dx: %f\n", dx);
+    //printf("dx: %f\n", dx);
     float dy=center2.y-center1.y;
-    printf("dy: %f\n", dy);
+    //printf("dy: %f\n", dy);
     float dx_min=fabs(hit2->width+hit1->width)/2;
     float dy_min=fabs(hit2->height+hit1->height)/2;
 
@@ -256,6 +173,11 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
     float delta_x_left=0;
     float delta_y_top=0;
     float delta_y_bottom=0;
+
+    float dx_right=0;
+    float dx_left=0;
+    float dy_top=0;
+    float dy_bottom=0;
 
 
     // Collision if collide x axis if |x2-x1|<=(w1+w2)/2 and collide y axis if |y2-y1|<=(h1+h2)/2
@@ -267,19 +189,25 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
         delta_y_top=(hit2->point->y) - (hit1->point->y);
         delta_y_bottom=(hit2->point->y+hit2->height) - (hit1->point->y+hit1->height);
 
-        if (delta_x_right>=0) answ|= 1<<1;// Collision Right for hit1
-        if (delta_x_left<=0) answ|= 1<<3;// Collision Left for hit1
-        if (delta_y_top<=0) answ|= 1<<0;// Collision Top for hit1
-        if (delta_y_bottom>=0) answ|= 1<<2;// Collision Bottom for hit1
+        dx_right=(hit2->point->x)-(hit1->point->x+hit1->width);
+        dx_left=(hit2->point->x+hit2->width)-(hit1->point->x);
+        dy_top=(hit2->point->y+hit2->height)-(hit1->point->y);
+        dy_bottom=(hit2->point->y)-(hit1->point->y+hit1->height);
+
+        if (delta_x_right>=0) answ |= 1<<1;// Collision Right for hit1
+        if (delta_x_left<=0) answ |= 1<<3;// Collision Left for hit1
+        if (delta_y_top<=0) answ |= 1<<0;// Collision Top for hit1
+        if (delta_y_bottom>=0) answ |= 1<<2;// Collision Bottom for hit1
 
     }
 
-    // Returns the deltas (ds le m ordre que les flags; plus haut indices (3) est )
+    // Returns the deltas (ds le m ordre que les flags; plus haut indices (3) est ).
     if (deltas!=NULL){
-        deltas[0]=delta_y_top;
-        deltas[1]=delta_x_right;
-        deltas[2]=delta_y_bottom;
-        deltas[3]=delta_x_left;
+        // Utilise les macros de maniere à remettre à 0 si ne collide pas.
+        deltas[0]=(dy_top) * (bool)(answ & COLLIDE_TOP);
+        deltas[1]=(dx_right) * (bool)(answ & COLLIDE_RIGHT);
+        deltas[2]=(dy_bottom) * (bool)(answ & COLLIDE_BOTTOM);
+        deltas[3]=(dx_left) * (bool)(answ & COLLIDE_LEFT);
     }
 
     return answ;
@@ -289,276 +217,61 @@ uint8_t find_collision(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
  * @brief
  * hit2 is pushed out du coté où il est le moins dedans.
  *
- * If pdeltas is non null stores dx_l, dx_r, dy_t, dy_b. Not the same deltas than in find_collision (see below). These deltas are right side box1 to left side box2, ...
+ * deltas rendus par find_collison.
  *
- * -------------------------------------->
- * |        +    ####################
- * | dy_top |    #                  #
- * |     ###|############  d+_right #
- * |     #  |    #      +---|-------+
- * |     #  |    #      #   |       #
- * |     +--|----+      #   |       #
- * |     #dx_left#      #   |  Hit2 #
- * |     #  |    ###########+########
- * |     #  |           #   |
- * |     #  |           #   | dy_bottom
- * |     #  |      Hit1 #   |
- * |     ###+############   +
- * |
+ * ---------------------------------------------------->
+ * |                     dx_right
+ * |                     +------+
+ * |                     ####################  +
+ * |                     #                  #  |
+ * |           + ################           #  |
+ * |           | #       #      #           #  |
+ * | dy_bottom | #       #      #           #  |
+ * |           | #       #      #           #  | dy_top
+ * |           | #       #      #      Hit2 #  |
+ * |           + #       ####################  |
+ * |             #              #              |
+ * |             #              #              |
+ * |             #         Hit1 #              |
+ * |             ################              +
+ * |             +--------------------------+
+ * |                     dx_left
  * v
  *
+ * mirror mirrors the deltas (set to 1 if it is hit2, -1 if hit1)
  */
-void resolve_collision_closer(Hitbox* hit1, Hitbox* hit2, uint8_t flags) {
+void resolve_collision_to_closer(Hitbox* hit2, float deltas[4], uint8_t collisions, int mirror) {
     // Security
-    if (hit1==NULL || hit2==NULL){
+    if (hit2==NULL || deltas==NULL){
         return;
     }
 
-    // Centers (weird calculations because not centered)
-    Point center1={hit1->point->x+hit1->width/2, hit1->point->y+hit1->height/2};
-    Point center2={hit2->point->x+hit2->width/2, hit2->point->y+hit2->height/2};
-
-    // Distance between centers
-    float dx=center2.x-center1.x;
-    printf("dx: %f\n", dx);
-    float dy=center2.y-center1.y;
-    printf("dy: %f\n", dy);
-    float dx_min=fabs(hit2->width+hit1->width)/2;
-    float dy_min=fabs(hit2->height+hit1->height)/2;
-
-    // Collision if collide x axis if |x2-x1|<=(w1+w2)/2 and collide y axis if |y2-y1|<=(h1+h2)/2
-    if (fabs(dx)<=dx_min && fabs(dy)<=dy_min){
-
-        float delta_x_right=(hit2->point->x+hit2->width)-(hit1->point->x);
-        float delta_x_left=(hit2->point->x)-(hit1->point->x+hit1->width);
-        float delta_y_top=(hit2->point->y)-(hit1->point->y+hit1->height);
-        float delta_y_bottom=(hit2->point->y+hit2->height)-(hit1->point->y);
-
-
-        float min=0;
-
-
-        /*for ( ; ; i++){
-            ;
-        }*/
-
-        hit2->point->x-=delta_x_right;
-        hit2->point->x-=delta_x_left;
-        hit2->point->y+=delta_y_top;
-        hit2->point->y+=delta_y_bottom;
-
-
-        // Returns the deltas
-        /*if (deltas!=NULL){
-            deltas[0]=delta_x_left;
-            deltas[1]=delta_x_right;
-            deltas[2]=delta_y_top;
-            deltas[3]=delta_y_bottom;
-        }*/
-    }
-}
-
-uint8_t find_collision3(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
-    if (!hit1 || !hit2) return 0;
-
-    // Centre des hitbox (en supposant que point.x, point.y est en haut-gauche)
-    float x1 = hit1->point->x + hit1->width / 2.0f;
-    float y1 = hit1->point->y + hit1->height / 2.0f;
-    float x2 = hit2->point->x + hit2->width / 2.0f;
-    float y2 = hit2->point->y + hit2->height / 2.0f;
-
-    // Distance between centers
-    float dx = x1 - x2;
-    float dy = y1 - y2;
-
-    float w = (hit1->width + hit2->width) / 2.0f;
-    float h = (hit1->height + hit2->height) / 2.0f;
-
-    uint8_t result = 0;
-
-    if (fabs(dx) <= w && fabs(dy) <= h) {
-
-        // Collision confirmée
-
-        if(((hit2->point->x+(hit2->width))>= (hit1->point->x+0.01)) &&
-        ((hit2->point->x)<= (hit1->point->x+hit1->width-0.01)) ) { // collision on top or bottom
-            if( hit2->point->y <= (hit1->point->y+hit1->height-0.01) ) { // hit2 is below hit1
-                result |= 1 << 2; // Collision Bottom
-                hit1->point->y = hit2->point->y - (hit1->height) -0.01; // Move hit1 above hit2
-            } else if( (hit2->point->y+hit2->height) >= (hit1->point->y+0.01) ) { // hit2 is above hit1
-                result |= 1 << 0; // Collision Top
-                hit1->point->y = hit2->point->y + (hit2->height) +0.01; // Move hit1 below hit2
-            }
-        }if( ((hit2->point->y+hit2->height)>= (hit1->point->y)) &&
-        ((hit2->point->y)<=(hit1->point->y+hit1->height)) ) { // collision on left or right
-            if(((hit2->point->x)<= (hit1->point->x+hit1->width-0.01))) {
-                result |= 1 << 1; // Collision Right
-                hit1->point->x = hit2->point->x -  (hit1->width) -0.01; // Move hit1 to the left of hit2
-            } else if(((hit2->point->x+hit2->width)>= (hit1->point->x ))){
-                result |= 1 << 3; // Collision Left
-                hit1->point->x = hit2->point->x + (hit2->width) +0.01; // Move hit1 to the right of hit2
-            }
-
-        }
-
-
-        // Returns the deltas
-        if (deltas!=NULL){
-            deltas[0]=dx;
-            deltas[1]=dy;
-            deltas[2]=0;
-            deltas[3]=0;
+    // Finds smaller value
+    float min=100000000;
+    int n=-1;
+    for (int i=0 ; i<4 ; i++){
+        if (((collisions >> i) & 1) != 0 && fabs(deltas[i])<fabs(min)){
+            min=deltas[i];
+            n=i;
         }
     }
 
-    return result;
-}
 
 
-
-// Developper
-
-/**
- * @brief Print in the terminal the coordinates of a hitbox.
- *
- * Prints the four corner points of the given hitbox, assuming it is centered
- * on its reference point with specified length and width.
- *
- * @param hit Pointer to the hitbox to print in terminal.
- */
-void print_hitbox(Hitbox * hit) {
-    if(hit == NULL) {
-        printf("print_hitbox - null hitbox\n");
-        return;
+    for (int i = sizeof(n) * 8 - 1; i >= 0; i--) {
+        int bit = (n >> i) & 1;
+        //printf("%d", bit);
     }
 
-    //Calcul des coordonnées des 4 points de la hitbox
-    //Haut gauche
-    float p1_X = hit->point->x;
-    float p1_Y = hit->point->y;
-    //Haut droit
-    float p2_X = hit->point->x + hit->width;
-    float p2_Y = hit->point->y;
-    //Bas droit
-    float p3_X = hit->point->x + hit->width;
-    float p3_Y = hit->point->y + hit->height;
-    //Bas gauche
-    float p4_X = hit->point->x;
-    float p4_Y = hit->point->y + hit->height;
 
-    //Affichage de la hitbox
-    printf("Hitbox :\n");
-    printf("\tPoint 1 : (%0.2f, %0.2f)\n", p1_X, p1_Y);
-    printf("\tPoint 2 : (%0.2f, %0.2f)\n", p2_X, p2_Y);
-    printf("\tPoint 3 : (%0.2f, %0.2f)\n", p3_X, p3_Y);
-    printf("\tPoint 4 : (%0.2f, %0.2f)\n", p4_X, p4_Y);
-}
+    //printf("min %f\n", min);
+    //printf("n %d\n", n);
 
-
-void draw_hitbox(sfRenderWindow* window, Hitbox* hb, sfColor color, float scale) {
-    sfRectangleShape* rect = sfRectangleShape_create();
-    sfVector2f pos = {hb->point->x * scale, hb->point->y * scale};
-    sfVector2f size = {hb->width * scale, hb->height * scale};
-
-    sfRectangleShape_setPosition(rect, pos);
-    sfRectangleShape_setSize(rect, size);
-    sfRectangleShape_setFillColor(rect, color);
-    sfRenderWindow_drawRectangleShape(window, rect, NULL);
-    sfRectangleShape_destroy(rect);
-}
-
-
-/*
-// MAIN
-
-#define STEP 0.1f
-
-int main() {
-    Point* p1 = init_point(0.0, 5.0);
-    Point* p2 = init_point(1.0, 1.0);
-    Point* p3 = init_point(0.0, 0.0);
-    Point* p4 = init_point(0.0, 1.0);
-    Point* p5 = init_point(4.0, 1.0);
-
-    Hitbox* h1 = init_hitbox(p1, 5.0, 1.0);
-    Hitbox* h2 = init_hitbox(p2, 1.0, 1.0);
-    Hitbox* h3 = init_hitbox(p3, 5.0, 1.0);
-    Hitbox* h4 = init_hitbox(p4, 1.0, 3.0);
-    Hitbox* h5 = init_hitbox(p5, 1.0, 3.0);
-
-    sfVideoMode mode = {800, 600, 32};
-    sfRenderWindow* window = sfRenderWindow_create(mode, "Hitbox Viewer", sfResize | sfClose, NULL);
-
-    float scale = 100.0f; // facteur de zoom pour affichage
-
-    while (sfRenderWindow_isOpen(window)) {
-        sfEvent event;
-        while (sfRenderWindow_pollEvent(window, &event)) {
-            if (event.type == sfEvtClosed) {
-                sfRenderWindow_close(window);
-            }
-
-            // Déplacement clavier à l'appui (appui unique)
-            if (event.type == sfEvtKeyPressed) {
-                switch (event.key.code) {
-                    case sfKeyW:
-                    case sfKeyZ:  // pour clavier AZERTY
-                        h2->point->y -= STEP;
-                        break;
-                    case sfKeyS:
-                        h2->point->y += STEP;
-                        break;
-                    case sfKeyA:
-                    case sfKeyQ:  // pour clavier AZERTY
-                        h2->point->x -= STEP;
-                        break;
-                    case sfKeyD:
-                        h2->point->x += STEP;
-                        break;
-                    default:
-                        break;
-                }
-            }
-        }
-
-        // Recalcul des collisions
-        uint8_t mask = 0;
-        mask |= find_collision(h2, h1);
-        mask |= find_collision(h2, h3);
-        mask |= find_collision(h2, h4);
-        mask |= find_collision(h2, h5);
-
-        // Affichage console (optionnel)
-        printf("mask : %u | pos: (%.2f, %.2f)\n", mask, h2->point->x, h2->point->y);
-
-        // Affichage graphique
-        sfRenderWindow_clear(window, sfBlack);
-
-        // Axe horizontal
-        sfRectangleShape* axis = sfRectangleShape_create();
-        sfVector2f axis_pos = {0, 0};
-        sfVector2f axis_size = {800, 2};
-        sfRectangleShape_setPosition(axis, axis_pos);
-        sfRectangleShape_setSize(axis, axis_size);
-        sfRectangleShape_setFillColor(axis, sfWhite);
-        sfRenderWindow_drawRectangleShape(window, axis, NULL);
-        sfRectangleShape_destroy(axis);
-
-        // Dessin des hitbox
-        draw_hitbox(window, h1, sfBlue, scale);
-        draw_hitbox(window, h2, mask != 0 ? sfRed : sfGreen, scale);
-        draw_hitbox(window, h3, sfBlue, scale);
-        draw_hitbox(window, h4, sfBlue, scale);
-        draw_hitbox(window, h5, sfBlue, scale);
-
-        sfRenderWindow_display(window);
+    // Push out hit2
+    if (n==1 || n==3){
+        hit2->point->x-=mirror * min;
+    }else if (n==0 || n==2){
+        hit2->point->y-=mirror * min;
     }
-
-    // Libération mémoire
-    free(p1); free(p2); free(p3);
-    free(h1); free(h2); free(h3);
-    sfRenderWindow_destroy(window);
-
-    return 0;
 }
-*/
+

@@ -14,7 +14,6 @@
 
 //#include "menu.h"
 //#include "../core/core_includes.h"
-#include "../view/functions_utils.h"
 
 // Reffer to those types when outside of display.h
 #define WINDOW sfRenderWindow
@@ -24,7 +23,6 @@
 
 // Window
 sfRenderWindow * create_Window(char *title, int width, int height);
-void display_Window(sfRenderWindow * window, sfColor color);
 sfVector2u get_sizeWindow(sfRenderWindow * window);
 void display_sizeWindow(sfRenderWindow * window);
 void destroy_Window(sfRenderWindow *window);
@@ -39,9 +37,7 @@ void destroy_TabTexture(sfTexture **texture, int nb_Texture);
 // Sprite
 sfSprite *create_Sprite(sfTexture *texture);
 void display_Sprite(const sfSprite *sprite, sfRenderWindow *window, sfColor color);
-void display_Sprite2(const sfSprite *sprite,const sfSprite *sprite2, sfRenderWindow *window, sfColor color);
 void display_Sprite3(const sfSprite *sprite,const sfSprite *sprite2,const sfSprite *sprite3, sfRenderWindow *window, sfColor color);
-void display_sizeSprite(sfSprite * sprite);
 void destroy_Sprite(sfSprite *sprite);
 void destroy_TabSprite(sfSprite **sprite, int nb_Sprite);
 
@@ -49,7 +45,6 @@ sfVector2f get_sizeSprite(const sfSprite * sprite);
 void center_Sprite(sfRenderWindow *window, sfSprite *sprite);
 void center_SpritesScale(sfRenderWindow *window, sfSprite *sprite, sfVector2f offset);
 void set_Position_Sprite(sfSprite *sprite, sfVector2f vector); 
-void move_Position_Sprite(sfSprite *sprite, sfVector2f vector);
 int inHitbox_Sprite(sfSprite * sprite, sfVector2f vect);
 int has_IntRect(sfSprite *sprite);
 sfVector2f get_Position_Sprite(const sfSprite *sprite);
@@ -58,7 +53,6 @@ sfIntRect *create_IntRectangle(sfVector2f posInImage, int width, int height);
 sfVector2u get_sizeIntRect(const sfSprite *sprite);
 void set_IntRectangle(sfIntRect *rectangle, sfVector2f posInImage, int width, int height);
 void set_IntRectangle_To_Sprite(const sfIntRect *rectangle, sfSprite *sprite);
-void set_IntRectangle_And_Sprite(sfIntRect *rectangle, sfVector2f posInImage, int width, int height, sfSprite *sprite);
 void destroy_IntRectangle(sfIntRect *rect);
 
 void reverse_Sprite(sfSprite *sprite);

@@ -24,32 +24,20 @@ static int setup_group_point(void **state) {
     return 0;
 }
 
-/*
-static void* __wrap_malloc(size_t size) {      // wrap for all malloc failures
-    return mock_type(void *);
-}
-*/
-
 // Constructors / destructors
 
 static void test_init_at_origin(void **state) {
     Point* ppoint=(Point*)(*state);
-    assert_int_equal(0, get_x(ppoint));
-    assert_int_equal(0, get_y(ppoint));
+    assert_int_equal(0, ppoint->x);
+    assert_int_equal(0, ppoint->y);
 }
 
 static void test_init_point(void **state) {
     Point *p = init_point(1.0, 2.0);
     assert_non_null(p);
-    assert_float_equal(get_x(p), 1.0, 0.001);
-    assert_float_equal(get_y(p), 2.0, 0.001);
+    assert_float_equal(p->x, 1.0, 0.001);
+    assert_float_equal(p->y, 2.0, 0.001);
     free(p);
-
-    /*
-    will_return(__wrap_malloc, NULL);   // test if malloc failure
-    Point *q = init_point(1.0, 2.0);
-    assert_null(q);
-    */
 }
 
 static void test_free_point(void **state) {
@@ -62,8 +50,8 @@ static void test_create_copy(void **state) {
     Point* ppoint=(Point*)(*state);
     Point *pp = create_copy(ppoint);
     assert_non_null(pp);
-    assert_float_equal(get_x(pp), get_y(ppoint), 0.001);
-    assert_float_equal(get_y(pp), get_y(ppoint), 0.001);
+    assert_float_equal(ppoint->x, ppoint->y, 0.001);
+    assert_float_equal(pp->x, pp->y, 0.001);
 
     Point *pq = create_copy(NULL);   // test if pointer null
     assert_null(pq);
@@ -75,8 +63,8 @@ static void test_copy_point(void **state) {
     assert_non_null(pdst);
 
     int test_result = copy_point(ppoint, pdst);
-    assert_float_equal(get_x(ppoint), get_x(pdst), 0.001);
-    assert_float_equal(get_y(ppoint), get_y(pdst), 0.001);
+    assert_float_equal(ppoint->x, pdst->x, 0.001);
+    assert_float_equal(ppoint->y, pdst->y, 0.001);
     assert_int_equal(test_result, 0);
 
     test_result = copy_point(NULL, pdst);
@@ -85,25 +73,6 @@ static void test_copy_point(void **state) {
     test_result = copy_point(ppoint, NULL);
     assert_int_equal(test_result, -1);
 }
-
-// getters / setters
-
-static void test_getters_setters_point(void **state) {
-    Point* ppoint=(Point*)(*state);
-
-    assert_float_equal(FLT_MAX, get_x(NULL), 0.001);   // test get_x with null pointeur
-    assert_float_equal(get_x(ppoint), 0, 0.001);       // test get_x with ppoint
-
-    assert_float_equal(FLT_MAX, get_y(NULL), 0.001);   // test get_y with null pointeur
-    assert_float_equal(get_y(ppoint), 0, 0.001);       // test get_y with ppoint
-
-    set_to(ppoint, 1.0, 1.0);
-    assert_float_equal(get_x(ppoint), 1.0, 0.001);
-    assert_float_equal(get_y(ppoint), 1.0, 0.001);
-
-    set_to(NULL, 1.0, 1.0);
-}
-
 
 // Methods
 
@@ -127,8 +96,8 @@ static void test_all_distance(void **state) {
 static void test_translate(void **state) {
     Point* ppoint=(Point*)(*state);
     translate(ppoint, 1.0, 2.0);
-    assert_float_equal(get_x(ppoint), 1.0, 0.001);
-    assert_float_equal(get_y(ppoint), 2.0, 0.001);
+    assert_float_equal(ppoint->x, 1.0, 0.001);
+    assert_float_equal(ppoint->y, 2.0, 0.001);
 
     translate(NULL, 1.0, 2.0);
 }
@@ -136,10 +105,38 @@ static void test_translate(void **state) {
 static void test_scale_point(void **state) {
     Point* ppoint = init_point(1.0, 2.0);
     scale_point(ppoint, 2.0);
-    assert_float_equal(get_x(ppoint), 2.0, 0.001);
-    assert_float_equal(get_y(ppoint), 4.0, 0.001);
+    assert_float_equal(ppoint->x, 2.0, 0.001);
+    assert_float_equal(ppoint->y, 4.0, 0.001);
 
     scale_point(NULL, 2.0);
+}
+
+static void test_add_point(void **state) {
+    Point * p1 = (Point *)(*state);
+    Point * p2 = init_at_origin();
+    assert_non_null(p1);
+    assert_non_null(p2);
+    Point* p3 = add(p1, p2);
+    assert_float_equal(p3->x, p1->x + p2->x, 0.001);
+    assert_float_equal(p3->y, p1->y + p2->y, 0.001);
+    Point* p4 = add(NULL, NULL);
+    assert_null(p4);
+    free(p2);
+    free(p3);
+}
+
+static void test_sub_point(void **state) {
+    Point * p1 = (Point *)(*state);
+    Point * p2 = init_at_origin();
+    assert_non_null(p1);
+    assert_non_null(p2);
+    Point* p3 = substract(p1, p2);
+    assert_float_equal(p3->x, p1->x - p2->x, 0.001);
+    assert_float_equal(p3->y, p1->y - p2->y, 0.001);
+    Point* p4 = substract(NULL, NULL);
+    assert_null(p4);
+    free(p2);
+    free(p3);
 }
 
 static int teardown_group_point(void **state) {

@@ -5,6 +5,7 @@
 #include "display.h"
 #include "menu.h"
 
+
 #define NB_MAX_TAB 10
 
 
@@ -12,7 +13,7 @@
 * @brief Initialize the home of the video game
 *
 * @param backg Background of the home
-* @param btnStart Button to enter in the menu of the video game 
+* @param btnStart Button to enter in the menu of levels
 * @param btnExit Button to exit the video game and close the window
 *
 * @return Home initialized or NULL if the malloc fails
@@ -64,7 +65,8 @@ Menu *initMenu(Backg *backg, Button *btnHome){
 *
 * @param backg Background of the menu Pause
 * @param btnPlay Button to come back in the game 
-* @param btnMenu Button to come back in the menu of the game 
+* @param btnMenu Button to come back in the menu of levels 
+* @param btnExit Button to leave the video game 
 *
 * @return MenuPause initialized or NULL if the malloc fails
 */
@@ -89,7 +91,7 @@ MenuPause *initMenuPause(Button *backg, Button *btnPlay, Button *btnMenu, Button
 *
 * @param backg Background of the menu Win
 * @param btnPlay Button to replay the level
-* @param btnMenu Button to come back in the menu 
+* @param btnMenu Button to come back in the menu of levels
 *
 * @return MenuWin initialized or NULL if the malloc fails
 */
@@ -112,8 +114,8 @@ MenuWin *initMenuWin(Button *backg, Button *btnPlay, Button *btnMenu){
 * @brief Initialize the menu Lose at the end of the game
 *
 * @param backg Background of the menu Lose
-* @param btnPlay Button to retry the level
-* @param btnMenu Button to come back in the menu 
+* @param btnTryAgain Button to retry the level
+* @param btnMenu Button to come back in the menu of levels 
 *
 * @return MenuLose initialized or NULL if the malloc fails
 */
@@ -132,7 +134,19 @@ MenuLose *initMenuLose(Button *backg, Button *btnTryAgain, Button *btnMenu){
   return menuL;
 }
 
-MenuCharac *initMenuCharac(Button *backg, Button *btnLevel, Button *btnPerso1, Button *btnPerso2, Button *btnPerso3, Button *btnPerso4){
+/**
+* @brief Initialize the menu Characters to choose your character before playing
+*
+* @param backg Background of the menu Characters
+* @param btnLevel Button to come back in the menu of levels 
+* @param btnCharac1 Button to choose the character number 1
+* @param btnCharac2 Button to choose the character number 2
+* @param btnCharac3 Button to choose the character number 3
+* @param btnCharac4 Button to choose the character number 4
+*
+* @return MenuCharac initialized or NULL if the malloc fails
+*/
+MenuCharac *initMenuCharac(Button *backg, Button *btnLevel, Button *btnCharac1, Button *btnCharac2, Button *btnCharac3, Button *btnCharac4){
   MenuCharac *menuCharac=(MenuCharac*)malloc(sizeof(MenuCharac));
   if(menuCharac==NULL){
     printf("Could not allocted memory for menu Pause\n");
@@ -142,10 +156,10 @@ MenuCharac *initMenuCharac(Button *backg, Button *btnLevel, Button *btnPerso1, B
   
   menuCharac->backg=backg;
   menuCharac->btnLevel=btnLevel;
-  menuCharac->btnPerso1=btnPerso1;
-  menuCharac->btnPerso2=btnPerso2;
-  menuCharac->btnPerso3=btnPerso3;
-  menuCharac->btnPerso4=btnPerso4;
+  menuCharac->btnCharac1=btnCharac1;
+  menuCharac->btnCharac2=btnCharac2;
+  menuCharac->btnCharac3=btnCharac3;
+  menuCharac->btnCharac4=btnCharac4;
 
   return menuCharac;
 }
@@ -222,7 +236,7 @@ Button *initButton(char *path, sfVector2f posInImage, int width, int height, sfV
 }
 
 /**
-* @brief Initialize the case of the level
+* @brief Initialize the case of the different levels
 *
 * @param path Path of the texture in folders 
 * @param posInImage Origin of the sprite for the IntRect
@@ -254,6 +268,23 @@ Case *initCase(char *path, sfVector2f posInImage, int width, int height, sfVecto
   }
   set_Position_Sprite(newcase->spt, posInWindow);
   return newcase;
+}
+
+/**
+* @brief Display the window with the menu and its levels
+*
+* @param menu Menu of levels displayed on the window
+* @param window Window displayed
+* @param color Color of background
+*/
+void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color){
+    sfRenderWindow_clear(window, color);
+    sfRenderWindow_drawSprite(window,menu->backg->spt,NULL);
+    for(int i=0;i<*(menu->nbtabCase);i++){
+		sfRenderWindow_drawSprite(window,menu->tabCase[i]->spt,NULL);
+    }
+    sfRenderWindow_drawSprite(window,menu->btnHome->spt,NULL);
+    sfRenderWindow_display(window);
 }
 
 /**
@@ -326,10 +357,10 @@ void destroy_MenuLose(MenuLose *menuL){
 void destroy_MenuCharac(MenuCharac *menuC){
   destroy_Backg(menuC->backg);
   destroy_Button(menuC->btnLevel);
-  destroy_Button(menuC->btnPerso1);
-  destroy_Button(menuC->btnPerso2);
-  destroy_Button(menuC->btnPerso3);
-  destroy_Button(menuC->btnPerso4);
+  destroy_Button(menuC->btnCharac1);
+  destroy_Button(menuC->btnCharac2);
+  destroy_Button(menuC->btnCharac3);
+  destroy_Button(menuC->btnCharac4);
   free(menuC);
 }
 
@@ -512,11 +543,11 @@ void pressButtonMenuPause(sfRenderWindow *window, MenuPause *menuP, sfSprite *sp
 
 
 /**
-* @brief Loop of the home of the video game
+* @brief Loop of the home menu
 *
 * @param window Window where the home is displayed
 *
-* @return 1 if Start is pressed or 3 for exit
+* @return STATE_MENU if button Start is pressed or STATE_EXIT if the window want to be closed
 */
 int home_loop(sfRenderWindow *window){
   //Init btns backg and home
@@ -526,11 +557,11 @@ int home_loop(sfRenderWindow *window){
 
   Home *home = initHome(bgHome, btnStart, btnExit);
   
-  //A utiliser seulement pour définir une position précise sur un fond (ex : backg)
+  //A utiliser seulement pour définir une position précise sur un fond (ex : backg) AAAAAAAAAAAAAAAAAAAA Enlever avant rendre code
   //test_positionBackg(window, home->backg->spt);
   
   //A utiliser seulement pour définir une hitbox précise d'une image
-  /*sfTexture *texTest=create_Texture("./resources/others/cases.png");
+  /*sfTexture *texTest=create_Texture("./resources/others/choixPerso.png");
   sfSprite *sptTest=create_Sprite(texTest);
   sfSprite_setScale(sptTest,(sfVector2f){1,1});
   test_hitbox(window,sptTest); // hg :  318/73  bd : 564/181     sans scale  hg 317/443 => bd : 565/549
@@ -564,23 +595,22 @@ int home_loop(sfRenderWindow *window){
         }
       }
     }
-  
   destroy_Home(home);
 
   return STATE_EXIT;
 }
 
 /**
-* @brief Loop of the menu of the video game
+* @brief Loop of the menu of levels
 *
 * @param window Window where the menu is displayed
 *
-* @return 1 if a level is chosen, 2 if Home is pressed or 3 if the window is closed
+* @return STATE_MENUC if a level is chosen, STATE_HOME if button Home is pressed or STATE_EXIT if the window want to be closed
 */
 int menu_loop(sfRenderWindow *window){
   //Init cases, btn and Menu
   Backg *bgMenu=initBackg(window,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
-  Button *btnHome=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
+  Button *btnHome=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,90});
   Menu *menu=initMenu(bgMenu, btnHome);
   Case *case1=initCase("./resources/others/cases.png",(sfVector2f){45,41},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){150,231});
   add_TabCase(menu, case1);
@@ -606,7 +636,7 @@ int menu_loop(sfRenderWindow *window){
           destroy_Menu(menu);
           return STATE_EXIT;
         }
-        if(event.mouseButton.button==sfMouseLeft){
+        if(event.mouseButton.button==sfMouseLeft && event.type==sfEvtMouseButtonReleased){
           if(inHitbox_Sprite(menu->btnHome->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             pressButtonMenu(window,menu, menu->btnHome->spt,(sfVector2f){1.2,1.2});
             destroy_Menu(menu);
@@ -615,7 +645,7 @@ int menu_loop(sfRenderWindow *window){
           if(inHitbox_Sprite(menu->tabCase[0]->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             pressButtonMenu(window,menu, menu->tabCase[0]->spt,(sfVector2f){1.2,1.2});
             destroy_Menu(menu);
-            return STATE_GAME;
+            return STATE_MENUC;
           }
         }
       }
@@ -627,9 +657,9 @@ int menu_loop(sfRenderWindow *window){
 /**
 * @brief Loop of the menuPause of the game
 *
-* @param window Window where the menu is displayed
+* @param window Window where the menuPause is displayed
 *
-* @return 1 if Play is pressed, 2 if Menu is pressed or 3 if the window is closed
+* @return STATE_GAME if button Play is pressed, STATE_MENU if button Menu is pressed or STATE_EXIT if the window want to be closed
 */
 int menuPause_loop(sfRenderWindow *window){
   //Init btns backg and menuP
@@ -663,7 +693,8 @@ int menuPause_loop(sfRenderWindow *window){
    while(sfRenderWindow_isOpen(window)){
       sfEvent event;
       while(sfRenderWindow_pollEvent(window, &event)){
-        if(event.type==sfEvtClosed){
+        if(event.type==sfEvtClosed ){
+          destroy_MenuPause(menuP);
           sfRenderWindow_close(window);
           return STATE_EXIT;
         }
@@ -681,6 +712,7 @@ int menuPause_loop(sfRenderWindow *window){
             return STATE_MENU;
           }
           if(inHitbox_Sprite(menuP->btnExit->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            destroy_MenuPause(menuP);
             sfRenderWindow_close(window);
             return STATE_EXIT;
           }
@@ -691,25 +723,13 @@ int menuPause_loop(sfRenderWindow *window){
   return STATE_EXIT;
 }
 
-
-
 /**
-* @brief Display the window with the menu and its levels
+* @brief Loop of the menu if level is won
 *
-* @param menu Menu displayed on the window
-* @param window Window displayed
-* @param color Color of background
+* @param window Window where the menu is displayed
+*
+* @return STATE_GAME if button Play is pressed, STATE_MENU if button Menu is pressed or STATE_EXIT if the window want to be closed
 */
-void display_cases(const Menu *menu, sfRenderWindow *window, sfColor color){
-    sfRenderWindow_clear(window, color);
-    sfRenderWindow_drawSprite(window,menu->backg->spt,NULL);
-    for(int i=0;i<*(menu->nbtabCase);i++){
-		sfRenderWindow_drawSprite(window,menu->tabCase[i]->spt,NULL);
-    }
-    sfRenderWindow_drawSprite(window,menu->btnHome->spt,NULL);
-    sfRenderWindow_display(window);
-}
-
 int menuWin_loop(sfRenderWindow *window, double chrono){
  //Init btns backg and menuW
   Button *bgMenu=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){1,1}, (sfVector2f){0,0});
@@ -813,7 +833,13 @@ int menuWin_loop(sfRenderWindow *window, double chrono){
   return STATE_EXIT;
 }
 
-
+/**
+* @brief Loop of the menu if level is lost
+*
+* @param window Window where the menu is displayed
+*
+* @return STATE_GAME if button TryAgain is pressed, STATE_MENU if button Menu is pressed or STATE_EXIT if the window want to be closed
+*/
 int menuLose_loop(sfRenderWindow *window, double chrono){
  //Init btns backg and menuL
   Button *bgMenu=initButton("./resources/others/menuPause.png",(sfVector2f){20,31},221,188, (sfVector2f){1,1}, (sfVector2f){0,0});
@@ -871,7 +897,7 @@ int menuLose_loop(sfRenderWindow *window, double chrono){
           sfRenderWindow_close(window);
           return STATE_EXIT;
         }
-        if(event.mouseButton.button==sfMouseLeft){
+        if(event.mouseButton.button==sfMouseLeft && event.type == sfEvtMouseButtonReleased){
           if(inHitbox_Sprite(menuL->btnTryAgain->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             destroy_Backg(bgMap);
             destroy_Text(title);
@@ -902,61 +928,77 @@ int menuLose_loop(sfRenderWindow *window, double chrono){
   return STATE_EXIT;
 }
 
+/**
+* @brief Loop of the menu to choose the character
+*
+* @param window Window where the menu is displayed
+*
+* @return STATE_GAME if a character is chosen, STATE_MENU if button Menu is pressed or STATE_EXIT if the window want to be closed
+*/
 int menuCharac_loop(sfRenderWindow *window){
   //Init cases, btn and Menu
   Backg *bgMenuC=initBackg(window,"./resources/others/Menubg.png", (sfVector2f){155,110}, 1227, 715);
-  Button *btnLevel=initButton("./resources/others/btn.png",(sfVector2f){29,369},217,93, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
-  Button *btnPerso1=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
-  Button *btnPerso2=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
-  Button *btnPerso3=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
-  Button *btnPerso4=initButton("./resources/others/btn.png",(sfVector2f){265,267},207,91, (sfVector2f){0.7,0.7}, (sfVector2f){126,102});
+  Button *btnLevel=initButton("./resources/others/btn.png",(sfVector2f){29,369},217,93, (sfVector2f){0.7,0.7}, (sfVector2f){126,90});
+  Button *btnCharac1=initButton("./resources/others/choixPerso.png",(sfVector2f){4,52},121,310, (sfVector2f){0.5,0.5}, (sfVector2f){250,170});
+  Button *btnCharac2=initButton("./resources/others/choixPerso.png",(sfVector2f){135,52},125,310, (sfVector2f){0.5,0.5}, (sfVector2f){410,170});
+  Button *btnCharac3=initButton("./resources/others/choixPerso.png",(sfVector2f){261,52},138,310, (sfVector2f){0.5,0.5}, (sfVector2f){572,170});
+  Button *btnCharac4=initButton("./resources/others/choixPerso.png",(sfVector2f){403,52},161,310, (sfVector2f){0.5,0.5}, (sfVector2f){741,170});
   
-  MenuCharac *menuC=initMenuCharac(bgMenuC,btnLevel,btnPerso1,btnPerso2,btnPerso3,btnPerso4);
+  MenuCharac *menuC=initMenuCharac(bgMenuC,btnLevel,btnCharac1,btnCharac2,btnCharac3,btnCharac4);
+
+  sfText *title=create_Text("./resources/fonts/BagelFatOne.ttf", "Choose your character", (sfVector2f){1.5,1.5}, (sfVector2f){300,90}, sfWhite);
 
 
   sfRenderWindow_clear(window, sfBlack);
   sfRenderWindow_drawSprite(window,menuC->backg->spt,NULL);
+  sfRenderWindow_drawText(window,title,NULL);
   sfRenderWindow_drawSprite(window,menuC->btnLevel->spt,NULL);
-  sfRenderWindow_drawSprite(window,menuC->btnPerso1->spt,NULL);
-  sfRenderWindow_drawSprite(window,menuC->btnPerso2->spt,NULL);
-  sfRenderWindow_drawSprite(window,menuC->btnPerso3->spt,NULL);
-  sfRenderWindow_drawSprite(window,menuC->btnPerso4->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuC->btnCharac1->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuC->btnCharac2->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuC->btnCharac3->spt,NULL);
+  sfRenderWindow_drawSprite(window,menuC->btnCharac4->spt,NULL);
   sfRenderWindow_display(window);
 
   while(sfRenderWindow_isOpen(window)){
     sfEvent event;
     while(sfRenderWindow_pollEvent(window, &event)){
       if(event.type==sfEvtClosed || event.key.code==sfKeyEscape){
+        destroy_Text(title);
+        destroy_MenuCharac(menuC);
         sfRenderWindow_close(window);
-        destroy_Home(menuC);
         return STATE_EXIT;
       }
-      if(event.mouseButton.button==sfMouseLeft){
+      if(event.mouseButton.button==sfMouseLeft && event.type == sfEvtMouseButtonReleased){
         if(inHitbox_Sprite(menuC->btnLevel->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
-          destroy_Home(menuC);
+          destroy_Text(title);
+          destroy_MenuCharac(menuC);
           return STATE_MENU;
         }
-        if(inHitbox_Sprite(menuC->btnPerso1->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
-          destroy_Home(menuC);
+        if(inHitbox_Sprite(menuC->btnCharac1->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          destroy_Text(title);
+          destroy_MenuCharac(menuC);
           return STATE_GAME;
         }
-        if(inHitbox_Sprite(menuC->btnPerso2->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
-          destroy_Home(menuC);
+        if(inHitbox_Sprite(menuC->btnCharac2->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y}) ){
+          destroy_Text(title);
+          destroy_MenuCharac(menuC);
           return STATE_GAME;
         }
-        if(inHitbox_Sprite(menuC->btnPerso3->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
-          destroy_Home(menuC);
+        if(inHitbox_Sprite(menuC->btnCharac3->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          destroy_Text(title);
+          destroy_MenuCharac(menuC);
           return STATE_GAME;
         }
-        if(inHitbox_Sprite(menuC->btnPerso4->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
-          destroy_Home(menuC);
+        if(inHitbox_Sprite(menuC->btnCharac4->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+          destroy_Text(title);
+          destroy_MenuCharac(menuC);
           return STATE_GAME;
         }
       }
     }
   }
-
-  destroy_Home(menuC);
+  destroy_Text(title);
+  destroy_MenuCharac(menuC);
 
   return STATE_EXIT;
 }

@@ -50,11 +50,6 @@ Map* init_map(const int w, const int h, const char * image){
           m->blocks[i][j]=NULL;
       }
   }
-  m->textures =(sfTexture**)malloc(BLOCK_TYPE_SIZE*sizeof(sfTexture*));
-  for (i=0;i<BLOCK_TYPE_SIZE;i++) {
-      m->textures[i]=NULL;
-  }
-
 
   return m;
 }
@@ -68,22 +63,6 @@ Map* init_map(const int w, const int h, const char * image){
 void set_map_image(Map *m,const char *image){
     strcpy(m->background_image, image);
 }
-
-/**
- * @brief
- * Generates a new texture for the block/sprite
- * @param[in] : /block type, x and y coordinates
- * @return : /Address of the Block : Block
- */
-static void generate_texture(Map *m,Block *b) {
-    int x=(int)b->blocktype;
-    m->textures[x] = sfTexture_createFromFile(get_image_path(b),NULL);
-    if (m->textures[x]!=NULL ) {
-
-    }
-}
-
-
 
 
 /**
@@ -133,7 +112,8 @@ Map* load_map(const char * filename){
     fscanf(f,"%d",&h);
     fscanf(f,"%s",image);
 
-    
+
+
 
     Map *m= init_map(w,h,image);
 
@@ -156,9 +136,12 @@ Map* load_map(const char * filename){
             if (temp!=0) {
                 m->blocks[i][j]=generate_block(temp,i,j);
                 m->nb_blocks++;
-                generate_texture(m, m->blocks[i][j]);
+
                 m->blocks[i][j]->sprite = sfSprite_create();
-                sfSprite_setTexture(m->blocks[i][j]->sprite, m->textures[(int)(m->blocks[i][j]->blocktype)], sfTrue);
+                sfTexture *textypeblock=sfTexture_createFromFile(get_image_path(m->blocks[i][j]),NULL);
+
+                sfSprite_setTexture(m->blocks[i][j]->sprite, textypeblock, sfTrue);
+
                 if(m->blocks[i][j]->blocktype==Start) {
                    m->start = m->blocks[i][j];
                 }
@@ -168,7 +151,6 @@ Map* load_map(const char * filename){
             }
         }
     }
-    printf("done map\n");
     fclose(f);
     
 
@@ -183,7 +165,7 @@ void map_infinite(Map *m, Hitbox *c) {
     int random = rand() % 4 ; // Random number between 0 and 3
     Map * new_map= load_map(RandomMapPaths[random]);
     printf("Loading map %s\n", RandomMapPaths[random]);
-    
+
     int xmax= m->width/BLOCK_SIZE;
     int ymax= new_map->height/BLOCK_SIZE + m->height/BLOCK_SIZE;
 
@@ -192,9 +174,9 @@ void map_infinite(Map *m, Hitbox *c) {
     temp_map->start = m->start;
     temp_map->finish = m->finish;
     temp_map->nb_blocks = m->nb_blocks + new_map->nb_blocks;
-    
 
-  
+
+
 
     int dy= (new_map->height/BLOCK_SIZE);
 
@@ -237,7 +219,7 @@ void map_infinite(Map *m, Hitbox *c) {
     free_map_pointer(m);
     m = temp_map;
   }
-  
+
 }
 
 
@@ -284,7 +266,7 @@ void free_map(Map *m){
   }
   free(m->blocks);
   free(m->background_image);
-  destroy_TabTexture(m->textures, BLOCK_TYPE_SIZE);
+  //destroy_TabTexture(m->textures, BLOCK_TYPE_SIZE);
   free(m);
 }
 
@@ -297,14 +279,14 @@ void free_map(Map *m){
 void free_map_pointer(Map *m){
   if(m==NULL) return;
   int x=m->width/BLOCK_SIZE;
-  
+
   for(int i=0; i<x; i++){
     free(m->blocks[i]);
   }
   free(m->blocks);
   free(m->background_image);
-  destroy_TabTexture(m->textures, BLOCK_TYPE_SIZE);
- 
+  //destroy_TabTexture(m->textures, BLOCK_TYPE_SIZE);
+
   free(m);
 }
 
@@ -330,6 +312,21 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
     int xmin = ip-2;
     int ymax = jp + (hit->height / BLOCK_SIZE) + 2;
     int ymin = jp-2;
+
+    if(xmax >= m->width / BLOCK_SIZE) {
+        xmax = m->width / BLOCK_SIZE - 1;
+    }
+
+    if(ymax >= m->height / BLOCK_SIZE) {
+        ymax = m->height / BLOCK_SIZE - 1;
+    }
+
+    if(xmin < 0) {
+        xmin = 0;
+    }
+    if(ymin < 0) {
+        ymin = 0;
+    }
 
     int nb = 4*((hit->height/BLOCK_SIZE) + 4);
 
@@ -364,13 +361,20 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
  */
 uint8_t get_collisions(Map* pmap, Hitbox* phitbox) {
     uint8_t register_=0;// Contains all the collisions with the neighbouring blocks
-    for (int j=0 ; j < (pmap->width/BLOCK_SIZE); j++){
-        for (int k=0; k < (pmap->height/BLOCK_SIZE) ; k++){
-            if (pmap->blocks[j][k] != NULL && pmap->blocks[j][k]->h != NULL && pmap->blocks[j][k]->blocktype != Gold) {
-                register_ |= find_collision(phitbox, pmap->blocks[j][k]->h, NULL);
-            }
+    int nb_neighbours;
+    Block** pneighbours=get_neighbours(pmap, phitbox, &nb_neighbours);
+    for (int i=0 ; i < nb_neighbours ; i++){
+        if (pneighbours[i] != NULL && pneighbours[i]->h != NULL && pneighbours[i]->blocktype != Gold) {
+
+            float deltas[4];
+            uint8_t mask=find_collision(phitbox, pneighbours[i]->h, deltas);
+            resolve_collision_to_closer(phitbox, deltas, mask, -1);
+
+
+            register_ |= mask;
         }
     }
+    free(pneighbours);
     return register_;
 }
 
@@ -383,6 +387,101 @@ uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox) {
     }
     free(pblock);
     return register_;
+}
+
+
+
+/**
+ * @brief
+ * Find the possible positions for coins
+ * @return tab with all possible positions of coins
+ */
+Position_coin* find_possible_coin_positions(Map* map, int* out_count) {
+    Position_coin* positions = malloc(sizeof(Position_coin) * map->nb_blocks);
+    if(positions == NULL){
+        printf("find_coin_positions - error malloc nul\n");
+        return NULL;
+    }
+    int count = 0;
+
+    for (int i = 0; i < (map->width / BLOCK_SIZE - 1); i++) {
+        for (int j = 0; j < (map->height / BLOCK_SIZE - 1); j++) {
+            if (map->blocks[i][j] == NULL &&
+                map->blocks[i][j + 1] != NULL) {
+                positions[count++] = (Position_coin){i, j};
+            }
+        }
+    }
+
+    *out_count = count;
+    return realloc(positions, sizeof(Position_coin) * count);
+}
+
+/**
+ * @brief
+ * Find and choose randomly nb_coin positions for coins
+ * @param map
+ * @param nb_coin pointeur of number of coins wanted
+ * @return tab with nb_coin positions in the map
+ */
+Position_coin* find_coin_position(Map *map, unsigned char *nb_coin) {
+    if (map == NULL || nb_coin == NULL) {
+        printf("spawn_coins - pointeur nul\n");
+        return NULL;
+    }
+
+    // find possible positions for coins
+    int out_count = 0;
+    Position_coin* possible_positions = find_possible_coin_positions(map, &out_count);
+    if (possible_positions == NULL || out_count == 0) {
+        printf("spawn_coins - no possible positions\n");
+        return NULL;
+    }
+
+    // If more coin than possible positions
+    if (*nb_coin > out_count) {
+        *nb_coin = out_count;
+    }
+
+    // Allocate a tab with positions of the nb_coin coins
+    Position_coin* coin_pos = malloc(sizeof(Position_coin) * (*nb_coin));
+    if (coin_pos == NULL) {
+        printf("spawn_coins - malloc failed\n");
+        free(possible_positions);
+        return NULL;
+    }
+
+    // Complete tab with random positions without double
+    for (int i = 0; i < *nb_coin; i++) {
+        int idx = rand() % out_count;
+        coin_pos[i] = possible_positions[idx];
+
+        // eliminate double
+        possible_positions[idx] = possible_positions[out_count - 1];
+        out_count--;
+    }
+
+    free(possible_positions);
+    return coin_pos;
+}
+
+void generate_block_coin(Map* pmap) {
+    if(pmap == NULL) {
+        printf("generate_block_coin - pmap null\n");
+        return;
+    }
+    int nb_coin = (pmap->width + pmap->height) / 3;
+    Position_coin* pos = find_coin_position(pmap, &nb_coin);
+    for(int k = 0; k < nb_coin; k++) {
+        int i = pos[k].i;
+        int j = pos[k].j;
+        pmap->blocks[i][j] = generate_block(Gold, i, j);
+        pmap->nb_blocks++;
+        sfTexture *textypeblock=sfTexture_createFromFile(get_image_path(pmap->blocks[i][j]),NULL);
+        pmap->blocks[i][j]->sprite = sfSprite_create();
+        sfSprite_setTexture(pmap->blocks[i][j]->sprite, textypeblock, sfTrue);
+    }
+    free(pos);
 }
 
 

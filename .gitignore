@@ -27,3 +27,13 @@ doc/**
 
 # Ignores the main
 main
+
+# Ignores lcov files
+*.gcda
+*.gcno
+coverage.info
+coverage_html/
+
+# Ignores valgrind_report file
+valgrind_report.txt
+

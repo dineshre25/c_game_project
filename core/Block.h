@@ -32,8 +32,6 @@ typedef struct{
 
 Block * init_block(Block_type bt);
 
-void set_point_block(Block *b,Point *p);
-
 const char * get_image_path(Block *b);
 
 int get_block_type(Block *b);

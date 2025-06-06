@@ -18,7 +18,7 @@ Camera* new_camera_default(sfRenderWindow* pwindow){
     }
 
     pcamera->pwindow=pwindow;
-    pcamera->fps = 20;
+    pcamera->fps = 30;
 
     pcamera->pview_center=init_at_origin();
     pcamera->scale= 100;
@@ -70,83 +70,6 @@ void free_camera(Camera* pcamera){
     free(pcamera);
 }
 
-// Getters/Setters
-
-/**
- * @brief
- * Returns the fps of the camera
- * @param[in] : /Camera
- * @return : /fps of the camera
- */
-unsigned char get_fps_camera(Camera* pcamera){
-    return pcamera->fps;
-}
-
-/**
- * @brief
- * Sets the fps of the camera
- * @param[in] : /Camera and fps to be set
- */
-void set_fps_camera(Camera* pcamera, unsigned char fps){
-    pcamera->fps=fps;
-}
-
-/**
- * @brief
- * Returns the window of the camera
- * @param[in] : /Camera
- * @return : /window of the camera
- */
-sfRenderWindow* get_window_camera(Camera* pcamera){
-    return pcamera->pwindow;
-}
-
-/**
- * @brief
- * Sets the window of the camera
- * @param[in] : /Camera and window to be set
- */
-void set_window_camera(Camera* pcamera, sfRenderWindow* pwindow){
-    pcamera->pwindow=pwindow;
-}
-
-/**
- * @brief
- * Returns the view center of the camera
- * @param[in] : /Camera
- * @return : /view center of the camera
- */
-Point* get_view_center_level(Camera* pcamera){
-    return pcamera->pview_center;
-}
-
-/**
- * @brief
- * Sets the view center of the camera
- * @param[in] : /Camera and point to be set as view center
- */
-void set_view_center_level(Camera* pcamera, Point* ppoint){
-    pcamera->pview_center=ppoint;
-}
-
-/**
- * @brief
- * Returns the scale of the camera
- * @param[in] : /Camera
- * @return : /scale of the camera
- */
-float get_scale_camera(Camera* pcamera){
-    return pcamera->scale;
-}
-
-/**
- * @brief
- * Sets the scale of the camera
- * @param[in] : /Camera and scale
- */
-void set_scale_camera(Camera* pcamera, float scale){
-    pcamera->scale=scale;
-}
 
 
 // Methods
@@ -173,7 +96,7 @@ void update_camera(Camera* pcamera, Point character_position){
  * @param[in] : /camera and map to be rendered
  */
 void render_map_camera(Camera* pcamera, Map* pmap){
-    printf("render_map_camera\n");
+    //printf("render_map_camera\n");
     render_map(pmap, pcamera->pwindow, pcamera->pview_center, pcamera->scale,pcamera->ref);
 }
 
@@ -191,22 +114,8 @@ void render_character_camera(Camera* pcamera, Character* pcharacter){
 
     render_character(pcharacter, position, pcamera->pwindow, pcamera->scale); 
     if (pcamera->fhitbox_visible | 1){
-        render_hitbox(pcharacter->phit_box, position, pcamera->pwindow, pcamera->scale);
+        //render_hitbox(pcharacter->phit_box, position, pcamera->pwindow, pcamera->scale);
     }
-}
-
-/***
- * Not used
- */
-/*void render_hitbox_camera(Camera* pcamera, Hitbox* phitbox){
-    Point* deltap=substract(phitbox->point, pcamera->pview_center);
-    scale_point(deltap, pcamera->scale);
-
-    render_hitbox(phitbox, pcamera->pwindow, to_sfVector2f(*deltap), pcamera->scale);
-}*/
-
-void render_point_camera(Camera* pcamera, Point* ppoint){
-    ;
 }
 
 

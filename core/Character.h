@@ -49,32 +49,11 @@ typedef struct {
 // Constructors/Destructors
 Character* new_character_default();
 Character* new_character(CharacterType type, Point coords);
-Character* copy_character(const Character* pcharacter);
 void free_character(Character* pcharacter);
 
 
 // Getters/setters
-CharacterType get_type(Character* pcharacter);
-void set_type(Character* pcharacter, CharacterType ch_type);
-unsigned int get_life(Character* pcharacter);
-void set_life(Character* pcharacter, unsigned int life);
-unsigned int get_max_life(Character* pcharacter);
-void set_max_life(Character* pcharacter, unsigned int max_life);
-
-Point get_position(Character* pcharacter);
-void set_position(Character* pcharacter, Point pos);
-Point get_speed(Character* pcharacter);
 void set_speed(Character* pcharacter, Point speed);
-float get_max_speed(Character* pcharacter);
-void set_max_speed(Character* pcharacter, float max_speed);
-float get_jump_speed(Character* pcharacter);
-void set_jump_speed(Character* pcharacter, float jump_speed);
-float get_acc(Character* pcharacter);
-void set_acc(Character* pcharacter, float acc);
-
-Hitbox* get_hitbox_character(Character* pcharacter);
-AnimationGroup* get_animation_group(Character* pcharacter);
-
 
 // Methods
 void add_dt_character(Character* pcharacter, double dt);

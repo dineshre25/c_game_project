@@ -37,11 +37,6 @@ int copy_point(const Point *src, Point *dst);
 
 
 // Getters/Setters
-float get_x(Point *p);
-
-float get_y(Point *p);
-
-void set_to(Point *p, const float x, const float y);
 
 
 // Methods

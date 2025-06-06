@@ -27,7 +27,8 @@
 /**
  * struct Level
  * @brief
- * Will manage the mainloop, gravity, time, a map of the level and the characters in our game
+ * Will manage the mainloop, gravity, time, a map of the
+ * level and the characters in our game
  * Window is not handled locally but provided to Level
  */
 typedef struct {
@@ -49,14 +50,12 @@ void free_level(Level* plevel);
 //unsigned char get_fps_level(Level* plevel);
 //void set_fps_level(Level* plevel, unsigned char fps);
 
-sfRenderWindow* get_window_level(Level* plevel);
-void set_window_level(Level* plevel, sfRenderWindow* pwindow);
-
-
 // Methods
 void render_level(Level* plevel);
 void iterate(Level* plevel, double dt); // dt = time
 int main_loop(Level* plevel, unsigned int steps);
+void manage_key_inputs(Level* plevel, Character* pcharacter, uint8_t register_c, double dt);
+void manage_collisions(Level* plevel, Character* pcharacter, uint8_t register_c, double dt);
 
 
 

@@ -93,43 +93,6 @@ Character * new_character(CharacterType type, Point coords) {
     Character* newChar = malloc(sizeof(Hitbox));
 }*/
 
-
-/**
- * @brief
- * Constructor to a new Character
- * @param[in] : no arguments
- */
-Character* copy_character(const Character* pcharacter) {
-	if (pcharacter!=NULL) {
-		Character* newCharacter = malloc(sizeof(Character));
-		
-		newCharacter->type = pcharacter->type;
-		newCharacter->LIFE=CharacterInfos[newCharacter->type][0];
-		newCharacter->MAX_LIFE=CharacterInfos[newCharacter->type][0];
-		
-		newCharacter->pcoords = create_copy(pcharacter->pcoords);
-		newCharacter->pspeed = init_at_origin();
-
-		newCharacter->max_speed = pcharacter->max_speed;
-		newCharacter->jump_speed = pcharacter->jump_speed;
-		newCharacter->acc = pcharacter->acc;							//10 gu/s^2
-		
-		copy_hitbox(pcharacter->phit_box, newCharacter->phit_box);
-		newCharacter->panimation_group=new_animation_group(
-									CharacterAnimationPaths[newCharacter->type],
-									CharacterAnimationGroupInfos[newCharacter->type], 
-									2
-									);
-
-		newCharacter->pcoin = pcharacter->pcoin;
-		
-		return newCharacter;
-	}else {
-		printf(stderr, "Error: Call copyCharacter with NULL pointer\n");
-		return NULL;
-	}
-}
-
 /**
  * @brief
  * Free memory to a new Character
@@ -150,116 +113,6 @@ void free_character(Character* pcharacter) {
 /******************
  * Getters/setters
  ******************/
-
-/**
- * @brief
- * Returns the type of the character
- */
-CharacterType get_type(Character* pcharacter) {
-	if (pcharacter!=NULL) {
-		return pcharacter->type;
-	}
-	return 0;
-}
-
-/**
- * @brief
- * Sets the type of the character
- */
-void set_type(Character* pcharacter, CharacterType ch_type) {
-	if (pcharacter!=NULL) {
-		pcharacter->type=ch_type;
-	}
-}
-
-/**
- * @brief
- * Returns the life of the character
- */
-unsigned int get_life(Character* pcharacter) {
-	if (pcharacter!=NULL) {
-		return pcharacter->LIFE;
-	}
-	return 0;
-}
-
-/**
- * @brief
- * Sets the life of the character
- */
-void set_life(Character* pcharacter, unsigned int life) {
-	if (pcharacter!=NULL) {
-		if (life<=pcharacter->MAX_LIFE){
-			pcharacter->LIFE=life;
-		}else{
-			pcharacter->LIFE=pcharacter->MAX_LIFE;
-		}
-	}
-}
-
-/**
- * @brief
- * Returns the maximum life of the character
- */
-unsigned int get_max_life(Character* pcharacter) {
-	if (pcharacter!=NULL) {
-		return pcharacter->MAX_LIFE;
-	}
-	return 0;
-}
-
-/**
- * @brief
- * Sets the maximum life of the character
- */
-void set_max_life(Character* pcharacter, unsigned int max_life) {
-	if (pcharacter!=NULL) {
-		pcharacter->MAX_LIFE=max_life;
-	}
-}
-
-
-
-
-/**
- * @brief
- * Returns the position of the character
- * @return
- * If @pcharacter or his coords are NULL returns the origin {0, 0}.
- */
-Point get_position(Character* pcharacter) {
-	if (pcharacter!=NULL && pcharacter->pcoords!=NULL){
-		return *pcharacter->pcoords;
-	}
-	return *init_at_origin();
-}
-
-/**
- * @brief
- * Sets the position of the character
- */
-void set_position(Character* pcharacter, Point pos) {
-	if (pcharacter!=NULL){
-		if (pcharacter->pcoords!=NULL){
-			pcharacter->pcoords=init_point(pos.x, pos.y);
-		}else{
-			pcharacter->pcoords=init_at_origin();
-			*pcharacter->pcoords=pos;				// TODO: Overrite = for points
-		}
-	}
-}
-
-/**
- * @brief
- * Returns the speed of the character
- */
-Point get_speed(Character* pcharacter) {
-	if (pcharacter!=NULL && pcharacter->pspeed!=NULL) {
-		return *pcharacter->pspeed;
-	}
-	return *init_at_origin();
-}
-
 /**
  * @brief
  * Sets the speed of the character
@@ -269,115 +122,6 @@ void set_speed(Character* pcharacter, Point speed) {
 		*pcharacter->pspeed=speed;
 	}
 }
-
-/**
- * @brief
- * Gets the maximum speed of the character (top speed), or -1 if @pcharacter=NULL
- */
-float get_max_speed(Character* pcharacter) {
-	if (pcharacter!=NULL) {
-		return pcharacter->max_speed;
-	}
-	return -1;
-}
-
-/**
- * @brief
- * Sets the maximum speed of the character (top speed)
- */
-void set_max_speed(Character* pcharacter, float max_speed) {
-	if (pcharacter!=NULL) {
-		pcharacter->max_speed=max_speed;
-	}
-}
-
-/**
- * @brief
- * Gets the jump speed of the character, or -1 if @pcharacter=NULL
- */
-float get_jump_speed(Character* pcharacter) {
-	if (pcharacter!=NULL) {
-		return pcharacter->jump_speed;
-	}
-	return -1;
-}
-
-/**
- * @brief
- * Sets the jump speed of the character
- */
-void set_jump_speed(Character* pcharacter, float jump_speed) {
-	if (pcharacter!=NULL) {
-		pcharacter->jump_speed=jump_speed;
-	}
-}
-
-/**
- * @brief
- * Returns the acc of the character or -1 if @pcharacter=NULL
- */
-float get_acc(Character* pcharacter) {
-	if (pcharacter!=NULL){
-		return pcharacter->acc;
-	}
-	return -1;
-}
-
-/**
- * @brief
- * Sets the acceleration of the character when running
- */
-void set_acc(Character* pcharacter, float acc) {
-	if (pcharacter!=NULL){
-		pcharacter->acc=acc;
-	}
-}
-
-
-
-
-/**
- * @brief
- * Returns a pointer to the Hitbox of this Character
- */
-Hitbox* get_hitbox_character(Character* pcharacter){
-	if (pcharacter!=NULL){
-		return pcharacter->phit_box;
-	}
-	return NULL;
-}
-
-/**
- * @brief
- * Returns a pointer to the AnimationGroup of this Character
- */
-AnimationGroup* get_animation_group(Character* pcharacter){
-	if (pcharacter!=NULL){
-		return pcharacter->panimation_group;
-	}
-	return NULL;
-}
-
-
-void set_coin_character(Character* pcharacter, int pcoin) {
-	if (pcharacter!=NULL){
-		pcharacter->pcoin = pcoin;
-	}
-	return;
-}
-
-int get_coin_character(Character* pcharacter) {
-	if (pcharacter!=NULL){
-		return pcharacter->pcoin;
-	}
-	return NULL;
-}
-
-
-
-
-
-
 
 
 /**********
@@ -447,6 +191,7 @@ void left_character(Character* pcharacter, double dt) {
 			pcharacter->pspeed->x = -CharacterInfos[0][1];
 		}*/
 		set_id_active(pcharacter->panimation_group, 0);
+		get_active(pcharacter->panimation_group)->dir=-1;
 	}
 }
 
@@ -461,6 +206,7 @@ void right_character(Character* pcharacter, double dt) {
 			pcharacter->pspeed->x = CharacterInfos[0][1];
 		}*/
 		set_id_active(pcharacter->panimation_group, 0);
+		get_active(pcharacter->panimation_group)->dir=1;
 	}
 }
 

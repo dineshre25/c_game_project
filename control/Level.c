@@ -206,30 +206,18 @@ void iterate(Level* plevel, double dt) {
 
 
             // Collisions management
-            // Get the blocks neighbouring the character's position
-
-            /* -- À conserver -- */
-            // int index = 0;
-            // Block** pblocks = get_neighbours(plevel->pmap, plevel->pcharacters[i]->phit_box, &index);
-            // uint8_t mask;// Contains all the collisions with the neighbouring blocks
-            // for (int j=0 ; j<index ; j++){//TODO
-            //     mask|=find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h);
-            // }
-            /* -- À conserver -- */
 
             // Register for collision
             uint8_t register_c = get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box);// Contains all the collisions with the neighbouring blocks
-            
-            // Register for keyboard direction
-            uint8_t register_k = 0;// Contains all the collisions with the neighbouring blocks
-            Hitbox* hitbox_k=init_hitbox(init_at_origin(), 1, 1);
-            copy_hitbox(plevel->pcharacters[i]->phit_box, hitbox_k);//Set the hitbox to the character
-            hitbox_k->height*=5/7;       // Height of 5/7 compared to the character's height'
+
+            printf("\n######register_c:\n");
+            printBinaryUChar(register_c);
+            printf("\n######active group:%d\n", plevel->pcharacters[i]->panimation_group->id_active);
+
+
+            // Coins collisions
             for (int j=0 ; j < (plevel->pmap->width/BLOCK_SIZE); j++){
                 for (int k=0; k < (plevel->pmap->height/BLOCK_SIZE) ; k++){
-                    if (plevel->pmap->blocks[j][k] != NULL && plevel->pmap->blocks[j][k]->h != NULL && plevel->pmap->blocks[j][k]->blocktype != Gold){
-                        register_k |= find_collision(hitbox_k, plevel->pmap->blocks[j][k]->h, NULL);
-                    }
                     if (find_collisions_coin(plevel->pmap->blocks[j][k], plevel->pcharacters[i])) {
                         collect_coin(plevel->pmap, plevel->pcharacters[i], j, k);
                     }
@@ -237,110 +225,13 @@ void iterate(Level* plevel, double dt) {
             }
 
 
-
-            // Get the blocks neighbouring the character's position and the collisions mask
-            /*int index = 0;
-            Block** pblocks = get_neighbours(plevel->pmap, plevel->pcharacters[i]->phit_box, &index);
-            uint8_t mask;// Contains all the collisions with the neighbouring blocks
-            for (int j=0 ; j<index ; j++){//TODO
-                mask|=find_collision(plevel->pcharacters[i]->phit_box, pblocks[j]->h);
-            }*/
+            manage_key_inputs(plevel, plevel->pcharacters[i], register_c, dt);
 
 
-            printf("\n######register_c:\n");
-            printBinaryUChar(register_c);
-            printf("\n######active group:%d\n", plevel->pcharacters[i]->panimation_group->id_active);
+            manage_collisions(plevel, plevel->pcharacters[i], register_c, dt);
 
-            /*printf("\n######test:\n");
-            printBinaryUChar((uint8_t)4);
-            printf("\n");
-            printBinaryUChar((uint8_t)6);
-            printf("\n");
-            printBinaryUChar((uint8_t)5);
-            printf("\n");
-            printBinaryUChar((uint8_t)7);
-            printf("\n");*/
-
-            // Manage top collision
-            if ((register_c & COLLIDE_TOP) == COLLIDE_TOP) {
-                printf("collides with roof\n");
-                plevel->pcharacters[i]->pspeed->y = 0;// Mirror speed
-                //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
-                // Recenter out of the block
-                while ((get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box) & COLLIDE_TOP)==COLLIDE_TOP){
-                    plevel->pcharacters[i]->pcoords->y+=0.01;
-                }
-            }
-
-            // Manage bottom collision
-            printf("\n######mask-cbottom:\n");
-            printBinaryUChar(register_c & COLLIDE_BOTTOM);
-            printf("\n");
-            // Apply gravit acc on the character's speed if the character is in the air (nothing under him).
-            if ((register_c & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
-                printf("translate gravit\n");
-                translate(plevel->pcharacters[i]->pspeed, 0, G * dt);
-            }
-            if ((register_c & COLLIDE_BOTTOM) == COLLIDE_BOTTOM){// If collide with the ground, set speedy to 0.
-                // If hit the ground at more than the speed limit for Fall damage (TODO: move cst to character)
-                if (distance(plevel->pcharacters[i]->pspeed, init_at_origin()) >= MAX_FALL_SPEED){
-                    printf("losing a life\n");
-                    lose_life(plevel->pcharacters[i]);
-                }
-
-                // Recenter out of the block (autojump)
-                while ((get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box) & COLLIDE_BOTTOM)==COLLIDE_BOTTOM){
-                    plevel->pcharacters[i]->pcoords->y-=0.01;
-                }
-                //plevel->pcharacters[i]->pspeed->y=-0.1;
-            }
-
-
-
-            /* -- Tests -- */
-            printf("Coordonnées : (%0.2f, %0.2f)\n", plevel->pcharacters[i]->phit_box->point->x, plevel->pcharacters[i]->phit_box->point->y);
-            for (int j=0 ; j < (plevel->pmap->height/BLOCK_SIZE); j++){
-                for (int k=0; k < (plevel->pmap->width/BLOCK_SIZE) ; k++){
-                    if(plevel->pmap->blocks[j][k] != NULL){
-                        //printf("Coordinates : (%0.2f, %0.2f)\n", plevel->pmap->blocks[j][k]->p->x, plevel->pmap->blocks[j][k]->p->y);
-                        //printf("Coordinates : (%0.2f, %0.2f)\n", plevel->pmap->blocks[j][k]->h->point->x, plevel->pmap->blocks[j][k]->h->point->y);
-                    }
-                }
-            }
-
-
-            // Keyboard input management
-            int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft) && ((register_k & COLLIDE_LEFT) != COLLIDE_LEFT);
-            int mv_right=sfKeyboard_isKeyPressed(sfKeyRight);// && ((mask & COLLIDE_RIGHT) != COLLIDE_RIGHT);
-            int jump=sfKeyboard_isKeyPressed(sfKeyUp) && ((register_c & COLLIDE_BOTTOM) == COLLIDE_BOTTOM) && ((register_c & COLLIDE_TOP) != COLLIDE_TOP);
-            // printf("press left %d\n", sfKeyboard_isKeyPressed(sfKeyLeft));
-            // printf("press right %d\n", sfKeyboard_isKeyPressed(sfKeyRight));
-            // printf("press jump %d\n", sfKeyboard_isKeyPressed(sfKeyUp));
-            // printf("mv_left %d\n", mv_left);
-            // printf("mv_right %d\n", mv_right);
-            // printf("jump %d\n", jump);
-
-            if (mv_left!=0) {
-                printf("go left\n");
-                left_character(plevel->pcharacters[i], dt);
-            }
-            if (mv_right!=0) {
-                printf("go right\n");
-                right_character(plevel->pcharacters[i], dt);
-            }
-            if (mv_right==0 && mv_left==0){// Reset the x speed to 0 if no keyboard input
-                printf("speedx to 0\n");
-                Point speed={0.0, get_y(plevel->pcharacters[i]->pspeed)};
-                set_speed(plevel->pcharacters[i], speed);
-                set_id_active(plevel->pcharacters[i]->panimation_group, 0);// TODO 0
-            }
-            if (jump!=0) {
-                printf("jump!\n");
-                jump_character(plevel->pcharacters[i], dt);
-            }
         }
     }
-    //add_dt_map(plevel->pmap, dt);
 }
 
 /**
@@ -349,6 +240,7 @@ void iterate(Level* plevel, double dt) {
  * If @steps=0 infinite loop
  */
 int main_loop(Level* plevel, unsigned int steps) {
+    int flagtdPause=0;
 	sfVector2u size_window = get_sizeWindow(plevel->pwindow);
     Button *btnPause = initButton("./resources/others/btn.png", (sfVector2f){265,163}, 207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
     //Background of the map
@@ -372,33 +264,31 @@ int main_loop(Level* plevel, unsigned int steps) {
 
         clock_t t2=clock();
         double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
-        
+        if (flagtdPause==1) {
+            dt=(double)0.055;
+            flagtdPause=0;
+        }
         sfEvent event;
 
         if ((1.0/dt)<=((double)plevel->pcamera->fps)){
 
             // Clear the window
-            //sfRenderWindow_clear(plevel->pwindow, sfWhite);
             sfRenderWindow_clear(plevel->pwindow, sfBlack);
             //Render the background
             sfRenderWindow_drawSprite(plevel->pwindow, bgMap->spt, NULL);
             // Render the button
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
 
-            
-
-
             iterate(plevel, dt);
             // Update the camera
             Point p;
             p.x=plevel->pcharacters[0]->pcoords->x+(plevel->pcharacters[0]->phit_box->width/2);
             p.y=plevel->pcharacters[0]->pcoords->y+(plevel->pcharacters[0]->phit_box->height/2);
-            //update_camera(plevel->pcamera, p);
+            update_camera(plevel->pcamera, *(plevel->pcharacters[0]->pcoords));
 
             // Renders the level to the window
             render_level(plevel);
             // Iterate (physics, game logic, ...)
-            
 
             // Render the button
             sfRenderWindow_drawSprite(plevel->pwindow, btnPause->spt, NULL);
@@ -427,10 +317,8 @@ int main_loop(Level* plevel, unsigned int steps) {
                     sfRenderWindow_drawSprite(plevel->pwindow, heart_two->spt, NULL);
                 }else if(plevel->pcharacters[0]->life[0] == 1){
                     sfRenderWindow_drawSprite(plevel->pwindow, heart_one->spt, NULL);
-                }else if(plevel->pcharacters[0]->life[0] == 0){
-                    sfRenderWindow_drawSprite(plevel->pwindow, heart_zero->spt, NULL);
                 }else{
-                    printf("main_loop - error when rending life\n");
+                    sfRenderWindow_drawSprite(plevel->pwindow, heart_zero->spt, NULL);
                 }
             //}
           
@@ -452,20 +340,19 @@ int main_loop(Level* plevel, unsigned int steps) {
                 i++;
             }
         }
-            
         while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
 
                 if (event.type == sfEvtClosed) {
-                            destroy_Button(btnPause);
-                            destroy_Backg(bgMap);
+                    destroy_Button(btnPause);
+                    destroy_Backg(bgMap);
                     sfRenderWindow_close(plevel->pwindow);
                     return STATE_EXIT;
                 }
-
                 if (event.mouseButton.button==sfMouseLeft || (event.key.code==sfKeyEscape && event.type == sfEvtKeyReleased)){
                     if (inHitbox_Sprite(btnPause->spt, (sfVector2f){event.mouseButton.x, event.mouseButton.y})){
                         double dtlate=clock();
                         int state = menuPause_loop(plevel->pwindow);
+                        t1=clock();
                         if(state == STATE_MENU){
                             destroy_Button(btnPause);
                             destroy_Backg(bgMap);
@@ -473,15 +360,21 @@ int main_loop(Level* plevel, unsigned int steps) {
                         }
                         late+=clock()-dtlate;
                         if(state == STATE_GAME){
+                            flagtdPause=1;
                             break;
                         }
                     }
                 }
                 //Seulement pour tester les loops de fin de level
-                if(event.key.code==sfKeyW){
-                  menuWin_loop(plevel->pwindow,chrono);
-                  menuLose_loop(plevel->pwindow,chrono);
-                  return STATE_EXIT;
+               // printf("AAAAAAAAAAAAAAAA Position sprite : %f %f \n",get_sizeSprite(plevel->pcharacters[0]->psprite).x,get_sizeSprite(plevel->pcharacters[0]->psprite).y );
+                //printf("AAAAAAAAAAAAAAAA coordo : %f %f \n",get_sizeSprite(plevel->pcharacters[0]->psprite).x,get_sizeSprite(plevel->pcharacters[0]->psprite).y);
+                //if(inHitbox_Sprite(plevel->pmap->finish->sprite, (sfVector2f){plevel->pcharacters[0]->pcoords->x, plevel->pcharacters[0]->pcoords->x})){
+                 if((find_collision(plevel->pmap->finish->h,plevel->pcharacters[0]->phit_box, NULL)!=0) || event.key.code==sfKeyX){
+                //if (event.key.code==sfKeyX){
+                    destroy_Button(btnPause);
+                    destroy_Backg(bgMap);
+                  return menuWin_loop(plevel->pwindow,chrono);
+                  //menuLose_loop(plevel->pwindow,chrono);
                 }
         }
     }
@@ -489,3 +382,85 @@ int main_loop(Level* plevel, unsigned int steps) {
     destroy_Backg(bgMap);
     return STATE_EXIT;
 }
+
+
+
+void manage_key_inputs(Level* plevel, Character* pcharacter, uint8_t register_c, double dt){
+
+    // Register for keyboard direction
+    Hitbox* hitbox_k=init_hitbox(init_at_origin(), 1, 1);
+    copy_hitbox(pcharacter->phit_box, hitbox_k);//Set the hitbox to the character
+    hitbox_k->height*=5/7;       // Height of 5/7 compared to the character's height'
+
+    uint8_t register_k = get_collisions(plevel->pmap, hitbox_k);// Contains all the collisions with the neighbouring blocks on the reduced hitbox
+
+
+    // Keyboard input management
+    int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft) && ((register_k & COLLIDE_LEFT) != COLLIDE_LEFT);
+    int mv_right=sfKeyboard_isKeyPressed(sfKeyRight);// && ((mask & COLLIDE_RIGHT) != COLLIDE_RIGHT);
+    int jump=sfKeyboard_isKeyPressed(sfKeyUp) && ((register_c & COLLIDE_BOTTOM) == COLLIDE_BOTTOM) && ((register_c & COLLIDE_TOP) != COLLIDE_TOP);
+
+
+    if (mv_left!=0) {
+        printf("go left\n");
+        left_character(pcharacter, dt);
+    }
+    if (mv_right!=0) {
+        printf("go right\n");
+        right_character(pcharacter, dt);
+    }
+    if (mv_right==0 && mv_left==0){// Reset the x speed to 0 if no keyboard input
+        printf("speedx to 0\n");
+        Point speed={0.0, pcharacter->pspeed->y};
+        set_speed(pcharacter, speed);
+        set_id_active(pcharacter->panimation_group, 0);// TODO 0
+    }
+    if (jump!=0) {
+        printf("jump!\n");
+        jump_character(pcharacter, dt);
+    }
+
+}
+
+
+
+void manage_collisions(Level* plevel, Character* pcharacter, uint8_t register_c, double dt){
+    // Manage top collision
+    if ((register_c & COLLIDE_TOP) == COLLIDE_TOP) {
+        printf("collides with roof\n");
+        pcharacter->pspeed->y = 0;// Mirror speed
+        //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
+    }
+
+    // Manage bottom collision
+    printf("\n######mask-cbottom:\n");
+    printBinaryUChar(register_c & COLLIDE_BOTTOM);
+    printf("\n");
+    // Apply gravit acc on the character's speed if the character is in the air (nothing under him).
+    if ((register_c & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
+        printf("translate gravit\n");
+        translate(pcharacter->pspeed, 0, G * dt);
+    }
+    if ((register_c & COLLIDE_BOTTOM) == COLLIDE_BOTTOM){// If collide with the ground, set speedy to 0.
+        // If hit the ground at more than the speed limit for Fall damage (TODO: move cst to character)
+        if (distance(pcharacter->pspeed, init_at_origin()) >= MAX_FALL_SPEED){
+            printf("losing a life\n");
+            lose_life(pcharacter);
+        }
+    }
+
+
+
+    /* -- Tests -- */
+    printf("Coordonnées : (%0.2f, %0.2f)\n", pcharacter->phit_box->point->x, pcharacter->phit_box->point->y);
+    for (int j=0 ; j < (plevel->pmap->height/BLOCK_SIZE); j++){
+        for (int k=0; k < (plevel->pmap->width/BLOCK_SIZE) ; k++){
+            if(plevel->pmap->blocks[j][k] != NULL){
+                //printf("Coordinates : (%0.2f, %0.2f)\n", plevel->pmap->blocks[j][k]->p->x, plevel->pmap->blocks[j][k]->p->y);
+                //printf("Coordinates : (%0.2f, %0.2f)\n", plevel->pmap->blocks[j][k]->h->point->x, plevel->pmap->blocks[j][k]->h->point->y);
+            }
+        }
+    }
+}
+
+
