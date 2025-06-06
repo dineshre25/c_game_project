@@ -303,7 +303,7 @@ void iterate(Level* plevel, double dt) {
             }
             if (mv_right==0 && mv_left==0){// Reset the x speed to 0 if no keyboard input
                 //printf("speedx to 0\n");
-                Point speed={0.0, get_y(plevel->pcharacters[i]->pspeed)};
+                Point speed={0.0,plevel->pcharacters[i]->pspeed->y};
                 set_speed(plevel->pcharacters[i], speed);
                 set_id_active(plevel->pcharacters[i]->panimation_group, 0);// TODO 0
             }
