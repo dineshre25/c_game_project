@@ -367,9 +367,9 @@ Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours) {
  * Parcours tt la map pour trouver les collisons avec la uint8_t get_collisions(Map* m, Hitbox* hit)
  * TODO: use the get_neibours func
  */
-uint8_t get_collisions(Map* pmap, Hitbox* phitbox) {
+uint8_t solve_collisions(Map* pmap, Hitbox* phitbox) {
     uint8_t register_=0;// Contains all the collisions with the neighbouring blocks
-    int nb_neighbours;
+    int nb_neighbours=0;
     Block** pneighbours=get_neighbours(pmap, phitbox, &nb_neighbours);
     for (int i=0 ; i < nb_neighbours ; i++){
         if (pneighbours[i] != NULL && pneighbours[i]->h != NULL && pneighbours[i]->blocktype != Gold) {

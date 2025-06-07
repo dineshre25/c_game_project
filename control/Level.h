@@ -55,8 +55,8 @@ void free_level(Level* plevel);
 void render_level(Level* plevel);
 void iterate(Level* plevel, double dt); // dt = time
 int main_loop(Level* plevel, unsigned int steps);
-void manage_key_inputs(Level* plevel, Character* pcharacter, uint8_t register_c, double dt);
-void manage_collisions(Level* plevel, Character* pcharacter, uint8_t register_c, double dt);
+void manage_collisions(Level* plevel, Character* pcharacter, double dt);
+void manage_key_inputs(Level* plevel, Character* pcharacter, double dt);
 
 
 

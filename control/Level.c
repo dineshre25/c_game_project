@@ -51,6 +51,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
  * @brief
  * Create a new Level from a Map, and a list of characters
  * level between 0 and max nb of levels
+ * set level to -1 for infinite level
  */
 Level* new_level(sfRenderWindow* pwindow, unsigned int level) {
     Level * plevel = (Level*)malloc(sizeof(Level));
@@ -63,7 +64,7 @@ Level* new_level(sfRenderWindow* pwindow, unsigned int level) {
     // Map
     plevel->id=level;
     if (level==-1){
-        plevel->pmap = NULL;
+        plevel->pmap = map_infinite(NULL, NULL);
     }else{
         plevel->pmap = load_map(MapPaths[level]);
     }
@@ -168,33 +169,6 @@ void render_level(Level* plevel) {
             render_character_camera(plevel->pcamera, plevel->pcharacters[i]);
         }
     }
-
-    /* -- Affiche les hitbox des blocks -- */
-    /*for (int j=0 ; j < (plevel->pmap->height/BLOCK_SIZE); j++){
-        for (int k=0; k < (plevel->pmap->width/BLOCK_SIZE) ; k++){
-            if(plevel->pmap->blocks[j][k] != NULL){
-                render_hitbox(plevel->pmap->blocks[j][k]->h, plevel->pwindow);
-            }
-        }
-    }*/
-
-    // Tests
-    /*render_animation(plevel->pcharacters[0]->panimation_group->panimations[0],
-                     (sfVector2f){0, 0},
-                     plevel->pwindow,
-                     2,
-                     plevel->pcharacters[0]->panimation_group->ptexture,
-                     plevel->pcharacters[0]->panimation_group->psprite);
-
-    sfRectangleShape *box = sfRectangleShape_create();
-
-    sfRectangleShape_setPosition(box, (sfVector2f){100,100});// upper left corner
-    sfRectangleShape_setSize(box, (sfVector2f){100, 100});
-    sfRectangleShape_setOutlineColor(box, sfGreen);
-    sfRectangleShape_setOutlineThickness(box, 1);
-    sfRenderWindow_drawRectangleShape(plevel->pwindow, box, NULL);
-
-    sfRectangleShape_destroy(box);*/
 }
 
 /**
@@ -218,12 +192,9 @@ void iterate(Level* plevel, double dt) {
 
             // Collisions management
 
-            // Register for collision
-            uint8_t register_c = get_collisions(plevel->pmap, plevel->pcharacters[i]->phit_box);// Contains all the collisions with the neighbouring blocks
+            manage_collisions(plevel, plevel->pcharacters[i], dt);
 
-            printf("\n######register_c:\n");
-            printBinaryUChar(register_c);
-            printf("\n######active group:%d\n", plevel->pcharacters[i]->panimation_group->id_active);
+            manage_key_inputs(plevel, plevel->pcharacters[i], dt);
 
 
             // Coins collisions
@@ -236,10 +207,6 @@ void iterate(Level* plevel, double dt) {
             }
 
 
-            manage_key_inputs(plevel, plevel->pcharacters[i], register_c, dt);
-
-
-            manage_collisions(plevel, plevel->pcharacters[i], register_c, dt);
 
         }
     }
@@ -396,20 +363,62 @@ int main_loop(Level* plevel, unsigned int steps) {
 
 
 
-void manage_key_inputs(Level* plevel, Character* pcharacter, uint8_t register_c, double dt){
 
-    // Register for keyboard direction
+
+void manage_collisions(Level* plevel, Character* pcharacter, double dt){
+
+    // Smaller hitbox
+    Hitbox* hitbox_k=init_hitbox(init_at_origin(), 1, 1);
+    copy_hitbox(pcharacter->phit_box, hitbox_k);//Set the hitbox to the character
+    hitbox_k->width*=5/7;       // Height of 5/7 compared to the character's height'
+
+
+
+
+
+    // Register for collision
+    uint8_t register_c = solve_collisions(plevel->pmap, pcharacter->phit_box);// Contains all the collisions with the neighbouring blocks
+
+    // Manage top collision
+    if ((register_c & COLLIDE_TOP) == COLLIDE_TOP || (register_c & COLLIDE_BOTTOM) == COLLIDE_BOTTOM) {
+        printf("collides with roof or ground\n");
+        // If hit the ground at more than the speed limit for Fall damage (TODO: move cst to character)
+        if (fabs(pcharacter->pspeed->y) >= FALL_SPEED_DAMAGE){
+            printf("losing a life\n");
+            lose_life(pcharacter);
+        }
+        if ((register_c & COLLIDE_BOTTOM) == COLLIDE_BOTTOM) {
+            pcharacter->flag_jmp=1;
+        }
+        pcharacter->pspeed->y = 0;//
+        //pcharacter->pspeed->y = -1*pcharacter->pspeed->y;// Mirror speed
+    }
+
+    // Manage bottom collision
+    // Apply gravit acc on the character's speed if the character is in the air (nothing under him).
+    if ((register_c & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
+        printf("translate gravit\n");
+        translate(pcharacter->pspeed, 0, G * dt);
+    }
+
+}
+
+
+void manage_key_inputs(Level* plevel, Character* pcharacter, double dt){
+
+    // Smaller hitbox
     Hitbox* hitbox_k=init_hitbox(init_at_origin(), 1, 1);
     copy_hitbox(pcharacter->phit_box, hitbox_k);//Set the hitbox to the character
     hitbox_k->height*=5/7;       // Height of 5/7 compared to the character's height'
 
-    uint8_t register_k = get_collisions(plevel->pmap, hitbox_k);// Contains all the collisions with the neighbouring blocks on the reduced hitbox
+    // Register for keyboard direction
+    uint8_t register_k = get_neighbours_collisions(plevel->pmap, hitbox_k);// Contains all the collisions with the neighbouring blocks on the reduced hitbox
 
 
     // Keyboard input management
     int mv_left=sfKeyboard_isKeyPressed(sfKeyLeft) && ((register_k & COLLIDE_LEFT) != COLLIDE_LEFT);
     int mv_right=sfKeyboard_isKeyPressed(sfKeyRight);// && ((mask & COLLIDE_RIGHT) != COLLIDE_RIGHT);
-    int jump=sfKeyboard_isKeyPressed(sfKeyUp) && ((register_c & COLLIDE_BOTTOM) == COLLIDE_BOTTOM) && ((register_c & COLLIDE_TOP) != COLLIDE_TOP);
+    int jump=sfKeyboard_isKeyPressed(sfKeyUp) && ((register_k & COLLIDE_TOP) != COLLIDE_TOP);
 
 
     if (mv_left!=0) {
@@ -420,58 +429,17 @@ void manage_key_inputs(Level* plevel, Character* pcharacter, uint8_t register_c,
         printf("go right\n");
         right_character(pcharacter, dt);
     }
-    if (mv_right==0 && mv_left==0){// Reset the x speed to 0 if no keyboard input
-        printf("speedx to 0\n");
-        Point speed={0.0, pcharacter->pspeed->y};
-        set_speed(pcharacter, speed);
-        set_id_active(pcharacter->panimation_group, 0);// TODO 0
-    }
     if (jump!=0) {
         printf("jump!\n");
         jump_character(pcharacter, dt);
     }
 
-}
-
-
-
-void manage_collisions(Level* plevel, Character* pcharacter, uint8_t register_c, double dt){
-    // Manage top collision
-    if ((register_c & COLLIDE_TOP) == COLLIDE_TOP) {
-        printf("collides with roof\n");
-        pcharacter->pspeed->y = 0;// Mirror speed
-        //plevel->pcharacters[i]->pspeed->y = -1*plevel->pcharacters[i]->pspeed->y;// Mirror speed
-    }
-
-    // Manage bottom collision
-    printf("\n######mask-cbottom:\n");
-    printBinaryUChar(register_c & COLLIDE_BOTTOM);
-    printf("\n");
-    // Apply gravit acc on the character's speed if the character is in the air (nothing under him).
-    if ((register_c & COLLIDE_BOTTOM) != COLLIDE_BOTTOM) {
-        printf("translate gravit\n");
-        translate(pcharacter->pspeed, 0, G * dt);
-    }
-    if ((register_c & COLLIDE_BOTTOM) == COLLIDE_BOTTOM){// If collide with the ground, set speedy to 0.
-        // If hit the ground at more than the speed limit for Fall damage (TODO: move cst to character)
-        if (distance(pcharacter->pspeed, init_at_origin()) >= MAX_FALL_SPEED){
-            printf("losing a life\n");
-            lose_life(pcharacter);
-        }
-    }
-
-
-
-    /* -- Tests -- */
-    printf("Coordonnées : (%0.2f, %0.2f)\n", pcharacter->phit_box->point->x, pcharacter->phit_box->point->y);
-    for (int j=0 ; j < (plevel->pmap->height/BLOCK_SIZE); j++){
-        for (int k=0; k < (plevel->pmap->width/BLOCK_SIZE) ; k++){
-            if(plevel->pmap->blocks[j][k] != NULL){
-                //printf("Coordinates : (%0.2f, %0.2f)\n", plevel->pmap->blocks[j][k]->p->x, plevel->pmap->blocks[j][k]->p->y);
-                //printf("Coordinates : (%0.2f, %0.2f)\n", plevel->pmap->blocks[j][k]->h->point->x, plevel->pmap->blocks[j][k]->h->point->y);
-            }
-        }
+    // Reset the x speed to 0 if no keyboard input
+    if (mv_right==0 && mv_left==0){
+        printf("speedx to 0\n");
+        Point speed={0.0, pcharacter->pspeed->y};
+        set_speed(pcharacter, speed);
+        set_id_active(pcharacter->panimation_group, 0);// TODO 0
     }
 }
-
 

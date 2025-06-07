@@ -18,6 +18,7 @@
 // Macros
 #define LIFE life[0]
 #define MAX_LIFE life[1]
+#define FALL_SPEED_DAMAGE 5
 
 
 /**
@@ -43,6 +44,7 @@ typedef struct {
     AnimationGroup* panimation_group;	// Sprite-sheet
 
     int pcoin;                          // Nb coin
+    int flag_jmp;                       // True if can jump, false otherwise
 }Character;
 
 

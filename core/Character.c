@@ -43,6 +43,7 @@ Character* new_character_default() {
 								);
 
 	newCharacter->pcoin = 0;
+	newCharacter->flag_jmp=0;
 	
 	return newCharacter;
 }
@@ -79,6 +80,7 @@ Character * new_character(CharacterType type, Point coords) {
 								);
 
 	newCharacter->pcoin = 0;
+	newCharacter->flag_jmp=0;
 	
 	return newCharacter;
 }
@@ -215,8 +217,9 @@ void right_character(Character* pcharacter, double dt) {
  * Add vertical speed to the character
  */
 void jump_character(Character* pcharacter, double dt){
-	if (pcharacter!=NULL && pcharacter->pspeed!=NULL){
+	if (pcharacter!=NULL && pcharacter->pspeed!=NULL && pcharacter->flag_jmp!=0){
 		translate(pcharacter->pspeed, 0, pcharacter->jump_speed);
+		pcharacter->flag_jmp=0;
 	}
 }
 
