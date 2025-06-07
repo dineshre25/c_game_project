@@ -53,7 +53,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
  * level between 0 and max nb of levels
  * set level to -1 for infinite level
  */
-Level* new_level(sfRenderWindow* pwindow, unsigned int level) {
+Level* new_level(sfRenderWindow* pwindow, int level) {
     Level * plevel = (Level*)malloc(sizeof(Level));
     if(plevel == NULL) {
         fprintf(stderr, "new_level_defaut - malloc failure\n");
@@ -392,7 +392,8 @@ int main_loop(Level* plevel, unsigned int steps) {
 void manage_collisions(Level* plevel, Character* pcharacter, double dt){
 
     // Smaller hitbox
-    Hitbox* hitbox_k=init_hitbox(init_at_origin(), 1, 1);
+    Point *ptr=init_at_origin();
+    Hitbox* hitbox_k=init_hitbox(ptr, 1, 1);
     copy_hitbox(pcharacter->phit_box, hitbox_k);//Set the hitbox to the character
     hitbox_k->width*=5/7;       // Height of 5/7 compared to the character's height'
 
@@ -424,15 +425,16 @@ void manage_collisions(Level* plevel, Character* pcharacter, double dt){
         printf("translate gravit\n");
         translate(pcharacter->pspeed, 0, G * dt);
     }
-
+    free_point(ptr);
+    free_hitbox(hitbox_k);
 }
 
 
 void manage_key_inputs(Level* plevel, Character* pcharacter, double dt){
 
     // Smaller hitbox
-    Point *ptr2=init_at_origin();
-    Hitbox* hitbox_k=init_hitbox(ptr2, 1, 1);
+    Point *ptr=init_at_origin();
+    Hitbox* hitbox_k=init_hitbox(ptr, 1, 1);
     copy_hitbox(pcharacter->phit_box, hitbox_k);//Set the hitbox to the character
     hitbox_k->height*=5/7;       // Height of 5/7 compared to the character's height'
 
@@ -466,7 +468,7 @@ void manage_key_inputs(Level* plevel, Character* pcharacter, double dt){
         set_speed(pcharacter, speed);
         set_id_active(pcharacter->panimation_group, 0);// TODO 0
     }
-    free_point(ptr2);
+    free_point(ptr);
     free_hitbox(hitbox_k);
 }
 

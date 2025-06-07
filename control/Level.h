@@ -44,7 +44,7 @@ typedef struct {
 
 //Constructors/Destructors
 Level* new_level_default(sfRenderWindow* pwindow);
-Level* new_level(sfRenderWindow* pwindow, unsigned int level);
+Level* new_level(sfRenderWindow* pwindow, int level);
 void free_level(Level* plevel);
 
 // Getters/Setters

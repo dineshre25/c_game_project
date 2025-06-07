@@ -86,7 +86,7 @@ int main() {
 
   GameState state = STATE_HOME;
   Level *plevel = NULL;
-  unsigned int LEVEL=0;
+  int LEVEL=0;
   
   //Init music
     sfMusic * music=sfMusic_createFromFile("./resources/music/ROD.ogg");
@@ -119,7 +119,7 @@ int main() {
                 state = STATE_MENUC;
               }
               if (state == STATE_LEVEL3) {
-                LEVEL=2;
+                LEVEL=-1;
                 state = STATE_MENUC;
               }
               break;
@@ -133,7 +133,6 @@ int main() {
                   free_level(plevel);
                 }
                 plevel = new_level(window, LEVEL);
-                //plevel = new_level_default(window);
                 if (!plevel) {
                   fprintf(stderr, "Erreur chargement niveau\n");
                   state = STATE_MENU;
