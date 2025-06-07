@@ -68,6 +68,8 @@ int main() {
 		cmocka_unit_test(test_get_neighbours),
 		cmocka_unit_test(test_get_neighbours_collisions),
 		cmocka_unit_test(test_generate_coins),
+		cmocka_unit_test(test_solve_collisions),
+		cmocka_unit_test(test_get_neighbours_collisions),
 		cmocka_unit_test(test_free_map)
 	};
 	
