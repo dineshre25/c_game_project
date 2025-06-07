@@ -275,3 +275,170 @@ void resolve_collision_to_closer(Hitbox* hit2, float deltas[4], uint8_t collisio
     }
 }
 
+uint8_t find_collision3(Hitbox* hit1, Hitbox* hit2, float deltas[4]) {
+    if (!hit1 || !hit2) return 0;
+
+    // Centre des hitbox (en supposant que point.x, point.y est en haut-gauche)
+    float x1 = hit1->point->x + hit1->width / 2.0f;
+    float y1 = hit1->point->y + hit1->height / 2.0f;
+    float x2 = hit2->point->x + hit2->width / 2.0f;
+    float y2 = hit2->point->y + hit2->height / 2.0f;
+
+    // Distance between centers
+    float dx = x1 - x2;
+    float dy = y1 - y2;
+
+    float w = (hit1->width + hit2->width) / 2.0f;
+    float h = (hit1->height + hit2->height) / 2.0f;
+
+    uint8_t result = 0;
+
+    if (fabs(dx) <= w && fabs(dy) <= h) {
+
+        // Collision confirmée
+
+        if(((hit2->point->x+(hit2->width))>= (hit1->point->x+0.01)) &&
+        ((hit2->point->x)<= (hit1->point->x+hit1->width-0.01)) ) { // collision on top or bottom
+            if( hit2->point->y <= (hit1->point->y+hit1->height-0.01) ) { // hit2 is below hit1
+                result |= 1 << 2; // Collision Bottom
+                hit1->point->y = hit2->point->y - (hit1->height) -0.01; // Move hit1 above hit2
+            } else if( (hit2->point->y+hit2->height) >= (hit1->point->y+0.01) ) { // hit2 is above hit1
+                result |= 1 << 0; // Collision Top
+                hit1->point->y = hit2->point->y + (hit2->height) +0.01; // Move hit1 below hit2
+            }
+        }if( ((hit2->point->y+hit2->height)>= (hit1->point->y)) &&
+        ((hit2->point->y)<=(hit1->point->y+hit1->height)) ) { // collision on left or right
+            if(((hit2->point->x)<= (hit1->point->x+hit1->width-0.01))) {
+                result |= 1 << 1; // Collision Right
+                hit1->point->x = hit2->point->x -  (hit1->width) -0.01; // Move hit1 to the left of hit2
+            } else if(((hit2->point->x+hit2->width)>= (hit1->point->x ))){
+                result |= 1 << 3; // Collision Left
+                hit1->point->x = hit2->point->x + (hit2->width) +0.01; // Move hit1 to the right of hit2
+            }
+
+        }
+
+
+        // Returns the deltas
+        if (deltas!=NULL){
+            deltas[0]=dx;
+            deltas[1]=dy;
+            deltas[2]=0;
+            deltas[3]=0;
+        }
+    }
+
+    return result;
+}
+
+
+
+// Developper NE PAS TESTER AAAAAAAAAAAAAAAAAAAA
+
+void draw_hitbox(sfRenderWindow* window, Hitbox* hb, sfColor color, float scale) {
+    sfRectangleShape* rect = sfRectangleShape_create();
+    sfVector2f pos = {hb->point->x * scale, hb->point->y * scale};
+    sfVector2f size = {hb->width * scale, hb->height * scale};
+
+    sfRectangleShape_setPosition(rect, pos);
+    sfRectangleShape_setSize(rect, size);
+    sfRectangleShape_setFillColor(rect, color);
+    sfRenderWindow_drawRectangleShape(window, rect, NULL);
+    sfRectangleShape_destroy(rect);
+}
+
+
+/*
+// MAIN
+
+#define STEP 0.1f
+
+int main() {
+    Point* p1 = init_point(0.0, 5.0);
+    Point* p2 = init_point(1.0, 1.0);
+    Point* p3 = init_point(0.0, 0.0);
+    Point* p4 = init_point(0.0, 1.0);
+    Point* p5 = init_point(4.0, 1.0);
+
+    Hitbox* h1 = init_hitbox(p1, 5.0, 1.0);
+    Hitbox* h2 = init_hitbox(p2, 1.0, 1.0);
+    Hitbox* h3 = init_hitbox(p3, 5.0, 1.0);
+    Hitbox* h4 = init_hitbox(p4, 1.0, 3.0);
+    Hitbox* h5 = init_hitbox(p5, 1.0, 3.0);
+
+    sfVideoMode mode = {800, 600, 32};
+    sfRenderWindow* window = sfRenderWindow_create(mode, "Hitbox Viewer", sfResize | sfClose, NULL);
+
+    float scale = 100.0f; // facteur de zoom pour affichage
+
+    while (sfRenderWindow_isOpen(window)) {
+        sfEvent event;
+        while (sfRenderWindow_pollEvent(window, &event)) {
+            if (event.type == sfEvtClosed) {
+                sfRenderWindow_close(window);
+            }
+
+            // Déplacement clavier à l'appui (appui unique)
+            if (event.type == sfEvtKeyPressed) {
+                switch (event.key.code) {
+                    case sfKeyW:
+                    case sfKeyZ:  // pour clavier AZERTY
+                        h2->point->y -= STEP;
+                        break;
+                    case sfKeyS:
+                        h2->point->y += STEP;
+                        break;
+                    case sfKeyA:
+                    case sfKeyQ:  // pour clavier AZERTY
+                        h2->point->x -= STEP;
+                        break;
+                    case sfKeyD:
+                        h2->point->x += STEP;
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        // Recalcul des collisions
+        uint8_t mask = 0;
+        mask |= find_collision(h2, h1);
+        mask |= find_collision(h2, h3);
+        mask |= find_collision(h2, h4);
+        mask |= find_collision(h2, h5);
+
+        // Affichage console (optionnel)
+        printf("mask : %u | pos: (%.2f, %.2f)\n", mask, h2->point->x, h2->point->y);
+
+        // Affichage graphique
+        sfRenderWindow_clear(window, sfBlack);
+
+        // Axe horizontal
+        sfRectangleShape* axis = sfRectangleShape_create();
+        sfVector2f axis_pos = {0, 0};
+        sfVector2f axis_size = {800, 2};
+        sfRectangleShape_setPosition(axis, axis_pos);
+        sfRectangleShape_setSize(axis, axis_size);
+        sfRectangleShape_setFillColor(axis, sfWhite);
+        sfRenderWindow_drawRectangleShape(window, axis, NULL);
+        sfRectangleShape_destroy(axis);
+
+        // Dessin des hitbox
+        draw_hitbox(window, h1, sfBlue, scale);
+        draw_hitbox(window, h2, mask != 0 ? sfRed : sfGreen, scale);
+        draw_hitbox(window, h3, sfBlue, scale);
+        draw_hitbox(window, h4, sfBlue, scale);
+        draw_hitbox(window, h5, sfBlue, scale);
+
+        sfRenderWindow_display(window);
+    }
+
+    // Libération mémoire
+    free(p1); free(p2); free(p3);
+    free(h1); free(h2); free(h3);
+    sfRenderWindow_destroy(window);
+
+    return 0;
+}
+*/

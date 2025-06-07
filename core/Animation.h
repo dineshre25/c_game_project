@@ -47,8 +47,7 @@ typedef struct{
     
     // Time
     double dt;							// Time duration since the first frame of the animation (Maybe useless)
-    double duration;					// Duration of the animation in
-    int dir;					// Direction of the animation (-1 ou 1)
+    double duration;					// Duration of the animation in seconds
 }Animation;
 
 
@@ -59,8 +58,8 @@ void free_animation(Animation* panimation);
 //Getters/Setters
 unsigned int get_width(Animation* panimation);
 unsigned int get_height(Animation* panimation);
-int get_start_x(Animation* panimation);
-int get_start_y(Animation* panimation);
+unsigned int get_start_x(Animation* panimation);
+unsigned int get_start_y(Animation* panimation);
 // TODO getters for margins
 unsigned char get_nb_sprites(Animation* panimation);
 double get_dt_animation(Animation* panimation);
@@ -72,8 +71,6 @@ void previous_animation(Animation* panimation);
 void first_animation(Animation* panimation);
 void last_animation(Animation* panimation);
 
-// Debug
-void toConsole(Animation* panimation);
 
 
 #endif /* Animation.h */

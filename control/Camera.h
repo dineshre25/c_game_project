@@ -37,8 +37,6 @@ typedef struct {
     sfVector2f ref; //reference point for the camera
 
     int fhitbox_visible;// Flag if the hitbox are visible
-    int fgrids_visible;// Flag if the grids of sprites are visible
-    int debug;
 } Camera;
 
 
