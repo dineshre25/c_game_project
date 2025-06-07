@@ -63,6 +63,7 @@ void free_map_pointer(Map *m); //used for infinite maps
 //collision functions
 Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours);
 uint8_t solve_collisions(Map* pamp, Hitbox* phitbox);// Depreciated
+uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox);
 
 
 //coin functions
