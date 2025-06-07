@@ -16,17 +16,9 @@
 //#include "../core/Game_info.h"
 #include "../core/Map.h"
 
-void generate_coins(Map * map) {
-    // Mock version — does nothing
-    (void)map; // Suppress unused parameter warning
-}
-
-int rand(void) {
-    return mock_type(int);  // Controlled by will_return()
-}
 
 
-static void setup_group_map(void **state) {
+static int setup_group_map(void **state) {
     char * path_image = "test";
     Map * m = (Map *)malloc(sizeof(Map));
     m->background_image = (char *)malloc(sizeof(char) * SIZEMAX);
@@ -46,7 +38,7 @@ static void setup_group_map(void **state) {
     m->start = NULL;
     m->finish = NULL;
     (*state) = m;
-    return;
+    return 0;
 }
 
 static void test_init_map(void **state) {
