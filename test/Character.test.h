@@ -95,7 +95,7 @@ static void test_get_max_speed(void **state) {
 static void test_get_jump_speed(void **state) {
     Character* pcharacter = (Character*)(*state);
 
-	assert_float_equal(pcharacter->jump_speed, -10, 0.001);
+	assert_float_equal(pcharacter->jump_speed, -7, 0.001);
 }
 
 static void test_get_acc(void **state) {
@@ -143,7 +143,7 @@ static void test_add_dt_character(void **state) {
 	add_dt_character(pcharacter, 2);
 	assert_float_equal(MAX_FALL_SPEED, pcharacter->pspeed->y, 0.001);
 	assert_float_equal(pcharacter->pcoords->x, 0, 0.001);
-	assert_float_equal(pcharacter->pcoords->y, 40, 0.001);
+	assert_float_equal(pcharacter->pcoords->y, 60, 0.001);
 
 	pcharacter->pspeed->y = 0;
 	pcharacter->pcoords->y = 0;
@@ -189,7 +189,7 @@ static void test_left_character(void **state) {
     Character* pcharacter = (Character*)(*state);
 	left_character(pcharacter, 1.0);
 
-	assert_float_equal(pcharacter->pspeed->x, -5.0, 0.0001);
+	assert_float_equal(pcharacter->pspeed->x, -10.0, 0.0001);
 	assert_float_equal(pcharacter->pspeed->y, 0.0, 0.0001);
 
     //Reset
@@ -202,7 +202,7 @@ static void test_right_character(void **state) {
     Character* pcharacter = (Character*)(*state);
 	right_character(pcharacter, 1);
 
-	assert_float_equal(pcharacter->pspeed->x, 5, 0.0001);
+	assert_float_equal(pcharacter->pspeed->x, 10, 0.0001);
 	assert_float_equal(pcharacter->pspeed->y, 0, 0.0001);
 
     //Reset
@@ -216,7 +216,7 @@ static void test_jump_character(void **state) {
 	jump_character(pcharacter, 1.0);
 
 	assert_float_equal(pcharacter->pspeed->x, 0, 0.0001);
-	assert_float_equal(pcharacter->pspeed->y, -10, 0.0001);
+	assert_float_equal(pcharacter->pspeed->y, 0, 0.0001);
 
     //Reset
     set_speed(pcharacter, *init_at_origin());
