@@ -147,8 +147,8 @@ int main() {
 		+ cmocka_run_group_tests(tests_group_block, NULL, NULL)
 		+ cmocka_run_group_tests(tests_group_character, setup_group_character, teardown_group_character)
 		+ cmocka_run_group_tests(tests_group_animation_group, setup_group_animation_group, teardown_group_animation_group)
-		+ cmocka_run_group_tests(tests_group_camera, setup_group_camera, teardown_group_camera);
-		+ cmocka_run_group_tests(tests_group_map, setup_group_map, teardown_group_map);
+		+ cmocka_run_group_tests(tests_group_camera, setup_group_camera, teardown_group_camera)
+		+ cmocka_run_group_tests(tests_group_map, setup_group_map, teardown_group_map)
 	;
 }
 
