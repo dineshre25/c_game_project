@@ -17,7 +17,7 @@
 #include "Character.test.h"
 #include "Camera.test.h"
 #include "Map.test.h"
-#include "Mapcoin.test.h"
+
 
 
 
