@@ -151,7 +151,7 @@ int main() {
 		+ cmocka_run_group_tests(tests_group_camera, setup_group_camera, teardown_group_camera);
 
 
-		//+ cmocka_run_group_tests(tests_group_map, NULL, NULL);
+		+ cmocka_run_group_tests(tests_group_map, setup_group_map, teardown_group_map);
 	;
 }
 
