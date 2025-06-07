@@ -641,7 +641,17 @@ int menu_loop(sfRenderWindow *window){
           if(inHitbox_Sprite(menu->tabCase[0]->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             pressButtonMenu(window,menu, menu->tabCase[0]->spt,(sfVector2f){1.2,1.2});
             destroy_Menu(menu);
-            return STATE_MENUC;
+            return STATE_LEVEL1;
+          }
+          if(inHitbox_Sprite(menu->tabCase[1]->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            pressButtonMenu(window,menu, menu->tabCase[1]->spt,(sfVector2f){1.2,1.2});
+            destroy_Menu(menu);
+            return STATE_LEVEL2;
+          }
+          if(inHitbox_Sprite(menu->tabCase[2]->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            pressButtonMenu(window,menu, menu->tabCase[2]->spt,(sfVector2f){1.2,1.2});
+            destroy_Menu(menu);
+            return STATE_LEVEL3;
           }
         }
       }
