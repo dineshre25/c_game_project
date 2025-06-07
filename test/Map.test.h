@@ -15,7 +15,6 @@
 
 //#include "../core/Game_info.h"
 #include "../core/Map.h"
-#include "../view/display.h"
 
 void generate_coins(Map * map) {
     // Mock version — does nothing
