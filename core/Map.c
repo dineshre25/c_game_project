@@ -386,23 +386,6 @@ uint8_t solve_collisions(Map* pmap, Hitbox* phitbox) {
     return register_;
 }
 
-/**
- * @brief
- * Gets the collisions with the neighbours of the hitbox
- * @param pmap pointer to the map
- * @param phitbox pointer to the hitbox
- * @return uint8_t register_ containing the collisions with the neighbours
- */
-uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox) {
-    uint8_t register_ = 0;
-    int nb_neighbours = 0;
-    Block** pblock = get_neighbours(pmap, phitbox, &nb_neighbours);
-    for(int i = 0; i < nb_neighbours; i++) {
-        register_ |= find_collision(phitbox, pblock[i]->h, NULL);
-    }
-    free(pblock);
-    return register_;
-}
 
 
 
