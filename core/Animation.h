@@ -48,6 +48,7 @@ typedef struct{
     // Time
     double dt;							// Time duration since the first frame of the animation (Maybe useless)
     double duration;					// Duration of the animation in seconds
+    int dir;					// Direction of the animation (-1 ou 1)
 }Animation;
 
 

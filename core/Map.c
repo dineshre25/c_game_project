@@ -64,6 +64,30 @@ void set_map_image(Map *m,const char *image){
 }
 
 
+/**
+ * @brief
+ * Updates the sprites coordinates and scale of the map
+ * @param[in] : /Map to be updated
+ */
+/*
+void update_sprites(Map *m, Point *pview_center, float scale) {
+    int i,j;
+    for(i=0; i<m->width/BLOCK_SIZE; i++){
+        for(j=0; j<m->height/BLOCK_SIZE; j++){
+            if (m->blocks[i][j]!=NULL) {
+                sfVector2f position = {((m->blocks[i][j]->p->x)-(pview_center->x))*(scale),
+                                      ((m->blocks[i][j]->p->y)-(pview_center->y))*(scale)};
+                sfSprite_setPosition(m->blocks[i][j]->sprite,position);
+                float sprite_scale=(BLOCK_SIZE*scale)/((float)32);
+                sfVector2f scale={sprite_scale,sprite_scale};
+                sfSprite_setScale(m->blocks[i][j]->sprite, scale);
+            }
+        }
+    }
+}
+*/
+
+
 
 
 /**
@@ -88,9 +112,11 @@ Map* load_map(const char * filename){
     fscanf(f,"%s",image);
 
 
+
     Map *m= init_map(w,h,image);
+
     if(m==NULL){
-        printf("Map could not be initialized\n");
+        printf("Map could not be created\n");
         fclose(f);
         return NULL;
     }
@@ -119,8 +145,8 @@ Map* load_map(const char * filename){
         }
     }
     fclose(f);
-    //generate_coins(m); // Generate coins in the map
-    
+    generate_block_coin(m); // Generate coins in the map
+
 
     return m;
 }
@@ -383,25 +409,25 @@ uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox) {
  /**
  * @brief
  * Generates gold coins (blocks of type Gold) in the map
- * The number of coins is determined by the map's dimensions. 
+ * The number of coins is determined by the map's dimensions.
  * Coins are placed randomly in the map, ensuring that they do not overlap with existing blocks.
  * @param pmap pointer to the map where coins will be generated
  * The function checks if the map pointer is NULL and returns if it is.
  */
-void generate_coins(Map* pmap) {
+void generate_block_coin(Map* pmap) {
     if(pmap == NULL) {
         printf("generate_block_coin - pmap null\n");
         return;
     }
-    int nb_coin = (pmap->width + pmap->height) / 4;
-    
+    int nb_coin = (pmap->width + pmap->height) / 3;
+
     int i,j;
-    
+
     while(nb_coin > 0) {
         i=rand() % (int)(pmap->width / BLOCK_SIZE);
         j=rand() % (int)(pmap->height / BLOCK_SIZE) -1; // -1 to avoid the last row which is usually empty
         if(pmap->blocks[i][j] == NULL && pmap->blocks[i][j + 1] != NULL
-        && pmap->blocks[i][j+1]->blocktype != Lava 
+        && pmap->blocks[i][j+1]->blocktype != Lava
         && pmap->blocks[i][j+1]->blocktype != Water
         && pmap->blocks[i][j+1]->blocktype != Gold) {
             pmap->blocks[i][j] = generate_block(Gold, i, j);
@@ -434,7 +460,7 @@ void collect_coin(Map* pmap, Character* pcharacter, int i, int j){
 
     pcharacter->pcoin++;  // incrémente le compteur de pièces
 
-    
+
     free_block(pmap->blocks[i][j]);     // libérer le bloc lui-même
 
     pmap->blocks[i][j] = NULL;     // supprimer la référence au bloc
@@ -455,5 +481,4 @@ int find_collisions_coin(Block* pblock, Character* pcharacter) {
     }
     return collision;
 }
-
 

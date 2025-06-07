@@ -37,7 +37,7 @@ int copy_point(const Point *src, Point *dst);
 
 
 // Getters/Setters
-
+void set_to(Point* p, const float x, const float y);
 
 // Methods
 float distance_x(Point * p1, Point * p2);
