@@ -20,8 +20,6 @@
 
 
 
-
-
 static int setup_group_map(void **state) {
     char * path_image = "test";
     Map * m = load_map("./resources/levels/map_test.txt");
