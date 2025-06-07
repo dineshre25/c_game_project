@@ -86,6 +86,7 @@ int main() {
 
   GameState state = STATE_HOME;
   Level *plevel = NULL;
+  int LEVEL=0;
   
   //Init music
     sfMusic * music=sfMusic_createFromFile("./resources/music/ROD.ogg");
@@ -109,12 +110,22 @@ int main() {
 
           case STATE_MENU:
               state = menu_loop(window);
+              if (state == STATE_LEVEL1) {
+                LEVEL=0;
+                state = STATE_GAME;
+              }
+              if (state == STATE_LEVEL2) {
+                LEVEL=1;
+                state = STATE_GAME;
+              }
+              if (state == STATE_LEVEL3) {
+                LEVEL=2;
+                state = STATE_GAME;
+              }
               break;
 
           case STATE_MENUC:
                 state=menuCharac_loop(window);
-              if (state == STATE_GAME) {
-              }
               break;
 
           case STATE_GAME:
