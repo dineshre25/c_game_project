@@ -17,22 +17,47 @@
 #include "../core/Map.h"
 #include "../view/display.h"
 
-static int setup_group_map(void **state) {
-    char * path_image = "test";
-    Map * m = init_map(10, 10, path_image);
-    (*state) = m;
-    return 0;
+void generate_coins(Map * map) {
+    // Mock version — does nothing
+    (void)map; // Suppress unused parameter warning
 }
 
-static void test_init_map_default(void **state) {
+
+static void setup_group_map(void **state) {
     char * path_image = "test";
-    Map * m = init_map_default();
+    Map * m = (Map *)malloc(sizeof(Map));
+    m->background_image = (char *)malloc(sizeof(char) * SIZEMAX);
+    strcpy(m->background_image, "test");
+    m->width = 10;
+    m->height = 10;
+    m->nb_blocks = 0;
+    m->blocks = (Block ***)malloc(sizeof(Block **) * (m->width / BLOCK_SIZE));
+    int i, j;
+    for (i = 0; i < m->width / BLOCK_SIZE; i++) {
+        m->blocks[i] = (Block **)malloc(sizeof(Block *) * (m->height / BLOCK_SIZE));
+        for (j = 0; j < m->height / BLOCK_SIZE; j++) {
+            m->blocks[i][j] = NULL;
+        }
+    }
+    m->direction = 0; // Default direction is 0 (left)
+    m->start = NULL;
+    m->finish = NULL;
+    (*state) = m;
+    return;
+}
+
+static void test_init_map(void **state) {
+    char * path_image = "test";
+    Map * m = init_map(10, 10, path_image);
     assert_non_null(m);
     assert_int_equal(m->height, 10);
     assert_int_equal(m->width, 10);
-    assert_int_equal(m->nb_sprites, 0);
+    assert_int_equal(m->nb_blocks, 0);
     assert_string_equal(m->background_image, path_image);
     assert_non_null(m->blocks);
+    assert_int_equal(m->direction, 0); // Default direction is 0 (left)
+    assert_null(m->start);
+    assert_null(m->finish);
 
     int math=m->height/BLOCK_SIZE;
     int matw=m->width/BLOCK_SIZE;
@@ -42,31 +67,6 @@ static void test_init_map_default(void **state) {
         assert_non_null(m->blocks[i]);
         for(j = 0; j < math; j++) {
             assert_null(m->blocks[i][j]);
-        }
-    }
-    assert_int_equal(sizeof(m->blocks), sizeof(Block*)*matw);
-
-    free_map(m);
-}
-
-static void test_init_map(void **state) {
-    char * path_image = "test";
-    Map * m = init_map(10, 10, path_image);
-    assert_non_null(m);
-    assert_int_equal(m->height, 10);
-    assert_int_equal(m->width, 10);
-    assert_int_equal(m->nb_sprites, 0);
-    assert_string_equal(m->background_image, path_image);
-    assert_non_null(m->blocks);
-
-    int math=m->height/BLOCK_SIZE;
-    int matw=m->width/BLOCK_SIZE;
-
-    int i, j = 0;
-    for(i = 0; i < matw; i++) {
-        assert_non_null(m->blocks[i]);
-        for(j = 0; j < math; j++) {
-            assert_int_equal(m->blocks[i][j], 0);
         }
     }
     assert_int_equal(sizeof(m->blocks),sizeof(Block*)*matw);
@@ -83,63 +83,129 @@ static void test_set_map_image(void **state) {
 
 static void test_load_map(void **state) {
 
-    char * filename = "resources/levels/map_test.txt";
+    char * filename = "./resources/levels/map_test.txt";
     // load_map
-    sfVideoMode mode = {1000, 600, 32};
-    sfRenderWindow *window = sfRenderWindow_create (mode,"Window",sfDefaultStyle,NULL);
-
-    Map *m=load_map(filename, window);
+    
+    Map *m=load_map(filename);
 
     assert_non_null(m);
-    assert_int_equal(m->width, 10);
-    assert_int_equal(m->height, 10);
+    assert_int_equal(m->width, 2);
+    assert_int_equal(m->height, 2);
     assert_string_equal(m->background_image, "backgroundimage");
-    assert_int_equal(m->nb_sprites, 4);
+    assert_int_equal(m->nb_blocks, 6);
 
-    assert_int_equal(m->blocks[0][0]->blocktype, 1);
-    assert_int_equal(m->blocks[1][0]->blocktype, 2);
-    assert_int_equal(m->blocks[0][1]->blocktype, 3);
+    assert_int_equal(m->blocks[0][0]->blocktype, 8);
+    assert_int_equal(m->blocks[0][3]->blocktype, 2);
+    assert_int_equal(m->blocks[1][3]->blocktype, 4);
+    assert_int_equal(m->blocks[2][0]->blocktype, 3);
+    assert_int_equal(m->blocks[2][1]->blocktype, 7);
+    assert_int_equal(m->blocks[3][0]->blocktype, 5);
+    assert_null(m->blocks[0][1]);
+    assert_null(m->blocks[0][2]);
+    assert_null(m->blocks[1][0]);
     assert_null(m->blocks[1][1]);
-    assert_non_null(m->sprites[0]);
-    assert_non_null(m->sprites[1]);
-
-    //coordinates test pending
-
-
+    assert_null(m->blocks[1][2]);
+    assert_null(m->blocks[2][2]);
+    assert_null(m->blocks[2][3]);  
+    assert_null(m->blocks[3][1]);
+    assert_null(m->blocks[3][2]);
+    assert_null(m->blocks[3][3]);
+    assert_int_equal(m->direction, 0); // Default direction is 0 (left)    
+    assert_ptr_equal(m->start, m->blocks[2][1]); // Start block
+    assert_ptr_equal(m->finish, m->blocks[0][0]); // Finish block
+    
     //(*state)=m;
     free_map(m);
-    destroy_Window(window);;
 
 }
 
-/*
+
 static void test_print_map(void **state) {
-    char * filename = "resources/levels/map1_test.txt";
-    FILE * ptr_fic = fopen(filename, "r");
-    Map * m = load_map(filename);
-    fclose(ptr_fic);
+    Map * test_map=load_map("./resources/levels/map_test.txt");
+    // Redirect stdout to a buffer
+    char buffer[256] = {0};
+    FILE *original_stdout = stdout;
+    FILE *temp = tmpfile();  // Create temp file
 
-    FILE * output = freopen("test/test_print_map.log", "w", stdout);
-    print_map(m);
-    fclose(output);
+    assert_non_null(temp);
 
-    output = fopen("test/test_print_map.log", "r");
-    char buffer[256];
-    int i;
-    fgets(buffer, sizeof(buffer), output);
-    assert_string_equal(buffer, "backgroundimage\n");
-    fgets(buffer, sizeof(buffer), output);
-    assert_string_equal(buffer, "12\n");
-    fgets(buffer, sizeof(buffer), output);
-    assert_string_equal(buffer, "30\n");
+    stdout = temp;
+
+    // Call the function
+    print_map(test_map);
+
+    // Flush and rewind to read from beginning
+    fflush(stdout);
+    rewind(temp);
+    fread(buffer, 1, sizeof(buffer) - 1, temp);  // Read output into buffer
+
+    // Restore stdout
+    stdout = original_stdout;
+    fclose(temp);
+
+    // Check the content
+    assert_string_equal(buffer, "backgroundimage\n 
+                                8035\n
+                                0070\n
+                                0000\n
+                                2400\n"); // Expected output based on the map_test.txt file
+    // Free the map
+    free_map(test_map);
 
 }
-*/
+
 
 static void test_free_map(void **state) {
     Map * m = init_map(10, 10, "test");
     free_map(m);
+    assert_null(m); // Ensure map is freed
+    assert_null(m->blocks); // Ensure blocks are freed  
+    assert_null(m->background_image); // Ensure background image is freed
+    assert_null(m->start); // Ensure start block is freed
+    assert_null(m->finish); // Ensure finish block is freed
 }
+
+static void test_free_map_pointer(void **state) {
+    Map * m = init_map(10, 10, "test");
+    free_map_pointer(m);
+    assert_null(m); // Ensure map pointer is freed
+    assert_null(m->blocks); // Ensure blocks are freed  
+    assert_null(m->background_image); // Ensure background image is freed
+    assert_null(m->start); // Ensure start block is freed
+    assert_null(m->finish); // Ensure finish block is freed
+}
+
+static void test_get_neighbours(void **state) {
+    Map * m = load_map("./resources/levels/map_test.txt");
+    Hitbox * hit = init_hitbox(0, 0, 1, 0.5); // Create a hitbox at (1, 1) with width and height of 2
+    int nb_neighbours = 0;
+    Block ** neighbours = get_neighbours(m, hit, &nb_neighbours);
+    
+    assert_non_null(neighbours);
+    assert_int_equal(nb_neighbours, 5); // Expecting 5 neighbours 
+    assert_int_equal(sizeof(neighbours), 5*sizeof(Block*));
+
+    // Check if the neighbours are correct
+    assert_int_equal(neighbours[0]->blocktype, Finish); // Top-left corner
+    assert_int_equal(neighbours[1]->blocktype, 2); // Top-right corner
+    assert_int_equal(neighbours[2]->blocktype, 4); // Bottom-left corner
+    assert_int_equal(neighbours[3]->blocktype, 3); // Bottom-right corner
+    assert_int_equal(neighbours[4]->blocktype, 7); // Middle block
+
+    free_hitbox(hit);
+    free(neighbours);
+}
+
+static void test_get_neighbours_collisions(void **state) {
+    Map * m = load_map("./resources/levels/map_test.txt");
+    Hitbox * hit = init_hitbox(0, 0, 1, 0.5); // Create a hitbox at (1, 1) with width and height of 2
+    uint8_t collisions = get_neighbours_collisions(m, hit);
+    
+    //assert_int_equal(collisions, 0b11111); // Expecting all neighbours to collide
+
+    free_hitbox(hit);
+}
+
 
 
 static int teardown_group_map(void **state) {
