@@ -22,6 +22,10 @@ void generate_coins(Map * map) {
     (void)map; // Suppress unused parameter warning
 }
 
+int rand(void) {
+    return mock_type(int);  // Controlled by will_return()
+}
+
 
 static void setup_group_map(void **state) {
     char * path_image = "test";
@@ -116,7 +120,42 @@ static void test_load_map(void **state) {
     
     //(*state)=m;
     free_map(m);
+    
+    //map null pointer
+    m = load_map("./resources/levels/map_null.txt");
+    assert_null(m); // Ensure that loading a null map returns NULL
 
+}
+
+static void test_map_infinite(void **state) {
+    Map * m=NULL;
+    Hitbox * c = init_hitbox(0, 0, 1, 0.5); // Create a hitbox at (1, 1) with width and height of 2
+    Map * infinite_map = map_infinite(m, c);
+    m = load_map(RandomMapPaths[10]);
+
+    
+    assert_non_null(infinite_map);
+    assert_int_equal(infinite_map->width, m->width); // Width should remain the same
+    assert_int_equal(infinite_map->height, m->height); // Height should double
+    assert_string_equal(infinite_map->background_image, m->background_image); // Background image should remain the same
+    assert_int_equal(infinite_map->nb_blocks, m->nb_blocks);
+    assert_int_equal(infinite_map->direction, m->direction);
+    
+    will_return(rand, 0); // Mock the random function to always return 0
+    infinite_map = map_infinite(infinite_map, c);
+    Map * random_map = load_map(RandomMapPaths[0]);
+    // Check if the start and finish blocks are correctly set
+    assert_float_equal(c->point->y, random_map->height, 0.01); // Hitbox should be moved up by the height of the random map
+    assert_non_null(infinite_map);
+    assert_int_equal(infinite_map->width, m->width); // Width should remain the same
+    assert_int_equal(infinite_map->height, m->height+random_map->height); // Height should double
+    assert_int_equal(infinite_map->nb_blocks, m->nb_blocks+ random_map->nb_blocks); // Number of blocks should increase
+    assert_int_equal(infinite_map->direction, 1);
+
+    free_hitbox(c);
+    free_map(infinite_map);
+    free_map(m);
+    free_map(random_map);
 }
 
 

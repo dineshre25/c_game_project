@@ -87,12 +87,10 @@ Map* load_map(const char * filename){
     fscanf(f,"%d",&h);
     fscanf(f,"%s",image);
 
-    
 
     Map *m= init_map(w,h,image);
-
     if(m==NULL){
-        printf("Map could not be created\n");
+        printf("Map could not be initialized\n");
         fclose(f);
         return NULL;
     }
