@@ -17,10 +17,10 @@
 static int setup_group_block(void **state) {
 	printf("\nsetup_group_block\n");
 
-	char * path = "../test";
-	float data[7] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
+	//char * path = "../test";
+	//float data[7] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
 	Point * p = init_point(1.0,1.0);
-	Animation * a = new_animation(path, data);
+	//Animation * a = new_animation(path, data);
 	Hitbox * h = init_hitbox(p, BLOCK_SIZE,BLOCK_SIZE);
 	Block *b= (Block*) malloc(sizeof(Block));
 	if (b==NULL){
@@ -28,9 +28,11 @@ static int setup_group_block(void **state) {
 	}
 
 	b->blocktype = Sand;
-	b->anim=a;
+	b->anim=NULL;
 	b->p=p;
 	b->h=h;
+	b->sprite=NULL;
+  	b->texture=NULL;
 	(*state) = (Block *)b;
 	return 0;
 }
@@ -45,6 +47,9 @@ static void test_init_block(void **state){
 	assert_null(b->anim);
 	assert_null(b->p);
 	assert_null(b->h);
+	assert_null(b->sprite);
+	assert_null(b->texture);
+	free_block(b);
 
 
 }
@@ -85,6 +90,13 @@ static void test_generate_block(void **state) {
 	assert_float_equal(b3->h->width, BLOCK_SIZE*2, 0.001);
 	assert_float_equal(b3->h->height, BLOCK_SIZE*3, 0.001);
 
+	// sprites and textures
+	assert_non_null(b->sprite);
+	assert_non_null(b->texture);
+
+	// bt=0
+	Block *b4 = generate_block(Void, 0, 1);
+	assert_null(b4);
 
 	// generate_animation
 	assert_null(b->anim);
@@ -92,13 +104,21 @@ static void test_generate_block(void **state) {
 	free_block(b);
 	free_block(b2);
 	free_block(b3);
+	free_block(b4);
 }
 
 static void test_free_block(void **state) {
-	Block * b = generate_block(Sand, 0, 1);
+	Block * b = *state;
 
 	free_block(NULL);
 	free_block(b);
+	assert_null(b);
+	assert_null(b->h);
+	assert_null(b->p);
+	assert_null(b->sprite);
+	assert_null(b->texture);
+	
+
 }
 
 static int teardown_group_block(void **state) {
