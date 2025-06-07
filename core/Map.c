@@ -64,30 +64,6 @@ void set_map_image(Map *m,const char *image){
 }
 
 
-/**
- * @brief
- * Updates the sprites coordinates and scale of the map
- * @param[in] : /Map to be updated
- */
-/*
-void update_sprites(Map *m, Point *pview_center, float scale) {
-    int i,j;
-    for(i=0; i<m->width/BLOCK_SIZE; i++){
-        for(j=0; j<m->height/BLOCK_SIZE; j++){
-            if (m->blocks[i][j]!=NULL) {
-                sfVector2f position = {((m->blocks[i][j]->p->x)-(pview_center->x))*(scale),
-                                      ((m->blocks[i][j]->p->y)-(pview_center->y))*(scale)};
-                sfSprite_setPosition(m->blocks[i][j]->sprite,position);
-                float sprite_scale=(BLOCK_SIZE*scale)/((float)32);
-                sfVector2f scale={sprite_scale,sprite_scale};
-                sfSprite_setScale(m->blocks[i][j]->sprite, scale);
-            }
-        }
-    }
-}
-*/
-
-
 
 
 /**
@@ -111,12 +87,10 @@ Map* load_map(const char * filename){
     fscanf(f,"%d",&h);
     fscanf(f,"%s",image);
 
-    
 
     Map *m= init_map(w,h,image);
-
     if(m==NULL){
-        printf("Map could not be created\n");
+        printf("Map could not be initialized\n");
         fclose(f);
         return NULL;
     }
@@ -414,12 +388,12 @@ uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox) {
  * @param pmap pointer to the map where coins will be generated
  * The function checks if the map pointer is NULL and returns if it is.
  */
-void generate_block_coin(Map* pmap) {
+void generate_coins(Map* pmap) {
     if(pmap == NULL) {
         printf("generate_block_coin - pmap null\n");
         return;
     }
-    int nb_coin = (pmap->width + pmap->height) / 3;
+    int nb_coin = (pmap->width + pmap->height) / 4;
     
     int i,j;
     

@@ -67,7 +67,7 @@ uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox);
 
 
 //coin functions
-void generate_block_coin(Map* pmap);
+void generate_coins(Map* pmap);
 void collect_coin(Map* pmap, Character* pcharacter, int i, int j);
 int find_collisions_coin(Block* pblock, Character* pcharacter);
 

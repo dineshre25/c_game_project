@@ -16,7 +16,9 @@
 #include "Block.test.h"
 #include "Character.test.h"
 #include "Camera.test.h"
-//#include "Map.test.h"
+#include "Map.test.h"
+#include "Mapcoin.test.h"
+
 
 
 
@@ -54,17 +56,21 @@ int main() {
 		cmocka_unit_test(test_generate_block)
 	};
 
-	/*
+	
 	// Map
 	const struct CMUnitTest tests_group_map[] = {
-		cmocka_unit_test(test_init_map_default),
 		cmocka_unit_test(test_init_map),
 		cmocka_unit_test_setup_teardown(test_set_map_image, setup_group_map, teardown_group_map),
 		cmocka_unit_test(test_load_map),
-		//cmocka_unit_test(test_print_map),
+		cmocka_unit_test(test_map_infinite),
+		cmocka_unit_test(test_print_map),
+		cmocka_unit_test(test_free_map_pointer),
+		cmocka_unit_test(test_get_neighbours),
+		cmocka_unit_test(test_get_neighbours_collisions),
+		cmocka_unit_test(test_generate_coins),
 		cmocka_unit_test(test_free_map)
 	};
-	*/
+	
 	// Animation
 	const struct CMUnitTest tests_group_animation[] = {
 		cmocka_unit_test(test_get_filename_animation),
