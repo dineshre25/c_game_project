@@ -27,7 +27,18 @@ make
 ```
 Followed by:
 ```bash
-build/main
+./build/main
+```
+
+### Examples
+
+To build and run the examples do:
+```bash
+./build/main_example
+./build/main_example2
+./build/main_example3
+./build/main_example4
+./build/main_example5
 ```
 
 
