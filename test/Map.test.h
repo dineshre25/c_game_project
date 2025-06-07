@@ -239,12 +239,20 @@ static void test_get_neighbours_collisions(void **state) {
     Hitbox * hit = init_hitbox(0, 0, 1, 0.5); // Create a hitbox at (1, 1) with width and height of 2
     uint8_t collisions = get_neighbours_collisions(m, hit);
     
-    //assert_int_equal(collisions, 0b11111); // Expecting all neighbours to collide
-
+    assert_int_not_equal(collisions, 0); 
     free_hitbox(hit);
+    free_map(m);
 }
 
+static void test_solve_collisions(void **state) {
+    Map * m = load_map("./resources/levels/map_test.txt");
+    Hitbox * hit = init_hitbox(0, 0, 1, 0.5); // Create a hitbox at (1, 1) with width and height of 2
+    uint8_t collisions = solve_collisions(m, hit);
+    assert_int_not_equal(collisions, 0); 
 
+    free_hitbox(hit);
+    free_map(m);
+}
 
 
 static int teardown_group_map(void **state) {
