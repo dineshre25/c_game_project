@@ -192,8 +192,7 @@ void left_character(Character* pcharacter, double dt) {
 		/*if (pcharacter->pspeed->x <= -CharacterInfos[0][1]){
 			pcharacter->pspeed->x = -CharacterInfos[0][1];
 		}*/
-		set_id_active(pcharacter->panimation_group, 1);
-		pcharacter->panimation_group->dir=-1;
+		set_id_active(pcharacter->panimation_group, 0);
 	}
 }
 
@@ -207,8 +206,7 @@ void right_character(Character* pcharacter, double dt) {
 		/*if(pcharacter->pspeed->x >= CharacterInfos[0][1]){
 			pcharacter->pspeed->x = CharacterInfos[0][1];
 		}*/
-		set_id_active(pcharacter->panimation_group, 1);
-		pcharacter->panimation_group->dir=1;
+		set_id_active(pcharacter->panimation_group, 0);
 	}
 }
 

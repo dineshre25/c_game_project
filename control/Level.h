@@ -32,7 +32,6 @@
  * Window is not handled locally but provided to Level
  */
 typedef struct {
-    int id;
     sfRenderWindow* pwindow;
     
     Map* pmap;								// Map of the level

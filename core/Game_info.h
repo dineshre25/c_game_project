@@ -31,21 +31,6 @@ static const char* MapPaths[5]={
 	"./resources/levels/map5.txt",
 };
 
-static const char* RandomMapPaths[12]={
-	"./resources/levels/random_map1.txt",
-	"./resources/levels/random_map2.txt",
-	"./resources/levels/random_map3.txt",
-	"./resources/levels/random_map4.txt",
-	"./resources/levels/random_map5.txt",
-	"./resources/levels/random_map6.txt",
-	"./resources/levels/random_map7.txt",
-	"./resources/levels/random_map8.txt",
-	"./resources/levels/random_map9.txt",
-	"./resources/levels/random_map10.txt",
-	"./resources/levels/random_map_start.txt",
-	"./resources/levels/random_map_end.txt"	
-};
-
 
 
 /********
@@ -58,7 +43,7 @@ typedef enum {Void,Stone,Quarts,Sand,Water,Lava,Bush,Start,Finish, Gold} Block_t
 
 static const char image_path [10][SIZEMAX] ={"nothing",
     "./resources/imgs/32x/stone32x.png",
-    "./resources/imgs/32x/quarts32x.png",
+    "./resources/imgs/32x/uarts32x.png",
     "./resources/imgs/32x/sand32x.png",
     "./resources/imgs/32x/water32x.png",
     "./resources/imgs/32x/lava32x.png",
@@ -93,6 +78,7 @@ static const float CharacterInfos[5][6]={
 };
 
 static const char* CharacterAnimationPaths[5]={
+
 	"./resources/animation/16x/man2-sprite_sheet.png",
 	"./resources/animation/16x/man2-sprite_sheet.png",
 	"./resources/animation/16x/man2-sprite_sheet.png",
@@ -111,10 +97,10 @@ static const char* CharacterAnimationPaths[5]={
  * 		...
  * }
  */
-static const float CharacterAnimationGroupInfos[6][2][11]={
+static const float CharacterAnimationGroupInfos[5][2][11]={
 	{										//man2-sprite_sheet
-		{16, 16, 1, 2, 1, 0, 0, 4, 4, 1, 1},
-		{16, 16, 1, 8, 1, 0, 0, 4, 4, 1, 1}
+		{16, 16, 1, 2, 1, 0, 0, 4, 4, 0, 0},
+		{16, 16, 1, 8, 1, 0, 0, 4, 4, 0, 0}
 	},
 	{
 		{16, 16, 1, 2, 1, 0, 0, 7, 7, 0, 0},
@@ -132,6 +118,10 @@ static const float CharacterAnimationGroupInfos[6][2][11]={
 		{16, 16, 1, 2, 1, 0, 0, 7, 7, 0, 0},
 		{16, 16, 1, 8, 1, 0, 0, 7, 7, 0, 0}
 	}
+};
+
+static const char* CharacterFiles[5]={
+    "/game",
 };
 
 static const Block_type CharacterDangerBlocks[5][2]={
