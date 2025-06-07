@@ -641,7 +641,17 @@ int menu_loop(sfRenderWindow *window){
           if(inHitbox_Sprite(menu->tabCase[0]->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             pressButtonMenu(window,menu, menu->tabCase[0]->spt,(sfVector2f){1.2,1.2});
             destroy_Menu(menu);
-            return STATE_MENUC;
+            return STATE_LEVEL1;
+          }
+          if(inHitbox_Sprite(menu->tabCase[1]->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            pressButtonMenu(window,menu, menu->tabCase[1]->spt,(sfVector2f){1.2,1.2});
+            destroy_Menu(menu);
+            return STATE_LEVEL2;
+          }
+          if(inHitbox_Sprite(menu->tabCase[2]->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
+            pressButtonMenu(window,menu, menu->tabCase[2]->spt,(sfVector2f){1.2,1.2});
+            destroy_Menu(menu);
+            return STATE_LEVEL3;
           }
         }
       }
@@ -649,7 +659,6 @@ int menu_loop(sfRenderWindow *window){
   destroy_Menu(menu);
   return STATE_EXIT;
 }
-
 /**
 * @brief Loop of the menuPause of the game
 *
@@ -698,7 +707,7 @@ int menuPause_loop(sfRenderWindow *window){
             destroy_MenuPause(menuP);
             return STATE_GAME;
         }
-        if(event.mouseButton.button==sfMouseLeft){
+        if(event.mouseButton.button==sfMouseLeft && event.type==sfEvtMouseButtonReleased){
           if(inHitbox_Sprite(menuP->btnPlay->spt,(sfVector2f){event.mouseButton.x, event.mouseButton.y})){
             destroy_MenuPause(menuP);
             return STATE_GAME;

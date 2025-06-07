@@ -76,6 +76,9 @@ typedef enum {
   STATE_GAME = 4,
   STATE_MENUWIN = 5,
   STATE_MENULOSE = 6,
+  STATE_LEVEL1 = 30,
+  STATE_LEVEL2 = 31,
+  STATE_LEVEL3 = 32,
 } GameState;
 
 

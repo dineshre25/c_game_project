@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <stdint.h>
 
-#define IGNORE_PRINTF 0
+#define IGNORE_PRINTF 1
 
 #if IGNORE_PRINTF == 1
     #define printf(fmt, ...) {}

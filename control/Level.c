@@ -218,14 +218,13 @@ void iterate(Level* plevel, double dt) {
  * If @steps=0 infinite loop
  */
 int main_loop(Level* plevel, unsigned int steps) {
-    int flagtdPause=0;
 	sfVector2u size_window = get_sizeWindow(plevel->pwindow);
     Button *btnPause = initButton("./resources/others/btn.png", (sfVector2f){265,163}, 207,90, (sfVector2f){0.5,0.5}, (sfVector2f){0,0});
     //Background of the map
     Backg *bgMap=initBackg(plevel->pwindow,"./resources/others/backg.png", (sfVector2f){0,0}, 626, 351);
     Case *heart_zero = initCase("./resources/others/heart_zero_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 50});
-    Case *heart_one = initCase("./resources/others/heart_one_47x13png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 50});
-    Case *heart_two = initCase("./resources/others/heart_two_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.5,2.5}, (sfVector2f){size_window.x - 101, 50});
+    Case *heart_one = initCase("./resources/others/heart_one_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 50});
+    Case *heart_two = initCase("./resources/others/heart_two_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 50});
     Case *heart_all = initCase("./resources/others/heart_all_47x13.png",(sfVector2f){0,0}, 47, 13, (sfVector2f){2.0,2.0}, (sfVector2f){size_window.x - 101, 50});
 
     //time_t t1=time(NULL);// First time point
@@ -239,13 +238,9 @@ int main_loop(Level* plevel, unsigned int steps) {
     double late=0;
     
     while (i<=steps && sfRenderWindow_isOpen(plevel->pwindow)){
-
         clock_t t2=clock();
         double dt=(double)(t2 - t1)/CLOCKS_PER_SEC;// Delta t
-        if (flagtdPause==1) {
-            dt=(double)0.055;
-            flagtdPause=0;
-        }
+    
         sfEvent event;
 
         if ((1.0/dt)<=((double)plevel->pcamera->fps)){
@@ -280,10 +275,18 @@ int main_loop(Level* plevel, unsigned int steps) {
             }
 
             // Render coin's character
+            sfTexture *textureCoin=create_Texture("./resources/imgs/32x/gold32x.png");
+            sfSprite *sptCoin=create_Sprite(textureCoin);
+            sfSprite_setScale(sptCoin,(sfVector2f){1.5,1.5});
+            set_Position_Sprite(sptCoin, (sfVector2f){size_window.x - 105, 77});
+            sfRenderWindow_drawSprite(plevel->pwindow,sptCoin,NULL);
+            destroy_Texture(textureCoin);
+            destroy_Sprite(sptCoin);
+            
             char buffer[16];
-            sprintf(buffer, "%d", plevel->pcharacters[0]->pcoin);
+            sprintf(buffer, "X %d", plevel->pcharacters[0]->pcoin);
 
-            sfText *nb_coin = create_Text("./resources/fonts/chrono.ttf", buffer, (sfVector2f){1,1}, (sfVector2f){size_window.x - 101, 70}, sfWhite);
+            sfText *nb_coin = create_Text("./resources/fonts/BagelFatOne.ttf", buffer, (sfVector2f){1,1}, (sfVector2f){size_window.x - 76, 86}, sfWhite);
             sfRenderWindow_drawText(plevel->pwindow, nb_coin, NULL);
             destroy_Text(nb_coin);
 
@@ -312,8 +315,9 @@ int main_loop(Level* plevel, unsigned int steps) {
             }
             
             // Friendly print
-            printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->pcamera->fps);
+            //printf("FPS %lf / %lf\n", (double)1./dt, (double)plevel->pcamera->fps);
             t1=clock();
+
             if (steps!=0){//If steps is not null (if steps=0 infinite loop)
                 i++;
             }
@@ -321,6 +325,10 @@ int main_loop(Level* plevel, unsigned int steps) {
         while (sfRenderWindow_pollEvent(plevel->pwindow, &event)) {
 
                 if (event.type == sfEvtClosed) {
+                    destroy_Case(heart_zero);
+                    destroy_Case(heart_one);
+                    destroy_Case(heart_two);
+                    destroy_Case(heart_all);
                     destroy_Button(btnPause);
                     destroy_Backg(bgMap);
                     sfRenderWindow_close(plevel->pwindow);
@@ -332,34 +340,50 @@ int main_loop(Level* plevel, unsigned int steps) {
                         int state = menuPause_loop(plevel->pwindow);
                         t1=clock();
                         if(state == STATE_MENU){
+                            destroy_Case(heart_zero);
+                            destroy_Case(heart_one);
+                            destroy_Case(heart_two);
+                            destroy_Case(heart_all);
                             destroy_Button(btnPause);
                             destroy_Backg(bgMap);
                             return STATE_MENU;
                         }
                         late+=clock()-dtlate;
                         if(state == STATE_GAME){
-                            flagtdPause=1;
                             break;
                         }
                     }
                 }
-                //Seulement pour tester les loops de fin de level
-               // printf("AAAAAAAAAAAAAAAA Position sprite : %f %f \n",get_sizeSprite(plevel->pcharacters[0]->psprite).x,get_sizeSprite(plevel->pcharacters[0]->psprite).y );
-                //printf("AAAAAAAAAAAAAAAA coordo : %f %f \n",get_sizeSprite(plevel->pcharacters[0]->psprite).x,get_sizeSprite(plevel->pcharacters[0]->psprite).y);
-                //if(inHitbox_Sprite(plevel->pmap->finish->sprite, (sfVector2f){plevel->pcharacters[0]->pcoords->x, plevel->pcharacters[0]->pcoords->x})){
+
                  if((find_collision(plevel->pmap->finish->h,plevel->pcharacters[0]->phit_box, NULL)!=0) || event.key.code==sfKeyX){
-                //if (event.key.code==sfKeyX){
+                    destroy_Case(heart_zero);
+                    destroy_Case(heart_one);
+                    destroy_Case(heart_two);
+                    destroy_Case(heart_all);
                     destroy_Button(btnPause);
                     destroy_Backg(bgMap);
                   return menuWin_loop(plevel->pwindow,chrono);
-                  //menuLose_loop(plevel->pwindow,chrono);
+                }
+                if((is_dead(plevel->pcharacters[0])==1) || event.key.code==sfKeyC){
+                  destroy_Case(heart_zero);
+                  destroy_Case(heart_one);
+                  destroy_Case(heart_two);
+                  destroy_Case(heart_all);
+                  destroy_Button(btnPause);
+                  destroy_Backg(bgMap);
+                  return menuLose_loop(plevel->pwindow,chrono);
                 }
         }
     }
+    destroy_Case(heart_zero);
+    destroy_Case(heart_one);
+    destroy_Case(heart_two);
+    destroy_Case(heart_all);
     destroy_Button(btnPause);
     destroy_Backg(bgMap);
     return STATE_EXIT;
 }
+
 
 
 
@@ -407,7 +431,8 @@ void manage_collisions(Level* plevel, Character* pcharacter, double dt){
 void manage_key_inputs(Level* plevel, Character* pcharacter, double dt){
 
     // Smaller hitbox
-    Hitbox* hitbox_k=init_hitbox(init_at_origin(), 1, 1);
+    Point *ptr2=init_at_origin();
+    Hitbox* hitbox_k=init_hitbox(ptr2, 1, 1);
     copy_hitbox(pcharacter->phit_box, hitbox_k);//Set the hitbox to the character
     hitbox_k->height*=5/7;       // Height of 5/7 compared to the character's height'
 
@@ -441,5 +466,7 @@ void manage_key_inputs(Level* plevel, Character* pcharacter, double dt){
         set_speed(pcharacter, speed);
         set_id_active(pcharacter->panimation_group, 0);// TODO 0
     }
+    free_point(ptr2);
+    free_hitbox(hitbox_k);
 }
 
