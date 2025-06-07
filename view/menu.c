@@ -561,7 +561,7 @@ int home_loop(sfRenderWindow *window){
   //test_positionBackg(window, home->backg->spt);
   
   //A utiliser seulement pour définir une hitbox précise d'une image
-  /*sfTexture *texTest=create_Texture("./resources/others/choixPerso.png");
+  /*sfTexture *texTest=create_Texture("./resources/others/infinite.png");
   sfSprite *sptTest=create_Sprite(texTest);
   sfSprite_setScale(sptTest,(sfVector2f){1,1});
   test_hitbox(window,sptTest); // hg :  318/73  bd : 564/181     sans scale  hg 317/443 => bd : 565/549
@@ -620,7 +620,7 @@ int menu_loop(sfRenderWindow *window){
   add_TabCase(menu, case3);
   Case *case4=initCase("./resources/others/cases.png",(sfVector2f){45,225},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){600,231});
   add_TabCase(menu, case4);
-  Case *case5=initCase("./resources/others/cases.png",(sfVector2f){415,225},154,143, (sfVector2f){0.7,0.7}, (sfVector2f){750,231});
+  Case *case5=initCase("./resources/others/infinite.png",(sfVector2f){44,71},404,362, (sfVector2f){0.267,0.2765}, (sfVector2f){750,231});
   add_TabCase(menu, case5);
 
 
