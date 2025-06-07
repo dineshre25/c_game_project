@@ -90,6 +90,23 @@ int copy_point(const Point *src, Point *dst) {
 
 
 
+/**
+ * @brief Set the coordinates of a point.
+ * This function sets the x and y coordinates of the point `p` to the specified values.
+ * @param p Pointer to the point to be modified.
+ * @param x The new x-coordinate.
+ * @param y The new y-coordinate.
+ */
+void set_to(Point* p, const float x, const float y) {
+    if (p == NULL) {
+        printf("set_to - null pointer\n");
+        return;
+    }
+    p->x = x;
+    p->y = y;
+}
+
+
 
 
 

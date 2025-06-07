@@ -19,7 +19,7 @@ HEADERS		:=
 .PHONY: all clean
 
 
-all: create_build_dir main_example main_example2 main_example3 main
+all: create_build_dir main_example main_example2 main_example3 main_example4 main_example5 main
 
 
 # Activates Debug

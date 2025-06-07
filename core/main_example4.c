@@ -16,6 +16,7 @@
 #include <SFML/System.h>
 
 #include "Point.h"
+#include "Game_info.h"
 #include "Hitbox.h"
 #include "Map.h"
 #include "../view/display.h"

@@ -31,6 +31,22 @@ static const char* MapPaths[5]={
 	"./resources/levels/map5.txt",
 };
 
+static const char* RandomMapPaths[12]={
+	"./resources/levels/random_map1.txt",
+	"./resources/levels/random_map2.txt",
+	"./resources/levels/random_map3.txt",
+	"./resources/levels/random_map4.txt",
+	"./resources/levels/random_map5.txt",
+	"./resources/levels/random_map6.txt",
+	"./resources/levels/random_map7.txt",
+	"./resources/levels/random_map8.txt",
+	"./resources/levels/random_map9.txt",
+	"./resources/levels/random_map10.txt",
+	"./resources/levels/random_map_start.txt",
+	"./resources/levels/random_map_end.txt"
+};
+
+
 
 
 /********

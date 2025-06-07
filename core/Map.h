@@ -22,7 +22,6 @@
 
 
 
-
 /**
 * struct Map
 * @brief:
@@ -41,38 +40,35 @@ typedef struct {
 
 	Block * start; //start block of the map
     Block * finish; //finish block of the map
+    int direction;
 
-    // For rendering stores the textures and sprites
-    sfTexture **textures;
+
 }Map;
 
 
-Map* init_map_default();
-Map* init_map(const int l, const int w, const char *image);
+Map* init_map(const int w, const int h, const char *image);
 void set_map_image(Map*m, const char *image);
 
 Map * load_map(const char * filename);
+Map * map_infinite(Map *m, Hitbox *c); //used for infinite maps
 
+//for debugging
+void print_map(Map *m);
 
-void update_sprites(Map *m, Point *pview_center, float scale); //used in render_map
-
+//free functions
 void free_map(Map *m);
+void free_map_pointer(Map *m); //used for infinite maps
 
+
+//collision functions
 Block** get_neighbours(Map* m, Hitbox* hit, int* nb_neighbours);
 uint8_t solve_collisions(Map* pamp, Hitbox* phitbox);// Depreciated
 uint8_t get_neighbours_collisions(Map* pmap, Hitbox* phitbox);
 
-typedef struct {
-    int i;
-    int j;
-} Position_coin;
 
-void generate_coins(Map* pmap);
+//coin functions
+void generate_block_coin(Map* pmap);
 void collect_coin(Map* pmap, Character* pcharacter, int i, int j);
 int find_collisions_coin(Block* pblock, Character* pcharacter);
-
-Position_coin* find_possible_coin_positions(Map* map, int* out_count);
-Position_coin* find_coin_position(Map *map, unsigned char *nb_coin);
-void generate_block_coin(Map* pmap);
 
 #endif /* MAP_H */

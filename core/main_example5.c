@@ -44,7 +44,7 @@ int main() {
     pch1->pcoords->x=3;
     pch1->pcoords->y=3;
 
-    toConsole(get_active(pch1->panimation_group));
+    //toConsole(get_active(pch1->panimation_group));
 
 
 
