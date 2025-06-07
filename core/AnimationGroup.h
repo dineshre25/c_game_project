@@ -36,7 +36,6 @@ typedef struct{
 
     sfTexture* ptexture;                // Pointer to the texture
     sfSprite* psprite;                  // Poiter to the sprite
-    int dir;					           // Direction of the animation (-1 ou 1)
 }AnimationGroup;
 
 

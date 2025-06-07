@@ -14,44 +14,50 @@
  * \ptexture and  \psprite are from the animation group,
  */
 
-void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow* pwindow, float scalex, float scaley, int dirx, sfTexture* ptexture, sfSprite* psprite, int debug) {
+void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow* pwindow, float scale, sfTexture* ptexture, sfSprite* psprite) {
+    //printf("render_animation\n");
     if (panimation==NULL || pwindow==NULL || ptexture==NULL || psprite==NULL){
         fprintf(stderr, "render_animation: NULL pointer (panimation or pwindow or ptexture or psprite)\n");
         return;
     }
-
     // Choice of the frame in sprite sheet
     sfIntRect rect_frame;
-    printf("sfVector2f x : %d\n", get_start_x(panimation) + panimation->marginx1 + panimation->w * (unsigned int)floor(panimation->dt/panimation->duration*panimation->nb_sprites));
-    printf("sfVector2f y : %d\n", get_start_y(panimation) + panimation->marginy1);
-    printf("sfVector2f wadj : %d\n", get_width(panimation) - panimation->marginx2);
-    printf("sfVector2f hadj : %d\n", get_height(panimation) - panimation->marginy2);
     set_IntRectangle(&rect_frame,(sfVector2f){
-                                            get_start_x(panimation) + panimation->marginx1 + panimation->w * (unsigned int)floor(panimation->dt/panimation->duration*panimation->nb_sprites),
-                                            get_start_y(panimation) + panimation->marginy1
+                                            get_start_x(panimation) + panimation->marginx1 + panimation->w * floor(panimation->dt/panimation->duration*panimation->nb_sprites),
+                                            get_start_y(panimation) + panimation->marginy1 + panimation->h
                                         },
                                         get_width(panimation) - panimation->marginx2,
                                         get_height(panimation) - panimation->marginy2
                                         );
     
+    //printf("#######render_animation\n");
+    //printf("######get_start_x %d\n", get_start_x(panimation));
+    //printf("######w %d\n", get_width(panimation));
+    //printf("######marginx1 %d\n", panimation->marginx1);
+    //printf("######dt %f\n", get_dt_animation(panimation));
+    //printf("######duration %f\n", get_duration(panimation));
+    //printf("######nb_sprites %d\n", get_nb_sprites(panimation));
+    //printf("######x1 %f\n", get_start_x(panimation) + panimation->marginx1 + panimation->w * floor(panimation->dt/panimation->duration*panimation->nb_sprites));
+    
     sfSprite_setTextureRect(psprite,rect_frame);
     // Set the position of the sprite
 
     // Set pos on window
+    //TODO is it the left_upper corner ?
     set_Position_Sprite(psprite, position);
 
     //Set scale
-    //sfSprite_setScale(psprite,
-    //                  (sfVector2f){
-    //                        scale/**panimation->dir*/ / (panimation->w),
-    //                        scale / (panimation->h)
-    //                });
-    // TODO
     sfSprite_setScale(psprite,
                       (sfVector2f){
-                            scalex*panimation->dir*dirx / (panimation->w-panimation->marginx1-panimation->marginx2),
-                            scaley / (panimation->h-panimation->marginy1-panimation->marginy2)
+                            scale / (panimation->w),
+                            scale / (panimation->h)
                     });
+    // TODO
+    /*sfSprite_setScale(psprite,
+                      (sfVector2f){
+                            scale / (panimation->w-panimation->marginx1-panimation->marginx2),
+                            scale / (panimation->h-panimation->marginy1-panimation->marginy2)
+                    });*/
 
     // Render to the window
     sfRenderWindow_drawSprite(pwindow, psprite, NULL);
@@ -63,53 +69,15 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
     // Render a point at the same position
 
 
-    if (debug){
+    /*sfRectangleShape *box = sfRectangleShape_create();
 
-        sfRectangleShape *box_animation_uncut = sfRectangleShape_create();
-        sfRectangleShape_setPosition(box_animation_uncut, (sfVector2f){
-                                                get_start_x(panimation) + panimation->w * floor(panimation->dt/panimation->duration*panimation->nb_sprites),
-                                                get_start_y(panimation) + panimation->h
-                                            });// upper left corner
-        sfRectangleShape_setSize(box_animation_uncut, (sfVector2f){get_width(panimation), get_height(panimation)});
-        sfRectangleShape_setOutlineColor(box_animation_uncut, sfGreen);
-        sfRectangleShape_setOutlineThickness(box_animation_uncut, 1);
-        sfRectangleShape_setFillColor(box_animation_uncut, sfColor_fromRGBA(255, 0, 0,0));
-        sfRenderWindow_drawRectangleShape(pwindow, box_animation_uncut, NULL);
+    sfRectangleShape_setPosition(box, (sfVector2f){position.x-10, position.y-10});// upper left corner
+    sfRectangleShape_setSize(box, (sfVector2f){20, 20});
 
-        //Set scale
-        sfSprite_setScale(psprite,
-                        (sfVector2f){
-                                scalex*panimation->dir / (panimation->w),
-                                scaley / (panimation->h)
-                        });
+    sfRenderWindow_drawRectangleShape(pwindow, box, NULL);
 
-        /////////////////
-        sfRectangleShape *box_animation_with_margins = sfRectangleShape_create();
-        sfRectangleShape_setPosition(box_animation_with_margins,(sfVector2f){
-                                                get_start_x(panimation) + panimation->marginx1 + panimation->w * floor(panimation->dt/panimation->duration*panimation->nb_sprites),
-                                                get_start_y(panimation) + panimation->marginy1 + panimation->h
-                                            });// upper left corner
-        sfRectangleShape_setSize(box_animation_with_margins, (sfVector2f){
-                                                get_width(panimation) - panimation->marginx2,
-                                                get_height(panimation) - panimation->marginy2
-                                            });
-        sfRectangleShape_setOutlineColor(box_animation_with_margins, sfRed);
-        sfRectangleShape_setOutlineThickness(box_animation_with_margins, 1);
-        sfRectangleShape_setFillColor(box_animation_with_margins, sfColor_fromRGBA(255, 0, 0,0));
-        sfRenderWindow_drawRectangleShape(pwindow, box_animation_with_margins, NULL);
-
-        //Set scale
-        sfSprite_setScale(psprite,
-                        (sfVector2f){
-                                scalex*panimation->dir*dirx / (panimation->w),
-                                scaley / (panimation->h)
-                        });
-
-
-        // Delete
-        sfRectangleShape_destroy(box_animation_uncut);
-        sfRectangleShape_destroy(box_animation_with_margins);
-    }
+    sfRectangleShape_destroy(box);
+*/
 
 }
 
@@ -120,14 +88,12 @@ void render_animation(Animation* panimation, sfVector2f position, sfRenderWindow
  * Renders an AnimationGroup at a position in the window
  * \position (in pixels)
  */
-void render_animation_group(AnimationGroup* panimation_group, sfVector2f position, sfRenderWindow* pwindow, float scalex, float scaley, int debug) {
+void render_animation_group(AnimationGroup* panimation_group, sfVector2f position, sfRenderWindow* pwindow, float scale) {
     if (panimation_group==NULL || pwindow==NULL){
         printf("render_animation_group: NULL pointer (panimation_group or pwindow)\n");
         return;
     }
-    Animation* panimation=get_active(panimation_group);
-    sfVector2f nw_position=(sfVector2f){position.x+(1-panimation->dir*panimation_group->dir)/2*scalex, position.y};
-    render_animation(panimation, nw_position, pwindow, scalex, scaley, panimation_group->dir, panimation_group->ptexture, panimation_group->psprite, debug);
+    render_animation(get_active(panimation_group), position, pwindow, scale, panimation_group->ptexture, panimation_group->psprite);
 }
 
 /**
@@ -149,17 +115,14 @@ void render_animation_group(AnimationGroup* panimation_group, sfVector2f positio
  * @param[in] : Point \p position to be rendered
  * \position : positon on the window (in pixels)
  */
-void render_character(Character* pcharacter, sfVector2f position, sfRenderWindow* pwindow, float scale, int debug) {
+void render_character(Character* pcharacter, sfVector2f position, sfRenderWindow* pwindow, float scale) {
     //printf("render_character\n");
     if (pcharacter==NULL || pwindow==NULL){
         printf("render_character : NULL pointer (pcharacter or pwindow)\n");
         return ;
     }
-    render_animation_group(pcharacter->panimation_group, position, pwindow, scale * pcharacter->phit_box->width, scale * pcharacter->phit_box->height, debug);
-
-    if (debug){
-        render_hitbox(pcharacter->phit_box, position, pwindow, scale, debug);
-    }
+    render_animation_group(pcharacter->panimation_group, position, pwindow, scale * pcharacter->phit_box->height);
+    //render_hitbox(pcharacter->phit_box, pwindow, position, factor);
 }
 
 
@@ -170,7 +133,7 @@ void render_character(Character* pcharacter, sfVector2f position, sfRenderWindow
  * Renders the map block by block stored in the sprites array in map
  * @param[in] : /Map to be rendered and the window: Map *m, window *p
  */
-void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale, sfVector2f ref, int debug) {
+void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale, sfVector2f ref) {
     //printf("render_map_camera\n");
     if (m == NULL || pwindow == NULL || pview_center == NULL) {
         printf("render_map : NULL pointer (map or pwindow or pview_center)\n");
@@ -216,7 +179,7 @@ void render_map(Map *m,sfRenderWindow* pwindow, Point *pview_center, float scale
  * Renders hitbox
  * \position position (uppper left corner) of the sprite (in pixels)
  */
-void render_hitbox(Hitbox* hit, sfVector2f position, sfRenderWindow* pwindow, float scale, int debug) {
+void render_hitbox(Hitbox* hit, sfVector2f position, sfRenderWindow* pwindow, float scale) {
     if (hit!=NULL && pwindow!=NULL){
         sfRectangleShape *box = sfRectangleShape_create();
 
