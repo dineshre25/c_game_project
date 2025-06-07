@@ -53,7 +53,7 @@ Level* new_level_default(sfRenderWindow* pwindow) {
  * level between 0 and max nb of levels
  * set level to -1 for infinite level
  */
-Level* new_level(sfRenderWindow* pwindow, unsigned int level) {
+Level* new_level(sfRenderWindow* pwindow, int level) {
     Level * plevel = (Level*)malloc(sizeof(Level));
     if(plevel == NULL) {
         fprintf(stderr, "new_level_defaut - malloc failure\n");

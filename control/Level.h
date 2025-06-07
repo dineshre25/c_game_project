@@ -46,7 +46,7 @@ typedef struct {
 Level* new_level_default(sfRenderWindow* pwindow);
 //Level* new_level(sfRenderWindow* pwindow, unsigned char fps, Map* pmap, Character** pcharacters, unsigned int nb_characters);
 void free_level(Level* plevel);
-Level* new_level(sfRenderWindow* pwindow, unsigned int level);
+Level* new_level(sfRenderWindow* pwindow, int level);
 
 // Getters/Setters
 //unsigned char get_fps_level(Level* plevel);
