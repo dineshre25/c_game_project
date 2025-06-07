@@ -32,7 +32,7 @@ endif
 
 
 # Activates Testing
-TEST:=no
+TEST:=yes
 ifeq ($(TEST),yes)
 	CFLAGS+=-g -O0 -fprofile-arcs -ftest-coverage
 	LDFLAGS += -fprofile-arcs -ftest-coverage

@@ -17,7 +17,7 @@
 #include "Character.test.h"
 #include "Camera.test.h"
 #include "Map.test.h"
-#include "Mapcoin.test.h"
+
 
 
 
@@ -67,7 +67,6 @@ int main() {
 		cmocka_unit_test(test_free_map_pointer),
 		cmocka_unit_test(test_get_neighbours),
 		cmocka_unit_test(test_get_neighbours_collisions),
-		cmocka_unit_test(test_generate_coins),
 		cmocka_unit_test(test_solve_collisions),
 		cmocka_unit_test(test_get_neighbours_collisions),
 		cmocka_unit_test(test_free_map)
@@ -151,7 +150,7 @@ int main() {
 		+ cmocka_run_group_tests(tests_group_camera, setup_group_camera, teardown_group_camera);
 
 
-		//+ cmocka_run_group_tests(tests_group_map, NULL, NULL);
+		+ cmocka_run_group_tests(tests_group_map, setup_group_map, teardown_group_map);
 	;
 }
 

@@ -31,6 +31,7 @@ Map* init_map(const int w, const int h, const char * image){
     m->nb_blocks=0;
     m->start = NULL;
     m->finish = NULL;
+    m->direction=0;
 
     m->background_image = (char *) malloc(sizeof(char)*SIZEMAX);
     if(image!=NULL) strcpy(m->background_image, image);
