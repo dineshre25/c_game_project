@@ -25,14 +25,14 @@ all: create_build_dir main_example main_example2 main_example3 main main_example
 
 
 # Activates Debug
-DEBUG:=no
+DEBUG:=yes
 ifeq ($(DEBUG),yes)
 	CFLAGS+=-g -O0
 endif
 
 
 # Activates Testing
-TEST:=no
+TEST:=yes
 ifeq ($(TEST),yes)
 	CFLAGS+=-g -O0 -fprofile-arcs -ftest-coverage
 	LDFLAGS += -fprofile-arcs -ftest-coverage

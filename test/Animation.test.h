@@ -135,15 +135,15 @@ static void test_modulo_navigation_animation(void **state) {
 void static test_get_dt_animation(void **state) {
     Animation* panim=(Animation*)(*state);
 
-    assert_double_equal(0, get_dt_animation(panim), 0.001);
-    assert_double_equal(-1, get_dt_animation(NULL), 0.001);
+    assert_float_equal(0, get_dt_animation(panim), 0.001);
+    assert_float_equal(-1, get_dt_animation(NULL), 0.001);
 }
 
 void static test_add_dt_animation(void **state) {
     Animation* panim=(Animation*)(*state);
 
     add_dt_animation(panim, 4.0);
-    assert_double_equal(0.0, panim->dt, 0.001);
+    assert_float_equal(0.0, panim->dt, 0.001);
     assert_int_equal(0, panim->id);
 
     add_dt_animation(NULL, 1.0);
