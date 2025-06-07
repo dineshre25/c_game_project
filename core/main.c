@@ -112,15 +112,15 @@ int main() {
               state = menu_loop(window);
               if (state == STATE_LEVEL1) {
                 LEVEL=0;
-                state = STATE_GAME;
+                state = STATE_MENUC;
               }
               if (state == STATE_LEVEL2) {
                 LEVEL=1;
-                state = STATE_GAME;
+                state = STATE_MENUC;
               }
               if (state == STATE_LEVEL3) {
                 LEVEL=2;
-                state = STATE_GAME;
+                state = STATE_MENUC;
               }
               break;
 

@@ -405,7 +405,8 @@ void manage_collisions(Level* plevel, Character* pcharacter, double dt){
 void manage_key_inputs(Level* plevel, Character* pcharacter, double dt){
 
     // Smaller hitbox
-    Hitbox* hitbox_k=init_hitbox(init_at_origin(), 1, 1);
+    Point *ptr2=init_at_origin();
+    Hitbox* hitbox_k=init_hitbox(ptr2, 1, 1);
     copy_hitbox(pcharacter->phit_box, hitbox_k);//Set the hitbox to the character
     hitbox_k->height*=5/7;       // Height of 5/7 compared to the character's height'
 
@@ -439,4 +440,6 @@ void manage_key_inputs(Level* plevel, Character* pcharacter, double dt){
         set_speed(pcharacter, speed);
         set_id_active(pcharacter->panimation_group, 0);// TODO 0
     }
+    free_point(ptr2);
+    free_hitbox(hitbox_k);
 }
