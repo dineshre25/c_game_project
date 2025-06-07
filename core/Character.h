@@ -18,7 +18,7 @@
 // Macros
 #define LIFE life[0]
 #define MAX_LIFE life[1]
-#define FALL_SPEED_DAMAGE 5
+#define FALL_SPEED_DAMAGE 10
 
 
 /**
