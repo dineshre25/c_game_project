@@ -246,6 +246,7 @@ static void test_get_neighbours_collisions(void **state) {
 
 
 
+
 static int teardown_group_map(void **state) {
     Map * m = (Map *)(*state);
     free_map(m);
