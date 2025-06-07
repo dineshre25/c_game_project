@@ -244,7 +244,11 @@ static void test_get_neighbours_collisions(void **state) {
     free_hitbox(hit);
 }
 
-
+static void test_solve_collisions(void **state) {
+    Map * m = load_map("./resources/levels/map_test.txt");
+    uint8_t collisions = solve_collisions(m, hit);
+    assert_int_not_equal(collisions, 0); // Expecting all neighbours to collide
+}
 
 
 static int teardown_group_map(void **state) {
