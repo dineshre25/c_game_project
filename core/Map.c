@@ -9,8 +9,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "Coin.h"
-
 
 /**
  * @brief
@@ -338,4 +336,19 @@ void collect_coin(Map* pmap, Character* pcharacter, int i, int j){
 }
 
 
+/**
+ * @brief
+ * Checks for collisions between a block and a character.
+ * If a collision is detected, it returns 1; otherwise, it returns 0.
+ * @param pblock pointer to the block
+ * @param pcharacter pointer to the character
+ * @return 1 if there is a collision, 0 otherwise
+ */
+int find_collisions_coin(Block* pblock, Character* pcharacter) {
+    int collision = 0; // Pas de collision au départ
+    if (pblock != NULL && pblock->h != NULL && pblock->blocktype == Gold && find_collision(pcharacter->phit_box, pblock->h, NULL)) {
+        collision = 1;  // Affecte 1 si collision avec une pièce
+    }
+    return collision;
+}
 

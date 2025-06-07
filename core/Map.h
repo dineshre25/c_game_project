@@ -8,13 +8,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #include "debug.h"
 #include "Game_info.h"
 #include "Point.h"
 #include "Block.h"
 
+
+#include "Character.h"
+
 #include <SFML/Graphics.h>
+
 
 
 
@@ -65,6 +70,7 @@ typedef struct {
 void generate_coins(Map* pmap);
 void collect_coin(Map* pmap, Character* pcharacter, int i, int j);
 int find_collisions_coin(Block* pblock, Character* pcharacter);
+
 Position_coin* find_possible_coin_positions(Map* map, int* out_count);
 Position_coin* find_coin_position(Map *map, unsigned char *nb_coin);
 void generate_block_coin(Map* pmap);
