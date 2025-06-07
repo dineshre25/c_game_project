@@ -1,7 +1,7 @@
 /*
  * Character.c
  */
- 
+
 #include "Character.h"
 
 
@@ -18,33 +18,33 @@
  */
 Character* new_character_default() {
 	Character* newCharacter = malloc(sizeof(Character));
-	
+
 	newCharacter->type = PEASANT;
 	newCharacter->LIFE=CharacterInfos[newCharacter->type][0];
 	newCharacter->MAX_LIFE=CharacterInfos[newCharacter->type][0];
-	
+
 	newCharacter->pcoords = init_at_origin();
 	newCharacter->pspeed = init_at_origin();
-	
+
 	newCharacter->max_speed = CharacterInfos[newCharacter->type][1];
 	newCharacter->jump_speed = CharacterInfos[newCharacter->type][2];
 	newCharacter->acc =  CharacterInfos[newCharacter->type][3];				//In gu/s^2
-	
+
 	newCharacter->phit_box=init_hitbox(
-								newCharacter->pcoords, 
-								CharacterInfos[newCharacter->type][4], 
+								newCharacter->pcoords,
+								CharacterInfos[newCharacter->type][4],
 								CharacterInfos[newCharacter->type][5]
 								);
 
 	newCharacter->panimation_group=new_animation_group(
 								CharacterAnimationPaths[newCharacter->type],
-								CharacterAnimationGroupInfos[newCharacter->type], 
+								CharacterAnimationGroupInfos[newCharacter->type],
 								2
 								);
 
 	newCharacter->pcoin = 0;
 	newCharacter->flag_jmp=0;
-	
+
 	return newCharacter;
 }
 
@@ -56,32 +56,32 @@ Character* new_character_default() {
  */
 Character * new_character(CharacterType type, Point coords) {
 	Character* newCharacter = malloc(sizeof(Character));
-	
+
 	newCharacter->type = type;
 	newCharacter->LIFE=CharacterInfos[newCharacter->type][0];
 	newCharacter->MAX_LIFE=CharacterInfos[newCharacter->type][0];
-	
+
 	newCharacter->pcoords = create_copy(&coords);
 	newCharacter->pspeed = init_at_origin();
-	
+
 	newCharacter->max_speed = CharacterInfos[newCharacter->type][1];
 	newCharacter->jump_speed = CharacterInfos[newCharacter->type][2];
 	newCharacter->acc =  CharacterInfos[newCharacter->type][3];				//In gu/s^2
-	
+
 	newCharacter->phit_box=init_hitbox(
-								newCharacter->pcoords, 
-								CharacterInfos[newCharacter->type][4], 
+								newCharacter->pcoords,
+								CharacterInfos[newCharacter->type][4],
 								CharacterInfos[newCharacter->type][5]
 								);
 	newCharacter->panimation_group=new_animation_group(
 								CharacterAnimationPaths[newCharacter->type],
-								CharacterAnimationGroupInfos[newCharacter->type], 
+								CharacterAnimationGroupInfos[newCharacter->type],
 								2
 								);
 
 	newCharacter->pcoin = 0;
 	newCharacter->flag_jmp=0;
-	
+
 	return newCharacter;
 }
 
@@ -192,7 +192,8 @@ void left_character(Character* pcharacter, double dt) {
 		/*if (pcharacter->pspeed->x <= -CharacterInfos[0][1]){
 			pcharacter->pspeed->x = -CharacterInfos[0][1];
 		}*/
-		set_id_active(pcharacter->panimation_group, 0);
+		set_id_active(pcharacter->panimation_group, 1);
+		pcharacter->panimation_group->dir=-1;
 	}
 }
 
@@ -206,7 +207,8 @@ void right_character(Character* pcharacter, double dt) {
 		/*if(pcharacter->pspeed->x >= CharacterInfos[0][1]){
 			pcharacter->pspeed->x = CharacterInfos[0][1];
 		}*/
-		set_id_active(pcharacter->panimation_group, 0);
+		set_id_active(pcharacter->panimation_group, 1);
+		pcharacter->panimation_group->dir=1;
 	}
 }
 
@@ -234,7 +236,6 @@ int is_dead(Character* pcharacter) {
 	}
 	return -1;
 }
-
 
 
 
