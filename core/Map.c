@@ -119,8 +119,7 @@ Map* load_map(const char * filename){
         }
     }
     fclose(f);
-    generate_block_coin(m); // Generate coins in the map
-    
+    //generate_coins(m); // Generate coins in the map
 
     return m;
 }

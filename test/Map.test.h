@@ -128,7 +128,8 @@ static void test_load_map(void **state) {
 
 static void test_map_infinite(void **state) {
     Map * m=NULL;
-    Hitbox * c = init_hitbox(0, 0, 1, 0.5); // Create a hitbox at (1, 1) with width and height of 2
+    Point * p = init_point(0, 0);
+    Hitbox * c = init_hitbox(p, 1, 0.5); // Create a hitbox at (1, 1) with width and height of 2
     Map * infinite_map = map_infinite(m, c);
     m = load_map(RandomMapPaths[10]);
 
@@ -182,11 +183,11 @@ static void test_print_map(void **state) {
     fclose(temp);
 
     // Check the content
-    assert_string_equal(buffer, "backgroundimage\n 
-                                8035\n
-                                0070\n
-                                0000\n
-                                2400\n"); // Expected output based on the map_test.txt file
+    assert_string_equal(buffer, "backgroundimage\n"
+                                "8035\n"
+                                "0070\n"
+                                "0000\n"
+                                "2400\n"); // Expected output based on the map_test.txt file
     // Free the map
     free_map(test_map);
 
@@ -215,7 +216,8 @@ static void test_free_map_pointer(void **state) {
 
 static void test_get_neighbours(void **state) {
     Map * m = load_map("./resources/levels/map_test.txt");
-    Hitbox * hit = init_hitbox(0, 0, 1, 0.5); // Create a hitbox at (1, 1) with width and height of 2
+    Point * p = init_point(0, 0);
+    Hitbox * hit = init_hitbox(p, 1, 0.5); // Create a hitbox at (1, 1) with width and height of 2
     int nb_neighbours = 0;
     Block ** neighbours = get_neighbours(m, hit, &nb_neighbours);
     
@@ -236,7 +238,8 @@ static void test_get_neighbours(void **state) {
 
 static void test_get_neighbours_collisions(void **state) {
     Map * m = load_map("./resources/levels/map_test.txt");
-    Hitbox * hit = init_hitbox(0, 0, 1, 0.5); // Create a hitbox at (1, 1) with width and height of 2
+    Point * p = init_point(0, 0);
+    Hitbox * hit = init_hitbox(p, 1, 0.5); // Create a hitbox at (1, 1) with width and height of 2
     uint8_t collisions = get_neighbours_collisions(m, hit);
     
     assert_int_not_equal(collisions, 0); 
@@ -246,7 +249,8 @@ static void test_get_neighbours_collisions(void **state) {
 
 static void test_solve_collisions(void **state) {
     Map * m = load_map("./resources/levels/map_test.txt");
-    Hitbox * hit = init_hitbox(0, 0, 1, 0.5); // Create a hitbox at (1, 1) with width and height of 2
+    Point * p = init_point(0, 0);
+    Hitbox * hit = init_hitbox(p, 1, 0.5); // Create a hitbox at (1, 1) with width and height of 2
     uint8_t collisions = solve_collisions(m, hit);
     assert_int_not_equal(collisions, 0); 
 
