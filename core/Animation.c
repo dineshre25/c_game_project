@@ -37,8 +37,6 @@ Animation* new_animation(const char* filename, const float data[11]){
 	panimation->marginx2=(unsigned int)data[8];
 	panimation->marginy1=(unsigned int)data[9];
 	panimation->marginy2=(unsigned int)data[10];
-
-	panimation->dir=1;
 	
 	return panimation;
 }
@@ -78,7 +76,7 @@ unsigned int get_height(Animation* panimation){
  * @brief
  * Returns the x position where the sprite starts or -1 if panimation=NULL
  */
-int get_start_x(Animation* panimation){
+unsigned int get_start_x(Animation* panimation){
 	if (panimation!=NULL){
 		return panimation->start_x;
 	}
@@ -89,7 +87,7 @@ int get_start_x(Animation* panimation){
  * @brief
  * Returns the y position where the sprite starts or -1 if panimation=NULL
  */
-int get_start_y(Animation* panimation){
+unsigned int get_start_y(Animation* panimation){
 	if (panimation!=NULL){
 		return panimation->start_y;
 	}
@@ -184,18 +182,4 @@ void last_animation(Animation* panimation){
 		panimation->id=panimation->nb_sprites-1;
 	}
 }
-
-
-
-// Debug
-void toConsole(Animation* panimation){
-	printf("\n*Animation\n");
-	printf(" - w: %u ; h: %u\n", panimation->w, panimation->h);
-	printf(" - start_x: %u ; start_y: %u\n", panimation->start_x, panimation->start_y);
-	printf(" - marginx1: %u ; marginx2: %u ; marginy1: %u ; marginy2: %u\n", panimation->marginx1, panimation->marginx2, panimation->marginy1, panimation->marginy2);
-	printf(" - id_active: %d\n", panimation->id);
-	printf(" - dt: %f\n", panimation->dt);
-
-}
-
 

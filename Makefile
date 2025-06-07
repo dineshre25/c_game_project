@@ -15,17 +15,15 @@ SOURCES		:=
 OBJECTS		:= core/debug.o view/display.o control/Camera.o view/renders.o core/Point.o core/Block.o core/Map.o core/Hitbox.o control/Level.o core/Character.o core/Point.o core/Animation.o core/AnimationGroup.o view/menu.o
 HEADERS		:=
 
-OBJECTS_TEST := core/Point.o core/Hitbox.o core/Animation.o core/AnimationGroup.o core/Block.o core/Character.o core/Map.o control/Camera.o view/display.o view/renders.o
-
 # Are declared as PHONY the following:
 .PHONY: all clean
 
 
-all: create_build_dir main_example main_example2 main_example3 main main_example4 main_example5
+all: create_build_dir main_example main_example2 main_example3 main
 
 
 # Activates Debug
-DEBUG:=no
+DEBUG:=yes
 ifeq ($(DEBUG),yes)
 	CFLAGS+=-g -O0
 endif
@@ -36,7 +34,6 @@ TEST:=yes
 ifeq ($(TEST),yes)
 	CFLAGS+=-g -O0 -fprofile-arcs -ftest-coverage
 	LDFLAGS += -fprofile-arcs -ftest-coverage
-	LDLIBS += -lcmocka
 all: main_test run_test
 endif
 
@@ -75,20 +72,12 @@ main_example2: core/main_example2.o $(OBJECTS)
 main_example3: core/main_example3.o $(OBJECTS)
 	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
-# Linking example5
-main_example5: core/main_example5.o $(OBJECTS)
-	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
-
-# Linking example4
-main_example4: core/main_example4.o $(OBJECTS)
-	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
-
 # Linking test
-main_test: test/main.test.o $(OBJECTS_TEST)
+main_test: test/main.test.o $(OBJECTS)
 	$(CC) -o build/$@ $^ $(LDFLAGS) $(LDLIBS)
 
 # Coverage
-coverage: all
+coverage: all run_example
 	lcov --capture --directory . --output-file coverage.info
 	genhtml coverage.info --output-directory coverage_html
 
@@ -104,11 +93,9 @@ coverage: all
 
 DFILES := $(shell find core test view control -name '*.d')
 OFILES := $(shell find core test view control -name '*.o')
-GCDAFILES := $(shell find core test view control -name '*.gcda')
-GCNOFILES := $(shell find core test view control -name '*.gcno')
 
 clean:
-	$(RM) -f $(DFILES) $(OFILES) $(GCDAFILES) $(GCNOFILES)
+	$(RM) -f $(DFILES) $(OFILES)
 	$(RM) -r -f $(DOCREP) $(BLDREP)
 	$(RM) -f *.gc* *.info
 	$(RM) -r -f coverage_html

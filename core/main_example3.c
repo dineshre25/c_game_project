@@ -64,8 +64,8 @@ int main() {
             sfRenderWindow_clear(window, sfBlack);
 
             // Renders the level to the window
-            render_hitbox(phitbox1, (sfVector2f){phitbox1->point->x, phitbox1->point->y}, window, 1, 0);
-            render_hitbox(phitbox2, (sfVector2f){phitbox2->point->x, phitbox2->point->y}, window, 1, 0);
+            render_hitbox(phitbox1, (sfVector2f){phitbox1->point->x, phitbox1->point->y}, window, 1);
+            render_hitbox(phitbox2, (sfVector2f){phitbox2->point->x, phitbox2->point->y}, window, 1);
 
 
 
