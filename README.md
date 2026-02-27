@@ -12,7 +12,7 @@ Instructions on cloning this repo.
 
 Get the latest stable version with:
 ```bash
-git clone https://gitlab.insa-rennes.fr/enaigre/game_project.git
+git clone https://github.com/dineshre25/c_game_project.git
 ```
 Then move to the subfolder game_project.
 ```bash
@@ -54,7 +54,7 @@ you'll create after cloning the dev branch.
 
 To clone the dev branch you might want to do:
 ```bash
-git clone -b dev https://gitlab.insa-rennes.fr/enaigre/game_project.git
+git clone -b dev https://github.com/dineshre25/c_game_project.git
 ```
 Move to the subfolder:
 ```bash
